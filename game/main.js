@@ -389,19 +389,35 @@ function vaoSheet(c) {
   const S6 = slots(); vaoId = c.id;
   openSheet(`<h2 class="mid">${c.name} đứng chỗ nào?</h2><div class="cho6">${[4, 3, 5, 1, 0, 2].map(i => { const o = S6[i]; return o === undefined ? `<button class="shut" data-a="khoa:${i}" aria-label="Chỗ khóa, mở khi tới ${L.SEATAT[i]}"><i>${LOCK}</i><small>${L.SEATAT[i]}</small></button>` : `<button data-a="vaoo:${i}" aria-label="${o ? 'Thay ' + o.name : 'Chỗ trống'}">${o ? fr(o) : '<i>+</i>'}<b>${o ? o.name : 'Trống'}</b>${o ? `<small>Cấp ${o.lv}</small>` : ''}</button>`; }).join('')}</div><button class="dong9" data-a="comp:${c.id}">Quay lại</button>`);
 }
+/* màn thông tin chung cho đồng hành và linh thú: nguyên hình đứng giữa, năng lực là các viên ngọc nổi, ba nút ở đáy */
+const GEM = ['M12 3l3 5v8h-6V8zM7 16h10M12 16v5', 'M12 21C5 17 5 9 12 3c7 6 7 14 0 18zM12 8v13', 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z', 'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 3-5 0 2 1 3 2 3 1-3-1-5 1-9z', 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z'];
+const gem = (d, col, t, s) => `<li style="--r:${col}"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></i><span><b>${t}</b><small>${s}</small></span></li>`;
+const vongN = (a, p, ok, icon, t, sub) => `<button class="vg9 ${ok ? 'on' : ''}" data-a="${a}" style="--p:${Math.round(Math.min(1, p) * 360)}deg" ${ok ? '' : 'aria-disabled="true"'}><i>${icon}</i><b>${t}</b><small>${sub}</small></button>`;
+function hinhSheet(o) {
+  openSheet(`<div class="hn9" style="--c:${o.col}"><div class="hnd"><button class="hnl" data-a="close" aria-label="Quay lại">${ic('lui')}</button><h2>${o.name}</h2><p>${o.sub}</p>${o.sao || ''}${o.note ? `<p class="up">${o.note}</p>` : ''}</div>
+  <canvas class="hnh" role="img" aria-label="${o.name}"></canvas><ul class="hng n${o.gem.length}">${o.gem.join('')}</ul>
+  ${o.di.length > 1 ? o.di.map((x, i) => `<button class="hnq ${i ? 'r' : ''}" data-a="${x}" aria-label="${i ? 'Người sau' : 'Người trước'}">${ic('lui')}</button>`).join('') : ''}
+  <div class="hnf"><p class="hns">${o.say}</p><div class="hnb">${o.trai}<button class="go ${o.on ? 'off' : ''}" data-a="${o.go[0]}" ${o.go[2] ? 'disabled' : ''}>${o.go[1]}</button>${o.phai}</div></div></div>`);
+  $('#veil').classList.add('hnv'); V.hinh.play($('#sheet .hnh'), { ...o, sao: o.s, calm });
+}
+const quanh = (A, x, a) => { const i = A.indexOf(x), n = A.length; return n > 1 ? [`${a}:${A[(i + n - 1) % n].id}`, `${a}:${A[(i + 1) % n].id}`] : []; };
+const compAll = () => { const S6 = slots(); return st.comp.slice().sort((a, b) => S6.includes(b) - S6.includes(a) || b.roots.length - a.roots.length || L.cPow(b) - L.cPow(a) || a.id - b.id); };
+let compO = []; // thứ tự lật xem giữ nguyên trong lúc nâng cấp
 function compSheet(c, isNew) {
-  const on = L.team(st).includes(c), k = L.cPow(c), cost = L.compCost(c);
-  openSheet(`${isNew ? `<p class="up mid">${isNew.sao ? `Lên ${L.sao(c)} sao, mạnh thêm ${Math.round((L.SAOK[L.sao(c) - 1] / L.SAOK[L.sao(c) - 2] - 1) * 100)}%` : lapV(c, isNew)}</p>` : ''}<div class="row" style="align-items:flex-start">${fr(c)}<div class="g"><h2>${c.name}</h2><p class="sub">${L.QUAL[c.roots.length - 1]}, cấp ${c.lv}</p>${saoV(c)}<p style="margin-top:6px">${roots(c)}</p></div></div>
-  <p class="sub">${L.MEN[c.look].say}</p><div class="arts">${c.roots.map(i => { const R = L.ROOTS[i]; return `<div><div class="g"><b>${R.sk}: ${R.note}</b><span class="sub">${R.label} +${dec(R.v * k)}%, đánh mỗi ${R.cd} giây</span></div></div>`; }).join('')}</div>
-  <div class="pair" style="margin-top:12px">${on ? `<button class="btn" data-a="doi:${st.team.indexOf(c.id)}">Đổi người</button>` : `<button class="btn hot" data-a="vao:${c.id}">Cho ra trận</button>`}<button class="btn" data-a="lvc:${c.id}" ${c.lv >= L.CLV || st.stone < cost ? 'disabled' : ''}>${c.lv >= L.CLV ? 'Cấp tối đa' : `Lên cấp: ${num(cost)} thạch`}</button></div>
-  <div class="pair" style="margin-top:8px">${(x => `<button class="btn ${L.saoOk(c) ? 'hot' : ''}" data-a="nsao:${c.id}" ${L.saoOk(c) ? '' : 'disabled'}>${x ? `Lên ${L.sao(c) + 1} sao · ${Math.min(x.n, x.q)}/${x.q} người` : 'Đã đủ 5 sao'}</button>`)(L.saoCan(c))}<button class="btn" data-a="close">Đóng</button></div>`);
+  const on = L.team(st).includes(c), k = L.cPow(c), cost = L.compCost(c), x = L.saoCan(c), mx9 = c.lv >= L.CLV; if (compO.length !== st.comp.length || !compO.includes(c)) compO = compAll();
+  hinhSheet({ im: (V.that.has(c.look) ? 'c_' : 'm_') + c.look, col: QC[c.roots.length - 1], name: c.name, sub: `${L.QUAL[c.roots.length - 1]} · cấp ${c.lv}`, sao: saoV(c), s: L.sao(c), n: c.roots.length, cols: c.roots.map(i => RC5[i]), bung: isNew?.sao, say: L.MEN[c.look].say, di: quanh(compO, c, 'comp'), on,
+    note: isNew && (isNew.sao ? `Lên ${L.sao(c)} sao, mạnh thêm ${Math.round((L.SAOK[L.sao(c) - 1] / L.SAOK[L.sao(c) - 2] - 1) * 100)}%` : lapV(c, isNew)),
+    gem: c.roots.map(i => { const R = L.ROOTS[i]; return gem(GEM[i], RC5[i], `${R.label} +${dec(R.v * k)}%`, `${R.sk}: ${R.note}`); }),
+    trai: vongN('nsao:' + c.id, x ? x.n / x.q : 1, L.saoOk(c), SV, x ? 'Nâng sao' : 'Đủ 5 sao', x ? `${Math.min(x.n, x.q)}/${x.q} người` : 'Tối đa'),
+    go: on ? [`doi:${st.team.indexOf(c.id)}`, 'Đổi người'] : [`vao:${c.id}`, 'Cho ra trận'],
+    phai: vongN('lvc:' + c.id, mx9 ? 1 : st.stone / cost, !mx9 && st.stone >= cost, ic('len'), mx9 ? 'Cấp tối đa' : 'Lên cấp', mx9 ? c.lv : num(cost) + ' thạch') });
 }
 function petSheet(p, note) {
-  const P = L.PETS[p.k], k = L.pPow(p), cost = L.feedCost(p), on = p.id === st.pet;
-  openSheet(`${note ? `<p class="up">${note}</p>` : ''}<div class="row"><canvas class="pic" data-pet="${p.k},${+p.mut}"></canvas><div class="g"><h2>${L.petName(p)}</h2><p class="sub">${P.kind}${p.mut ? ' dị bản' : ''}, cấp ${p.lv}</p></div></div>
-  <div class="arts"><div><div class="g"><b>${P.label} +${dec(P.v * k)}%</b><span class="sub">Tự ${P.note}, mỗi ${P.cd} giây một lần.</span></div></div></div>
-  <div class="pair" style="margin-top:12px"><button class="btn ${on ? '' : 'hot'}" data-a="petgo:${p.id}" ${on ? 'disabled' : ''}>${on ? 'Đang ra trận' : 'Cho ra trận'}</button><button class="btn" data-a="feed:${p.id}" ${p.lv >= L.PLV || st.meat < cost ? 'disabled' : ''}>${p.lv >= L.PLV ? 'Cấp tối đa' : `Cho ăn: ${num(cost)} nhục`}</button></div>
-  <div class="pair" style="margin-top:8px"><button class="btn" data-a="free:${p.id}">Thả đi</button><button class="btn" data-a="close">Đóng</button></div>`);
+  const P = L.PETS[p.k], k = L.pPow(p), cost = L.feedCost(p), on = p.id === st.pet, mx9 = p.lv >= L.PLV;
+  hinhSheet({ thu: 1, n: p.mut ? 4 : 2, s: Math.min(5, 1 + Math.floor(p.lv * 4 / L.PLV)), im: 'c_' + P.id + (p.mut ? 1 : 0), col: p.mut ? '#ffc53d' : '#7fc8ff', name: L.petName(p), sub: `${P.kind}${p.mut ? ' dị bản' : ''} · cấp ${p.lv}`, say: 'Vào trận tự chạy đi nhặt rương, cõng về cho chủ nhân.', di: quanh(st.pets, p, 'pet'), on, note,
+    gem: [gem(GEM[4], p.mut ? '#ffc53d' : '#7fc8ff', `${P.label} +${dec(P.v * k)}%`, 'Luôn có khi đi cùng'), gem(GEM[0], '#e8e2c8', `Mỗi ${P.cd} giây`, 'Tự ' + P.note)],
+    trai: vongN('free:' + p.id, 0, 1, ic('lui'), 'Thả đi', ' ').replace(' on"', '"'), go: [`petgo:${p.id}`, on ? 'Đang ra trận' : 'Cho ra trận', on],
+    phai: vongN('feed:' + p.id, mx9 ? 1 : st.meat / cost, !mx9 && st.meat >= cost, ic('len'), mx9 ? 'Cấp tối đa' : 'Cho ăn', mx9 ? p.lv : num(cost) + ' nhục') });
 }
 /* chọn hệ vũ khí: bốn dáng cầm bốn món, chạm để xem đòn đánh */
 let pSel = -1; const ctI = '<i class="ct"></i>', PA = [[2, 4, 4], [5, 2, 3], [3, 2, 5], [2, 5, 3]]; // mỗi hệ tổng 10
@@ -503,7 +519,7 @@ function paged(list, room, key) {
   let x0 = null; list.onpointerdown = e => { x0 = e.clientX; }; list.onpointerup = e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) { go((PG[key] || 0) + (e.clientX < x0 ? 1 : -1)); list.addEventListener('click', q => { q.stopPropagation(); q.preventDefault(); }, { capture: true, once: true }); setTimeout(() => list.isConnected && (list.onclick = null), 60); } x0 = null; };
 }
 function fitSheet() {
-  const s = $('#sheet'); if ($('#veil').hidden || $('#veil').matches('.cine,.mapv')) return; const h = s.querySelector('h2')?.textContent.split(/[,:(]/)[0] || '';
+  const s = $('#sheet'); if ($('#veil').hidden || $('#veil').matches('.cine,.mapv,.hnv') || s.querySelector('.hn9')) return; const h = s.querySelector('h2')?.textContent.split(/[,:(]/)[0] || '';
   for (let i = 0; i < 3; i++) { const inner = [...s.querySelectorAll('.clb')].find(e => e.scrollHeight > e.clientHeight + 2 && !e.dataset.pg), over = s.scrollHeight - s.clientHeight; if (inner) { inner.dataset.pg = 1; paged(inner, inner.clientHeight - 6, h + 'c'); continue; } if (over < 3) return; const L9 = [...s.querySelectorAll(LISTS)].filter(e => !e.dataset.pg && e.children.length > 1).sort((a, b) => b.offsetHeight - a.offsetHeight)[0]; if (!L9) return; L9.dataset.pg = 1; paged(L9, Math.max(90, L9.offsetHeight - over - 50), h + i); }
 }
 function fitBox() {
@@ -694,7 +710,7 @@ const act = {
   nhanh() { if (!teamHot()) return toast('Đội đã mạnh nhất', 'Ai mạnh nhất đều đang ra trận.'); const cu = st.team.slice(); st.team = L.bestTeam(st); const m = st.comp.find(c => st.team.includes(c.id) && !cu.includes(c.id)); beep(500, 900, .15); save(); draw(); m && V.loi.mate(m.look, 'vao', 1); },
   vao(id) { const c = st.comp.find(x => x.id === +id); c && vaoSheet(c); }, vaoo(i) { doiI = +i; act.ngoi(vaoId); },
   doi(i) { doiI = +i; doiSheet(); }, ghe(i) { const c = slots()[+i]; if (c) act.comp(c.id); }, khoa(i) { toast('Ô này còn khóa', `Mở khi tới ${L.SEATAT[i]}.`); }, ngoi(id) { if (L.setSeat(st, doiI, +id)) { const c = st.comp.find(x => x.id === +id); beep(500, 900, .15); save(); closeSheet(); draw(); V.loi.mate(c.look, 'vao', 1); } },
-  comp(id) { const c = st.comp.find(x => x.id === +id); if (c) { compSheet(c); V.loi.mate(c.look, 'cham'); } }, team(id) { L.setTeam(st, +id); save(); closeSheet(); draw(); },
+  comp(id) { const c = st.comp.find(x => x.id === +id); if (c) { V.loi.stop(); compSheet(c); V.loi.mate(c.look, 'cham'); } }, team(id) { L.setTeam(st, +id); save(); closeSheet(); draw(); },
   nsao(id) { const c = st.comp.find(x => x.id === +id); if (c && L.saoUp(c)) { chime([523, 659, 784, 1047]); save(); draw(); compSheet(c, { sao: 1 }); V.loi.mate(c.look, 'gap', 1); } },
   lvc(id) { const c = st.comp.find(x => x.id === +id); if (c && L.trainComp(st, c)) { beep(300, 600, .2); save(); draw(); compSheet(c); } },
 
@@ -1039,6 +1055,7 @@ let shd = null; const shade = () => { if (shd) return shd; shd = document.create
 const scrim = [['ai', [[0, '#070c14e0'], [.16, '#0a142070'], [.45, '#0a142048'], [.74, '#070c1466'], [1, '#05080ef5']]], ['dp', [[0, '#04070cc0'], [.16, '#04070c00'], [.8, '#04070c00'], [1, '#04070cf0']]], ['x', [[0, '#070c14d8'], [.3, '#0a121c80'], [.6, '#070c1499'], [1, '#05080efa']]]];
 /* cảnh ngoài trận: sân đài trên biển mây, hoặc hang động phủ */
 function home(dt) {
+  if (!$('#veil').hidden && $('#veil').classList.contains('hnv')) return; // màn thông tin che kín thì khỏi vẽ phía sau
   if (burst > 0) burst = Math.max(0, burst - dt / 2.3);
   const cave = tab === 'dp', key = tab + W + 'x' + H + st.lv + (cave ? CAVE.map(c => !!c[6]()).join() : ''), hy = tab === 'ai' ? H - 186 : tab === 'nv' ? H - 214 : tab === 'tui' ? H * .4 - 16 : H * .57;
   if (bgn !== key) {
