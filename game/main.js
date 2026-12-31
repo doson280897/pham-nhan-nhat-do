@@ -681,6 +681,20 @@ function drawStats() {
 }
 function finish() { V.canh.clear(); const b = B; b.finish(); B = null; tab = 'ai'; save(); draw(); b.over === 'lose' && setTimeout(() => say1('thua', 1), 200); result(b); }
 let resB = null, resIn = 0;
+// ai gánh trận này: năm nguồn sát thương lớn nhất, vòng sáng quanh hình là phần đóng góp
+function congLao(b) {
+  const G = {}, add = (k, v) => { G[k] = (G[k] || 0) + v; }, NO = { doc: ['Thiêu, độc', 6, '#9ad06a'], no: ['Nổ, phản đòn', 6, '#ff9a5c'], phu: ['Kỳ trùng', 2, '#e8c86a'] };
+  for (const [k, v] of Object.entries(b.dmg)) add(k === 'dai' || k === 'gio' ? 'danh' : k, v);
+  const T0 = Object.values(G).reduce((a, x) => a + x, 0); if (!T0) return '';
+  const hinh = k => {
+    if (k[0] === 'm' && k !== 'moc') { const m = b.mates.find(x => x.i === +k[1]); if (!m) return null; return m.pet ? [`<canvas data-pet="${m.pet.k},${m.pet.mut ? 1 : 0}"></canvas>`, L.petName(m.pet), '#ffc53d'] : [`<canvas data-p="${m.c.look}"></canvas>`, m.c.name, QC[m.c.roots.length - 1]]; }
+    if (/^s\d$/.test(k)) { const x = b.K.skills[+k[1]]; return [`<span class="cs">${ic(sIcon(x, +k[1]))}</span>`, x.name, '#7fe8c8']; }
+    if (k === 'danh') return [st.eq[0] ? `<span class="vk9">${pic(st.eq[0])}</span>` : `<span class="cs">${ic('don')}</span>`, 'Đánh thường', '#ffe3a6'];
+    if (CARD[k]) return [cpic(b.evo[k] ? CEVO[k] : CARD[k][0]), b.evo[k] ? L.EVO[k].name : L.BOONS[k].name, HE[CARD[k][1]][1]];
+    return NO[k] && [cpic(NO[k][1]), NO[k][0], NO[k][2]];
+  };
+  return `<div class="cl9" aria-label="Sát thương trong trận">${Object.entries(G).sort((x, y) => y[1] - x[1]).map(([k, v]) => [hinh(k), v]).filter(x => x[0]).slice(0, 5).map(([[i, n, c], v]) => `<div style="--c:${c};--p:${Math.round(v / T0 * 360)}deg"><i>${i}</i><b>${Math.max(1, Math.round(v / T0 * 100))}%</b><small>${n}</small></div>`).join('')}</div>`;
+}
 const rac = () => resB ? resB.loot.map(x => st.bag.find(y => y.id === x.id)).filter(x => x && !x.r && !x.b && !x.x && !L.better(st, x)) : [];
 const done9 = () => { if (resB && resIn) { resIn = 0; draw(); return result(resB); } closeSheet(); draw(); };
 function result(b) { // những gì nhặt được trong lượt; chạm món nào thì xem, mặc hoặc bán ngay món đó
@@ -689,7 +703,7 @@ function result(b) { // những gì nhặt được trong lượt; chạm món n
   const gear = b.loot.map(x => find(x.id)).filter(Boolean).sort((p, q) => q.r - p.r || !!q.b - !!p.b || q.lv - p.lv), ra = rac();
   const mat = [['Linh thạch', m.stone, mx(0)], ['Linh thảo', m.herb, mx(1)], ['Linh nhục', m.meat, mx(2)], ['Chiêu Hiền Lệnh', m.lenh, mx(3)], ['Trứng', P('egg'), mx(4)], ['Tụ Linh Đan', P('khi'), '<i class="pill" style="--c:#5fc9a4"></i>'], ['Phá Cảnh Đan', P('dot'), '<i class="pill" style="--c:#ff8a5c"></i>'], ['Lục dịch', m.dew, vu(15)], ['Canh Tinh', m.ct, ctI], ...(m.kl || []).map((n, i) => [L.KIEP[i], n, kl9(i)]), ...Object.entries(m.seed).map(([k, n]) => [L.PLANT[k].seed, n, vu(seedI(k))]), ...Object.entries(m.mat).map(([k, n]) => [L.PLANT[k].mat, n, vu(matI(k))])].filter(x => x[1]).map(x => cell(x[2], x[1], x[0]));
   const rare = [...m.skin.map(k => cell(`<canvas data-s="${k}"></canvas>`, 1, L.SKINS[k])), ...group(m.book).map(([k, n]) => cell(mx(5), n, L.ARTBOOK[k].name))];
-  openSheet(`<h2 class="mid">${b.def.name}</h2><p class="nghi9"><span><b>${b.z}</b>đợt</span><span><b>${clock(b.time)}</b>thời gian</span><span><b>${num(b.kills)}</b>quái</span></p>${rare.length + mat.length ? `<div class="hold vat9">${rare.join('')}${mat.join('')}</div>` : ''}${gear.length ? `<div class="bag do9">${gear.map(x => tile(x, L.better(st, x), 1)).join('')}</div>` : ''}${rare.length || mat.length || gear.length ? '' : '<p class="mid">Lượt này chưa nhặt được gì.</p>'}${ra.length ? `<button class="roi9" data-a="banrac">Bán ${ra.length} món thường, được ${num(ra.reduce((n, x) => n + L.price(x), 0))} ${mx(0)}</button>` : ''}<button class="big" style="margin-top:8px" data-a="close">Về sảnh</button>`);
+  openSheet(`<h2 class="mid">${b.def.name}</h2><p class="nghi9"><span><b>${b.z}</b>đợt</span><span><b>${clock(b.time)}</b>thời gian</span><span><b>${num(b.kills)}</b>quái</span></p>${congLao(b)}${rare.length + mat.length ? `<div class="hold vat9">${rare.join('')}${mat.join('')}</div>` : ''}${gear.length ? `<div class="bag do9">${gear.map(x => tile(x, L.better(st, x), 1)).join('')}</div>` : ''}${rare.length || mat.length || gear.length ? '' : '<p class="mid">Lượt này chưa nhặt được gì.</p>'}${ra.length ? `<button class="roi9" data-a="banrac">Bán ${ra.length} món thường, được ${num(ra.reduce((n, x) => n + L.price(x), 0))} ${mx(0)}</button>` : ''}<button class="big" style="margin-top:8px" data-a="close">Về sảnh</button>`);
 }
 let doneMsg = '';
 /* ---------- thấy rõ mình mạnh lên ---------- */

@@ -724,7 +724,7 @@
       this.st = st; this.s = heroStats(st); this.K = HEROES[st.hero]; this.buff = { thu: 0, ne: 0, no: 0 };
       this.hero = { x: 0, y: 0, hp: this.s.hp, max: this.s.hp, cd: 0.4, sh: 0, face: 1, move: 0, safe: 0 };
       this.n = SKN(st.lv); this.sp = SKP(st.lv); this.cd = [0, 0, 0, 0, 0].slice(0, this.n); this.has = []; // vào trận chỉ có đánh thường; chiêu rút được khi lên cấp trong trận
-      this.time = 0; this.over = null; this.ev = []; this.loot = []; this.sum = { xp: 0, stone: 0, herb: 0, meat: 0, lenh: 0, up: 0, book: [], skin: [], pills: {}, join: [], lost: 0, seed: {}, mat: {}, dew: 0 }; this.soul = st.na;
+      this.time = 0; this.over = null; this.ev = []; this.loot = []; this.dmg = {}; this.src = ''; this.sum = { xp: 0, stone: 0, herb: 0, meat: 0, lenh: 0, up: 0, book: [], skin: [], pills: {}, join: [], lost: 0, seed: {}, mat: {}, dew: 0 }; this.soul = st.na;
       for (const k of ['xp', 'stone', 'herb', 'meat', 'lenh', 'kills']) this[k] = 0;
       this.foes = []; this.orbs = []; this.shots = []; this.bolts = []; this.zones = []; this.pools = []; this.chests = []; this.far = 290; this.acts = 0; this.slow = 0; this.mq = []; this.fid = 0; this.spT = 0.3; this.rush = 8; this.chief = null; this.chiefT = 0;
       this.orb = 0; this.rank = 1; this.need = 2; this.boon = {}; this.evo = {}; this.choice = null; this.spin = 0; this.setT = 2; this.hoaT = 1; this.bangT = 3; this.auraT = 0;
@@ -785,6 +785,7 @@
       if (this.five.tc && f.stun > 0) mul *= 1.3;
       const crit = kind !== 'doc' && rnd() * 100 < this.s.crit;
       const d = Math.max(1, Math.round(this.s.atk * (1 + 0.18 * this.b('cong')) * mul * (this.buff.no > 0 ? 1.5 : 1) * between(0.9, 1.1) * (crit ? 1.8 : 1)));
+      { const k = this.src || (kind === 'danh' ? 'danh' : kind); this.dmg[k] = (this.dmg[k] || 0) + Math.min(d, Math.max(0, f.hp)); } // sổ sát thương cuối trận, không tính phần đánh thừa
       f.hp -= d;
       if (push && !f.f.boss) { const a = Math.atan2(f.y - this.hero.y, f.x - this.hero.x), q = push / f.big; f.x += Math.cos(a) * q; f.y += Math.sin(a) * q; }
       this.emit('hit', { f, d, crit, kind });
@@ -853,7 +854,7 @@
       this.cd[i] = k.cd * (1 - Math.min(40, this.s.cdr) / 100) * Math.pow(0.88, this.b('chieu'));
       if (k.heal) this.heal(h.max * k.heal);
       if (k.buff) this.buff[k.buff[0]] = k.buff[1];
-      const ar = this.area;
+      const ar = this.area; this.src = 's' + i;
       if (i === 0) { // đâm xuyên một đường, ưu tiên kẻ đang gồng
         const t = this.foes.find(f => !f.dead && f.wind > 0 && d2(f, h) < 380 * 380) || foe, a = Math.atan2(t.y - h.y, t.x - h.x), len = 330 * ar, w = 34 * ar;
         this.emit('cast', { i, k, a, len });
@@ -874,6 +875,7 @@
           if (k.mul) this.hit(f, k.mul * this.sp, 'lan', 18);
         }
       }
+      this.src = '';
       return true;
     }
     escort(dt) { // đồng hành và linh thú: có quái trong vòng quanh nhân vật thì tự chạy tới đánh, mỗi người một con; hết quái hoặc đi quá xa thì về đội hình
@@ -902,7 +904,7 @@
         let b = f && !f.dead && d2(f, m) < 230 * 230 ? f : null, d = 230 * 230; if (!b) for (const f of this.foes) if (!f.dead) { const e = d2(f, m); if (e < d) { d = e; b = f; } }
         if (!b) { m.cd = 0.15; continue; }
         m.cd = 1.05; m.sw = 0.2; m.face = b.x < m.x ? -1 : 1; const a = Math.atan2(b.y - 14 - m.y + 16, b.x - m.x);
-        this.shots.push({ x: m.x, y: m.y - 16, vx: Math.cos(a) * 430, vy: Math.sin(a) * 430, a, t: 0.6, p: 1, hit: [], mul: m.mul, col: m.c.roots[m.n = ((m.n ?? -1) + 1) % m.c.roots.length] });
+        this.shots.push({ who: m.i, x: m.x, y: m.y - 16, vx: Math.cos(a) * 430, vy: Math.sin(a) * 430, a, t: 0.6, p: 1, hit: [], mul: m.mul, col: m.c.roots[m.n = ((m.n ?? -1) + 1) % m.c.roots.length] });
       }
     }
     fetch(m, dt, T, OFF) { // linh thú: việc chính là đi cõng rương về cho nhân vật mở, mỗi chuyến tối đa ba rương; rảnh thì lao vào cắn quái
@@ -924,7 +926,7 @@
       let b = null, e = 1e9; for (const o of this.foes) if (!o.dead) { const g = Math.sqrt(d2(o, m)) - o.r; if (g < 40 && g < e) { e = g; b = o; } }
       if (!b) { m.cd = 0.1; return; }
       m.cd = 0.85; m.sw = 0.2; m.lu = 0.3; m.la = Math.atan2(b.y - m.y, b.x - m.x); m.face = b.x < m.x ? -1 : 1; this.emit('sh', { el: 5, x: b.x, y: b.y, a: m.la });
-      for (const o of this.near(b.x, b.y, 38)) { o.el = 5; o.ka = m.la; this.hit(o, m.mul * (o === b ? 1 : 0.5), 'phu', o === b ? 8 : 0); }
+      this.src = 'm6'; for (const o of this.near(b.x, b.y, 38)) { o.el = 5; o.ka = m.la; this.hit(o, m.mul * (o === b ? 1 : 0.5), 'phu', o === b ? 8 : 0); } this.src = '';
     }
     aid(x) { // nhân vật phụ và linh thú tự thi triển
       const h = this.hero, t = this.closest(380);
@@ -934,7 +936,7 @@
       else if (x.fx === 'shield') h.sh = Math.max(h.sh, Math.round(h.max * x.p));
       else if (x.fx === 'cd') this.cd = this.cd.map(c => Math.max(0, c - x.p));
       else if (x.fx === 'burn') for (const f of this.near(t.x, t.y, 130)) { f.lua = 1; f.psn = 4; f.pd = Math.max(f.pd, x.p / 8); f.pt = 0.5; }
-      else if (x.fx === 'hit') for (const f of this.near(t.x, t.y, 62)) { f.el = 0; f.ka = null; this.hit(f, x.p, 'phu'); }
+      else if (x.fx === 'hit') for (const f of this.near(t.x, t.y, 62)) { f.el = 0; f.ka = null; this.src = x.who === 9 ? 'm6' : 'm' + x.who; this.hit(f, x.p, 'phu'); this.src = ''; }
       else if (x.fx === 'stun') for (const f of this.near(t.x, t.y, 95)) this.stun(f, x.p);
     }
     look(h, x, dt) { // quay mặt: chạy thì theo hướng chạy khi đẩy ngang rõ ràng; đứng thì chỉ quay khi quái dồn hẳn về phía sau lưng một lúc
@@ -1112,7 +1114,7 @@
       this.hazard(dt); if (this.over) return;
       this.escort(dt);
       if ((h.cd -= dt) <= 0) this.attack();
-      for (const s of this.shots) { s.x += s.vx * dt; s.y += s.vy * dt; s.t -= dt; for (const f of this.foes) if (!f.dead && s.p > 0 && !s.hit.includes(f.id) && (f.x - s.x) ** 2 + (f.y - 14 - s.y) ** 2 < (f.r + 9) ** 2) { s.hit.push(f.id); s.p--; if (s.mul) { f.el = s.col; f.ka = s.a; this.emit('sh', { el: s.col, x: f.x, y: f.y, a: s.a }); } this.hit(f, s.mul || s.q, s.mul ? 'phu' : s.w === 9 ? 'gio' : 'danh', s.mul ? 0 : s.w === 1 ? 12 : 4); } }
+      for (const s of this.shots) { s.x += s.vx * dt; s.y += s.vy * dt; s.t -= dt; for (const f of this.foes) if (!f.dead && s.p > 0 && !s.hit.includes(f.id) && (f.x - s.x) ** 2 + (f.y - 14 - s.y) ** 2 < (f.r + 9) ** 2) { s.hit.push(f.id); s.p--; if (s.mul) { f.el = s.col; f.ka = s.a; this.emit('sh', { el: s.col, x: f.x, y: f.y, a: s.a }); } this.src = s.who != null ? 'm' + s.who : ''; this.hit(f, s.mul || s.q, s.mul ? 'phu' : s.w === 9 ? 'gio' : 'danh', s.mul ? 0 : s.w === 1 ? 12 : 4); this.src = ''; } }
       this.shots = this.shots.filter(s => s.t > 0 && s.p > 0);
       for (const b of this.bolts) { b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt; if ((b.x - h.x) ** 2 + (b.y - h.y + 14) ** 2 < 400) { b.t = 0; this.strike(b.d, true, null); } else if (b.t > 0 && this.world.push({ x: b.x, y: b.y }, 2, true)) { b.t = 0; this.emit('chip', { x: b.x, y: b.y }); } }
       this.bolts = this.bolts.filter(b => b.t > 0); if (this.over) return;
