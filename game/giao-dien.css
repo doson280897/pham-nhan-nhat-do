@@ -231,7 +231,7 @@ header button{color:#c4cfd4}
 .bac9{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;padding-top:6px;border-top:1px solid #ffffff14}.bac9 button{display:grid;justify-items:center;gap:4px;font-size:12px;color:#93a2aa;min-height:50px;align-content:center}.bac9 svg{width:22px;height:22px;stroke-width:1.6}.bac9 .on{color:#ffe3a6}
 /* máy thấp: bảng dùng gần hết chiều cao, món đồ gọn lại để không phải cuộn */
 #sheet{max-height:96%}
-@media(max-height:620px){#sheet{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#sheet .pwr{margin:2px 0}#sheet .clb{max-height:37vh}#sheet .trang9{height:30px}#sheet .cmpi .it{width:52px;height:52px}#sheet .cmp2{margin-bottom:4px}#sheet .chg{margin:4px 0;font-size:13.5px}#sheet .pair{margin-top:8px!important}#sheet .pwr b{font-size:22px}#sheet .big{min-height:44px}}
+@media(max-height:620px){#sheet{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#sheet .pwr{margin:2px 0}#sheet .clb{max-height:36vh}#sheet .trang9{height:30px}#sheet .cmpi .it{width:52px;height:52px}#sheet .cmp2{margin-bottom:4px}#sheet .chg{margin:4px 0;font-size:13.5px}#sheet .pair{margin-top:8px!important}#sheet .pwr b{font-size:22px}#sheet .big{min-height:44px}}
 
 /* số bản code ở bảng Cài đặt */
 #sheet h2:has(.ban){display:flex;align-items:center;justify-content:space-between;gap:10px}.ban{min-height:44px;padding:0;border:0;background:none;text-align:right;color:#a9b7be;font:500 13px/1.3 'Be Vietnam Pro',sans-serif}.ban i{display:block;font-style:normal;color:#7fd8b0}.ban.cu i{color:#ffd98a}
@@ -323,3 +323,7 @@ header button{color:#c4cfd4}
 @media(max-height:620px){.hh9 i{width:58px;height:58px}.hh9 svg{width:26px;height:26px}.hh9{top:calc(72px + env(safe-area-inset-top,0px));bottom:96px}}
 #sheet .cs9 .go{display:grid;place-content:center;justify-items:center;line-height:1.15}#sheet .cs9 .go small{display:block}
 .things .mx,.things .kl,.things .ct{width:38px}.things{gap:5px 4px!important}
+/* bảng món đồ, sổ, công pháp: hình đứng trên quầng sáng, không ô không viền */
+#sheet .cmpi .it{width:104px;height:104px;border:0;border-radius:50%;box-shadow:none!important;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,#0000),#0000)!important}#sheet .cmpi .it .ix{width:94%}#sheet .cmp2 .cmpi:first-child:not(:last-child) .it{width:78px;height:78px;opacity:.85}#sheet .cmp2{gap:12px;align-items:end}
+#sheet .pcs{gap:2px;margin:10px 0}#sheet .pcs span{background:none;box-shadow:none;padding:0;gap:4px;color:#8f9ca3}#sheet .pcs .ix{width:52px;border-radius:50%;background-color:#0000;padding:0}#sheet .pcs span::before{content:none}#sheet .pcs .p1{color:#d5dee1}#sheet .pcs .p2{color:#fff}#sheet .pcs .p2 .ix{filter:drop-shadow(0 0 6px var(--b)) drop-shadow(0 0 2px var(--b))}#sheet .pcs .p0 .ix{filter:grayscale(1) brightness(.55)!important;opacity:.55}#sheet .pcs .p1 .ix{filter:saturate(.7)}
+#sheet .acol{gap:12px 4px}#sheet .acol div{background:radial-gradient(circle at 50% 36%,#ffffff17,#0000 56%)!important;padding:0}#sheet .acol canvas{width:70px;height:70px}#sheet .srow .ix{background-color:#0000}
