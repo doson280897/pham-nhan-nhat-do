@@ -123,13 +123,13 @@ function show(c, o) {
   V.aura.back(c, x, o.foot - 6, 0, o.r, o.q, t, o.burst, her, z); c.drawImage(o.shade, x - w * .3, o.foot - 6 - w * .07, w * .6, w * .14);
   if (V.lead.skin) V.fx.wear(c, V.lead.skin, x, o.foot, (q.bh || q.h) * s, o.calm ? 1 : t, false);
   if (dead) c.drawImage(im, ox, oy, q.w * s, q.h * s);
-  const N = Math.round(W * D), M = Math.round(H * D); fc.hidden = false; if (fc.width !== N || fc.height !== M) { fc.width = N; fc.height = M; } fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, N, M); fx.scale(D, D);
+  const N = Math.round(W * D), M = Math.round(H * D), F = Math.min(2, D); fc.hidden = false; if (fc.width !== Math.round(W * F) || fc.height !== Math.round(H * F)) { fc.width = Math.round(W * F); fc.height = Math.round(H * F); } fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, fc.width, fc.height); fx.scale(F, F);
   if (!dead) {
     gc.hidden = false; if (gc.width !== N || gc.height !== M) { gc.width = N; gc.height = M; gl.viewport(0, 0, N, M); }
     let bl = 0; if (!o.calm) { const u = t - nb; if (u > 1 || u < -6) nb = t + 1.5; else if (u > 0) { bl = u < .09 ? u / .09 : u < .15 ? 1 : u < .32 ? 1 - (u - .15) / .17 : 0; if (u > .32) nb = t + (Math.random() < .2 ? .12 : 2 + Math.random() * 2.6); } }
     const e = Math.max(0, o.r) + (her ? 5 : 0), [a, b] = V.aura.AU[e]; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); try { tex(n, im); } catch { dead = true; gc.hidden = true; return show(c, o); } gl.bindTexture(gl.TEXTURE_2D, T0[n]);
     gl.uniform4f(U.R, -ox / s, -oy / s, W / s, H / s); gl.uniform2f(U.Z, q.w, q.h); gl.uniform2f(U.hr, ...q.hr); gl.uniform4f(U.el, ...q.el); gl.uniform3f(U.skin, ...q.skin); gl.uniform4f(U.E, ...q.e); gl.uniform4f(U.W, ...q.sw); gl.uniform1f(U.gs, q.gs ?? .25); gl.uniform4f(U.ts, ...(q.ts || [0, 0, 0, 0])); for (const k of ['cx', 'hx', 'es', 'ea', 'kr', 'neck', 'waist', 'male']) gl.uniform1f(U[k], q[k]);
-    gl.uniform1f(U.t, o.calm ? 0 : t % 600); gl.uniform1f(U.pw, o.r < 0 ? 0 : V.aura.PW[o.r] * (.8 + .2 * o.q)); gl.uniform1f(U.den, DEN[o.r + 1]); gl.uniform3f(U.c1, ...rgb(a)); gl.uniform3f(U.c2, ...rgb(b)); gl.uniform1f(U.bl, bl); gl.uniform1f(U.hit, Math.max(hit, o.burst)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.uniform1f(U.t, o.calm ? 0 : t % 600); gl.uniform1f(U.pw, o.r < 0 ? 0 : V.aura.PW[o.r] * (.8 + .2 * o.q)); gl.uniform1f(U.den, DEN[o.r + 1]); gl.uniform3f(U.c1, ...rgb(a)); gl.uniform3f(U.c2, ...rgb(b)); gl.uniform1f(U.bl, bl); gl.uniform1f(U.hit, Math.max(hit, o.burst)); { const y1 = Math.max(0, H - o.foot - 40) * D, y2 = Math.min(H, H - oy + 60) * D; gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y1, N, y2 - y1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.SCISSOR_TEST); }
   }
   V.aura.front(fx, x, o.foot - 6, 0, o.r, o.q, t, o.burst, her, z);
   if (V.lead.skin) V.fx.wear(fx, V.lead.skin, x, o.foot, (q.bh || q.h) * s, o.calm ? 1 : t, true);

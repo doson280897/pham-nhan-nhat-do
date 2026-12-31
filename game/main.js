@@ -817,8 +817,11 @@ const cv = $('#cv'), c = cv.getContext('2d', { alpha: false }), fx = [];
 V.ready = n => { if (B && !need().includes(n)) return; sprites.clear(); bgn = -1; if (B) warm(); };
 // những ảnh một trận cần: tải đủ rồi mới vào, đang đánh không phải chờ gì nữa
 const need = (m = B ? B.map : 0) => [...V.lead.files(V.lead.now(st.hero, rlm())), 'than', ...(THAT[L.MAPS[m].id] ? ['v_' + L.MAPS[m].id, 'd_' + L.MAPS[m].id] : []), 'foes', 'boss', 'pets', 'mates', 'ruong', 'deco', 'items', 'mon', 'vuon', 'meet', 'card', 'wb', 'wm', 'wp', 'poi', 'gs', 'ports', 'heroes', ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : []), 'g' + L.MAPS[m].bg];
-let W = 0, H = 0, D = 1, bgc = null, bgn = -1, A = {}, shake = 0, flash = 0, endT = 0, time = 0, banner = null, trail = [], look = {}, slow = 0;
-const ro = new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; D = Math.min(slow > 1 ? 1.4 : 2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; bgn = -1; if (B && !B.hold && Math.abs(Z() * D / (A.z0 || 1) - 1) < .1) return; sprites.clear(); });
+let W = 0, H = 0, D = 1, bgc = null, bgn = -1, A = {}, shake = 0, flash = 0, endT = 0, time = 0, banner = null, trail = [], look = {}, slow = ui.net?.[0] === BAN.n ? ui.net[1] : 0; // mức nét máy này theo kịp, đo lại sau mỗi bản
+const net = () => Math.min([3, 2.5, 2, 1.4][slow] || 1.4, devicePixelRatio || 1); // độ nét nền vẽ: đủ pixel thật của máy (iPhone Pro Max 3x), máy đuối thì hạ từng nấc
+// ngoài sảnh có nhân vật trên nền vẽ riêng (3x), còn tranh nền gốc rộng 780 pixel nên vẽ 2x là đủ nét
+const dpi = () => { const d = slow === 9 ? truoc : net(); return B || !['ai', 'nv', 'tui', 'pt', 'tr'].includes(tab) ? d : Math.min(2, d); };
+const ro = new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; D = dpi(); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; bgn = -1; if (B && !B.hold && Math.abs(Z() * D / (A.z0 || 1) - 1) < .1) return; sprites.clear(); });
 const sprites = new Map();
 ro.observe(cv);
 const K = () => Math.min(H / 215, W / 330) * 1.12;
@@ -979,7 +982,14 @@ const shad = () => bake1('bong', 128, 44, g => { g.scale(1, .34); const G = g.cr
 const AIR = { tn: ['#ffe2a8', '#0b1a1c', '#dfeee6'], hs: ['#ff9a8a', '#1a0a12', '#d8b8c0'], lt: ['#c8f0ff', '#06182a', '#cfe8f0'], ml: ['#ffdf9a', '#1c1608', '#f0e6cc'], tm: ['#ff8a4a', '#1a0808', '#c89a80'], dt: ['#9affc8', '#07130f', '#a8d0bc'], cn: ['#fff0c8', '#101420', '#e6e8f0'], tc: ['#d8f0ff', '#0a1424', '#f0f8ff'] };
 const airC = (w, h) => { const id = L.MAPS[B.map].id, k = id + w + 'x' + h; if (once.airK !== k) { once.air = null; once.airK = k; } const [l, d] = AIR[id]; return bake1('air', Math.ceil(w / 3), Math.ceil(h / 3), (g, W, H) => { let G = g.createRadialGradient(W * .1, 0, 0, W * .1, 0, H * .8); G.addColorStop(0, l + '4a'); G.addColorStop(.5, l + '16'); G.addColorStop(1, l + '00'); g.fillStyle = G; g.fillRect(0, 0, W, H); G = g.createRadialGradient(W / 2, H * .47, H * .26, W / 2, H * .5, H * .72); G.addColorStop(0, d + '00'); G.addColorStop(.6, d + '55'); G.addColorStop(1, d + 'c0'); g.fillStyle = G; g.fillRect(0, 0, W, H); }); };
 const mist = () => bake1('suong', 256, 128, g => { for (let i = 0; i < 26; i++) { const a = i * 2.4, x = 128 + Math.cos(a) * i * 3.6, y = 64 + Math.sin(a) * i * 1.5, r = 20 + i * 7 % 22, G = g.createRadialGradient(x, y, 0, x, y, r); G.addColorStop(0, '#ffffff1c'); G.addColorStop(1, '#ffffff00'); g.fillStyle = G; g.fillRect(0, 0, 256, 128); } });
-function air(cx, cy) { const z = Z(); c.globalAlpha = .34; const M = mist(), t = calm ? 0 : time; for (let i = 0; i < 4; i++) { const w = 620 + i * 90, px = (((i * 397 - cx * z * (1.05 + i * .06) + t * (9 + i * 4)) % (W + w)) + W + w) % (W + w) - w, py = (((i * 283 - cy * z * (1.05 + i * .06)) % (H + 300)) + H + 300) % (H + 300) - 300; c.drawImage(M, px, py, w, 300); } c.globalAlpha = 1; c.drawImage(airC(W, H), 0, 0, W, H); { const g = grain(), o = calm ? 0 : (time * 24 | 0) * 37 % 128; c.globalAlpha = .5; for (let x = -o; x < W; x += 256) for (let y = -(o * 3 % 128); y < H; y += 256) c.drawImage(g, x, y, 256, 256); c.globalAlpha = 1; } }
+let khi9 = null; // sương và ánh sáng gộp chung một lớp nhỏ: bốn lớp sương với một lớp ánh sáng chỉ còn tô màn hình một lần
+function air(cx, cy) {
+  const z = Z(), M = mist(), t = calm ? 0 : time, Q = khi9 ||= document.createElement('canvas'), qw = Math.ceil(W / 3), qh = Math.ceil(H / 3); if (Q.width !== qw || Q.height !== qh) { Q.width = qw; Q.height = qh; }
+  const k = Q.getContext('2d'); k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, qw, qh); k.scale(qw / W, qh / H); k.globalAlpha = .34;
+  for (let i = 0; i < 4; i++) { const w = 620 + i * 90, px = (((i * 397 - cx * z * (1.05 + i * .06) + t * (9 + i * 4)) % (W + w)) + W + w) % (W + w) - w, py = (((i * 283 - cy * z * (1.05 + i * .06)) % (H + 300)) + H + 300) % (H + 300) - 300; k.drawImage(M, px, py, w, 300); }
+  k.globalAlpha = 1; k.drawImage(airC(W, H), 0, 0, W, H); c.globalAlpha = 1; c.drawImage(Q, 0, 0, W, H);
+  const g = grain(), o = calm ? 0 : (time * 24 | 0) * 37 % 128; c.globalAlpha = .5; for (let x = -o; x < W; x += 256) for (let y = -(o * 3 % 128); y < H; y += 256) c.drawImage(g, x, y, 256, 256); c.globalAlpha = 1;
+}
 const grain = () => bake1('hat', 256, 256, g => { const I = g.createImageData(256, 256); for (let i = 0; i < I.data.length; i += 4) { const v = Math.random(); I.data[i] = I.data[i + 1] = I.data[i + 2] = v > .5 ? 255 : 0; I.data[i + 3] = Math.abs(v - .5) * 44; } g.putImageData(I, 0, 0); });
 function warm() {
   const n = B.def.bg, o = meO(), k = o.key; tileSp(n);
@@ -1137,6 +1147,7 @@ function hang(b, t) {
 }
 /* cảnh ngoài trận: sân đài trên biển mây, hoặc hang động phủ */
 function home(dt) {
+  if (D !== dpi()) { D = dpi(); cv.width = W * D; cv.height = H * D; }
   if (!$('#veil').hidden && $('#veil').classList.contains('hnv')) return; // màn thông tin che kín thì khỏi vẽ phía sau
   if (burst > 0) burst = Math.max(0, burst - dt / 2.3);
   const cave = tab === 'dp', san = tab === 'dh' && mate !== 'thu', key = tab + (san ? 6 : '') + W + 'x' + H + st.lv + (cave ? CAVE.map(c => !!c[6]()).join() : ''), hy = tab === 'ai' ? H - 186 : tab === 'nv' ? H - 214 : tab === 'tui' ? H * .4 - 16 : H * .57;
@@ -1155,7 +1166,7 @@ function home(dt) {
     if (tab === 'nv') { // dây linh khí nối người với từng điểm
       c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; const n = todoIds(); for (const id in NODE) { if (!document.querySelector(`[data-a="up:${id}"]`)) continue; const X = W * NODE[id][0], Y = H * NODE[id][1], y0 = hy - k * ({ than: 96, canh: 50, phap: 66, chieu: 60, the: 34, do: 44 }[id]), hot = n.has(id); c.strokeStyle = hot ? '#ffd98a' : auC(); for (const [w, a] of [[5, .07], [1.3, hot ? .75 : .3]]) { c.globalAlpha = a; c.lineWidth = w; c.beginPath(); c.moveTo(x, y0); c.quadraticCurveTo((x + X) / 2, y0 + (Y - y0) * .1, X, Y); c.stroke(); } const f = (t * .45 + X * .01) % 1, u = 1 - f, px = u * u * X + 2 * u * f * (x + X) / 2 + f * f * x, py = u * u * Y + 2 * u * f * (y0 + (Y - y0) * .1) + f * f * y0; c.globalAlpha = hot ? 1 : .5; c.drawImage(V.aura.mote(hot ? 2 : Math.max(0, r)), px - 5, py - 5, 10, 10); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     }
-    V.lead.show(c, { hero: st.hero, r, q, t: calm ? 0 : time, dt, calm, burst, W, H, D, foot: hy, top: TOP, shade: shade() }) || V.lead.hide(); if (burst > 0) V.canh.rise(c, x, hy, hy, 1 - burst, auC(), time); if (tab === 'tui') relic(x - 34 * k, hy - 66 * k, Math.max(26, 11 * k), t);
+    V.lead.show(c, { hero: st.hero, r, q, t: calm ? 0 : time, dt, calm, burst, W, H, D: slow === 9 ? truoc : net(), foot: hy, top: TOP, shade: shade() }) || V.lead.hide(); if (burst > 0) V.canh.rise(c, x, hy, hy, 1 - burst, auC(), time); if (tab === 'tui') relic(x - 34 * k, hy - 66 * k, Math.max(26, 11 * k), t);
   } else if (tab === 'dh') {
     if (mate === 'thu') { const p = L.petOf(st); if (p) { const k = Math.min(W * .0062, H * .0034); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .7; c.drawImage(halo(p.mut ? '#ffc53d' : '#7fc8ff').a, W / 2 - 110 * k, H * .555 - 40 * k, 220 * k, 70 * k); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.drawImage(shade(), W / 2 - 40 * k, H * .555 - 9 * k, 80 * k, 18 * k); c.save(); c.translate(W / 2, H * .555); c.scale(k, k * (1 + Math.sin(t * 2) * .01)); V.pet(c, L.PETS[p.k].id, p.mut); c.restore(); } }
     else { const T0 = slots(), P = seat6(), k0 = Math.min(W * .31, H * .19) / 100, bx = P[0][1] - P[3][1]; V.hinh.tranDo(c, W / 2, H * (P[3][1] + bx * .56), W * 1.02, H * bx * 1.55, t, '#8fd8c4'); T0.map((m, i) => [m, i]).filter(x => x[0]).sort((a, b) => P[a[1]][1] - P[b[1]][1]).forEach(([m, i]) => { const [x, y, z] = P[i], k = k0 * z; V.hinh.nen(c, W * x, H * y, 112 * k, { sao: L.sao(m), n: m.roots.length, col: QC[m.roots.length - 1], cols: m.roots.map(i => RC5[i]) }, t); c.globalAlpha = 1; put2(m.look, W * x, H * y, k, x > .5 ? -1 : 1, { off: i, wet: y > .5 ? 1 : 0 }); }); }
@@ -1167,6 +1178,7 @@ function home(dt) {
 }
 let tdK = '', tdV = new Set(); const todoIds = () => { const k = [st.lv, st.xp, st.stone, st.the, st.than, st.bag.length].join(); if (k !== tdK) { tdK = k; tdV = new Set(todo().map(x => x.id)); } return tdV; };
 function arena(dt) {
+  if (D !== dpi()) sharp(dpi());
   const z = Z(), q = z * D, h = B.hero, n = B.def.bg, id = B.K.id;
   if (!cam || !V.canh.on && Math.abs(cam.x - h.x) + Math.abs(cam.y - h.y) > 260) cam = { x: h.x, y: h.y }; { const g = 1 - Math.exp(-dt * 16); cam.x += (h.x - cam.x) * g; cam.y += (h.y - cam.y) * g; } const eye = V.canh.eye(h); if (eye) cam = eye;
   let cx = cam.x, cy = cam.y - 24; if (shake > 0) { if (!calm) { cx += Math.sin(time * 90) * 5 * shake; cy += Math.cos(time * 70) * 3 * shake; } shake = Math.max(0, shake - dt * 3); }
@@ -1275,16 +1287,16 @@ function drawFx(e, p) {
   }
 }
 /* đo nhịp khung hình. Máy không kịp thì giảm độ nét của nền vẽ, hiệu ứng giữ nguyên; nếu giảm mà không nhanh hơn (máy khóa 30 khung) thì trả lại độ nét cũ */
-let heavy = 0, fN = 0, fT = 0, fMax = 0, tryT = 0, tryN = 0, was = 0;
+let heavy = 0, fN = 0, fT = 0, fMax = 0, tryT = 0, tryN = 0, was = 0, truoc = 0;
 const sharp = d => { const r = cv.getBoundingClientRect(); D = d; cv.width = r.width * D; cv.height = r.height * D; sprites.clear(); words.clear(); warm(); };
 function pace(raw) {
   if (raw <= 0 || raw > .4) return;
   fN++; fT += raw; fMax = Math.max(fMax, raw);
   if (fT >= .5) { const e = $('#fps'); if (e) e.textContent = `${Math.round(fN / fT)}`; fN = fT = fMax = 0; }
-  if (slow === 2 && tryN < 90) { tryT += raw; if (++tryN === 90 && tryT / 90 > was * .85) { slow = 1; sharp(Math.min(2, devicePixelRatio || 1)); } return; }
-  if (slow) return;
-  heavy = raw > .024 ? heavy + 1 : Math.max(0, heavy - .5); was = was * .95 + raw * .05;
-  if (heavy > 60 && D > 1.4) { slow = 2; heavy = tryN = tryT = 0; sharp(1.4); }
+  if (slow === 9 || raw > .1) return; // khung kẹt lẻ tẻ (đang tải ảnh) thì bỏ qua
+  tryT += raw; if (++tryN < 100) return; const tb = tryT / tryN; tryN = tryT = 0;
+  if (truoc) { const t = truoc; truoc = 0; if (tb > was * .93) { slow = 9; truoc = t; ui.net = [BAN.n, Math.max(0, ui.net[1] - 1)]; saveUi(); if (B) sharp(t); return; } } // hạ nét mà không nhanh hơn: máy khóa 30 khung, trả lại nét cũ
+  heavy = tb > .0186 ? heavy + 1 : 0; if (heavy > 1 && D > 1.4 && slow < 3) { truoc = net(); was = tb; slow++; heavy = 0; ui.net = [BAN.n, slow]; saveUi(); if (B) sharp(net()); }
 }
 let last = 0;
 function frame(now) {
@@ -1311,5 +1323,5 @@ function auto() { // tự tung chiêu khi đáng dùng
   if (w || m > 4) B.cast(0); if (m > 6 || big) { B.cast(1); B.cast(3); B.cast(4); } if (h.hp < h.max * .6) B.cast(2);
 }
 draw(); if (!st.chosen) chooseSheet(); else if (st.path < 0) pathSheet(); requestAnimationFrame(frame);
-window.__game = { get st() { return st; }, set st(v) { st = v; draw(); }, get B() { return B; }, arena };
+window.__game = { get st() { return st; }, set st(v) { st = v; draw(); }, get B() { return B; }, get D() { return D; }, arena };
 }
