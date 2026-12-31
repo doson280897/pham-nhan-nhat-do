@@ -292,3 +292,5 @@ header button{color:#c4cfd4}
 #app.t-pt:not(.bat):not(:has(#veil:not([hidden]))):not(:has(#trieu)):not(:has(#kiep)) #sub{top:calc(130px + env(safe-area-inset-top,0px));bottom:auto;max-width:min(94%,26em);padding:8px 20px}#app:has(.clb) #sub{display:none}
 /* hạt đang kéo */
 .keo9{position:absolute;left:0;top:0;z-index:5;pointer-events:none;filter:drop-shadow(0 8px 7px #000a)}.keo9 .vu{width:60px}.keo9 em{position:absolute;right:-6px;bottom:2px;font:700 14px/1 'Be Vietnam Pro',sans-serif;color:#ffe3a6;text-shadow:0 0 3px #000,0 1px 3px #000}.keo9.het{opacity:.35}.ph9.dang .hat9{opacity:.45}.hat9 button{touch-action:none;cursor:grab}
+/* toàn màn hình, chuyển máy */
+.may9{margin:4px 0 12px;padding-left:22px;font-size:14.5px;line-height:1.55;color:#d3dde0}p.may9{padding:0}.may9 b{color:#ffe3a6;font-weight:600}.ma9{width:100%;box-sizing:border-box;resize:none;border:0;border-radius:12px;padding:10px 12px;background:#0006;color:#dfe8ea;font:400 16px/1.35 ui-monospace,monospace}.may8{min-height:2.6em;margin:8px 0}

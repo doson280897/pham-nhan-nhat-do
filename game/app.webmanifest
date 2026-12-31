@@ -1,0 +1,1 @@
+{"name": "Phàm Nhân Nhặt Đồ", "short_name": "Phàm Nhân", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#070b0e", "theme_color": "#070b0e", "icons": [{"src": "img/icon512.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any maskable"}]}
