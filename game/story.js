@@ -81,4 +81,4 @@ window.Truyen = {
     '610c': [['huong', 'Linh khí hạ giới cạn rồi, Hóa Thần là hết đường. Muốn đi tiếp phải tìm không gian tiết điểm mà sang Linh Giới. Mười người đi, chín người không tới.'], ['han', 'Từ thôn nghèo tới đây, lần nào chẳng là đường một phần mười.'], ['', '{H} mài lại bảy mươi hai thanh kiếm, tưới vườn thuốc lần cuối, rồi ngẩng nhìn trời. Hạ giới tới đây là hết. Chuyện phi thăng, để lần sau kể.']],
   },
 };
-/* tranh */ window.Truyen.pic = {'103c': 'tr_103c', '105c': 'tr_105c'}; // ve/that/tranh.py ghi
+/* tranh */ window.Truyen.pic = {'102c': 'tr_102c', '103c': 'tr_103c', '105c': 'tr_105c', '106c': 'tr_106c', '203c': 'tr_203c'}; // ve/that/tranh.py ghi
