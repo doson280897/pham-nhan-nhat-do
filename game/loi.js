@@ -19,7 +19,7 @@ function tiem(k) { const l = any(D?.chu_tiem?.[k]); if (l && !off()) speak(l, fa
 // tải sẵn túi giọng của trùm và của đội đang theo, để lúc cần là có ngay
 const ready = (boss, team) => { const L = [...Object.values(D?.boss?.[boss] || {}), ...team.flatMap(m => ['vao', 'giup', 'lo'].map(k => D?.dong_hanh?.[m]?.[k]))].filter(Boolean); (async () => { for (const l of L) await clip(l).catch(() => {}); })(); };
 function mate(look, k, quiet) { const l = D?.dong_hanh?.[look]?.[k]; if (l && !off() && now() >= busy) speak(l, quiet, 1); }
-/* lúc chọn nhân vật và hệ vũ khí. Câu có từ khóa thì dùng giọng đã thu ở loi.json; câu chữ thì hiện phụ đề, chờ giọng từ tu-web/giong/chon/ */
+/* lúc chọn nhân vật và hệ vũ khí. Giọng ở am/loi.json mục chon, thiếu thì vẫn hiện chữ */
 const CHON = {
   han: { nguoi: 'Phàm Nhân', kiem: ['Kiếm trong tay, lòng mới yên.', 'kiem'], cung: ['Cách trăm bước, vẫn kịp giữ mạng.'], thuong: ['Một thương mở đường, không lùi nửa bước.'], quat: ['Quạt mở gió nổi, lui cả một đàn.'] },
   uyen: { nguoi: 'Phàm Nhân', kiem: ['Kiếm này nhẹ mà nhanh, hợp ý ta.', 'kiem'], cung: ['Đứng xa một chút, ta bắn cho mà xem.'], thuong: ['Đừng thấy ta gầy, thương này nặng lắm đó.'], quat: ['Phe phẩy một cái, bọn chúng bay hết.'] }

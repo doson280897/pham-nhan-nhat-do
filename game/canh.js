@@ -22,14 +22,42 @@ function weather(c, W, H, cx, cy, z, t, id, calm) {
 }
 let D = 1; const T = [1, 0, 0, 1], rot = (r, fl, k) => { const a = Math.cos(r) * k, b = Math.sin(r) * k; T[0] = a; T[1] = b; T[2] = -b * fl; T[3] = a * fl; return T; };
 /* quái ngã: văng ra sau rồi tan theo hệ vừa trúng */
-const dead = [], TINT = { hoa: ['#2a120a', .5], bang: ['#bfeaff', .55], set: ['#3a2c78', .42] };
+const dead = [], TINT = { hoa: ['#1a0d08', .8], bang: ['#bfeaff', .55], set: ['#120e1a', .82], than: ['#ffa63c', .95], moc: ['#3c5a2c', .5] };
 const tinted = (s, k) => { const m = TINT[k]; if (!m) return s.a; return (s.tt ||= {})[k] ||= (() => { const a = document.createElement('canvas'); a.width = s.a.width; a.height = s.a.height; const g = a.getContext('2d'); g.drawImage(s.a, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = m[1]; g.fillStyle = m[0]; g.fillRect(0, 0, a.width, a.height); return a; })(); };
-function fall(f, s, kind, h, big) { const a = Math.atan2(f.y - h.y, f.x - h.x), v = kind === 'bang' ? 0 : 150 + Math.random() * 90; if (dead.length > 36) dead.shift(); dead.push({ x: f.x, y: f.y, vx: Math.cos(a) * v / big, vy: Math.sin(a) * v / big, s, kind, face: f.face || 1, t: 0, d: big > 1.7 ? 1.3 : .55, r: (Math.cos(a) < 0 ? -1 : 1) }); }
+/* kiểu chết theo đòn cuối: chem đứt đôi, xa văng xa, gio cuốn bay, hoa cháy thành tro từ trên xuống, bang đông cứng rồi vỡ, set cháy đen rồi sụp, tho bị đè bẹp, moc bị dây leo kéo xuống, doc rữa ra. Trùm ngã kiểu cũ */
+const LIVE = { chem: .7, xa: .7, gio: .8, hoa: .95, bang: .95, set: .85, tho: .7, moc: .85, doc: .75 };
+function fall(f, s, kind, h, big) {
+  const a = f.lk === 'phu' && f.ka != null ? f.ka : Math.atan2(f.y - h.y, f.x - h.x), old = big > 1.7 && f.f.boss || !LIVE[kind], v = old ? kind === 'bang' ? 0 : 150 + Math.random() * 90 : kind === 'xa' ? 330 + Math.random() * 90 : kind === 'chem' ? 95 : kind === 'gio' ? 150 : 0;
+  if (dead.length > 36) dead.shift(); const o = { x: f.x, y: f.y, vx: Math.cos(a) * v / big, vy: Math.sin(a) * v / big, s, kind, old, big, face: f.face || 1, t: 0, d: old ? big > 1.7 ? 1.3 : .55 : LIVE[kind], r: (Math.cos(a) < 0 ? -1 : 1), sd: Math.random() * 9 }; dead.push(o); if (old) return;
+  if (kind === 'set') V.fx.zap(f.x, f.y - 16, 30 * big); else if (kind === 'tho') { V.fx.puff(f.x, f.y + 8, 15 * big); V.fx.rubble(f.x, f.y, 7, ['#6b5a44', '#8a765a', '#4a3e30'], 140); } else if (kind === 'moc') V.fx.land(1, f.x, f.y, a); else if (kind === 'xa') V.fx.dust(f.x, f.y);
+}
 function bodies(c, dt, X, Y, q) {
-  for (let i = dead.length; i--;) { const o = dead[i], p = (o.t += dt) / o.d; if (p >= 1) { dead.splice(i, 1); continue; } o.x += o.vx * dt; o.y += o.vy * dt; o.vx *= 1 - 3 * dt; o.vy *= 1 - 3 * dt;
-    if (o.kind && !o.b && p > .45) { o.b = 1; V.fx.bits(o.x, o.y - 14, 5, { hoa: '#ff8a3c', bang: '#c8f0ff', set: '#b49cff' }[o.kind] || '#ffe9b0', 80, { z: 26, up: 70 }); }
-    const u = o.kind === 'bang' ? 0 : ease(cl(p * 1.8)) * 1.35 * o.r, up = o.kind === 'bang' ? 0 : Math.sin(cl(p * 1.8) * 3.14) * 26 * q, a = Math.cos(u), b = Math.sin(u), k = o.kind === 'bang' && p > .5 ? 1.05 : 1;
-    c.setTransform(a * o.face * k, b * o.face * k, -b * k, a * k, X(o.x), Y(o.y) - up); c.globalAlpha = cl(2.1 - 2.1 * p); c.drawImage(tinted(o.s, o.kind), -o.s.ox, -o.s.oy); }
+  for (let i = dead.length; i--;) { const o = dead[i], p = (o.t += dt) / o.d; if (p >= 1) { dead.splice(i, 1); continue; } o.x += o.vx * dt; o.y += o.vy * dt; o.vx *= 1 - 3 * dt; o.vy *= 1 - 3 * dt; const s = o.s, K = o.kind, W = s.a.width, H = s.a.height, foot = Math.min(H, s.oy), x = X(o.x), y = Y(o.y);
+    if (o.old) {
+      if (K && !o.b && p > .45) { o.b = 1; V.fx.bits(o.x, o.y - 14, 5, { hoa: '#ff8a3c', bang: '#c8f0ff', set: '#b49cff' }[K] || '#ffe9b0', 80, { z: 26, up: 70 }); }
+      const u = K === 'bang' ? 0 : ease(cl(p * 1.8)) * 1.35 * o.r, up = K === 'bang' ? 0 : Math.sin(cl(p * 1.8) * 3.14) * 26 * q, a = Math.cos(u), b = Math.sin(u), k = K === 'bang' && p > .5 ? 1.05 : 1;
+      c.setTransform(a * o.face * k, b * o.face * k, -b * k, a * k, x, y - up); c.globalAlpha = cl(2.1 - 2.1 * p); c.drawImage(tinted(s, K), -s.ox, -s.oy); continue;
+    }
+    // đặt gốc ở chân, xoay r, co sx sy
+    const put = (r, sx, sy, dx = 0, dy = 0) => { const a = Math.cos(r), b = Math.sin(r); c.setTransform(a * o.face * sx, b * o.face * sx, -b * sy, a * sy, x + dx, y + dy); };
+    c.globalAlpha = cl(2.6 - 2.6 * p);
+    if (K === 'chem') { // nửa trên trượt khỏi nửa dưới theo vết chém
+      const cy = Math.round(foot * .56), u = ease(cl(p * 1.7)); put(u * .5 * o.r, 1, 1); c.drawImage(s.a, 0, cy, W, H - cy, -s.ox, cy - s.oy, W, H - cy);
+      put(u * 1.5 * o.r, 1, 1, u * 26 * q * o.r, (u * foot * .42 - Math.sin(cl(p * 1.7) * 3.14) * 14 * q)); c.drawImage(s.a, 0, 0, W, cy, -s.ox, -s.oy, W, cy);
+      if (p < .22) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - p / .22; put(-.22 * o.r, 1, 1); c.fillStyle = '#fff6d8'; const w = W * (.5 + p * 2.4); c.fillRect(-w / 2, cy - s.oy - 1.5 * q, w, 3 * q); c.globalCompositeOperation = 'source-over'; }
+    } else if (K === 'xa') { const u = ease(cl(p * 1.5)); put(u * 1.5 * o.r, 1, 1, 0, -Math.sin(cl(p * 1.5) * 3.14) * 34 * q); c.drawImage(s.a, -s.ox, -s.oy); if (!o.b && p > .62) { o.b = 1; V.fx.dust(o.x, o.y); } }
+    else if (K === 'gio') { const u = p * p, k = 1 - u * .55; put(p * 8 * o.r, k, k, Math.sin(p * 9 + o.sd) * 16 * q, -ease(p) * 62 * q); c.drawImage(s.a, -s.ox, -s.oy + foot * .4); }
+    else if (K === 'hoa') { // cháy đen, viền than đỏ ăn từ đầu xuống chân, tro bay lên
+      const e = cl((p - .18) / .72), cy = Math.round(foot * e), h = Math.max(2, foot * .05) | 0, n = 12, w = W / n, at = j => Math.max(0, Math.round(cy + (Math.sin(o.sd + j * 2.3) + Math.sin(o.sd * 3 + j * 1.1 + p * 5)) * foot * .075 * Math.min(1, e * 6))); put(0, 1, 1); c.globalAlpha = 1; for (let j = 0; j < n; j++) { const y0 = at(j); if (y0 < H) c.drawImage(tinted(s, 'hoa'), j * w, y0, w, H - y0, j * w - s.ox, y0 - s.oy, w + .5, H - y0); }
+      c.globalCompositeOperation = 'lighter'; if (e > 0 && e < 1) for (let j = 0; j < n; j++) { const y0 = at(j); if (y0 + h < H) c.drawImage(tinted(s, 'than'), j * w, y0, w, h, j * w - s.ox, y0 - s.oy, w + .5, h); } c.globalCompositeOperation = 'source-over';
+      if ((o.n = (o.n || 0) + dt) > .07 && e < 1) { o.n = 0; const z = (foot - cy) / q; V.fx.rubble(o.x, o.y, 1, ['#3a332e', '#575049'], 34, -50, z); V.fx.bits(o.x, o.y, 1, '#ff8a3c', 36, { z, up: 60, g: -20, s: 5 }); }
+    } else if (K === 'bang') { // đông cứng, rồi vỡ thành mảnh
+      if (p < .36) { put(0, 1, 1); c.globalAlpha = 1; c.drawImage(tinted(s, 'bang'), -s.ox, -s.oy); }
+      else { if (!o.b) { o.b = 1; V.fx.bits(o.x, o.y - 14, 8, '#c8f0ff', 130, { z: 24, up: 110 }); } const t = (p - .36) * o.d, im = tinted(s, 'bang'), pw = W / 3, ph = H / 3; for (let j = 0; j < 9; j++) { const u = j % 3, v = j / 3 | 0, w = Math.sin(o.sd * 7 + j * 5.3), g = (u - 1) * 95 + w * 40, z = Math.max(-(H - (v + .5) * ph - (H - foot)), -(70 + (2 - v) * 28 + w * 24) * q * t + 260 * q * t * t), rr = w * 7 * t, a = Math.cos(rr), b = Math.sin(rr); c.setTransform(a, b, -b, a, x + ((u + .5) * pw - s.ox) * o.face + g * t * q, y + (v + .5) * ph - s.oy + Math.min(z, foot - (v + .5) * ph)); c.drawImage(im, u * pw, v * ph, pw, ph, -pw / 2, -ph / 2, pw, ph); } }
+    } else if (K === 'set') { const j = p < .45 ? (Math.random() - .5) * 5 * q : 0, u = ease(cl((p - .5) / .4)); put(0, 1 + u * .25, 1 - u * .85, j); c.drawImage(tinted(s, 'set'), -s.ox, -s.oy); if (!o.b && p > .5) { o.b = 1; V.fx.puff(o.x, o.y + 6, 13 * o.big); V.fx.rubble(o.x, o.y, 6, ['#1c1820', '#332c38'], 80); } }
+    else if (K === 'tho') { const u = ease(cl(p * 4)); put(0, 1 + u * .45, 1 - u * .78); c.drawImage(s.a, -s.ox, -s.oy); }
+    else { const u = ease(cl((p - .2) / .8)), g = K === 'moc'; put(Math.sin(p * 12) * .06 * (1 - p), g ? 1 - u * .35 : 1 + u * .3, 1 - u * .92); c.drawImage(tinted(s, 'moc'), -s.ox, -s.oy); }
+  }
   c.globalAlpha = 1;
 }
 /* cột sáng */

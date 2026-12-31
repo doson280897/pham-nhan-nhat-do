@@ -875,6 +875,7 @@
       const h = this.hero, T = this.trail, RA = 330, XA = 380, OFF = [[-46, 2], [46, 2], [-27, 32], [27, 32], [-62, -20], [62, -20], [0, 46]];
       if (!T.length || (T[0].x - h.x) ** 2 + (T[0].y - h.y) ** 2 > 80) { T.unshift({ x: h.x, y: h.y }); if (T.length > 30) T.pop(); }
       for (const m of this.mates) {
+        if (m.pet) { this.fetch(m, dt, T, OFF); continue; }
         const far = d2(m, h), keep = m.pet ? 24 : 40 + m.i * 5; m.sw = Math.max(0, m.sw - dt); m.look = (m.look || 0) - dt; m.vx ||= 0; m.vy ||= 0;
         if (far > XA * XA) { m.back = 1; m.foe = null; } else if (m.back && far < 110 * 110) m.back = 0;
         if (m.foe && (m.foe.dead || d2(m.foe, h) > (RA + 30) ** 2)) { m.foe = null; m.look = 0; }
@@ -896,8 +897,29 @@
         let b = f && !f.dead && d2(f, m) < 230 * 230 ? f : null, d = 230 * 230; if (!b) for (const f of this.foes) if (!f.dead) { const e = d2(f, m); if (e < d) { d = e; b = f; } }
         if (!b) { m.cd = 0.15; continue; }
         m.cd = 1.05; m.sw = 0.2; m.face = b.x < m.x ? -1 : 1; const a = Math.atan2(b.y - 14 - m.y + 16, b.x - m.x);
-        this.shots.push({ x: m.x, y: m.y - 16, vx: Math.cos(a) * 430, vy: Math.sin(a) * 430, a, t: 0.6, p: 1, hit: [], mul: m.mul, col: m.col });
+        this.shots.push({ x: m.x, y: m.y - 16, vx: Math.cos(a) * 430, vy: Math.sin(a) * 430, a, t: 0.6, p: 1, hit: [], mul: m.mul, col: m.c.roots[m.n = ((m.n ?? -1) + 1) % m.c.roots.length] });
       }
+    }
+    fetch(m, dt, T, OFF) { // linh thú: việc chính là đi cõng rương về cho nhân vật mở, mỗi chuyến tối đa ba rương; rảnh thì lao vào cắn quái
+      const h = this.hero; m.bag = (m.bag || []).filter(c => this.chests.includes(c)); m.sw = Math.max(0, m.sw - dt); m.lu = Math.max(0, (m.lu || 0) - dt); m.vx ||= 0; m.vy ||= 0;
+      let c = null, d = 1e9; if (m.bag.length < 3) for (const o of this.chests) if (!o.car && o.t > 0.6) { const e = d2(o, m), g = d2(o, h); if (g > 4900 && g < 193600 && e < d && (!m.bag.length || e < 22500)) { d = e; c = o; } }
+      m.want = c; let gx, gy, cap = 300, stop = 0, f = null;
+      if (c) { gx = c.x; gy = c.y; if (d < 340) { c.car = 1; m.bag.push(c); this.emit('cap', { c }); } }
+      else if (m.bag.length) { gx = h.x; gy = h.y; }
+      else {
+        let b = 330 * 330; if (m.foe && (m.foe.dead || d2(m.foe, h) > 360 * 360)) m.foe = null;
+        if (!m.foe) for (const o of this.foes) if (!o.dead && d2(o, h) < 330 * 330) { const e = d2(o, m); if (e < b) { b = e; m.foe = o; } }
+        f = m.foe; if (f) { gx = f.x; gy = f.y; stop = 20 + f.r; cap = 260; } else { const p = T[Math.min(T.length - 1, 2 + m.i * 3)]; gx = p.x + OFF[m.i][0]; gy = p.y + OFF[m.i][1]; }
+      }
+      if (d2(m, h) > 520 * 520) cap = 1e4;
+      const dx = gx - m.x, dy = gy - m.y, l = Math.hypot(dx, dy) || 1, sp = l - stop > 1.5 ? Math.min(cap, (l - stop) * (c ? 9 : 5)) : 0, q = Math.min(1, dt * 11);
+      m.vx += (dx / l * sp - m.vx) * q; m.vy += (dy / l * sp - m.vy) * q; m.x += m.vx * dt; m.y += m.vy * dt;
+      for (const o of m.bag) { o.x = m.x; o.y = m.y; }
+      if ((m.cd -= dt) > 0) return;
+      let b = null, e = 1e9; for (const o of this.foes) if (!o.dead) { const g = Math.sqrt(d2(o, m)) - o.r; if (g < 40 && g < e) { e = g; b = o; } }
+      if (!b) { m.cd = 0.1; return; }
+      m.cd = 0.85; m.sw = 0.2; m.lu = 0.3; m.la = Math.atan2(b.y - m.y, b.x - m.x); m.face = b.x < m.x ? -1 : 1; this.emit('sh', { el: 5, x: b.x, y: b.y, a: m.la });
+      for (const o of this.near(b.x, b.y, 38)) { o.el = 5; o.ka = m.la; this.hit(o, m.mul * (o === b ? 1 : 0.5), 'phu', o === b ? 8 : 0); }
     }
     aid(x) { // nhân vật phụ và linh thú tự thi triển
       const h = this.hero, t = this.closest(380);
@@ -906,8 +928,8 @@
       if (x.fx === 'heal') this.heal(h.max * x.p);
       else if (x.fx === 'shield') h.sh = Math.max(h.sh, Math.round(h.max * x.p));
       else if (x.fx === 'cd') this.cd = this.cd.map(c => Math.max(0, c - x.p));
-      else if (x.fx === 'burn') for (const f of this.near(t.x, t.y, 130)) { f.psn = 4; f.pd = Math.max(f.pd, x.p / 8); f.pt = 0.5; }
-      else if (x.fx === 'hit') for (const f of this.near(t.x, t.y, 62)) this.hit(f, x.p, 'phu');
+      else if (x.fx === 'burn') for (const f of this.near(t.x, t.y, 130)) { f.lua = 1; f.psn = 4; f.pd = Math.max(f.pd, x.p / 8); f.pt = 0.5; }
+      else if (x.fx === 'hit') for (const f of this.near(t.x, t.y, 62)) { f.el = 0; f.ka = null; this.hit(f, x.p, 'phu'); }
       else if (x.fx === 'stun') for (const f of this.near(t.x, t.y, 95)) this.stun(f, x.p);
     }
     look(h, x, dt) { // quay mặt: chạy thì theo hướng chạy khi đẩy ngang rõ ràng; đứng thì chỉ quay khi quái dồn hẳn về phía sau lưng một lúc
@@ -1085,7 +1107,7 @@
       this.hazard(dt); if (this.over) return;
       this.escort(dt);
       if ((h.cd -= dt) <= 0) this.attack();
-      for (const s of this.shots) { s.x += s.vx * dt; s.y += s.vy * dt; s.t -= dt; for (const f of this.foes) if (!f.dead && s.p > 0 && !s.hit.includes(f.id) && (f.x - s.x) ** 2 + (f.y - 14 - s.y) ** 2 < (f.r + 9) ** 2) { s.hit.push(f.id); s.p--; this.hit(f, s.mul || s.q, s.mul ? 'phu' : s.w === 9 ? 'gio' : 'danh', s.mul ? 0 : s.w === 1 ? 12 : 4); } }
+      for (const s of this.shots) { s.x += s.vx * dt; s.y += s.vy * dt; s.t -= dt; for (const f of this.foes) if (!f.dead && s.p > 0 && !s.hit.includes(f.id) && (f.x - s.x) ** 2 + (f.y - 14 - s.y) ** 2 < (f.r + 9) ** 2) { s.hit.push(f.id); s.p--; if (s.mul) { f.el = s.col; f.ka = s.a; this.emit('sh', { el: s.col, x: f.x, y: f.y, a: s.a }); } this.hit(f, s.mul || s.q, s.mul ? 'phu' : s.w === 9 ? 'gio' : 'danh', s.mul ? 0 : s.w === 1 ? 12 : 4); } }
       this.shots = this.shots.filter(s => s.t > 0 && s.p > 0);
       for (const b of this.bolts) { b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt; if ((b.x - h.x) ** 2 + (b.y - h.y + 14) ** 2 < 400) { b.t = 0; this.strike(b.d, true, null); } else if (b.t > 0 && this.world.push({ x: b.x, y: b.y }, 2, true)) { b.t = 0; this.emit('chip', { x: b.x, y: b.y }); } }
       this.bolts = this.bolts.filter(b => b.t > 0); if (this.over) return;
