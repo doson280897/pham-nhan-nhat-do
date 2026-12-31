@@ -244,10 +244,24 @@ const phong9 = (loai, ten, sub, than, day, data) => {
   let e = $('#sheet .ph9'); if ($('#veil').hidden || !e || e.dataset.l !== loai) {
     openSheet(`<div class="hn9 ph9" data-l="${loai}"><canvas class="hnh"></canvas><div class="hnd"></div><div class="pht"></div><div class="hnf"></div></div>`); $('#veil').classList.add('hnv'); e = $('#sheet .ph9'); V.phong.play(e.querySelector('.hnh'), { loai, calm, ...data });
   }
-  e.querySelector('.hnd').innerHTML = `<button class="hnl" data-a="close" aria-label="Quay lại">${ic('lui')}</button><h2${ten.length > 18 ? ' style="font-size:21px"' : ''}>${ten}</h2><p>${sub}</p>`; e.querySelector('.pht').innerHTML = than; e.querySelector('.hnf').innerHTML = day; return e;
+  e.querySelector('.hnd').innerHTML = `<button class="hnl" data-a="close" aria-label="Quay lại">${ic('lui')}</button><h2${ten.length > 18 ? ' style="font-size:21px"' : ''}>${ten}</h2><p>${sub}</p>`; e.querySelector('.pht').innerHTML = than; e.querySelector('.hnf').innerHTML = day; if (loai === 'vuon' && !e.dataset.k) { e.dataset.k = 1; keoHat(e); } return e;
 };
 const bao9 = (e, t) => { e?.querySelector('.tease')?.remove(); const p = document.createElement('p'); p.className = 'tease ok'; p.setAttribute('role', 'status'); p.textContent = t; e?.append(p); };
 const gio9 = m => m >= 90 ? `${Math.round(m / 60)} giờ` : `${Math.max(1, Math.ceil(m))} phút`, svg9 = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+/* nhấc hạt lên rồi lướt ngón tay: đi qua luống trống nào thì gieo luống đó, hết hạt thì thôi */
+function keoHat(e) {
+  let k = '', g = null, x0 = 0, y0 = 0, px = 0, py = 0, n = 0, bo = 0;
+  const trong = (x, y) => { const r = e.getBoundingClientRect(), W = r.width, H = r.height, w = Math.min(W * .4, H * .212); return V.phong.LUONG.findIndex(([a, b, s], i) => i < L.plots(st) && !st.plot[i] && Math.hypot((x - r.left - a * W) / (w * s * .5), (y - r.top - b * H) / (w * s * .4)) < 1); };
+  const thu = (x, y) => { const i = trong(x, y); if (i < 0 || !st.seed[k] || !L.plant(st, i, k)) return; plotSel = i; n++; V.phong.gieo(i); beep(300 + n * 60, 500 + n * 60, .15); save(); if (g) g.querySelector('em').textContent = st.seed[k]; };
+  e.addEventListener('pointerdown', v => { const b = v.target.closest('.hat9 button'); if (!b) return; k = b.dataset.a.slice(4); x0 = px = v.clientX; y0 = py = v.clientY; n = 0; g = null; try { e.setPointerCapture(v.pointerId); } catch {} bo = 0; });
+  e.addEventListener('pointermove', v => {
+    if (!k) return; const x = v.clientX, y = v.clientY - (v.pointerType === 'touch' ? 34 : 0); // nâng hạt lên trên ngón tay cho dễ thấy
+    if (!g) { if (Math.hypot(v.clientX - x0, v.clientY - y0) < 8) return; g = document.createElement('div'); g.className = 'keo9'; g.innerHTML = `${vu(seedI(k))}<em>${st.seed[k]}</em>`; e.append(g); e.classList.add('dang'); px = x; py = y; }
+    const r = e.getBoundingClientRect(); g.style.transform = `translate(${x - r.left - 30}px,${y - r.top - 32}px)`; const m = Math.max(1, Math.ceil(Math.hypot(x - px, y - py) / 14)); for (let j = 1; j <= m; j++) thu(px + (x - px) * j / m, py + (y - py) * j / m); px = x; py = y; g.classList.toggle('het', !st.seed[k]);
+  });
+  const tha = v => { if (!k) return; const h = k, keo = g; k = ''; g?.remove(); g = null; e.classList.remove('dang'); if (v.type === 'pointercancel') return gardenSheet(); if (!keo) { act.sow(h); return; } if (st.plot[plotSel] && Object.values(st.seed).some(Boolean)) { const i = st.plot.findIndex((p, j) => !p && j < L.plots(st)); if (i >= 0) plotSel = i; } gardenSheet(); };
+  e.addEventListener('pointerup', tha); e.addEventListener('pointercancel', tha); e.addEventListener('click', v => { if (v.detail && v.target.closest('.hat9 button')) { v.stopPropagation(); v.preventDefault(); } }, true);
+}
 let plotSel = 0, lonT = 0;
 const vuonQ = () => { if (performance.now() - lonT > 1000) { lonT = performance.now(); L.grow(st, Date.now()); } const n = L.plots(st); return { chon: plotSel, o: st.plot.map((p, i) => i >= n ? { khoa: L.REALMS[i - 2] } : p ? { k: p.k, gia: L.ageOf(p.y), tuoi: plantI(p) % 3 + 1, con: years(p.y), hai: canReap(p), phan: p.y >= 10000 ? 1 : (p.y - L.AGES[L.ageOf(p.y)]) / (L.AGES[L.ageOf(p.y) + 1] - L.AGES[L.ageOf(p.y)]) } : {}) }; };
 function gardenSheet() {
@@ -256,7 +270,7 @@ function gardenSheet() {
   const nut = st.plot.map((q, i) => { const [x, y, k] = V.phong.LUONG[i]; return `<button style="left:${x * 100}%;top:${y * 100}%" data-a="${i >= n ? 'why:plots_' + i : 'plot:' + i}" aria-label="${i >= n ? 'Luống khóa, mở khi tới ' + L.REALMS[i - 2] : q ? pName(q) + ', ' + years(q.y) : 'Luống trống'}"></button>`; }).join('');
   phong9('vuon', 'Dược viên', `${num(st.herb)} linh thảo · ${num(st.van)} linh dược vạn năm`, `<div class="lu9 plots">${nut}</div>`,
     p ? `<p class="hns"><b>${pName(p)}, ${L.AGEN[g]}</b><br>${w ? g > 2 ? 'Hái được gỗ vạn năm, rèn Linh bảo.' : g > 1 ? 'Hái được gỗ ngàn năm, rèn Pháp bảo. Để vạn năm thì rèn Linh bảo.' : 'Đủ ngàn năm mới dùng rèn vũ khí được.' : g ? `Hái được ${L.HERB[g]} linh thảo${g > 2 ? ' và 1 linh dược vạn năm' : `, ${L.AGEN[g + 1]} được ${L.HERB[g + 1]}`}.` : `Đủ trăm năm thì hái được ${L.HERB[1]} linh thảo.`}</p><div class="hnb">${vongN('water', st.dew / L.DEWMAX, dew && nx, svg9(GEM[1]), nx ? 'Nhỏ lục dịch' : 'Đã vạn năm', `còn ${dew} giọt`)}<button class="go ${can ? '' : 'off'}" data-a="reap" ${can ? '' : 'disabled'}>${can ? 'Thu hoạch' : `Còn ${gio9(cho)}`}</button><span></span></div>`
-      : seeds.length ? `<p class="hns"><b>Luống trống</b><br>Chạm một loại để gieo xuống luống đang sáng.</p><div class="hat9">${seeds.map(k => `<button data-a="sow:${k}">${vu(seedI(k))}<em>${st.seed[k]}</em><b>${L.PLANT[k].name}</b></button>`).join('')}</div>`
+      : seeds.length ? `<p class="hns"><b>Luống trống</b><br>Kéo hạt lướt qua các luống để gieo.</p><div class="hat9">${seeds.map(k => `<button data-a="sow:${k}">${vu(seedI(k))}<em>${st.seed[k]}</em><b>${L.PLANT[k].name}</b></button>`).join('')}</div>`
         : '<p class="hns"><b>Luống trống</b><br>Chưa có hạt hay gốc cây. Tinh anh, thủ lĩnh và trùm hay làm rớt.</p>', { st: vuonQ });
 }
 let armSel = '', armT = 0;
@@ -371,8 +385,8 @@ function vDh() {
   <div class="act1"><span class="ib">${mx(0)}${num(st.stone)}</span><button class="go" data-a="trieu">Chiêu mộ</button><span class="ib">${ic('lenh')}${num(st.lenh)}</span></div></div>`;
 }
 /* động phủ: bấm thẳng vào lò, vườn, đe, đài sen trong hang */
-const CAVE = [['up:dan', 'Luyện đan', 195, 513, 112, 130, () => 1], ['garden', 'Dược viên', 86, 577, 150, 90, () => L.gardenOpen(st)], ['forge', 'Luyện khí', 308, 557, 136, 130, () => L.gardenOpen(st)], ['soul', 'Đệ Nhị Nguyên Anh', 195, 322, 150, 180, () => 1]];
-const caveT = () => { const a = $('#app'), w = a.clientWidth, h = a.clientHeight, k = Math.max(w / 390, h / 760); return { s: k, x: (w - 390 * k) / 2, y: Math.min(0, Math.max(h - 760 * k, h * .74 - 585 * k)) }; };
+const CAVE = [['up:dan', 'Luyện đan', 78, 481, 116, 128, () => 1], ['garden', 'Dược viên', 195, 610, 180, 94, () => L.gardenOpen(st)], ['forge', 'Luyện khí', 312, 482, 136, 126, () => L.gardenOpen(st)], ['soul', 'Đệ Nhị Nguyên Anh', 195, 314, 150, 180, () => 1]];
+const caveT = () => { const a = $('#app'), w = a.clientWidth, h = a.clientHeight, k = Math.max(w / 390, h / 760); return { s: k, x: (w - 390 * k) / 2, y: Math.min(0, Math.max(h - 760 * k, h * .72 - 585 * k)) }; };
 function vDp() {
   const t = caveT(), hot = { garden: L.gardenOpen(st) && gardenHot(), 'up:dan': st.herb >= L.brewCost(st, 'khi').herb, soul: L.realm(st.lv) >= 3 && L.soulReady(st) && st.na < L.SOULMAX && st.van >= L.soulCost(st).van };
   return CAVE.filter(c => c[6]()).map(([a, n, x, y, w, h]) => `<button class="spot cave" style="left:${t.x + x * t.s}px;top:${t.y + (y - h / 2) * t.s}px;width:${w * t.s}px;height:${(h + 26) * t.s}px" data-a="${a}"><span class="${hot[a] ? 'hot' : ''}">${n}</span></button>`).join('');
@@ -481,14 +495,14 @@ function talesSheet() {
   openSheet(cur ? `<div class="qua9"><button data-a="tmap:${has[at - 1]?.[1] ?? ''}" ${at ? '' : 'disabled'} aria-label="Map trước">${ic('lui')}</button><h2 class="mid">${cur[0].name}</h2><button class="r" data-a="tmap:${has[at + 1]?.[1] ?? ''}" ${has[at + 1] ? '' : 'disabled'} aria-label="Map sau">${ic('lui')}</button></div><div class="moc9">${cur[2].map(([k, n, on]) => `<button ${on ? `data-a="story:${k}"` : 'disabled'} class="${on ? 'on' : ''}"><i>${on ? n : LOCK}</i><small>${on ? 'Đợt ' + n : 'Chưa tới'}</small></button>`).join('')}</div><button class="big alt" style="margin-top:12px" data-a="close">Đóng</button>` : '<h2 class="mid">Cốt truyện</h2><p class="mid">Vào trận để bắt đầu câu chuyện.</p><button class="big alt" style="margin-top:12px" data-a="close">Đóng</button>');
 }
 /* phường thị: sạp trong ngày, quầy bốc bảo, bán đồ */
-const coin = n => { const a = [n / 1e4 | 0, (n / 100 | 0) % 100, Math.round(n % 100)]; return `<span class="xu9">${a.map((v, i) => v || (i === 2 && n < 100) ? `<i class="x${i}"></i>${num(v)}` : '').join(' ')}</span>`; };
+const coin = (n, gon) => { if (gon && n >= 1e4) n = Math.ceil(n / 100) * 100; const a = [n / 1e4 | 0, (n / 100 | 0) % 100, Math.round(n % 100)]; return `<span class="xu9">${a.map((v, i) => v || (i === 2 && n < 100) ? `<i class="x${i}"></i>${num(v)}` : '').join(' ')}</span>`; };
 let choK = 'mua', bocT = 0, choBack = 0;
 function choSheet() { tab = 'pt'; if (!$('#veil').hidden) closeSheet(); draw(); }
 function vPt() {
   const M = L.market(st, dstr()), rl = Math.max(0, L.realm(st.lv)), N = { ct: ['Canh Tinh', ctI], khi: ['Tụ Linh Đan', '<i class="pill" style="--c:#5fc9a4"></i>'], lenh: ['Chiêu Hiền Lệnh', mx(3)], herb: ['12 linh thảo', mx(1)], egg: ['Trứng', mx(4)], dew: ['3 lục dịch', vu(15)] }, Q = L.BOC[bocT], c = L.bocCost(st, bocT);
-  const body = choK === 'mua' ? `<div class="sap9">${M.o.map((x, i) => `<button data-a="xemh:${i}" class="${x.s ? 'het' : st.stone < x.c ? 'thieu' : ''}" ${x.s ? 'disabled' : ''}><span>${x.k === 'do' ? pic(x.it) : N[x.k][1]}</span><b ${x.k === 'do' ? `style="color:${V.RC[x.it.r]}"` : ''}>${x.k === 'do' ? nm(x.it) : N[x.k][0]}</b><small>${x.s ? 'Đã mua' : coin(x.c)}</small></button>`).join('')}</div><p class="sub mid">Mỗi ngày một sạp hàng mới</p>`
+  const body = choK === 'mua' ? `<div class="sap9">${M.o.map((x, i) => `<button data-a="xemh:${i}" class="${x.s ? 'het' : st.stone < x.c ? 'thieu' : ''}" ${x.s ? 'disabled' : ''}><span>${x.k === 'do' ? pic(x.it) : N[x.k][1]}</span><b ${x.k === 'do' ? `style="color:${V.RC[x.it.r]}"` : ''}>${x.k === 'do' ? nm(x.it) : N[x.k][0]}</b><small>${x.s ? 'Đã mua' : coin(x.c, 1)}</small></button>`).join('')}</div>`
     : `<div class="boc9">${L.BOC.map((b, i) => `<button data-a="bocc:${i}" class="${i === bocT ? 'on' : ''}" aria-pressed="${i === bocT}"><i class="x${2 - i}"></i><b>${b.name}</b></button>`).join('')}</div><p class="tl9">${Q.r.map((v, i) => v ? `<span style="color:${V.RC[i]}">${L.RARITY[i].name}<b>${v}%</b></span>` : '').join('')}</p><button class="big" data-a="bocgo" ${st.stone >= c ? '' : 'disabled'}>Bốc một món<small>${coin(c)}</small></button>`;
-  return `<div class="pt8"><div class="cho9"><h2>Phường thị</h2>${coin(st.stone)}</div>${body}<div class="bac9">${[['mua', 'Mua', 'cho'], ['boc', 'Bốc bảo', 'boc'], ['ban', 'Bán đồ', 'can']].map(([k, n, i]) => `<button data-a="chot:${k}" class="${choK === k ? 'on' : ''}">${ic(i)}${n}</button>`).join('')}</div></div>`;
+  return sw2('chot', choK, [['mua', 'Mua'], ['boc', 'Bốc bảo'], ['ban', 'Bán đồ']]) + `<div class="pt8 ${choK}"><p class="vi9">${coin(st.stone)}</p><p class="chao9">${choK === 'mua' ? 'Mỗi ngày một sạp hàng mới' : 'Bậc càng cao, đồ càng quý'}</p>${body}</div>`;
 }
 /* chạm món ở sạp: xem công dụng, giá và đang có bao nhiêu; bấm Mua mới trả tiền */
 function hangSheet(i) {
@@ -734,7 +748,7 @@ const act = {
   hero(i) { st.hero = +i; if (st.path < 0) { pSel = -1; draw(); pathSheet(); return noi9('nguoi'); } st.chosen = true; save(); closeSheet(); draw(); st.lv ? V.lead.voice(st.hero) : noi9('nguoi'); }, path() { pSel = st.path; pathSheet(); }, pick(i) { pSel = +i; V.am.play(['chem', 'ban', 'dam', 'quat'][i]); pathSheet(); noi9(['kiem', 'cung', 'thuong', 'quat'][i]); }, pathgo() { if (!L.setPath(st, pSel)) return; st.chosen = true; V.am.play('hiem'); save(); closeSheet(); doneMsg = `Theo hệ ${L.WEAPS[st.path].name}`; draw(); }, choose() { chooseSheet(); },
   tease(k) { tease(document.querySelector('.' + k)); }, why(k) { const [a, i] = k.split('_'), T = { plots: `Ô này mở khi tới ${L.REALMS[i - 2]}`, arm: 'Linh mộc của vũ khí này rớt ở map chưa mở', set: 'Bộ này rớt ở map chưa mở', crew: `Chỗ này mở khi tới ${L.SEATAT[i]}` }; say(document.querySelector({ plots: '.plots', arm: '#sheet .tiers', set: '#sheet .tiers', crew: '.crew6' }[a]), T[a]); }, free1() { const o = st.comp.find(x => !L.team(st).includes(x)); if (o) { L.setTeam(st, o.id); beep(500, 900, .15); save(); draw(); } else if (st.lenh || st.stone >= L.rollCost(st)) act.roll(); else toast('Chưa có ai để thêm', 'Kiếm thêm linh thạch hoặc Chiêu Hiền Lệnh rồi bấm Chiêu mộ.'); },
   garden() { gardenSheet(); }, daily() { dailySheet(); }, album() { albumSheet(); }, alb(k) { albK = k; albumSheet(); }, rot() { dt0 = mapSel; openSheet(vAi(0, 'rot')); }, claim(i) { tday(); if (L.claim(st, +i)) { chime([523, 659, 880]); save(); dailySheet(); } }, nogarden() { toast('Dược viên chưa mở', 'Hạ thủ lĩnh đợt 2 ở Thiên Nam để nhặt được Chưởng Thiên Bình.'); }, plot(i) { plotSel = +i; gardenSheet(); }, forge() { forgeSheet(); }, arm(k) { armSel = k; forgeSheet(); }, soul() { soulSheet(); },
-  sow(k) { const i = plotSel; if (V.phong.ban || st.plot[i] || !L.plant(st, i, k)) return; V.phong.lam('gieo', .62, { i }); beep(300, 500, .15); save(); const n = st.plot.findIndex((p, j) => !p && j < L.plots(st)); if (n >= 0 && Object.values(st.seed).some(Boolean)) plotSel = n; gardenSheet(); },
+  sow(k) { const i = plotSel; if (st.plot[i] || !L.plant(st, i, k)) return; V.phong.gieo(i); beep(300, 500, .15); save(); const n = st.plot.findIndex((p, j) => !p && j < L.plots(st)); if (n >= 0 && Object.values(st.seed).some(Boolean)) plotSel = n; gardenSheet(); },
   water() { const i = plotSel; if (V.phong.ban || !L.water(st, i)) return; V.phong.lam('tuoi', 1.2, { i }); setTimeout(() => chime([660, 990]), 600); save(); gardenSheet(); },
   reap() { const i = plotSel, p = st.plot[i]; if (!p || !canReap(p)) return; V.phong.lam('hai', .6, { i, xong() { const o = L.reap(st, i); if (!o) return; save(); if ($('#veil').hidden) return; gardenSheet(); bao9($('#sheet .hnf'), o.herb ? `+${o.herb} linh thảo${o.van ? ', +1 linh dược vạn năm' : ''}` : `+1 gỗ ${L.PLANT[o.k].name} ${L.AGEN[o.a]}`); } }) && chime([523, 659, 880]); },
   armt(i) { armT = +i; forgeSheet(); }, dansel(k) { danSel = k; danSheet(); },
@@ -1105,18 +1119,18 @@ function hang(b, t) {
   [[32, 309, 1], [358, 312, 1], [114, 319, .55], [266, 319, .55]].forEach(([x, y, k], i) => { P(halo('#ff9c40').a, x, y, 92 * k, 92 * k, .5 * lua(i)); P(halo('#ffd890').a, x, y - 2, 20 * k, 26 * k, .7 * lua(i + 3)); });
   [[93, 361, 1], [73, 388, 1.2], [294, 361, 1.3], [243, 323, .7]].forEach(([x, y, k], i) => P(halo('#3fd9e6').a, x, y, 60 * k, 60 * k, .34 + .16 * Math.sin(t * 1.1 + i * 1.9)));
   for (let i = 0; i < 9; i++) P(halo('#bfeaf0').a, 118 + i * 71 % 160, 404 + i * 5 % 17, 26 + i % 3 * 10, 2.4, .32 * Math.max(0, Math.sin(t * 1.3 + i * 2.2))); // mặt nước lấp lánh
-  const l = lua(9); P(halo('#ff7a30').a, 195, 513, 68, 42, .75 * l); P(halo('#ffc070').a, 195, 514, 27, 14, .7 * l); P(halo('#ff7a30').a, 195, 584, 220, 60, .22 * l);
-  for (let i = 0; i < 6; i++) { const f = (t * (.4 + i % 3 * .13) + i * .31) % 1; P(mo(2), 195 + Math.sin(i * 3.1 + t) * 9 + f * 5 * (i % 2 ? 1 : -1), 510 - f * 32, 3, 3, (1 - f) * .8); }
+  const l = lua(9); P(halo('#ff7a30').a, 78, 482, 66, 40, .75 * l); P(halo('#ffc070').a, 78, 483, 26, 14, .7 * l); P(halo('#ff7a30').a, 78, 551, 200, 60, .22 * l);
+  for (let i = 0; i < 6; i++) { const f = (t * (.4 + i % 3 * .13) + i * .31) % 1; P(mo(2), 78 + Math.sin(i * 3.1 + t) * 9 + f * 5 * (i % 2 ? 1 : -1), 479 - f * 31, 3, 3, (1 - f) * .8); }
   if (op) {
-    const m = lua(5); P(halo('#ff4a28').a, 318, 503, 90, 26, .6 * m); P(halo('#ff7a30').a, 312, 560, 130, 60, .13 * m);
-    for (let i = 0; i < 8; i++) { const f = (t * (.55 + i % 3 * .2) + i * .29) % 1; P(mo(4), 318 + (i * 13 % 44 - 22) + f * (i % 2 ? 14 : -12), 501 - f * 44 + f * f * 26, 2.6, 2.6, (1 - f) * .85); }
-    for (let i = 0; i < 9; i++) { const f = (t * (.05 + i % 3 * .02) + i * .37) % 1; P(mo(1), 86 + Math.sin(i * 2.4 + t * .5) * 62, 602 - f * 78, 4 + i % 3, 4 + i % 3, Math.sin(f * Math.PI) * (.5 + .4 * Math.sin(t * 3 + i * 2))); }
+    const m = lua(5); P(halo('#ff4a28').a, 322, 432, 86, 25, .6 * m); P(halo('#ff7a30').a, 315, 485, 124, 58, .13 * m);
+    for (let i = 0; i < 8; i++) { const f = (t * (.55 + i % 3 * .2) + i * .29) % 1; P(mo(4), 322 + (i * 13 % 44 - 22) + f * (i % 2 ? 14 : -12), 430 - f * 42 + f * f * 26, 2.6, 2.6, (1 - f) * .85); }
+    for (let i = 0; i < 9; i++) { const f = (t * (.05 + i % 3 * .02) + i * .37) % 1; P(mo(1), 195 + Math.sin(i * 2.4 + t * .5) * 72, 635 - f * 84, 4 + i % 3, 4 + i % 3, Math.sin(f * Math.PI) * (.5 + .4 * Math.sin(t * 3 + i * 2))); }
   }
   // khói đan
-  c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 7; i++) { const f = (t * .085 + i / 7) % 1; P(halo('#b9cfc6').a, 195 + Math.sin(f * 5 + i * 1.7 + t * .3) * (4 + f * 20), 462 - f * 120, 22 + f * 62, 22 + f * 62, Math.sin(f * Math.PI) * .1); }
+  c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 7; i++) { const f = (t * .085 + i / 7) % 1; P(halo('#b9cfc6').a, 78 + Math.sin(f * 5 + i * 1.7 + t * .3) * (4 + f * 20), 431 - f * 116, 22 + f * 62, 22 + f * 62, Math.sin(f * Math.PI) * .1); }
   // nguyên anh thứ hai: chưa luyện thì chỉ thấy bóng mờ
-  const im = naSp(st.hero), n = st.na, co = L.realm(st.lv) >= 3 && st.lv, y = 328 - (n ? 7 : 3) - Math.sin(t * 1.1) * 3.2, w = 104;
-  c.globalCompositeOperation = 'lighter'; P(halo('#9c86ff').a, 195, 326, 128, 34, .28 + n * .05); P(halo('#a994ff').a, 195, y - 44, 170 + n * 6, 170 + n * 6, (n ? .3 + n * .05 : co ? .2 : .1) + .05 * Math.sin(t * 1.6));
+  const im = naSp(st.hero), n = st.na, co = L.realm(st.lv) >= 3 && st.lv, y = 320 - (n ? 7 : 3) - Math.sin(t * 1.1) * 3.2, w = 104;
+  c.globalCompositeOperation = 'lighter'; P(halo('#9c86ff').a, 195, 318, 128, 34, .28 + n * .05); P(halo('#a994ff').a, 195, y - 44, 170 + n * 6, 170 + n * 6, (n ? .3 + n * .05 : co ? .2 : .1) + .05 * Math.sin(t * 1.6));
   if (im) { const h = w * im.height / im.width, k = 1 + Math.sin(t * 1.4) * .007; c.globalCompositeOperation = 'source-over'; P(im, 195, y - h * k / 2, w, h * k, n ? .93 : co ? .42 : .24); c.globalCompositeOperation = 'lighter'; P(im, 195, y - h * k / 2, w, h * k, n ? .1 + .06 * Math.sin(t * 1.6) : .1); }
   for (let i = 0; i < 5 + n * 2; i++) { const a = t * .6 + i * 6.283 / (5 + n * 2), z = 4 + i % 2 * 2; P(mo(3), 195 + Math.cos(a) * 62, y - 34 + Math.sin(a) * 13 - Math.sin(t + i) * 8, z, z, n ? .85 : .35); }
   c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
@@ -1128,7 +1142,7 @@ function home(dt) {
   const cave = tab === 'dp', san = tab === 'dh' && mate !== 'thu', key = tab + (san ? 6 : '') + W + 'x' + H + st.lv + (cave ? CAVE.map(c => !!c[6]()).join() : ''), hy = tab === 'ai' ? H - 186 : tab === 'nv' ? H - 214 : tab === 'tui' ? H * .4 - 16 : H * .57;
   if (bgn !== key) {
     bgc = document.createElement('canvas'); bgc.width = cv.width; bgc.height = cv.height; const g = bgc.getContext('2d'); g.scale(D, D); g.imageSmoothingQuality = 'high';
-    const im6 = san && V.get('bgs'), ok = im6 ? (y6 => { const s = Math.max(W / 390, H * (1 - y6) / 265), y = H - 760 * s; g.fillStyle = '#141a22'; g.fillRect(0, 0, W, H); g.drawImage(im6, (W - 390 * s) / 2, y, 390 * s, 760 * s); return { s, x: 0, y }; })(seat6()[3][1] - .06) : V.scene(g, cave ? 'd' : tab === 'pt' ? 'c' : tab === 'tui' ? 'b' : 's', W, H, cave || tab === 'pt' ? .74 : tab === 'tui' ? .7 : hy / H); bgn = ok ? key : -1;
+    const im6 = san && V.get('bgs'), ok = im6 ? (y6 => { const s = Math.max(W / 390, H * (1 - y6) / 265), y = H - 760 * s; g.fillStyle = '#141a22'; g.fillRect(0, 0, W, H); g.drawImage(im6, (W - 390 * s) / 2, y, 390 * s, 760 * s); return { s, x: 0, y }; })(seat6()[3][1] - .06) : V.scene(g, cave ? 'd' : tab === 'pt' ? 'c' : tab === 'tui' ? 'b' : 's', W, H, cave ? .72 : tab === 'pt' ? .74 : tab === 'tui' ? .7 : hy / H); bgn = ok ? key : -1;
     if (cave && ok) for (const [, , x, y, w, , open] of CAVE) if (!open()) { const X = ok.x + x * ok.s, Y = ok.y + y * ok.s, G = g.createRadialGradient(X, Y, 8, X, Y, w * ok.s * .95); G.addColorStop(0, '#060a10e8'); G.addColorStop(.6, '#060a10b0'); G.addColorStop(1, '#060a1000'); g.fillStyle = G; g.fillRect(0, 0, W, H); }
     const G = g.createLinearGradient(0, 0, 0, H); for (const [a, b] of (scrim.find(x => x[0] === tab) || scrim[2])[1]) G.addColorStop(a, b); g.fillStyle = G; g.fillRect(0, 0, W, H);
   }

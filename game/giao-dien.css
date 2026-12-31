@@ -271,7 +271,6 @@ header button{color:#c4cfd4}
 .nm .sao9{display:flex;justify-content:center;margin-top:1px}.nm .sao9 svg{width:11px;height:11px}
 #nav button{font-size:11.5px;white-space:nowrap;padding:0}
 /* phường thị là một trang */
-.pt8{position:absolute;left:18px;right:18px;bottom:calc(74px + env(safe-area-inset-bottom,0px))}.pt8 h2{margin:0;font-size:24px;color:#ffe9bf;text-shadow:0 2px 10px #000}.pt8 .sap9,.pt8 .bac9 button{text-shadow:0 1px 5px #000}.pt8 .bac9{grid-template-columns:repeat(3,1fr)}
 /* ba phòng động phủ */
 .hn9{touch-action:none}.ph9{background:#070b0e}.pht{position:static}.lu9.plots{position:absolute;inset:0;display:block}.lu9.plots button{position:absolute;width:42%;height:15%;transform:translate(-50%,-56%);background:none;box-shadow:none;border-radius:50%}.hns b{color:#ffe9bf;font-size:15.5px}
 .hat9{display:flex;justify-content:center;gap:14px;min-height:84px}.hat9 button{position:relative;display:grid;justify-items:center;gap:2px;width:70px;color:#e6edef;padding:0;align-content:start}.hat9 .vu{width:50px}.hat9 b{font:600 11.5px/1.15 'Be Vietnam Pro',sans-serif;text-shadow:0 1px 4px #000}.hat9 em{position:absolute;right:6px;top:32px;font:700 12px/1 'Be Vietnam Pro',sans-serif;color:#ffe3a6;text-shadow:0 0 3px #000,0 1px 3px #000}
@@ -285,3 +284,11 @@ header button{color:#c4cfd4}
 @media(prefers-reduced-motion:no-preference){.sk #au.auto:before{animation:qau 1.6s linear infinite}.sk #au.auto svg{animation:qau 3.2s linear infinite}@keyframes qau{to{transform:rotate(1turn)}}}
 .ph9 .hng:not(.dan):before{content:"";position:absolute;z-index:-1;inset:8% -12px 8% -34px;background:radial-gradient(closest-side,#05080bd0,#05080b90 55%,#05080b00)}.ph9 .hng li{text-shadow:0 0 3px #000,0 1px 5px #000}
 @media(max-height:620px){#sheet:has(.clb){padding-top:8px;padding-bottom:8px}}
+/* phường thị: thẻ mục trên cùng, tiền, một dòng dành riêng cho lời chủ tiệm, rồi tới hàng trải đều hết phần còn lại */
+.pt8{position:absolute;left:14px;right:14px;top:calc(100px + env(safe-area-inset-top,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:stretch;text-shadow:0 1px 5px #000}
+.vi9,.chao9{margin:0;text-align:center}.vi9{padding-top:8px}.vi9 .xu9{font-size:15px;color:#ffe3a6}.chao9{height:44px;display:grid;place-items:center;font-size:13.5px;color:#c4cfd4;transition:opacity .2s}#app:has(#sub.on) .chao9{opacity:0}
+.pt8 .sap9{flex:1;margin:0;grid-template-rows:1fr 1fr;gap:0 4px;align-items:center}.pt8 .sap9 button{gap:clamp(3px,.8vh,8px)}.pt8 .sap9 span:not(.xu9){width:clamp(74px,14.5vh,122px);height:clamp(74px,14.5vh,122px)}.pt8 .sap9 span:not(.xu9)>*{zoom:clamp(1.15,calc(100vh / 520px),1.6)}.pt8 .sap9 b{font-size:13.5px;min-height:2.4em;display:grid;place-items:center}
+.pt8.boc{justify-content:space-between}.pt8.boc .boc9{margin:auto 0 0}.pt8.boc .tl9{margin:26px 0}.pt8.boc .big{margin:0 auto auto;width:auto;min-width:200px}.pt8.boc .boc9 i{width:52px;height:60px}
+#app.t-pt:not(.bat):not(:has(#veil:not([hidden]))):not(:has(#trieu)):not(:has(#kiep)) #sub{top:calc(130px + env(safe-area-inset-top,0px));bottom:auto;max-width:min(94%,26em);padding:8px 20px}#app:has(.clb) #sub{display:none}
+/* hạt đang kéo */
+.keo9{position:absolute;left:0;top:0;z-index:5;pointer-events:none;filter:drop-shadow(0 8px 7px #000a)}.keo9 .vu{width:60px}.keo9 em{position:absolute;right:-6px;bottom:2px;font:700 14px/1 'Be Vietnam Pro',sans-serif;color:#ffe3a6;text-shadow:0 0 3px #000,0 1px 3px #000}.keo9.het{opacity:.35}.ph9.dang .hat9{opacity:.45}.hat9 button{touch-action:none;cursor:grab}

@@ -8,11 +8,11 @@ const spark = col => mk('s' + col, 32, 32, g => { const G = g.createRadialGradie
 const lua = (t, i) => .72 + .16 * Math.sin(t * 7.3 + i * 2.1) + .12 * Math.sin(t * 12.7 + i * 4.7);
 // chỗ sáu luống đất: phần của bề ngang, chiều cao; cỡ. Hàng xa nhỏ hơn
 const LUONG = [[.31, .31, .84], [.69, .31, .84], [.28, .46, .93], [.72, .46, .93], [.25, .62, 1.02], [.75, .62, 1.02]];
-let hat = [], viec = null; // hạt sáng đang bay; việc đang diễn: gieo, tưới, hái, rèn, luyện
+let hat = [], viec = null, gieo = {}; // hạt sáng đang bay; việc đang diễn: gieo, tưới, hái, rèn, luyện
 const bay = (x, y, n, col, luc, roi = 260) => { for (let i = 0; i < n; i++) { const a = Math.random() * T, v = luc * (.35 + Math.random() * .65); hat.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - luc * .55, t: .5 + Math.random() * .6, d: 1.1, col, s: 3 + Math.random() * 5, g: roi }); } };
 /* o: { loai, st(): dữ liệu để vẽ, calm } */
 function play(cv, o) {
-  const c = cv.getContext('2d'), D = Math.min(3, devicePixelRatio || 1); let last = 0, t = Math.random() * 9, hien = 0; hat = []; viec = null;
+  const c = cv.getContext('2d'), D = Math.min(3, devicePixelRatio || 1); let last = 0, t = Math.random() * 9, hien = 0; hat = []; viec = null; gieo = {};
   const loop = now => {
     if (!cv.isConnected) return; requestAnimationFrame(loop);
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; if (!o.calm) t += dt;
@@ -21,7 +21,7 @@ function play(cv, o) {
     const put = (s, x, y, w, h, al = 1) => { if (al > .004 && s) { c.globalAlpha = Math.min(1, al); c.drawImage(s, x - w / 2, y - h / 2, w, h); } }, add = f => { c.globalCompositeOperation = 'lighter'; f(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; };
     const bg = pic('ph_' + o.loai), q = o.st(); let B = { s: 1, x: 0, y: 0 };
     if (bg) { hien = Math.min(1, hien + dt * 5); const s = Math.max(W / bg.width, H / bg.height); B = { s, x: (W - bg.width * s) / 2, y: (H - bg.height * s) * (o.neo ?? .5) }; c.globalAlpha = hien; c.drawImage(bg, B.x, B.y, bg.width * s, bg.height * s); c.globalAlpha = 1; }
-    if (viec) { viec.t += dt; if (viec.t >= viec.d) { const v = viec; viec = null; v.xong?.(); } }
+    if (viec) { viec.t += dt; if (viec.t >= viec.d) { const v = viec; viec = null; v.xong?.(); } } for (const i in gieo) if ((gieo[i].t += dt) >= gieo[i].d) delete gieo[i];
     ({ vuon, ren, dan })[o.loai]({ c, W, H, t, dt, put, add, q, B });
     add(() => { for (const p of hat) { p.t -= dt; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; put(spark(p.col), p.x, p.y, p.s, p.s, p.t / p.d * 1.6); } }); hat = hat.filter(p => p.t > 0);
     const G = c.createLinearGradient(0, 0, 0, H); G.addColorStop(0, '#04070bd8'); G.addColorStop(.17, '#04070b00'); G.addColorStop(.7, '#04070b00'); G.addColorStop(.86, '#04070bd0'); G.addColorStop(1, '#04070bf5'); c.fillStyle = G; c.fillRect(0, 0, W, H);
@@ -39,7 +39,7 @@ function vuon({ c, W, H, t, put, add, q }) {
     c.globalAlpha = o.khoa ? .38 : 1; if (d) c.drawImage(d, x - w / 2, y - h / 2, w, h); c.globalAlpha = 1;
     if (me) { c.save(); c.translate(x, y + w * .05); c.scale(1, .42); add(() => { put(glow('#e9cf8a'), 0, 0, w * 1.1, w * 1.1, .3 + .06 * Math.sin(t * 3)); c.globalAlpha = .85; c.strokeStyle = '#ffe3a0'; c.lineWidth = 2.2; c.setLineDash([w * .22, w * .09]); c.lineDashOffset = -t * 14; c.beginPath(); c.arc(0, 0, w * .46, 0, T); c.stroke(); c.setLineDash([]); }); c.restore(); }
     if (o.khoa) { c.save(); c.translate(x - 12, y - 24); c.strokeStyle = '#cfd8dc'; c.lineWidth = 1.7; c.stroke(KHOA); c.restore(); chu(c, o.khoa, x, y + 17, 12, '#c4cfd4', 500); return; }
-    const v = viec?.i === i ? viec : null, u = v ? v.t / v.d : 0;
+    const v = viec?.i === i ? viec : gieo[i] || null, u = v ? v.t / v.d : 0;
     if (o.k) {
       const p = pic(`cay_${o.k}${o.tuoi}`), lon = [.62, .84, 1.04, 1.12][o.gia], cao = w * .7 * lon, moc = v?.k === 'gieo' ? Math.max(0, (u - .45) / .55) : v?.k === 'tuoi' && u > .55 ? 1 + Math.sin((u - .55) / .45 * Math.PI) * .13 : 1, len = v?.k === 'hai' ? u : 0;
       if (o.gia > 1) add(() => put(glow(o.gia > 2 ? '#ffc65a' : '#7fe0a0'), x, y - cao * .4, cao * 1.3, cao * 1.3, .2 + .07 * Math.sin(t * 2 + i)));
@@ -69,6 +69,6 @@ function dan({ c, W, H, t, put, add, q, B }) {
   for (let i = 0; i < 9; i++) { const f = (t * (viec ? .2 : .09) + i / 9) % 1; put(glow('#c3d4cc'), mx + Math.sin(f * 5 + i * 1.7 + t * .3) * (5 + f * 30), my - f * H * .24, 30 + f * 96, 30 + f * 96, Math.sin(f * Math.PI) * (viec ? .17 : .1)); }
   const p = pic(q.dan); if (p) { const f = viec ? u < .62 ? 0 : (u - .62) / .38 : 1, e = 1 - (1 - f) ** 3, X = mx, Y = my - 10 - e * H * .125 + (viec ? 0 : Math.sin(t * 1.6) * 4), z = Math.min(76, W * .19) * (.35 + .65 * e); add(() => put(glow(q.mau), X, Y, z * 2.6, z * 2.6, (viec ? f : 1) * (.42 + .08 * Math.sin(t * 2)))); put(p, X, Y, z, z, viec ? f : 1); if (viec && u > .62 && !viec.no) { viec.no = 1; bay(mx, my, 40, q.mau, 210, 200); } }
 }
-const CO = 'cn2 lt0 lt1 ml1 tm3'; // vũ khí đã có ảnh lớn, phong.py tự ghi
-V.phong = { play, LUONG, vk: (s, w, g) => ` ${CO} `.includes(` ${s}${w} `) ? `ph_vk${s}${w}` : `ph_vk${s}${g}`, lam(k, d, o = {}) { if (viec) return false; viec = { k, d, t: 0, ...o }; return true; }, get ban() { return !!viec; } };
+const CO = 'cn0 cn1 cn2 cn3 lt0 lt1 lt2 lt3 ml0 ml1 ml2 ml3 tm0 tm1 tm2 tm3'; // vũ khí đã có ảnh lớn, phong.py tự ghi
+V.phong = { play, LUONG, gieo(i) { gieo[i] = { k: 'gieo', d: .62, t: 0 }; }, vk: (s, w, g) => ` ${CO} `.includes(` ${s}${w} `) ? `ph_vk${s}${w}` : `ph_vk${s}${g}`, lam(k, d, o = {}) { if (viec) return false; viec = { k, d, t: 0, ...o }; return true; }, get ban() { return !!viec; } };
 })();
