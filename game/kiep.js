@@ -1,6 +1,6 @@
 /* kiep.js: độ kiếp. Một ngón tay kéo để tránh lôi kiếp trên đài đá đỉnh núi. Ba mạng, khiên từ Phá Cảnh Đan. Không có may rủi: né được là qua */
 {
-const V = window.Ve, CX = 260, CY = 543, RX = 200, RY = 157, SW = 520, SH = 1013.3, cl = v => Math.max(0, Math.min(1, v)), TAU = 6.2832, R = Math.random;
+const V = window.Ve, CX = 260, CY = 543, RX = 200, RY = 145, SW = 520, SH = 1013.3, cl = v => Math.max(0, Math.min(1, v)), TAU = 6.2832, R = Math.random;
 let on = null;
 const X = u => CX + u * RX, Y = v => CY + v * RY;
 const rnd = r => { const a = R() * TAU, q = Math.sqrt(R()) * r; return [Math.cos(a) * q, Math.sin(a) * q]; };
