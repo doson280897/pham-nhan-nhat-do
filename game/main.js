@@ -624,22 +624,23 @@ function itemSheet(it) {
 /* chọn map trước khi vào trận: bên dưới là những gì rớt ở map đang chọn */
 let mapSel = -1, hardSel = 0;
 let mapT = 0;
-function mapSheet() {
+const CANH = 'tn hs'.split(' '); // vùng đất đã có tranh thật (ve/that/canh.py ghi)
+function mapSheet() { // cả màn là tranh vùng đất, vuốt ngang để đổi
   if (mapSel < 0) mapSel = lastMap();
-  const far = L.MAPS.findIndex((_, j) => !L.mapOpen(st, j)), show = L.MAPS.length;
-  openSheet(`<div class="maps" aria-label="Vuốt ngang để đổi map">${L.MAPS.slice(0, show).map((g, j) => { const o = L.mapOpen(st, j); return `<button data-a="map:${j}" class="${o ? '' : 'shut'}" aria-label="${g.name}${o ? '' : ', đang khóa'}" style="--b:url(img/bg${g.bg}.webp)">${o ? tday().map === g.id ? `<i class="dd">x${dec(L.DAYDROP)}</i>` : '' : LOCK}<b>${g.name}</b>${o ? `<small>${st.rec[g.id]?.k ? 'Đợt ' + st.rec[g.id].k : 'Mới'}</small>` : ''}</button>`; }).join('')}</div><div id="mi"></div>`);
-  $('#veil').classList.add('mapv'); const e = $('#sheet .maps'); e.scrollLeft = e.children[mapSel].offsetLeft - (e.clientWidth - e.children[mapSel].offsetWidth) / 2; mapInfo();
+  openSheet(`<div class="bd9"><div class="maps" aria-label="Vuốt ngang để đổi map">${L.MAPS.map((g, j) => { const o = L.mapOpen(st, j); return `<button data-a="map:${j}" class="${o ? '' : 'shut'}" aria-label="${g.name}${o ? '' : ', đang khóa'}" style="--b:url(img/${CANH.includes(g.id) ? 'm_' + g.id : 'bg' + g.bg}.webp)"></button>`; }).join('')}</div><button class="hnl" data-a="close" aria-label="Quay lại">${ic('lui')}</button><div class="chan9"><div class="cham9">${L.MAPS.map(() => '<i></i>').join('')}</div><div id="mi"></div></div></div>`);
+  $('#veil').classList.add('mapv', 'hnv'); const e = $('#sheet .maps'); e.scrollLeft = e.children[mapSel].offsetLeft - (e.clientWidth - e.children[mapSel].offsetWidth) / 2; mapInfo();
   e.addEventListener('scroll', () => { clearTimeout(mapT); mapT = setTimeout(() => { if (!e.isConnected) return; const m = e.scrollLeft + e.clientWidth / 2; let k = 0, d = 1e9; [...e.children].forEach((b, j) => { if (!b.matches('button')) return; const q = Math.abs(b.offsetLeft + b.offsetWidth / 2 - m); if (q < d) { d = q; k = j; } }); if (k !== mapSel) { mapSel = k; mapInfo(); } }, 90); }, { passive: true });
 }
 function mapInfo() {
-  const i = mapSel, G = L.MAPS[i], op = L.mapOpen(st, i), e = $('#mi'); $('#sheet .maps').querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); });
-  if (!op) { e.innerHTML = `<p class="mid lockd">${LOCK} Mở khi tới ${L.lvName(G.lv)}</p><div class="pair"><button class="big alt" data-a="close">Đóng</button><button class="big off" data-a="map:${i}">Vào map</button></div>`; return; }
+  const i = mapSel, G = L.MAPS[i], op = L.mapOpen(st, i), e = $('#mi'); $('#sheet .maps').querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); }); document.querySelectorAll('.cham9 i').forEach((b, j) => { b.className = j === i ? 'on' : L.mapOpen(st, j) ? '' : 'k'; });
+  const dau = `<h2>${G.name}</h2>`;
+  if (!op) { e.innerHTML = `${dau}<p class="hns">${LOCK} Mở khi tới ${L.lvName(G.lv)}.</p><button class="go off" data-a="map:${i}">Vào map</button>`; return; }
   if (!L.hardOpen(st, i, hardSel)) hardSel = 0;
   const R = L.rarityAt(G.tier), sk = Object.keys(L.SKINFROM).filter(k => L.SKINFROM[k].map === G.id), rc = st.rec[G.id], tip = t => `data-a="tip:${t}" aria-label="${t}"`;
-  e.innerHTML = `<div class="tiers hard">${L.HARD.map((x, d) => { const o = L.hardOpen(st, i, d); return `<button data-a="hard:${d}" class="${d === hardSel ? 'on' : ''} ${o ? '' : 'shut'}" aria-pressed="${d === hardSel}">${x.name}${o ? '' : LOCK}</button>`; }).join('')}</div>
+  e.innerHTML = `${dau}<p class="say9">${[rc?.k ? 'Xa nhất đợt ' + rc.k : 'Chưa từng đặt chân', tday().map === G.id ? `<b>hôm nay đồ rớt x${dec(L.DAYDROP)}</b>` : ''].filter(Boolean).join(', ')}</p><div class="tiers hard">${L.HARD.map((x, d) => { const o = L.hardOpen(st, i, d); return `<button data-a="hard:${d}" class="${d === hardSel ? 'on' : ''} ${o ? '' : 'shut'}" aria-pressed="${d === hardSel}">${x.name}${o ? '' : LOCK}</button>`; }).join('')}</div>
   <p class="sub mid">${hardSel ? `Quái x${dec(L.HARD[hardSel].H)}, đồ rớt x${dec(L.HARD[hardSel].drop)}` : `Trang bị bậc ${G.gear[0]}-${G.gear[1]}`} · ${L.RARITY.map((q, j) => j && R[j] ? `<i style="color:${V.RC[j]}">◆ ${R[j]}%</i>` : '').join(' ')}</p>
   <div class="drops"><button ${tip('Trùm ' + L.FOES[G.boss].name + (rc?.b ? `, đã hạ ${rc.b} lần` : ''))}><canvas data-f="${G.boss}"></canvas></button>${[0, 1, 2].map(s => `<button ${tip(`Bộ ${L.SETS[G.id].name}, đang mặc ${L.setCount(st.eq)[G.id] || 0} trên 5`)} style="--c:${L.SETS[G.id].c}">${pcOf(G.id, s)}</button>`).join('')}${G.books.map(k => `<button ${tip(`Công pháp ${L.ARTBOOK[k].name}, ${st.book[k] ? 'tầng ' + st.book[k].lv : 'chưa có'}`)} class="${st.book[k] ? '' : 'new'}">${mx(5)}</button>`).join('')}${sk.map(k => `<button ${tip(`Trang phục ${L.SKINS[k]}, ${st.skins.includes(k) ? 'đã có' : L.FOES[L.SKINFROM[k].foe].name + ' rớt, rất hiếm'}`)} class="${st.skins.includes(k) ? '' : 'dark'}"><canvas data-s="${k}"></canvas></button>`).join('')}</div>
-  <div class="pair"><button class="big alt" data-a="rot">Tỉ lệ rớt</button><button class="big" data-a="enter">Vào map</button></div>`; pics(e);
+  <div class="vao9"><button class="go" data-a="enter">Vào map</button><button class="rot9" data-a="rot">Tỉ lệ rớt</button></div>`; pics(e);
 }
 const tales = (m, z) => (T.at[L.MAPS[m].id][z] || []).map(k => T.cua(k, st.hero)).filter(k => !st.seen.includes(k));
 function tell(ks, then) { ks.length ? story(ks[0], () => tell(ks.slice(1), then)) : then(); }
