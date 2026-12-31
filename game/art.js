@@ -17,7 +17,7 @@ const when = (n, k) => { const i = get(n); i ? k(i) : store[n].wait.push(k); };
 const load = (a, step) => { let k = 0; return Promise.all(a.map(n => new Promise(y => when(n, () => { step?.(++k / a.length); y(); })))); };
 const HS = ['kiem', 'van'], KS = ['', 'lien', 'loan', 'da', 'ho', 'long', 'dien', 'truc', 'nguyet'], MS = ['truong', 'hoan', 'le', 'te', 'am', 'huong', 'lenh', 'chung', 'mong', 'tinh', 'hac', 'lyhn', 'huyen', 'ham', 'yen', 'luc', 'nguyet', 'tu', 'mai', 'linh', 'lang', 'phai', 'lac', 'ngoc', 'nguy', 'daidien', 'ngan', 'bach', 'hanly'];
 const FS = ['tac', 'soi', 'tuyet', 'sat', 'thi', 'ma', 'cua', 'tien', 'vkl', 'cgv', 'trung', 'xa', 'ky', 'phap', 'thiem', 'dxa', 'thach', 'tst', 'ala', 'yeu', 'bp'], BO = ['loi', 'su', 'mth', 'ttg', 'chu', 'dtt'], PS = ['nghi', 'diep', 'tam', 'hat', 'ho', 'quy'];
-const THATM = new Set('truong hoan le te chung mong tinh hac lyhn huyen ham yen luc tu'.split(' ')); // đồng hành đã có ảnh thật, do ve/that/dong-hanh.py ghi
+const THATM = new Set('truong hoan le te am chung mong tinh hac lyhn huyen ham yen luc nguyet tu'.split(' ')); // đồng hành đã có ảnh thật, do ve/that/dong-hanh.py ghi
 const PORT = [...HS, ...MS, ...BO, 'khue', 'tac', 'ma', 'tien', 'tst', 'bp'];
 const wx = (id, w) => w > 0 || (w === 0 && id === 'van') ? '_w' + w : ''; // hình cầm vũ khí nào; bản gốc: nam cầm kiếm, nữ cầm châm
 const big = (id, skin, w) => HS.includes(id) ? 'h_' + id + (skin ? '_' + skin : '') + wx(id, w) : 'm_' + id;
