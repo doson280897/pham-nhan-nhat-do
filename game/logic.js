@@ -871,14 +871,29 @@
       }
       return true;
     }
-    escort(dt) { // người đi theo bám vệt chân nhân vật chính và tự đánh con gần mình nhất
-      const h = this.hero, T = this.trail, OFF = [[-46, 2], [46, 2], [-27, 32], [27, 32], [-62, -20], [62, -20], [0, 46]];
+    escort(dt) { // đồng hành và linh thú: có quái trong vòng quanh nhân vật thì tự chạy tới đánh, mỗi người một con; hết quái hoặc đi quá xa thì về đội hình
+      const h = this.hero, T = this.trail, RA = 330, XA = 380, OFF = [[-46, 2], [46, 2], [-27, 32], [27, 32], [-62, -20], [62, -20], [0, 46]];
       if (!T.length || (T[0].x - h.x) ** 2 + (T[0].y - h.y) ** 2 > 80) { T.unshift({ x: h.x, y: h.y }); if (T.length > 30) T.pop(); }
       for (const m of this.mates) {
-        const p = T[Math.min(T.length - 1, 2 + m.i * 3)], tx = p.x + OFF[m.i][0], ty = p.y + OFF[m.i][1], q = Math.min(1, dt * 5);
-        m.x += (tx - m.x) * q; m.y += (ty - m.y) * q; if (!m.pet) this.world.push(m, 7); m.sw = Math.max(0, m.sw - dt);
+        const far = d2(m, h), keep = m.pet ? 24 : 40 + m.i * 5; m.sw = Math.max(0, m.sw - dt); m.look = (m.look || 0) - dt; m.vx ||= 0; m.vy ||= 0;
+        if (far > XA * XA) { m.back = 1; m.foe = null; } else if (m.back && far < 110 * 110) m.back = 0;
+        if (m.foe && (m.foe.dead || d2(m.foe, h) > (RA + 30) ** 2)) { m.foe = null; m.look = 0; }
+        if (!m.back && m.look <= 0) { // chọn con gần mình, né con đã có người đánh; đang đánh con nào thì ưu tiên giữ
+          m.look = 0.45 + m.i * 0.02; let b = null, d = 1e9;
+          for (const f of this.foes) if (!f.dead && d2(f, h) < RA * RA) { let e = Math.sqrt(d2(f, m)) - (f === m.foe ? 45 : 0); for (const o of this.mates) if (o !== m && o.foe === f) e += 70; if (e < d) { d = e; b = f; } }
+          if (b !== m.foe) m.go = 1; m.foe = b;
+        }
+        let dx, dy, cap; const f = m.foe;
+        if (f) {
+          const l = Math.sqrt(d2(f, m)) || 1, want = keep + f.r; if (l > want + 22) m.go = 1; else if (l < want + 4) m.go = 0;
+          const k = m.go ? (l - want) / l : 0; dx = (f.x - m.x) * k; dy = (f.y - m.y) * k; cap = m.pet ? 250 : 215;
+        } else { const p = T[Math.min(T.length - 1, 2 + m.i * 3)]; dx = p.x + OFF[m.i][0] - m.x; dy = p.y + OFF[m.i][1] - m.y; cap = far > 420 * 420 ? 1e4 : 330; }
+        const l = Math.hypot(dx, dy), sp = l > 1.5 ? Math.min(cap, l * 5) : 0, q = Math.min(1, dt * 12), ux = l ? dx / l : 0, uy = l ? dy / l : 0;
+        let ax = 0, ay = 0; for (const o of this.mates) if (o !== m) { const u = m.x - o.x, v = m.y - o.y, g = Math.hypot(u, v); if (g < 24 && sp > 20) { ax += (g ? u / g : m.i - o.i) * (24 - g) * 5; ay += (g ? v / g : 1) * (24 - g) * 5; } }
+        m.vx += (ux * sp + ax - m.vx) * q; m.vy += (uy * sp + ay - m.vy) * q; m.x += m.vx * dt; m.y += m.vy * dt;
+        if (!m.pet) { const n = this.world.push(m, 7); if (n && sp > 20) { m.side ||= ux * -n.y + uy * n.x < 0 ? -1 : 1; m.x += -n.y * m.side * sp * 0.7 * dt; m.y += n.x * m.side * sp * 0.7 * dt; } else if (!n) m.side = 0; }
         if ((m.cd -= dt) > 0) continue;
-        let b = null, d = 230 * 230; for (const f of this.foes) if (!f.dead) { const e = d2(f, m); if (e < d) { d = e; b = f; } }
+        let b = f && !f.dead && d2(f, m) < 230 * 230 ? f : null, d = 230 * 230; if (!b) for (const f of this.foes) if (!f.dead) { const e = d2(f, m); if (e < d) { d = e; b = f; } }
         if (!b) { m.cd = 0.15; continue; }
         m.cd = 1.05; m.sw = 0.2; m.face = b.x < m.x ? -1 : 1; const a = Math.atan2(b.y - 14 - m.y + 16, b.x - m.x);
         this.shots.push({ x: m.x, y: m.y - 16, vx: Math.cos(a) * 430, vy: Math.sin(a) * 430, a, t: 0.6, p: 1, hit: [], mul: m.mul, col: m.col });
