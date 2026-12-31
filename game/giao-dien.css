@@ -247,3 +247,5 @@ header button{color:#c4cfd4}
 .cho6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;margin:12px 0 0}.cho6 button{min-width:0;padding:0;border:0;background:none;color:#eef2f0;display:grid;justify-items:center;align-content:start;gap:3px;min-height:96px}
 .cho6 i{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;font:300 30px/1 'Be Vietnam Pro',sans-serif;color:#9fe6d2;background:radial-gradient(closest-side,#7fe8c838,#7fe8c800)}.cho6 .shut{opacity:.5}.cho6 .shut i{color:#a9b7be;background:none}.cho6 i svg{width:22px;height:22px}
 .cho6 b{font:600 14px/1.25 'Be Vietnam Pro',sans-serif}.cho6 small{font-size:12px;color:#a9b7be}.cho6 button:active{transform:scale(1.05)}
+/* hàng dưới màn Đội: xem cả đội, và ra trận nhanh */
+.hang9{display:flex;justify-content:center;gap:4px;pointer-events:auto}.hang9 .all9{white-space:nowrap;padding:0 12px}.nhanh9{color:#8fa0a8}.nhanh9.can{color:#9fe6d2}

@@ -327,6 +327,7 @@ const pcard = p => `<button class="mate" data-a="pet:${p.id}" style="--c:${p.mut
 const SEAT6 = [[.5, .585, 1], [.18, .57, .96], [.82, .57, .96], [.5, .335, .8], [.18, .35, .8], [.82, .35, .8]], slots = () => SEAT6.map((_, i) => i < L.seats(st) ? st.comp.find(c => c.id === st.team[i]) || null : undefined);
 const crewAt = n => n < 2 ? [[.5, .56, 1.5]] : n < 3 ? [[.29, .56, 1.3], [.71, .56, 1.3]] : n < 4 ? [[.5, .56, 1.15], [.18, .53, 1.05], [.82, .53, 1.05]] : [[.18, .565, 1], [.5, .58, 1], [.82, .565, 1], ...(n < 5 ? [[.5, .34, .82]] : n < 6 ? [[.3, .34, .82], [.7, .34, .82]] : [[.18, .35, .82], [.82, .35, .82], [.5, .33, .8]])];
 const crewN = () => Math.min(L.seats(st), L.team(st).length + 1);
+const teamHot = () => L.bestTeam(st).some((id, i) => i < L.seats(st) && id !== (st.team[i] || 0));
 function vDh() {
   const eggs = st.egg.reduce((a, b) => a + b, 0), head = sw2('mate', mate, [['nguoi', 'Đồng hành', st.lenh > 0], ...(eggs || st.pets.length ? [['thu', 'Linh thú', eggs]] : [])]);
   if (mate === 'thu' && !eggs && !st.pets.length) mate = 'nguoi';
@@ -338,7 +339,7 @@ function vDh() {
   const S6 = slots(), wait = st.comp.length - S6.filter(Boolean).length;
   const dots = c => `<span class="rd">${c.roots.map(i => `<i style="background:${RC5[i]}"></i>`).join('')}</span>`;
   return head + SEAT6.map(([x, y, k], i) => { const c = S6[i]; return c ? `<button class="spot" style="left:${x * 100}%;top:${(y - .2 * k) * 100}%;height:${20 * k}%;width:${27 * k}%" data-a="ghe:${i}" aria-label="${c.name}, cấp ${c.lv}"></button><p class="nm" style="left:${x * 100}%;top:${y * 100 + 1}%"><b>${c.name}</b>${dots(c)}</p>` : `<button class="seat0 ${c === null ? '' : 'shut'}" style="left:${x * 100}%;top:${y * 100 - 6}%" data-a="${c === null ? 'doi:' + i : 'khoa:' + i}" aria-label="${c === null ? 'Ô trống, chọn người' : 'Ô khóa, mở khi tới ' + L.SEATAT[i]}">${c === null ? '+' : LOCK}<small>${c === null ? 'Chọn người' : L.SEATAT[i]}</small></button>`; }).join('')
-    + `<div class="low"><button class="all9" data-a="doi:-1" ${st.comp.length ? '' : 'disabled'}>${ic('dh')}${st.comp.length ? `Tất cả ${st.comp.length} người${wait ? `, ${wait} đang nghỉ` : ''}` : 'Chưa có ai đi cùng'}</button>
+    + `<div class="low"><div class="hang9"><button class="all9" data-a="doi:-1" ${st.comp.length ? '' : 'disabled'}>${ic('dh')}${st.comp.length ? `${st.comp.length} người${wait ? `, ${wait} nghỉ` : ''}` : 'Chưa có ai đi cùng'}</button>${st.comp.length ? `<button class="all9 nhanh9 ${teamHot() ? 'can' : ''}" data-a="nhanh">${ic('len')}Ra trận nhanh</button>` : ''}</div>
   <div class="act1"><span class="ib">${mx(0)}${num(st.stone)}</span><button class="go" data-a="trieu">Chiêu mộ</button><span class="ib">${ic('lenh')}${num(st.lenh)}</span></div></div>`;
 }
 /* động phủ: bấm thẳng vào lò, vườn, đe, đài sen trong hang */
@@ -676,6 +677,7 @@ const act = {
   cho() { choK = 'mua'; choSheet(); V.loi.tiem('chao'); }, chot(k) { if (k === 'ban') { act.clean(); choBack = 1; return; } choK = k; choSheet(); }, mua(i) { const x = L.market(st, dstr()).o[+i]; if (x.s) return; if (st.stone < x.c) { say($('#sheet .sap9'), `Thiếu ${num(x.c - st.stone)} linh thạch`); return V.loi.tiem('thieu'); } if (L.buyMarket(st, +i)) { V.am.play('hiem', .3); save(); choSheet(); V.loi.tiem('mua'); } },
   bocc(i) { bocT = +i; choSheet(); }, bocgo() { bocGo(); }, bocnua() { V.trieu.close(); bocGo(); }, bocve() { V.trieu.close(); draw(); choSheet(); }, bocxem() { V.trieu.close(); draw(); const it = bocLast && find(bocLast.id); it ? itemSheet(it) : choSheet(); },
   roll(n) { roll(+n || 1); }, trieu() { openTrieu(); }, thoat() { V.trieu.close(); draw(); },
+  nhanh() { if (!teamHot()) return toast('Đội đã mạnh nhất', 'Ai mạnh nhất đều đang ra trận.'); const cu = st.team.slice(); st.team = L.bestTeam(st); const m = st.comp.find(c => st.team.includes(c.id) && !cu.includes(c.id)); beep(500, 900, .15); save(); draw(); m && V.loi.mate(m.look, 'vao', 1); },
   vao(id) { const c = st.comp.find(x => x.id === +id); c && vaoSheet(c); }, vaoo(i) { doiI = +i; act.ngoi(vaoId); },
   doi(i) { doiI = +i; doiSheet(); }, ghe(i) { const c = slots()[+i]; if (c) act.comp(c.id); }, khoa(i) { toast('Ô này còn khóa', `Mở khi tới ${L.SEATAT[i]}.`); }, ngoi(id) { if (L.setSeat(st, doiI, +id)) { const c = st.comp.find(x => x.id === +id); beep(500, 900, .15); save(); closeSheet(); draw(); V.loi.mate(c.look, 'vao', 1); } },
   comp(id) { const c = st.comp.find(x => x.id === +id); if (c) { compSheet(c); V.loi.mate(c.look, 'cham'); } }, team(id) { L.setTeam(st, +id); save(); closeSheet(); draw(); },

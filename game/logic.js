@@ -451,6 +451,13 @@
     const i = st.team.indexOf(id);
     if (i >= 0) st.team[i] = 0; else { const e = st.team.findIndex(x => !st.comp.some(c => c.id === x)); st.team[e < 0 || e >= seats(st) ? seats(st) - 1 : e] = id; }
   }
+  // đội mạnh nhất: sức mỗi người là sức nhân số linh căn. Ai đang đứng mà vẫn trong nhóm mạnh nhất thì giữ nguyên chỗ
+  function bestTeam(st) {
+    const n = seats(st), f = c => cPow(c) * c.roots.length, cur = Array.from({ length: 6 }, (_, i) => st.team[i] || 0), at = c => { const i = cur.indexOf(c.id); return i >= 0 && i < n; };
+    const top = st.comp.slice().sort((a, b) => f(b) - f(a) || at(b) - at(a)).slice(0, n), out = cur.map((id, i) => i < n && top.some(c => c.id === id) ? id : 0), rest = top.filter(c => !out.includes(c.id));
+    for (let i = 0; i < n && rest.length; i++) if (!out[i]) out[i] = rest.shift().id;
+    return out;
+  }
   function setSeat(st, i, id) { // đặt một người vào đúng ô i; đang đứng ô khác thì hai ô đổi chỗ
     if (i < 0 || i >= seats(st) || !st.comp.some(c => c.id === id)) return false; while (st.team.length < 6) st.team.push(0);
     const j = st.team.indexOf(id); if (j >= 0) st.team[j] = st.team[i]; st.team[i] = id; return true;
@@ -1176,6 +1183,6 @@
     for (let k = 0; k < PETS.length; k++) for (const mut of [false, true]) s.pets.push({ id: s.nextId++, k, lv: Math.max(1, Math.round(PLV * f)), mut, top: Math.max(1, Math.round(PLV * f)) }); s.pet = s.pets[1].id;
     jot(s); return clean(JSON.parse(JSON.stringify(s)));
   }
-  const api = { KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
+  const api = { KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
   if (typeof module !== 'undefined') module.exports = api; else root.Luat = api;
 })(this);
