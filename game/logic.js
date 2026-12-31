@@ -401,6 +401,14 @@
   }
   // Phàm nhân phải có một công pháp mới nhập đạo được; các bình cảnh sau chỉ cần đủ dược lực.
   const ripe = st => isGate(st.lv) && st.xp >= xpNeed(st.lv), kiepOk = st => st.kl.every(n => n > 0), canBreak = st => ripe(st) && (st.lv > 0 ? kiepOk(st) : Object.keys(st.book).length > 0);
+  /* chí bảo: gom mảnh ở Loạn Tinh Hải và Mộ Lan, sáu bậc, vào trận tự phát huy. st.bao[k] = [bậc, mảnh] */
+  const BAO = {
+    kiem: { name: 'Thanh Trúc Phong Vân Kiếm', map: 'lt', cd: n => 9.5 - 0.6 * n, sl: n => 4 + 2 * n, mul: n => 0.7 + 0.16 * n, note: n => `Mỗi ${dec(9.5 - 0.6 * n)} giây, ${4 + 2 * n} thanh kiếm từ trời giáng xuống quái gần nhất` },
+    si: { name: 'Phong Lôi Sí', map: 'ml', cd: n => 13 - 0.8 * n, sl: n => 2 + n, mul: n => 1 + 0.2 * n, note: n => `Mỗi ${dec(13 - 0.8 * n)} giây lướt nhanh hơn 45% một đoạn, sét đánh ${2 + n} con quanh người` },
+    dinh: { name: 'Hư Thiên Đỉnh', map: 'lt', cd: n => 50 - 4 * n, sl: n => 0.1 + 0.05 * n, mul: n => 1 + 0.35 * n, note: n => `Máu dưới 45% thì đỉnh giáng xuống, khiên bằng ${10 + 5 * n}% máu, đóng băng quái quanh người. Chờ ${50 - 4 * n} giây` },
+  }, BAOMAX = 6, baoCan = n => [4, 8, 14, 22, 32, 45][n], baoGia = (st, k) => Math.round(rollCost(st) * (2 + 2 * st.bao[k][0])), baoMo = st => MAPS.some((m, i) => m.id === 'lt' && mapOpen(st, i)) || Object.values(st.bao).some(x => x[0] || x[1]);
+  const baoOk = (st, k) => st.bao[k][0] < BAOMAX && st.bao[k][1] >= baoCan(st.bao[k][0]) && st.stone >= baoGia(st, k);
+  function luyenBao(st, k) { if (!BAO[k] || !baoOk(st, k)) return false; const b = st.bao[k]; st.stone -= baoGia(st, k); b[1] -= baoCan(b[0]); b[0]++; return true; }
   const KIEP = ['Tị Lôi Châu', 'Hộ Mạch Đan', 'Thiên Lôi Phù'], KLMAX = 6; // vật liệu độ kiếp: mỗi lần dùng mỗi thứ một, qua hay hỏng đều hết
   const breakRate = (st, pills = 0) => !st.lv ? 100 : Math.min(100, 45 - 2 * realm(st.lv) + st.than + 25 * pills + 10 * st.fail);
   function breakUp(st, pills, won) { // won: kết quả độ kiếp người chơi vừa đánh; bỏ trống (mô phỏng) thì tung theo tỉ lệ. Hỏng chỉ mất vật liệu
@@ -530,7 +538,7 @@
     return g;
   }
 
-  const newState = () => ({ v: 2, path: -1, ct: 0, kl: [0, 0, 0], pf: 0, t: 0, hero: 0, cl: 1, cx: 0, stone: 0, chosen: false, npc: [], comp: [], team: [0, 0, 0, 0, 0, 0], pets: [], pet: 0, lenh: 1, pity: 0, best: 0, book: {}, bookOn: [], skins: [], skin: '', meat: 0, egg: Array(13).fill(0), khi: Array(13).fill(0), herb: 0, dot: Array(13).fill(0), the: 0, than: 0, fail: 0, seen: [], pn: 1, plot: [null, null, null, null, null, null], seed: { thao: 1, lt: 0, ml: 0, tm: 0, cn: 0 }, dew: 3, gt: 0, wood: { lt: [0, 0], ml: [0, 0], tm: [0, 0], cn: [0, 0] }, mat: { lt: 0, ml: 0, tm: 0, cn: 0 }, van: 0, na: 0, col: [], dem: { kill: 0, boss: 0, lien: 0, cay: 0 }, tt: {}, day: null, lv: 0, xp: 0, open: 1, rec: {}, eq: [null, null, null, null, null], bag: [], nextId: 1, wins: 0, mute: false, auto: true, tip: 0 });
+  const newState = () => ({ v: 2, path: -1, ct: 0, kl: [0, 0, 0], pf: 0, t: 0, hero: 0, cl: 1, cx: 0, stone: 0, chosen: false, npc: [], comp: [], team: [0, 0, 0, 0, 0, 0], pets: [], pet: 0, lenh: 1, pity: 0, best: 0, book: {}, bookOn: [], skins: [], skin: '', meat: 0, egg: Array(13).fill(0), khi: Array(13).fill(0), herb: 0, dot: Array(13).fill(0), the: 0, than: 0, fail: 0, seen: [], pn: 1, plot: [null, null, null, null, null, null], seed: { thao: 1, lt: 0, ml: 0, tm: 0, cn: 0 }, dew: 3, gt: 0, wood: { lt: [0, 0], ml: [0, 0], tm: [0, 0], cn: [0, 0] }, mat: { lt: 0, ml: 0, tm: 0, cn: 0 }, van: 0, na: 0, col: [], bao: { kiem: [0, 0], si: [0, 0], dinh: [0, 0] }, dem: { kill: 0, boss: 0, lien: 0, cay: 0 }, tt: {}, day: null, lv: 0, xp: 0, open: 1, rec: {}, eq: [null, null, null, null, null], bag: [], nextId: 1, wins: 0, mute: false, auto: true, tip: 0 });
 
   function clean(o) { // bản lưu hỏng hoặc bị sửa thì chỉ giữ phần hợp lệ
     const s = newState(), int = (v, a, b, d) => Number.isFinite(v) ? Math.min(b, Math.max(a, Math.floor(v))) : d;
@@ -545,6 +553,7 @@
     for (const k of ['egg', 'khi', 'dot']) if (Array.isArray(o[k])) s[k] = s[k].map((_, i) => int(o[k][i], 0, 1e4, 0));
     if (Number.isFinite(o.dot)) s.dot[0] = int(o.dot, 0, 1e4, 0); // bản lưu của bản đầu
     s.xp = int(o.xp, 0, 1e9, 0); s.kl = [0, 1, 2].map(i => Array.isArray(o.kl) ? int(o.kl[i], 0, KLMAX, 0) : s.lv >= 8 ? 1 : 0);
+    for (const k in s.bao) s.bao[k] = [int(o.bao?.[k]?.[0], 0, BAOMAX, 0), int(o.bao?.[k]?.[1], 0, 9999, 0)];
     for (const k in s.dem) s.dem[k] = int(o.dem?.[k], 0, 1e9, 0); for (const k in TTUU) { const n = int(o.tt?.[k], 0, 5, 0); if (n) s.tt[k] = n; }
     s.cl = int(o.cl, 1, CMAX, Math.max(1, s.lv)); s.cx = int(o.cx, 0, 1e9, 0);
     s.open = int(o.open, 1, 9999, 1); s.best = int(o.best, 0, 9999, 0);
@@ -745,7 +754,7 @@
       if (!mapOpen(st, map)) map = 0;
       this.hard = hardOpen(st, map, hard) ? hard : 0; this.hd = { ...HARD[this.hard] }; if (st.day?.map === MAPS[map].id) this.hd.drop *= DAYDROP; this.meet = null; this.met = {}; this.world = new World(MAPS[map].id, Math.floor(rnd() * 1e9));
       this.map = map;
-      this.st = st; this.s = heroStats(st); this.K = HEROES[st.hero]; this.buff = { thu: 0, ne: 0, no: 0 };
+      this.st = st; this.s = heroStats(st); this.K = HEROES[st.hero]; this.buff = { thu: 0, ne: 0, no: 0, si: 0 }; this.bao = Object.fromEntries(Object.keys(BAO).map(k => [k, st.bao[k][0]])); this.baoT = { kiem: 4, si: 6, dinh: 0 }; this.giang = [];
       this.hero = { x: 0, y: 0, hp: this.s.hp, max: this.s.hp, cd: 0.4, sh: 0, face: 1, move: 0, safe: 0 };
       this.n = SKN(st.lv); this.sp = SKP(st.lv); this.cd = [0, 0, 0, 0, 0].slice(0, this.n); this.has = []; // vào trận chỉ có đánh thường; chiêu rút được khi lên cấp trong trận
       this.time = 0; this.over = null; this.ev = []; this.loot = []; this.dmg = {}; this.src = ''; this.lt = 0; this.ltT = 0; this.ltM = 0; this.sum = { xp: 0, stone: 0, herb: 0, meat: 0, lenh: 0, up: 0, book: [], skin: [], pills: {}, join: [], lost: 0, seed: {}, mat: {}, dew: 0 }; this.soul = st.na;
@@ -1099,7 +1108,7 @@
       h.safe -= dt;
       // tay điều khiển được làm mềm: tăng tốc và dừng trong khoảng một phần mười giây, đổi hướng không giật
       { const q = Math.min(1, dt * (mx || my ? 20 : 26)); this.ix = (this.ix || 0) + (mx - (this.ix || 0)) * q; this.iy = (this.iy || 0) + (my - (this.iy || 0)) * q; if (!mx && !my && Math.hypot(this.ix, this.iy) < 0.12) this.ix = this.iy = 0; mx = this.ix; my = this.iy; }
-      const m = Math.hypot(mx, my), v = 148 * (1 + this.s.mv / 100) * (1 + 0.1 * this.b('chay')) * (this.slow > 0 ? 0.62 : 1); if (this.slow > 0) this.slow -= dt;
+      const m = Math.hypot(mx, my), v = 148 * (1 + this.s.mv / 100) * (1 + 0.1 * this.b('chay')) * (this.buff.si > 0 ? 1.45 : 1) * (this.slow > 0 ? 0.62 : 1); if (this.slow > 0) this.slow -= dt;
       h.move = m > 0.12 ? Math.min(1, m) : 0;
       if (h.move) { h.x += mx / m * h.move * v * dt; h.y += my / m * h.move * v * dt; }
       this.look(h, h.move ? mx / m : 0, dt);
@@ -1144,6 +1153,17 @@
       for (const b of this.bolts) { b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt; if ((b.x - h.x) ** 2 + (b.y - h.y + 14) ** 2 < 400) { b.t = 0; this.strike(b.d, true, null); } else if (b.t > 0 && this.world.push({ x: b.x, y: b.y }, 2, true)) { b.t = 0; this.emit('chip', { x: b.x, y: b.y }); } }
       this.bolts = this.bolts.filter(b => b.t > 0); if (this.over) return;
       if (this.booms.length) for (const [x, y] of this.booms.splice(0, 10)) { this.emit('fire', { x, y, r: 66 }); for (const f of this.near(x, y, 66)) this.hit(f, 0.55, 'no'); }
+      for (const k in this.bao) { // chí bảo tự phát huy
+        const n = this.bao[k]; if (!n || (this.baoT[k] = Math.max(0, this.baoT[k] - dt)) > 0) continue; const C = BAO[k];
+        if (k === 'dinh') { if (h.hp > h.max * 0.45) continue; h.sh = Math.max(h.sh, Math.round(h.max * C.sl(n))); this.emit('bao', { k, n }); this.src = 'bao_dinh'; for (const f of this.near(h.x, h.y, 210)) { this.stun(f, 1.2); this.hit(f, C.mul(n), 'bang', 26); } this.src = ''; }
+        else {
+          if (k === 'si' && !h.move) continue; const a = this.near(h.x, h.y, k === 'si' ? 260 : 330).sort((p, q) => d2(p, h) - d2(q, h)); if (!a.length) { this.baoT[k] = 0.5; continue; }
+          const to = Array.from({ length: C.sl(n) }, (_, i) => a[i % a.length]); if (k === 'si') this.buff.si = 2.4;
+          to.forEach((f, i) => this.giang.push({ f, t: k === 'si' ? 0.05 + i * 0.09 : 0.3 + i * 0.05, k, m: C.mul(n) })); this.emit('bao', { k, n, to: to.map(f => ({ x: f.x, y: f.y })) });
+        }
+        this.baoT[k] = C.cd(n);
+      }
+      if (this.giang.length) { for (const g of this.giang) if ((g.t -= dt) <= 0 && !g.f.dead) { this.src = 'bao_' + g.k; if (g.k === 'si') this.emit('bolt', { x: g.f.x, y: g.f.y }); this.hit(g.f, g.m, g.k === 'si' ? 'set' : 'kiem', 6); this.src = ''; } this.giang = this.giang.filter(g => g.t > 0 && !g.f.dead); }
       if (this.five.cn && (this.trT -= dt) <= 0) { this.trT = 1.4; for (const f of this.near(h.x, h.y, 260).sort((a, b) => d2(a, h) - d2(b, h)).slice(0, 5)) { this.emit('bug', { x: f.x, y: f.y }); this.hit(f, 1.1, 'phu'); } }
       const nk = this.nk;
       if (nk) { this.spin += dt * 3.2; if ((this.bladeT = (this.bladeT || 0) - dt) <= 0) { this.bladeT = 0.16; for (let i = 0; i < nk; i++) { const a = this.spin + i / nk * 6.283, ev = this.evo.kiem, R = this.blade; for (const f of this.near(h.x + Math.cos(a) * R, h.y + Math.sin(a) * R, ev ? 32 : 20)) if (!(f.bt > this.time)) { f.bt = this.time + 0.45; this.hit(f, 0.7 * this.bladeM * (ev ? 2.5 : 1) * (1 + 0.15 * this.bk.kim), 'kiem', 8); } } } }
@@ -1218,6 +1238,8 @@
       if (p((D.kind ? O.khi / 3 : O.khi) * this.hd.gain)) this.pill('khi');
       if (D.boss) { if (p(O.dot)) this.pill('dot'); if (p(O.egg)) this.pill('egg'); }
       if (p(D.boss ? 100 : D.kind === 1 ? 24 : 10)) { st.ct++; this.sum.ct = (this.sum.ct || 0) + 1; this.emit('ct', { f: this.chief }); }
+      { const id = MAPS[this.map].id, a = Object.keys(BAO).filter(k => BAO[k].map === id && st.bao[k][0] < BAOMAX); // mảnh chí bảo: trùm chắc chắn có, thủ lĩnh thì hên xui
+        if (a.length && (D.boss || rnd() < 0.25)) { const k = pick(a), n = (D.boss ? 2 : 1) + (rnd() < (this.hd.drop - 1) / 2 ? 1 : 0); st.bao[k][1] += n; (this.sum.manh ||= {})[k] = (this.sum.manh[k] || 0) + n; this.emit('manh', { f: this.chief, k, n }); } }
       if (st.lv >= 8 && st.lv < MAXLV && (D.boss || this.z > 2 && p(25))) { const m = Math.min(...st.kl), i = st.kl.indexOf(m); if (m < KLMAX) { st.kl[i]++; (this.sum.kl ||= [0, 0, 0])[i]++; this.emit('kl', { f: this.chief, i }); } }
       if (p(O.lenh)) this.lenh++;
       if (first && this.z <= 12) { this.pill('khi'); if (this.z % 3 === 0) this.lenh++; } // mốc mới của map
@@ -1250,8 +1272,9 @@
     for (let w = 0; w < 4; w++) { const it = makeItem(s, G, 3, 0); it.w = w; s.bag.push(it); } for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) s.bag.push(makeItem(s, Math.max(1, G - 2), r, i));
     joinNpc(s); for (const k of men(s)) meetMan(s, k); s.lenh = 50; for (const c of s.comp) c.lv = Math.max(1, Math.round(CLV * f)); s.team = s.comp.slice().sort((a, b) => cPow(b) - cPow(a)).slice(0, 6).map(c => c.id);
     for (let k = 0; k < PETS.length; k++) for (const mut of [false, true]) s.pets.push({ id: s.nextId++, k, lv: Math.max(1, Math.round(PLV * f)), mut, top: Math.max(1, Math.round(PLV * f)) }); s.pet = s.pets[1].id;
+    if (open.includes('lt')) for (const k in s.bao) s.bao[k] = [Math.min(5, Math.max(1, Math.round(6 * f))), 60];
     jot(s); return clean(JSON.parse(JSON.stringify(s)));
   }
-  const api = { TTUU, tuu, nhanTuu, tuuHot, beQuan, xuatQuan, SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
+  const api = { BAO, BAOMAX, baoCan, baoGia, baoMo, baoOk, luyenBao, TTUU, tuu, nhanTuu, tuuHot, beQuan, xuatQuan, SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
   if (typeof module !== 'undefined') module.exports = api; else root.Luat = api;
 })(this);

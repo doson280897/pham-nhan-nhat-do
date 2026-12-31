@@ -39,7 +39,6 @@
 !/game/kiep.js
 !/game/main.js
 # ảnh chưa dùng trong game
-/game/img/bao.webp
 /game/img/t_*.webp
 /game/img/*.png
 # không bao giờ đẩy
