@@ -1,0 +1,15 @@
+/* am.js: âm thanh trong trận. Tiếng thu sẵn nằm trong nhac.js, tiếng nào chưa có thì tự tạo ngay trên máy */
+(() => { const V = window.Ve;
+const last = {}; let C = null, out = null, buf = null, mute = () => false;
+const wake = () => { try { Am.mo(); if (!C && Am.C) { C = Am.C; out = Am.out; buf = C.createBuffer(1, C.sampleRate * 2, C.sampleRate); const a = buf.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; } } catch {} };
+for (const t of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(t, () => { if (!C || C.state !== 'running') wake(); }, { capture: true, passive: true });
+function tone(f0, f1, d, type = 'triangle', v = .12, w = 0) { const n = C.currentTime + w, o = C.createOscillator(), g = C.createGain(); o.type = type; o.frequency.setValueAtTime(f0, n); o.frequency.exponentialRampToValueAtTime(f1, n + d); g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(v, n + .006); g.gain.exponentialRampToValueAtTime(.0001, n + d); o.connect(g).connect(out); o.start(n); o.stop(n + d); }
+function hiss(d, f0, f1, v, type = 'bandpass', q = .8, w = 0, a = .006) { const n = C.currentTime + w, s = C.createBufferSource(), f = C.createBiquadFilter(), g = C.createGain(); s.buffer = buf; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, n); f.frequency.exponentialRampToValueAtTime(f1, n + d); g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(v, n + a); g.gain.exponentialRampToValueAtTime(.0001, n + d); s.connect(f).connect(g).connect(out); s.start(n, Math.random()); s.stop(n + d); }
+const M = {
+  khien: () => { tone(330, 660, .5, 'sine', .14); tone(495, 990, .5, 'sine', .08); hiss(.5, 800, 2400, .06); },
+  vo: () => { hiss(.2, 5000, 1500, .3, 'highpass'); tone(900, 300, .2, 'triangle', .12); }, gam: () => { tone(110, 45, .9, 'sawtooth', .16); hiss(.9, 320, 90, .25, 'lowpass', 1); },
+};
+const t = Am.tieng, F = { chem: () => t('danh'), ban: () => { t('danhcung'); t('trung', { sau: .2, g: .6 }); }, dam: () => t('danhthuong'), quat: () => t('danhquat'), trumra: () => t('trumra'), trumha: () => t('trumha'), nhat: () => t('nhat'), dotphat: () => { t('cotsang'); t('dotpha', { sau: 1.1 }); }, trung: () => t('trung'), chi: () => t('chimang'), chet: () => t('chet'), set: () => t('seti'), sam: () => t('sam'), lua: () => t('hoai'), bang: () => t('bang'), phong: () => { t('phi'); t('kiemi', { sau: .12 }); }, giang: () => { t('phi'); t('kiemi', { sau: .15, g: 1.4 }); t('hoai', { sau: .16, g: .5 }); }, mua: () => t('van'), no: () => t('hoai', { g: .8 }), dau: () => t('dau'), lencap: () => t('lencap'), hiem: () => t('cothiem'), dotpha: () => t('dotpha') };
+V.am = { get C() { return C; }, get out() { return out; }, get voi() { return Am.voi; }, to: Am.to, wake, set mute(f) { mute = f; }, tone, nhac: Am.nhac, nen: Am.nen, im: Am.im, nho: Am.nho,
+  play(k, gap = .05) { if (!C || C.state !== 'running' || mute()) return; const n = C.currentTime; if (n - (last[k] ?? -9) < gap) return; last[k] = n; (F[k] || M[k])?.(); } };
+})();

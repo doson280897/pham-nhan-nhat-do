@@ -1,0 +1,49 @@
+# Chặn hết, chỉ mở đúng những gì game cần để chạy. Ghi chú, ảnh gốc, công cụ, file thử ở lại laptop.
+# File mới mà game nạp thì thêm một dòng ở đây.
+/*
+!/.gitignore
+!/.gitattributes
+!/.nojekyll
+!/index.html
+!/HUONG-DAN-CHUNG.md
+!/tu-web/
+!/game/
+/game/*
+!/game/img/
+!/game/am/
+!/game/index.html
+!/game/style.css
+!/game/giao-dien.css
+!/game/logic.js
+!/game/story.js
+!/game/art.js
+!/game/lop.js
+!/game/mac.js
+!/game/aura.js
+!/game/that.js
+!/game/than.js
+!/game/fx.js
+!/game/canh.js
+!/game/nhac.js
+!/game/am.js
+!/game/chay.js
+!/game/dan.js
+!/game/trieu.js
+!/game/loi.js
+!/game/kiep.js
+!/game/main.js
+# ảnh chưa dùng trong game
+/game/img/bao.webp
+/game/img/t_*.webp
+/game/img/*.png
+# không bao giờ đẩy
+CLAUDE.md
+MEMORY.md
+*.zip
+*.7z
+*.rar
+.env*
+*.pem
+*.key
+*token*
+*credential*

@@ -1,0 +1,144 @@
+// Nhân vật động ở Sảnh: một tấm ảnh đã tách nền, tóc áo bay, thở, chớp mắt, hào quang ôm thân. Đổi ảnh: thay img/nv0|1.webp và một hàng trong C.
+{
+const V = window.Ve;
+// tọa độ theo điểm ảnh của ảnh gốc: e = hai mắt, es = cỡ mắt, ea = góc nghiêng mắt, el = mép mắt, skin = màu mí, cx = trục thân, hx = tâm đầu, hr = mép mặt và mép tóc, neck, waist, sw = đoạn cứng không bay, kr = bán kính giữ cứng
+// khóa là tên ảnh. Thêm dáng riêng cho một cảnh giới: thêm img/nv0r3.webp và hàng nv0r3 (r0 phàm nhân, r1 Luyện Khí ... r5 Hóa Thần)
+const C = {
+  nv1w1: {w:789,h:1805,e:[344,328,403,301],es:1.55,ea:-.43,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:455,hx:377,hr:[80,135],neck:413,waist:735,sw:[610,1550,660,50],kr:120,bh:1730,hy:320,male:0},
+  nv1w0: {w:933,h:1629,e:[472,223,532,195],es:1.57,ea:-.43,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:585,hx:505,hr:[80,135],neck:310,waist:605,sw:[345,810,15,1612],kr:10,male:0},
+  nv0w2: {w:838,h:1800,e:[383,409,426,407.5],es:.84,ea:0,el:[-3.6,0,0,4.6],skin:[.5,.35,.285],cx:385,hx:405,hr:[52,94],neck:490,waist:828,sw:[105,1755,82,0],kr:10,gs:.8,ts:[84,385,75,670],bh:1690,hy:405,male:1},
+  nv1w2: {w:787,h:1820,e:[366,406,419,379],es:1.42,ea:-.46,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:455,hx:397,hr:[74,124],neck:483,waist:766,sw:[134,1800,112,0],kr:10,gs:.8,ts:[118,425,75,670],bh:1710,hy:390,male:0},
+  nv0: { w:846,h:1656,e:[453,167,502,166],es:.95,ea:0,el:[-3.6,0,0,4.6],skin:[.5,.35,.285],cx:455,hx:478,hr:[60,108],neck:270,waist:610,sw:[235,875,5,1345],kr:0, male:1 },
+  nv1: { w:619,h:1625,e:[256,219,313,191],es:1.55,ea:-.46,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:345,hx:290,hr:[80,135],neck:305,waist:602,sw:[60,985,95,850],kr:50, male:0 },
+};
+/*GHEP*/
+// B = người mặc trang phục, tay không; K = vũ khí
+const B = {
+  nv0slien: {w:898,h:1711,tay:[60,750,120,130],g:[127,823],e:[367.5,184.5,417.5,183.5],es:.95,ea:0,el:[-3.6,0,0,4.6],skin:[.5,.35,.285],cx:380,hx:393,hr:[60,100],neck:272,waist:610,hy:190,male:1},
+  nv1slien: {w:994,h:1647,tay:[195,730,105,115],g:[240,793],e:[444,208,501,182],es:1.5,ea:-.43,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:535,hx:476,hr:[78,130],neck:295,waist:575,hy:190,male:0},
+  nv0sda: {w:769,h:1724,tay:[25,800,100,105],g:[77,866],e:[312.5,193.5,361,191.5],es:.92,ea:-.03,el:[-3.6,0,0,4.6],skin:[.5,.36,.31],cx:330,hx:337,hr:[60,100],neck:280,waist:640,hy:200,male:1},
+  nv1sloan: {w:1088,h:1762,tay:[235,810,115,115],g:[282,884],e:[498,290,554,264],es:1.5,ea:-.43,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:610,hx:530,hr:[78,130],neck:378,waist:690,hy:270,male:0},
+};
+const K = {
+  nvk0w0: {w:865,h:93,g:[86,46],L:700,a:116,kr:12,gs:.2},
+  nvk0w2: {w:1149,h:69,g:[483,34],L:1790,a:-90,dat:1,kr:14,gs:.8,tua:[893,722,60]},
+  nvk1w0: {w:908,h:98,g:[91,49],L:800,a:112,kr:12,gs:.2},
+  nvk1w1: {w:174,h:932,doc:1,g:[148,466],L:1500,a:-90,kr:120,gs:1},
+  nvk1w2: {w:1152,h:77,g:[484,38],L:1760,a:-90,dat:1,kr:14,gs:.8,tua:[880,722,62]},
+  nvk1w3: {w:304,h:672,doc:1,g:[152,591],L:330,a:100,kr:60,gs:1},
+};
+// Ghép vũ khí vào tay người mặc trang phục. B = hàng của ảnh người (g: tâm lòng bàn tay, tay: [x,y,w,h] miếng ngón tay nằm ngay dưới ảnh), K = hàng vũ khí
+// K: w,h ảnh; doc: ảnh dựng đứng; g: chỗ cầm; L: chiều dài khi đặt; a: hướng mũi (độ, 0 = sang phải, 90 = xuống đất); dat: chuôi chạm đất; kr, gs, tua
+function ghep(im, B, vk, K) {
+  if (!K) { const cv = document.createElement('canvas'); cv.width = B.w; cv.height = B.h; cv.getContext('2d').drawImage(im, 0, 0); return { im: cv, q: { ...B, sw: [...B.g, B.g[0], B.g[1] + 1], kr: 0, gs: 2 } }; }
+  const k = K.L / (K.doc ? K.h : K.w), a = K.a * Math.PI / 180, r = a + (K.doc ? Math.PI / 2 : 0), cs = Math.cos(r), sn = Math.sin(r), g = K.dat ? [(B.h - 14 - B.g[1]) / k, K.g[1]] : K.g;
+  const at = (x, y) => { x = (x - g[0]) * k; y = (y - g[1]) * k; return [B.g[0] + x * cs - y * sn, B.g[1] + x * sn + y * cs]; };
+  const P = [at(0, 0), at(K.w, 0), at(0, K.h), at(K.w, K.h)], X = P.map(p => p[0]), Y = P.map(p => p[1]);
+  const l = Math.ceil(Math.max(0, 6 - Math.min(...X))), t = Math.ceil(Math.max(0, 6 - Math.min(...Y))), w = l + Math.ceil(Math.max(B.w, Math.max(...X) + 6)), h = t + B.h;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high';
+  c.drawImage(im, 0, 0, B.w, B.h, l, t, B.w, B.h);
+  c.save(); c.translate(l + B.g[0], t + B.g[1]); c.rotate(r); c.scale(k, k); c.drawImage(vk, -g[0], -g[1], K.w, K.h); c.restore();
+  const [x, y, m, n] = B.tay; c.drawImage(im, 0, B.h, m, n, l + x, t + y, m, n);
+  const e = K.doc ? [at(g[0], K.h), at(g[0], 0)] : [at(0, g[1]), at(K.w, g[1])];
+  const q = { ...B, w, h, bh: B.h, hy: B.hy + t, e: B.e.map((v, i) => v + (i % 2 ? t : l)), cx: B.cx + l, hx: B.hx + l, neck: B.neck + t, waist: B.waist + t, sw: [e[0][0] + l, e[0][1] + t, e[1][0] + l, e[1][1] + t], kr: K.kr, gs: K.gs };
+  if (K.tua) { const [u, v] = [at(K.tua[0], g[1]), at(K.tua[1], g[1])]; q.ts = [u[0] + l, u[1] + t, K.tua[2], v[1] + t]; }
+  return { im: cv, q };
+}
+// tên ảnh nv<người>s<trang phục>w<hệ> -> [ảnh người, ảnh vũ khí]; hệ chưa có vũ khí thì để tay không
+const mat = n => { const m = /^nv(\d)s([a-z]+)(?:w(\d))?$/.exec(n); if (!m) return null; const b = `nv${m[1]}s${m[2]}`, k = `nvk${m[1]}w${m[3]}`; return B[b] && (!m[3] || K[k]) ? [b, m[3] ? k : ''] : null; };
+const DA = new Map();
+const lay = n => { const m = mat(n); if (!m) return V.get(n); if (DA.has(n)) return DA.get(n); const a = V.get(m[0]), v = m[1] ? V.get(m[1]) : null; if (!a || (m[1] && !v)) return null;
+  const r = ghep(a, B[m[0]], v, K[m[1]]); C[n] = r.q; if (DA.size > 3) { const o = DA.keys().next().value; DA.delete(o); if (T0[o]) { gl?.deleteTexture(T0[o]); delete T0[o]; } } DA.set(n, r.im); return r.im; };
+const cho = (n, f) => { const m = mat(n); m ? V.when(m[0], () => m[1] ? V.when(m[1], () => f(lay(n))) : f(lay(n))) : V.when(n, f); };
+/*HET GHEP*/
+// ảnh theo hệ vũ khí: nv0w2 = Hàn Lập cầm thương (0 kiếm, 1 cung, 2 thương, 3 quạt). Thêm ảnh thì thêm một hàng trong C là tự dùng
+const name = (i, r, s = V.lead?.skin) => { const w = V.lead?.path ?? -1; for (const k of [...(s ? [`nv${i}s${s}w${w}`, `nv${i}s${s}`] : []), `nv${i}w${w}r${r + 1}`, `nv${i}w${w}`, `nv${i}r${r + 1}`]) if (C[k] || mat(k)) return k; return 'nv' + i; };
+const DEN = [.35, .35, .35, .5, .62, .74], rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const FS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform vec2 Z,hr;uniform vec4 el;uniform vec3 skin;uniform float es,ea,hx,kr,gs;uniform vec4 ts;uniform vec4 E,W;uniform float t,cx,neck,waist,male,bl,hit,pw,den;uniform vec3 c1,c2;
+float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));}
+float hs(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
+vec4 at(vec2 p){vec2 u=p/Z;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(0);return texture2D(T,u);}
+vec2 warp(vec2 p){
+ vec2 p0=p;float keep0=smoothstep(16.+kr,80.+kr,seg(p,W.xy,W.zw));
+ float br=sin(t*(male>.5?1.9:1.6));
+ float up=smoothstep(waist+60.,neck+60.,p.y);
+ p.y+=br*4.5*up; p.x-=(p.x-cx)*.012*br*smoothstep(waist,waist-200.,p.y)*smoothstep(neck,neck+90.,p.y);
+ float hw=smoothstep(neck+45.,neck-25.,p.y),a=(male>.5?.014*sin(t*.8):.04*sin(t*.9)+.012)*hw;
+ vec2 q=p-vec2(hx,neck);p=vec2(hx,neck)+vec2(q.x*cos(a)-q.y*sin(a),q.x*sin(a)+q.y*cos(a));
+ float side=smoothstep(55.,230.,abs(p.x-cx)),keep=smoothstep(22.+kr,95.+kr,seg(p,W.xy,W.zw)),foot=smoothstep(Z.y*.985,Z.y*.85,p.y);
+ float amp=(male>.5?13.:8.)*(1.+hit*1.2),k=t*(male>.5?2.6:1.7);
+ float cloth=side*keep*foot*smoothstep(neck-60.,waist+100.,p.y);
+ p.x+=amp*cloth*(sin(k-p.y*.011)+.45*sin(k*1.7-p.y*.021));
+ p.y+=amp*.35*cloth*sin(k*1.2-p.x*.02);
+ float hair=smoothstep(hr.x,hr.y,abs(p.x-hx))*smoothstep(neck-120.,neck,p.y)*(1.-smoothstep(neck+40.,neck+240.,p.y));
+ p.x+=hair*amp*.7*sin(k*1.1-p.y*.02);
+ float hem=smoothstep(waist+250.,Z.y*.9,p.y)*foot*keep*(1.-male);
+ p.x+=hem*7.*sin(t*1.5-p.y*.006);
+ // vũ khí cứng tuyệt đối: trả điểm gần vũ khí về chỗ cũ
+ p=mix(p0,p,keep0);
+ // tua vũ khí: ts = [x tâm, y buộc, nửa bề rộng, y đuôi]; càng xa cán và càng gần đuôi càng bay
+ if(ts.z>0.){float u=smoothstep(ts.y,ts.w,p0.y)*(1.-smoothstep(ts.w,ts.w+50.,p0.y))*smoothstep(13.,45.,abs(p0.x-ts.x))*smoothstep(ts.z+45.,ts.z,abs(p0.x-ts.x));
+  float m=max(0.,abs(p0.x-ts.x)-22.);p.x+=clamp(u*amp*1.4*(sin(k*1.1-p0.y*.016)+.4*sin(k*1.9-p0.y*.03)),-m,m);p.y+=u*amp*.4*sin(k*1.3+p0.x*.03);}
+ return p;}
+void main(){
+ vec2 o=v,p=warp(v);
+ vec4 c=at(p);mat2 ro=mat2(cos(ea),sin(ea),-sin(ea),cos(ea));
+ // chớp mắt: phủ mí màu da rồi kẻ hàng mi
+ for(int i=0;i<2;i++){vec2 d=((p-(i==0?E.xy:E.zw))*ro)/es;float top=el.x+d.x*d.x*.03,bot=mix(top,el.w-d.x*d.x*.03,bl),w=smoothstep(14.5,8.5,abs(d.x))*smoothstep(.02,.15,bl);
+  float lid=w*smoothstep(top-1.6,top+2.6,d.y)*smoothstep(bot+.7,bot-.5,d.y);
+  c.rgb=mix(c.rgb,skin*(.86+.16*clamp((d.y-top)/max(bot-top,.5),0.,1.)),lid);
+  c.rgb=mix(c.rgb,vec3(.09,.05,.05),w*smoothstep(1.5,.4,abs(d.y-bot))*.85);}
+ // ánh sáng chạy dọc kiếm
+ float sd=seg(p,W.xy,W.zw),L=length(W.zw-W.xy),al=dot(p-W.xy,W.zw-W.xy)/L/L;
+ float g=smoothstep(gs,gs+.1,al)*smoothstep(26.,0.,sd)*male;
+ float run=pow(max(0.,1.-abs(al-mix(gs-.1,1.4,fract(t*.35)))*7.),2.)+hit;
+ c.rgb+=vec3(.45,1.,.6)*g*(.18+.12*sin(t*3.)+run*.8)*c.a*min(pw+.25,1.2);
+ // hào quang quanh thân
+ float ga=0.;for(int i=0;i<12;i++){float a=float(i)*.5236;float r=20.+30.*fract(float(i)*.618);ga+=at(p+vec2(cos(a),sin(a))*r+vec2(0.,male*r*.8)).a;}
+ ga/=12.;float n=ns(vec2(o.x*.018,o.y*.012+t*(male>.5?2.4:.6)))*.65+ns(vec2(o.x*.05,o.y*.03+t*3.*male))*.35;
+ vec3 ac=mix(c1,c2,n);
+ float A=pw*ga*(male>.5?smoothstep(.28,.8,n)*(.85+hit):.34+.1*sin(t*1.3)+hit*.4)*(1.-c.a);
+ gl_FragColor=vec4(c.rgb+ac*A,c.a+min(A,1.)*den);}`;
+const VS='attribute vec2 a;varying vec2 v;uniform vec4 R;void main(){v=R.xy+R.zw*vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0,1);}';
+let gc = null, fc = null, fx = null, gl = null, U = {}, dead = false, nb = 2, hit = 0, bits = [], T0 = {};
+function init(host) {
+  gc = document.createElement('canvas'); gc.id = 'dan'; gc.hidden = true; fc = document.createElement('canvas'); fc.id = 'dan2'; host.querySelector('#cv').after(gc, fc); fx = fc.getContext('2d'); gl = gc.getContext('webgl', { alpha: true, premultipliedAlpha: true }); if (!gl) return dead = true;
+  gc.addEventListener('webglcontextlost', () => { dead = true; gc.hidden = true; });
+  const pr = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) return dead = true; gl.attachShader(pr, h); }
+  gl.linkProgram(pr); gl.useProgram(pr); for (const k of ['T', 'Z', 'hr', 'el', 'skin', 'hx', 'es', 'ea', 'kr', 'gs', 'ts', 'E', 'W', 't', 'cx', 'neck', 'waist', 'male', 'bl', 'hit', 'R', 'pw', 'den', 'c1', 'c2']) U[k] = gl.getUniformLocation(pr, k);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+}
+const tex = (i, im) => { if (T0[i]) return T0[i]; const x = T0[i] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return x; };
+const hide = () => { if (fc && !fc.hidden) fc.hidden = gc.hidden = true; };
+/* vẽ một khung hình ở Sảnh. Trả về false khi ảnh chưa tải xong. o: {hero, r, q, t, dt, calm, burst, W, H, D, foot, top} */
+function show(c, o) {
+  const i = o.hero, n = name(i, o.r), im = lay(n), q = C[n]; if (!im) return false; if (!gc && !dead) init(document.querySelector('#stage'));
+  const { W, H, D, t } = o, s = Math.min((o.foot - o.top) / (q.bh || q.h), W * .97 / q.w), ox = Math.max((W - q.w * s) < 12 ? (W - q.w * s) / 2 : 6, Math.min(W / 2 - q.cx * s, W - 6 - q.w * s)), oy = o.foot - q.h * s, x = ox + q.cx * s, w = Math.min(W, q.h * s * .98), her = i;
+  const z = { w, m: oy + q.h * s * .42, h: oy + (q.hy ?? q.neck * .62) * s, d: oy + q.waist * s, s: 1, top: oy }; hit = Math.max(0, hit - o.dt * 1.3);
+  V.aura.back(c, x, o.foot - 6, 0, o.r, o.q, t, o.burst, her, z); c.drawImage(o.shade, x - w * .3, o.foot - 6 - w * .07, w * .6, w * .14);
+  if (V.lead.skin) V.fx.wear(c, V.lead.skin, x, o.foot, (q.bh || q.h) * s, o.calm ? 1 : t, false);
+  if (dead) c.drawImage(im, ox, oy, q.w * s, q.h * s);
+  const N = Math.round(W * D), M = Math.round(H * D); fc.hidden = false; if (fc.width !== N || fc.height !== M) { fc.width = N; fc.height = M; } fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, N, M); fx.scale(D, D);
+  if (!dead) {
+    gc.hidden = false; if (gc.width !== N || gc.height !== M) { gc.width = N; gc.height = M; gl.viewport(0, 0, N, M); }
+    let bl = 0; if (!o.calm) { const u = t - nb; if (u > 1 || u < -6) nb = t + 1.5; else if (u > 0) { bl = u < .09 ? u / .09 : u < .15 ? 1 : u < .32 ? 1 - (u - .15) / .17 : 0; if (u > .32) nb = t + (Math.random() < .2 ? .12 : 2 + Math.random() * 2.6); } }
+    const e = Math.max(0, o.r) + (her ? 5 : 0), [a, b] = V.aura.AU[e]; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); try { tex(n, im); } catch { dead = true; gc.hidden = true; return show(c, o); } gl.bindTexture(gl.TEXTURE_2D, T0[n]);
+    gl.uniform4f(U.R, -ox / s, -oy / s, W / s, H / s); gl.uniform2f(U.Z, q.w, q.h); gl.uniform2f(U.hr, ...q.hr); gl.uniform4f(U.el, ...q.el); gl.uniform3f(U.skin, ...q.skin); gl.uniform4f(U.E, ...q.e); gl.uniform4f(U.W, ...q.sw); gl.uniform1f(U.gs, q.gs ?? .25); gl.uniform4f(U.ts, ...(q.ts || [0, 0, 0, 0])); for (const k of ['cx', 'hx', 'es', 'ea', 'kr', 'neck', 'waist', 'male']) gl.uniform1f(U[k], q[k]);
+    gl.uniform1f(U.t, o.calm ? 0 : t % 600); gl.uniform1f(U.pw, o.r < 0 ? 0 : V.aura.PW[o.r] * (.8 + .2 * o.q)); gl.uniform1f(U.den, DEN[o.r + 1]); gl.uniform3f(U.c1, ...rgb(a)); gl.uniform3f(U.c2, ...rgb(b)); gl.uniform1f(U.bl, bl); gl.uniform1f(U.hit, Math.max(hit, o.burst)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  V.aura.front(fx, x, o.foot - 6, 0, o.r, o.q, t, o.burst, her, z);
+  if (V.lead.skin) V.fx.wear(fx, V.lead.skin, x, o.foot, (q.bh || q.h) * s, o.calm ? 1 : t, true);
+  if (bits.length) { const g = V.aura.mote(Math.max(0, o.r) + (her ? 5 : 0)); c = fx; c.save(); c.globalCompositeOperation = 'lighter'; bits = bits.filter(p => { p.a += o.dt; if (p.a > 1.4) return false; c.globalAlpha = Math.min(1, (1.4 - p.a) * 2); const k = p.s * 3; c.drawImage(g, x + p.x * p.a - k / 2, z.d + p.y * p.a + 60 * p.a * p.a - k / 2, k, k); return true; }); c.restore(); }
+  V.lead.box = [ox, oy, q.w * s, q.h * s]; return true;
+}
+/* chạm vào người: bùng khí. voice là chỗ gắn lời thoại sau này: V.lead.voice = hero => {...} */
+const tap = hero => { hit = 1; for (let i = 0; i < 30; i++) { const a = Math.random() * 6.28, s = 60 + Math.random() * 190; bits.push({ x: Math.cos(a) * s, y: Math.sin(a) * s - 40, s: 2 + Math.random() * 4, a: 0 }); } V.lead.voice?.(hero); };
+const has = (i, k) => !!(k && (B[`nv${i}s${k}`] || Object.keys(C).some(n => n.startsWith(`nv${i}s${k}`))));
+const small = (i, r = -1) => { const n = name(i, r), im = lay(n); return im && { im, q: C[n] }; };
+const full = (cv, i, r = -1, sk) => cho(name(i, r, sk), im => { const q = C[name(i, r, sk)], S = q.h * 1.04; cv.width = cv.height = 440; const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; const k = 440 / S; c.drawImage(im, 220 - q.cx * k, 8, q.w * k, q.h * k); });
+const face = (cv, i, r = -1) => cho(name(i, r), im => { const q = C[name(i, r)], s = 200, y = (q.e[1] + q.e[3]) / 2; cv.width = cv.height = 150; const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, (q.e[0] + q.e[2] + q.hx * 2) / 4 - s / 2, y - s * .5, s, s, 0, 0, 150, 150); });
+/* ảnh tĩnh theo hệ vũ khí cho bảng chọn; hệ chưa có ảnh riêng thì đặt vũ khí cạnh người (arm) */
+const still = (cv, i, w, arm) => { const own = C[`nv${i}w${w}`], n = own ? `nv${i}w${w}` : 'nv' + i; V.when(n, im => { const q = C[n], W = 270, H = 600, body = q.bh || q.h, k = 505 / body; cv.width = W; cv.height = H; const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; const mid = own ? q.w / 2 : q.cx; c.drawImage(im, W / 2 - mid * k, H - 8 - q.h * k, q.w * k, q.h * k); if (!own && w !== (i ? 3 : 0)) arm(c); }); };
+V.lead = { files: n => mat(n)?.filter(Boolean) || [n], has, still, path: -1, skin: '', now: name, small, face, full, show, hide, tap, voice: null, box: null };
+}
