@@ -17,7 +17,7 @@ const when = (n, k) => { const i = get(n); i ? k(i) : store[n].wait.push(k); };
 const load = (a, step) => { let k = 0; return Promise.all(a.map(n => new Promise(y => when(n, () => { step?.(++k / a.length); y(); })))); };
 const HS = ['kiem', 'van'], KS = ['', 'lien', 'loan', 'da', 'ho', 'long', 'dien', 'truc', 'nguyet'], MS = ['truong', 'hoan', 'le', 'te', 'am', 'huong', 'lenh', 'chung', 'mong', 'tinh', 'hac', 'lyhn', 'huyen', 'ham', 'yen', 'luc', 'nguyet', 'tu', 'mai', 'linh', 'lang', 'phai', 'lac', 'ngoc', 'nguy', 'daidien', 'ngan', 'bach', 'hanly'];
 const FS = ['tac', 'soi', 'tuyet', 'sat', 'thi', 'ma', 'cua', 'tien', 'vkl', 'cgv', 'trung', 'xa', 'ky', 'phap', 'thiem', 'dxa', 'thach', 'tst', 'ala', 'yeu', 'bp'], BO = ['loi', 'su', 'mth', 'ttg', 'chu', 'dtt'], PS = ['nghi', 'diep', 'tam', 'hat', 'ho', 'quy'];
-const THATM = new Set('truong hoan le te am lenh chung mong tinh hac lyhn huyen ham yen luc nguyet tu mai linh phai lac'.split(' ')); // đồng hành đã có ảnh thật, do ve/that/dong-hanh.py ghi
+const THATM = new Set('truong hoan le te am huong lenh chung mong tinh hac lyhn huyen ham yen luc nguyet tu mai linh lang phai lac ngoc nguy daidien ngan bach'.split(' ')); // đồng hành đã có ảnh thật, do ve/that/dong-hanh.py ghi
 const PORT = [...HS, ...MS, ...BO, 'khue', 'tac', 'ma', 'tien', 'tst', 'bp'];
 const wx = (id, w) => w > 0 || (w === 0 && id === 'van') ? '_w' + w : ''; // hình cầm vũ khí nào; bản gốc: nam cầm kiếm, nữ cầm châm
 const big = (id, skin, w) => HS.includes(id) ? 'h_' + id + (skin ? '_' + skin : '') + wx(id, w) : 'm_' + id;
@@ -45,7 +45,7 @@ const fit = (cv, S) => { cv.width = cv.height = S; const c = cv.getContext('2d')
 const petPic = (cv, id, mut) => { const c = fit(cv, 170), i = PS.indexOf(id) * 2 + (mut ? 1 : 0); when('pets', g => c.drawImage(g, i % 4 * 480, (i >> 2) * 420, 480, 420, 0, 12, 170, 149)); };
 const full = (cv, id, skin, w) => { const c = fit(cv, 220); when(big(id, skin, w), g => c.drawImage(g, 0, 0, 620, 620, -5, 0, 222, 222)); };
 const portrait = (cv, id) => { const c = fit(cv, 150), i = PORT.indexOf(id); if (i >= 0) when('ports', g => c.drawImage(g, i % 6 * 150, (i / 6 | 0) * 150, 150, 150, 0, 0, 150, 150)); };
-function herb(c, i, x, y, s) { const g = get('vuon'); if (g) c.drawImage(g, i % 5 * 120, (i / 5 | 0) * 127, 120, 127, x, y, s, s * 127 / 120); }
+function herb(c, i, x, y, s) { const g = get('vuon'); if (g) c.drawImage(g, i % 5 * 180, (i / 5 | 0) * 191, 180, 191, x, y, s, s * 127 / 120); }
 const SH = { b: ['wb', 8, 128, 148, 64, 74, 32, 62], m: ['wm', 4, 304, 298, 190, 186, 95, 168], p: ['wp', 4, 354, 168, 236, 112, 118, 56], poi: ['poi', 4, 160, 136, 80, 68, 40, 56] }; // ảnh, số cột, ô gốc, cỡ vẽ, gốc chân
 function land(c, k, i) { const [n, m, w, h, W, H, x, y] = SH[k], g = get(n); if (g) c.drawImage(g, i % m * w, (i / m | 0) * h, w, h, -x, -y, W, H); return !!g; }
 function meet(c, i, x, y, w) { const g = get('meet'); if (g) c.drawImage(g, i * 240, 0, 240, 208, x - w / 2, y - w * .77, w, w * 208 / 240); }
