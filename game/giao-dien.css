@@ -251,3 +251,6 @@ header button{color:#c4cfd4}
 .hang9{display:flex;justify-content:center;gap:4px;pointer-events:auto}.hang9 .all9{white-space:nowrap;padding:0 12px}.nhanh9{color:#8fa0a8}.nhanh9.can{color:#9fe6d2}
 /* xem món ở sạp trước khi mua */
 .hang8 span{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#ffd98a33,#ffd98a00 70%)}.hang8 .ix{width:84px}.hang8 .mx{width:62px;margin:0}.hang8 .ct{width:38px;height:52px}.hang8 .vu{width:70px}.hang8 .pill{width:46px;height:46px}.cd9{margin:8px auto 4px;max-width:21em;line-height:1.45;text-wrap:balance}
+/* sao đồng hành: vàng cũ, lì */
+.sao9{display:inline-flex;gap:3px;margin-top:5px}.sao9 svg{width:16px;height:16px;fill:#d9a94a;stroke:#7a5518;stroke-width:.8}.sao9 .o{fill:#ffffff12;stroke:#ffffff30}.sao9.n{gap:1px;margin:0}.sao9.n svg{width:10px;height:10px}
+.nguoi9 button{position:relative}.nguoi9 u{position:absolute;top:2px;right:14%;width:9px;height:9px;border-radius:50%;background:#ffc648;box-shadow:0 0 8px #ffb43c}

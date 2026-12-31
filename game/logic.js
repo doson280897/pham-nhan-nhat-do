@@ -177,7 +177,7 @@
     daidien: { name: 'Đại Diễn Thần Quân', g: 0, roots: [0, 1, 2, 3, 4], at: 'ml', say: 'Tổ sư khôi lỗi, miệng độc nhưng dạy hết những gì mình biết.' },
     bach: { name: 'Bạch Dao Di', g: 1, roots: [0, 1, 2, 4], at: 'dt', say: 'Trưởng lão Tiểu Cực Cung, băng pháp tinh thuần.' },
   };
-  const UPM = 10, NPC = { yen: { at: ['hs', 'k', 1] }, luc: { at: ['tn', 'k', 5] }, nguyet: { at: ['lt', 'k', 1] } }; // ba người tự tới theo cốt truyện; UPM: duyên sâu tối đa
+  const UPM = 15, NPC = { yen: { at: ['hs', 'k', 1] }, luc: { at: ['tn', 'k', 5] }, nguyet: { at: ['lt', 'k', 1] } }; // ba người tự tới theo cốt truyện; UPM: số lần gặp lại tối đa, đủ cho 5 sao tối đa
   const men = st => Object.keys(MEN).filter(k => mapOpen(st, MAPS.findIndex(m => m.id === MEN[k].at)) && (!NPC[k] || st.comp.some(c => c.look === k)) && (k !== 'truong' || !st.npc.includes('luc'))); // Khúc Hồn là thân xác Trương Thiết: có người này thì thôi người kia
   // Linh trùng và linh thú, loài do game tự đặt. Dị bản mạnh gấp 1,6.
   const PETS = [
@@ -260,7 +260,11 @@
     if (it.s === 2) return { hp: Math.round(18 * k), def: Math.round(5 * k) };
     return { hp: Math.round(14 * k), spd: Math.round(3 + 2.4 * RARITY[it.r].mul * it.q), mv: Math.round(1 + 2 * RARITY[it.r].mul * it.q) };
   }
-  const cPow = c => (1 + 0.12 * (c.lv - 1)) * (1 + 0.05 * (c.up || 0));
+  /* sao: hai người cùng sao thành một người hơn một sao, nên 5 sao cần 16 người giống nhau. up = số người trùng đã gặp */
+  const SAOM = 5, SAOK = [1, 1.15, 1.35, 1.6, 2], saoOf = up => Math.min(SAOM, Math.floor(Math.log2((up || 0) + 1) + 1e-9) + 1), sao = c => c.sa || 1;
+  const saoCan = c => sao(c) >= SAOM ? null : { n: (c.up || 0) + 1 - 2 ** (sao(c) - 1), q: 2 ** (sao(c) - 1) }, saoOk = c => { const x = saoCan(c); return !!x && x.n >= x.q; };
+  function saoUp(c) { if (!saoOk(c)) return false; c.sa = sao(c) + 1; return true; }
+  const cPow = c => (1 + 0.12 * (c.lv - 1)) * SAOK[sao(c) - 1];
   const pPow = p => (1 + 0.12 * (p.lv - 1)) * (p.mut ? MUT : 1);
   const SEATAT = ['Luyện Khí tầng 1', 'Luyện Khí tầng 7', 'Trúc Cơ', 'Kết Đan', 'Nguyên Anh', 'Hóa Thần']; // mốc mở từng chỗ đi theo
   const seats = st => st.lv < 7 ? 1 : Math.min(6, 2 + realm(st.lv));
@@ -430,12 +434,13 @@
     while (n < 4 && (x -= ROLL[n]) >= 0) n++;
     if (++st.pity >= PITY) n = 4;
     if (n === 4) st.pity = 0;
-    const who = pick(men(st).filter(k => MEN[k].roots.length === n + 1)); return meetMan(st, who);
+    const all = men(st).filter(k => MEN[k].roots.length === n + 1), con = all.filter(k => !(st.comp.find(c => c.look === k)?.up >= UPM)), who = pick(con.length ? con : all); return meetMan(st, who);
   }
-  // gặp lại người đã có thì duyên sâu thêm một bậc, mạnh thêm 5%; đã sâu hết mức thì nhận linh thạch
+  // gặp lại người đã có thì góp vào nâng sao; đủ 5 sao rồi thì nhận tài nguyên theo phẩm. Người đủ rồi chỉ ra lại khi cả phẩm đó đã đủ
+  const TANG = [['herb', 6], ['herb', 12], ['khi', 1], ['egg', 1], ['ct', 2]];
   function meetMan(st, look) {
-    const c = st.comp.find(x => x.look === look); if (!c) { const n = { id: st.nextId++, name: MEN[look].name, look, roots: MEN[look].roots.slice(), lv: 1, up: 0 }; st.comp.push(n); fillTeam(st, n); return { c: n, neu: 1 }; }
-    if (c.up < UPM) { c.up++; return { c }; } const pay = leaveGain(st, c); st.stone += pay; return { c, pay };
+    const c = st.comp.find(x => x.look === look); if (!c) { const n = { id: st.nextId++, name: MEN[look].name, look, roots: MEN[look].roots.slice(), lv: 1, up: 0, sa: 1 }; st.comp.push(n); fillTeam(st, n); return { c: n, neu: 1 }; }
+    if (c.up < UPM) { c.up++; return { c }; } const pay = Math.round(leaveGain(st, c) * .6), [k, n] = TANG[c.roots.length - 1], r = realm(st.lv); st.stone += pay; if (k === 'khi') st.khi[r] += n; else if (k === 'egg') st.egg[Math.min(r, st.egg.length - 1)] += n; else st[k] += n; return { c, pay, k, n };
   }
   function fillTeam(st, c) { const i = st.team.findIndex(id => !st.comp.some(x => x.id === id)); if (i >= 0 && i < seats(st)) st.team[i] = c.id; }
   function joinNpc(st) {
@@ -554,14 +559,14 @@
     const ids = {}; // giữ đội hình khi đánh số lại
     if (Array.isArray(o.npc)) s.npc = Object.keys(NPC).filter(k => o.npc.includes(k));
     if (Array.isArray(o.comp)) for (const c of o.comp.slice(0, 40).sort((a, b) => !MEN[a?.look] - !MEN[b?.look])) {
-      const rs = [...new Set(Array.isArray(c?.roots) ? c.roots.filter(i => ROOTS[i]) : [])].sort(); let look = String(c?.look), lv = int(c?.lv, 1, CLV, 1), up = int(c?.up, 0, UPM, 0);
+      const rs = [...new Set(Array.isArray(c?.roots) ? c.roots.filter(i => ROOTS[i]) : [])].sort(); let look = String(c?.look), lv = int(c?.lv, 1, CLV, 1), up = int(c?.up, 0, UPM, 0), sa = int(c?.sa, 1, saoOf(up), saoOf(up));
       if (!Object.hasOwn(MEN, look)) { // người do bản cũ đặt tên: đổi sang nhân vật cùng số linh căn, ưu tiên cùng giới; hết người thì cộng vào duyên của người đã có
         if (!rs.length || !/^c[01][0-3]$/.test(look)) continue;
         const all = Object.keys(MEN).filter(k => !NPC[k] && MEN[k].roots.length === rs.length), free = all.filter(k => !s.comp.some(x => x.look === k)); look = free.find(k => MEN[k].g === +look[1]) || free[0] || all[c.id % all.length] || all[0];
       }
       if (look === 'truong' && s.npc.includes('luc')) look = 'luc';
-      const had = s.comp.find(x => x.look === look); if (had) { for (let i = 1; i < Math.min(lv, had.lv); i++) s.stone += compCost({ ...had, lv: i }); had.lv = Math.max(had.lv, lv); had.up = Math.min(UPM, had.up + 1); ids[c.id] = had.id; continue; }
-      const n = { id: s.nextId++, name: MEN[look].name, look, roots: MEN[look].roots.slice(), lv, up }; ids[c.id] = n.id; s.comp.push(n);
+      const had = s.comp.find(x => x.look === look); if (had) { for (let i = 1; i < Math.min(lv, had.lv); i++) s.stone += compCost({ ...had, lv: i }); had.lv = Math.max(had.lv, lv); had.up = Math.min(UPM, had.up + up + 1); had.sa = Math.max(had.sa, sa); ids[c.id] = had.id; continue; }
+      const n = { id: s.nextId++, name: MEN[look].name, look, roots: MEN[look].roots.slice(), lv, up, sa }; ids[c.id] = n.id; s.comp.push(n);
     }
     if (Array.isArray(o.team)) s.team = [0, 1, 2, 3, 4, 5].map(i => ids[o.team[i]] || 0).map((x, i, a) => a.indexOf(x) === i ? x : 0);
     if (Array.isArray(o.pets)) for (const p of o.pets.slice(0, PETCAP)) if (PETS[p?.k]) { const n = { id: s.nextId++, k: p.k, lv: int(p.lv, 1, PLV, 1), mut: !!p.mut }; n.top = int(p.top, n.lv, PLV, n.lv); if (o.pet === p.id) s.pet = n.id; s.pets.push(n); }
@@ -1220,6 +1225,6 @@
     for (let k = 0; k < PETS.length; k++) for (const mut of [false, true]) s.pets.push({ id: s.nextId++, k, lv: Math.max(1, Math.round(PLV * f)), mut, top: Math.max(1, Math.round(PLV * f)) }); s.pet = s.pets[1].id;
     jot(s); return clean(JSON.parse(JSON.stringify(s)));
   }
-  const api = { KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
+  const api = { SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
   if (typeof module !== 'undefined') module.exports = api; else root.Luat = api;
 })(this);
