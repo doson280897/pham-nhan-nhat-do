@@ -651,7 +651,7 @@ function itemSheet(it) {
 /* chọn map trước khi vào trận: bên dưới là những gì rớt ở map đang chọn */
 let mapSel = -1, hardSel = 0;
 let mapT = 0;
-const CANH = 'tn hs'.split(' '); // vùng đất đã có tranh thật (ve/that/canh.py ghi)
+const CANH = 'tn hs lt ml tm'.split(' '); // vùng đất đã có tranh thật (ve/that/canh.py ghi)
 function mapSheet() { // cả màn là tranh vùng đất, vuốt ngang để đổi
   if (mapSel < 0) mapSel = lastMap();
   openSheet(`<div class="bd9"><div class="maps" aria-label="Vuốt ngang để đổi map">${L.MAPS.map((g, j) => { const o = L.mapOpen(st, j); return `<button data-a="map:${j}" class="${o ? '' : 'shut'}" aria-label="${g.name}${o ? '' : ', đang khóa'}" style="--b:url(img/${CANH.includes(g.id) ? 'm_' + g.id : 'bg' + g.bg}.webp)"></button>`; }).join('')}</div><button class="hnl" data-a="close" aria-label="Quay lại">${ic('lui')}</button><div class="chan9"><div class="cham9">${L.MAPS.map(() => '<i></i>').join('')}</div><div id="mi"></div></div></div>`);
