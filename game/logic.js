@@ -381,6 +381,14 @@
   // Kinh nghiệm chiến đấu (cl, cx) tăng công, máu, thủ. Dược lực (lv, xp) chỉ có từ đan, tăng cảnh giới.
   const CMAX = 300, cNeed = n => Math.round(14 * Math.pow(n, 1.35));
   function addFight(st, n) { let up = 0; st.cx += n; while (st.cl < CMAX && st.cx >= cNeed(st.cl)) { st.cx -= cNeed(st.cl); st.cl++; up++; } if (st.cl === CMAX) st.cx = 0; return up; }
+  /* bế quan: rời game từ 15 phút trở lên thì có tu vi và linh thạch, dồn tối đa 8 giờ. Ít hơn hẳn so với đi đánh, đủ để ngày nào mở lại cũng có quà */
+  const QUAN = 8;
+  function beQuan(st, now) {
+    const g = (now - st.t) / 36e5; if (!st.t || !st.chosen || st.path < 0 || !st.wins || !(g >= 0.25)) return null;
+    const h = Math.min(QUAN, g), xp = st.lv < MAXLV ? Math.max(0, Math.min(xpNeed(st.lv) - st.xp, Math.round(xpNeed(st.lv) * 0.022 * h))) : 0;
+    return { h, day: g >= QUAN, xp, p: Math.round(xp / xpNeed(st.lv) * 100), stone: Math.max(1, Math.round(rollCost(st) * 0.13 * h)), herb: Math.floor(h * 1.5) };
+  }
+  function xuatQuan(st, q) { if (q.xp) addXp(st, q.xp); st.stone += q.stone; st.herb += q.herb; }
   function addXp(st, n) { // tới bình cảnh thì tu vi dừng ở mức đầy
     let up = 0;
     st.xp += n;
@@ -1227,6 +1235,6 @@
     for (let k = 0; k < PETS.length; k++) for (const mut of [false, true]) s.pets.push({ id: s.nextId++, k, lv: Math.max(1, Math.round(PLV * f)), mut, top: Math.max(1, Math.round(PLV * f)) }); s.pet = s.pets[1].id;
     jot(s); return clean(JSON.parse(JSON.stringify(s)));
   }
-  const api = { SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
+  const api = { beQuan, xuatQuan, SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
   if (typeof module !== 'undefined') module.exports = api; else root.Luat = api;
 })(this);
