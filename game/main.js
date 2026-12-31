@@ -409,7 +409,7 @@ function vTr() {
 }
 let taleM = -1;
 function talesSheet() {
-  const has = L.MAPS.map((M, i) => [M, i, Object.entries(T.at[M.id]).flatMap(([n, a]) => a.map(k => [k, n, st.seen.includes(k)]))]).filter(x => x[2].some(y => y[2])); if (!has.some(x => x[1] === taleM)) taleM = has.length ? has[has.length - 1][1] : 0; const at = has.findIndex(x => x[1] === taleM), cur = has[at];
+  const has = L.MAPS.map((M, i) => [M, i, Object.entries(T.at[M.id]).flatMap(([n, a]) => a.map(k => T.cua(k, st.hero)).map(k => [k, n, st.seen.includes(k)]))]).filter(x => x[2].some(y => y[2])); if (!has.some(x => x[1] === taleM)) taleM = has.length ? has[has.length - 1][1] : 0; const at = has.findIndex(x => x[1] === taleM), cur = has[at];
   openSheet(cur ? `<div class="qua9"><button data-a="tmap:${has[at - 1]?.[1] ?? ''}" ${at ? '' : 'disabled'} aria-label="Map trước">${ic('lui')}</button><h2 class="mid">${cur[0].name}</h2><button class="r" data-a="tmap:${has[at + 1]?.[1] ?? ''}" ${has[at + 1] ? '' : 'disabled'} aria-label="Map sau">${ic('lui')}</button></div><div class="moc9">${cur[2].map(([k, n, on]) => `<button ${on ? `data-a="story:${k}"` : 'disabled'} class="${on ? 'on' : ''}"><i>${on ? n : LOCK}</i><small>${on ? 'Đợt ' + n : 'Chưa tới'}</small></button>`).join('')}</div><button class="big alt" style="margin-top:12px" data-a="close">Đóng</button>` : '<h2 class="mid">Cốt truyện</h2><p class="mid">Vào trận để bắt đầu câu chuyện.</p><button class="big alt" style="margin-top:12px" data-a="close">Đóng</button>');
 }
 /* phường thị: sạp trong ngày, quầy bốc bảo, bán đồ */
@@ -521,7 +521,7 @@ function mapInfo() {
   <div class="drops"><button ${tip('Trùm ' + L.FOES[G.boss].name + (rc?.b ? `, đã hạ ${rc.b} lần` : ''))}><canvas data-f="${G.boss}"></canvas></button>${[0, 1, 2].map(s => `<button ${tip(`Bộ ${L.SETS[G.id].name}, đang mặc ${L.setCount(st.eq)[G.id] || 0} trên 5`)} style="--c:${L.SETS[G.id].c}">${pcOf(G.id, s)}</button>`).join('')}${G.books.map(k => `<button ${tip(`Công pháp ${L.ARTBOOK[k].name}, ${st.book[k] ? 'tầng ' + st.book[k].lv : 'chưa có'}`)} class="${st.book[k] ? '' : 'new'}">${mx(5)}</button>`).join('')}${sk.map(k => `<button ${tip(`Trang phục ${L.SKINS[k]}, ${st.skins.includes(k) ? 'đã có' : L.FOES[L.SKINFROM[k].foe].name + ' rớt, rất hiếm'}`)} class="${st.skins.includes(k) ? '' : 'dark'}"><canvas data-s="${k}"></canvas></button>`).join('')}</div>
   <div class="pair"><button class="big alt" data-a="rot">Tỉ lệ rớt</button><button class="big" data-a="enter">Vào map</button></div>`; pics(e);
 }
-const tales = (m, z) => (T.at[L.MAPS[m].id][z] || []).filter(k => !st.seen.includes(k));
+const tales = (m, z) => (T.at[L.MAPS[m].id][z] || []).map(k => T.cua(k, st.hero)).filter(k => !st.seen.includes(k));
 function tell(ks, then) { ks.length ? story(ks[0], () => tell(ks.slice(1), then)) : then(); }
 function start(map = 0) {
   tday();

@@ -31,7 +31,7 @@ function tap(who, realm, passed) {
   const ring = [now[0], g[0], ...(old.length ? [old[Math.random() * old.length | 0]] : []), g[1]].filter(Boolean); k.i = (k.i + 1) % ring.length; speak(ring[k.i]);
 }
 /* cốt truyện: mỗi vùng một file giọng, mục lục ở am/truyen.json; line() trả câu thứ i của cảnh, warm() tải trước cả vùng */
-let S = null; const tale = () => S ||= fetch('am/truyen.json').then(r => r.json()).catch(() => { S = null; return {}; }), bagOf = k => 'truyen-' + k[0] + '.mp3', lines = {};
+let S = null; const tale = () => S ||= Promise.all(['am/truyen.json', 'am/truyen-nu.json'].map(f => fetch(f).then(r => r.json()))).then(a => Object.assign({}, ...a)).catch(() => { S = null; return {}; }), bagOf = k => 'truyen-' + (k[3] === 'd' ? 'nu-' : '') + k[0] + '.mp3', lines = {};
 const line = async (k, i) => { const r = (await tale())[k]?.[i]; return r && (lines[k + i] ||= { p: [bagOf(k), r[0], r[1]], sec: r[2] }); };
 const warm = k => { tale(); bags[bagOf(k)] ||= fetch('am/' + bagOf(k)).then(r => r.arrayBuffer()).catch(() => { delete bags[bagOf(k)]; }); };
 V.loi = { trum, chieu, kiep, tiem, ready, line, warm, async tell(k, i) { const n = ++no; hush(); if (off()) return; const l = await line(k, i); if (n !== no || !l) return; speak(l, true); line(k, i + 1).then(x => x && V.am.C && clip(x)).catch(() => {}); }, moment, mate, set off(f) { off = f; }, stop() { no++; busy = 0; hush(); }, tap, speak, hush, get data() { return D; } };
