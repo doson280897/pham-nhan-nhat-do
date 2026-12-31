@@ -2,10 +2,15 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
-## 2027-01-01, việc cần làm: làm lại Trúc Ảnh Y của Nam Cung Uyển
+## 2027-01-01, việc cần làm: chép lại vật và nền đất của 7 vùng
 
-- `ncu-of-truc.png` trên Drive đã được thay khoảng 04:40 sáng (giờ Việt Nam), bản mới sửa lại bàn tay phải
-- `game/img/nv1struc.webp` lắp lúc 03:55 là từ bản cũ, nên tải lại ảnh từ Drive và làm lại file này
+Áp dụng cho `hs`, `lt`, `ml`, `tm`, `dt`, `cn`, `tc`. Chi tiết trong `DOI-NEN-DAT.txt` ở thư mục Drive.
+
+- Vật trên map `<vùng>-tren-*`: đã vẽ lại, giữ nguyên tên. Bản nào lấy từ Drive trước 05:25 sáng (giờ Việt Nam) thì tải lại rồi đóng gói lại `v_<vùng>.webp`. Cả 7 file trong `game/img/` hiện đều được commit trước giờ đó
+- Ảnh mới nền trong suốt và đã có sẵn bóng đổ trên đất, nên game đừng vẽ thêm bóng
+- Nền đất `<vùng>-dat`: đã thay lúc 03:38. Nếu `d_<vùng>.webp` làm từ bản tải trước giờ đó thì làm lại
+
+Đã xong: Trúc Ảnh Y của Nam Cung Uyển làm lại từ ảnh sửa bàn tay phải (commit a486d27).
 
 ## 2027-01-01: 8 câu giọng lúc chọn hệ vũ khí (theo giong/YEU-CAU.md)
 
