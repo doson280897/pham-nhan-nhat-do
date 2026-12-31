@@ -399,9 +399,10 @@ function pathSheet() {
   ${now ? '' : `<button class="big" data-a="pathgo" ${ok ? '' : 'disabled'}>${free ? `Theo hệ ${W.name}` : `Đổi sang ${W.name} · ${st.pf ? 'miễn phí lần này' : L.PATHCOST + ' ' + ctI}`}</button>`}${free ? '' : `<p class="sub mid" style="margin:8px 0">Đang có ${st.ct} ${ctI} Canh Tinh, thủ lĩnh và trùm rớt. Vũ khí đang cầm tự luyện lại thành hệ mới.</p><button class="big alt" data-a="close">Đóng</button>`}`, free ? 'hold' : null);
   $('#sheet').querySelectorAll('.hes canvas').forEach((cv, i) => V.lead.still(cv, st.hero, i, g => { g.save(); g.shadowColor = '#000a'; g.shadowBlur = 12; g.translate(i === 3 ? 62 : 74, i === 3 ? 470 : i ? 410 : 330); g.rotate(i === 3 ? -1.2 : i ? .1 : 1.75); arm(g, i, i === 3 ? 1.25 : 1.35); g.restore(); }));
 }
-function chooseSheet() {
-  openSheet(`<h2 style="font-size:28px">Chọn nhân vật chính</h2><p class="sub">Đổi lại lúc nào cũng được, tiến trình vẫn giữ.</p><div class="pair" style="margin-top:12px">${L.HEROES.map((h, i) => `<button class="lead" data-a="hero:${i}"><canvas data-p="${h.id}"></canvas><b>${h.name}</b>${i ? 'Nữ' : 'Nam'}<small>${h.say}</small></button>`).join('')}</div>`, st.chosen && st.path >= 0 ? null : 'hold');
-  if (st.chosen && st.path >= 0) $('#sheet').insertAdjacentHTML('beforeend', '<button class="big alt" style="margin-top:12px" data-a="close">Đóng</button>');
+function chooseSheet() { // hai người đứng cạnh nhau, đúng ảnh ngoài sảnh; chạm ai là theo người đó
+  const old = st.chosen && st.path >= 0;
+  openSheet(`<h2 class="mid">Chọn nhân vật</h2><div class="doi9 ${old ? 'cu' : ''}">${L.HEROES.map((h, i) => `<button class="${old && st.hero === i ? 'on' : ''}" data-a="hero:${i}" aria-label="${h.name}, ${i ? 'nữ' : 'nam'}. ${h.say}"><canvas></canvas><b>${h.name}</b><small>${h.say}</small></button>`).join('')}</div>${old ? '<button class="dong9" data-a="close">Đóng</button>' : ''}`, old ? null : 'hold');
+  $('#sheet').querySelectorAll('.doi9 canvas').forEach((cv, i) => V.lead.full(cv, i, rlm()));
 }
 function vTr() {
   const D = tday(), A = Object.keys(L.ALBUM).map(k => L.page(st, k)), n = A.reduce((a, p) => a + p.n, 0), all = A.reduce((a, p) => a + p.all, 0), v = { daily: D.t.filter(t => t.got).length + '/3', album: Math.floor(n / all * 100) + '%', tales: st.seen.length };

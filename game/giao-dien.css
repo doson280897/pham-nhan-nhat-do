@@ -235,3 +235,11 @@ header button{color:#c4cfd4}
 
 /* số bản code ở bảng Cài đặt */
 #sheet h2:has(.ban){display:flex;align-items:center;justify-content:space-between;gap:10px}.ban{min-height:44px;padding:0;border:0;background:none;text-align:right;color:#a9b7be;font:500 13px/1.3 'Be Vietnam Pro',sans-serif}.ban i{display:block;font-style:normal;color:#7fd8b0}.ban.cu i{color:#ffd98a}
+
+/* chọn nhân vật: hai người đứng trên vệt sáng, không ô không khung */
+.doi9{display:flex;justify-content:center;margin:2px 0 0}.doi9 button{flex:0 1 158px;min-width:0;padding:0;border:0;background:none;color:#eef2f0;display:grid;justify-items:center;position:relative}
+.doi9 canvas{width:min(204px,28vh);height:min(204px,28vh);margin:0 -24px 6px;position:relative;z-index:1;filter:drop-shadow(0 6px 10px #0009);transition:filter .25s,transform .25s;transform-origin:50% 100%}
+.doi9 button:before{content:"";position:absolute;left:4%;right:4%;top:calc(min(204px,28vh) - 24px);height:30px;border-radius:50%;background:radial-gradient(closest-side,#7fe8c866,#7fe8c800);opacity:.55;transition:opacity .25s}
+.doi9.cu button:not(.on) canvas{filter:brightness(.62) saturate(.8) drop-shadow(0 6px 10px #0009);transform:scale(.94)}.doi9.cu button:not(.on):before{opacity:0}.doi9 .on:before{opacity:1}.doi9.cu button:not(.on) b{color:#a9b7be}
+.doi9 button:active canvas{transform:scale(1.03);filter:none}.doi9 b{font:600 16px/1.3 'Be Vietnam Pro',sans-serif}.doi9 small{font-size:13px;color:#a9b7be}
+.dong9{display:block;margin:8px auto 0;min-height:44px;padding:0 28px;border:0;background:none;color:#c4cfd4;font:500 15px 'Be Vietnam Pro',sans-serif}
