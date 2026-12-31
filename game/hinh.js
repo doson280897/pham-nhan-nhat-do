@@ -46,5 +46,18 @@ function play(cv, o) {
   };
   requestAnimationFrame(loop);
 }
-V.hinh = { play };
+/* hào quang gọn cho người đứng trong đội hình, cùng luật với màn thông tin: h là chiều cao người */
+function nen(c, x, y, h, o, t) {
+  const put = (s, X, Y, a, b, al) => { if (al > .004) { c.globalAlpha = Math.min(1, al); c.drawImage(s, X - a / 2, Y - b / 2, a, b); } }, S = o.sao, n = o.n, col = o.col, vang = '#e9bd62', C = o.cols, th = Math.sin(t * 1.7 + x);
+  c.save(); c.globalCompositeOperation = 'lighter';
+  put(glow(col), x, y - h * .5, h * (.7 + n * .08), h * (.95 + n * .07), .1 + n * .05 + th * .02); put(glow(col), x, y, h * .95, h * .22, .5 + th * .08);
+  if (n > 3) { c.save(); c.translate(x, y - h * .6); c.rotate(t * .08); put(rays(col), 0, 0, h * 1.2, h * 1.2, .3); c.restore(); }
+  if (S > 4) { c.save(); c.translate(x, y - h * .88); c.rotate(t * .16); put(vong(vang), 0, 0, h * .42, h * .42, .75); c.restore(); }
+  if (S > 2) { c.save(); c.translate(x, y); c.scale(1, .27); c.rotate(t * .25); put(tran(S > 4 ? vang : col), 0, 0, h * .86, h * .86, .8); c.restore(); }
+  if (S > 1) for (let i = 0; i < 2 + S * 2; i++) { const f = (t * (.12 + i % 3 * .03) + i * .377) % 1, a = i * 2.4 + t * .3; put(spark(C[i % C.length]), x + Math.cos(a) * h * (.16 + i % 3 * .07), y - f * h, 3 + i % 2 * 1.6, 3 + i % 2 * 1.6, Math.sin(f * Math.PI) * .85); }
+  c.restore();
+}
+// trận đồ lớn nối sáu chỗ đứng
+const tranDo = (c, x, y, w, h, t, col) => { c.save(); c.globalCompositeOperation = 'lighter'; c.translate(x, y); c.scale(1, h / w); c.rotate(t * .035); c.globalAlpha = .3 + .06 * Math.sin(t); c.drawImage(tran(col), -w / 2, -w / 2, w, w); c.restore(); };
+V.hinh = { play, nen, tranDo };
 })();

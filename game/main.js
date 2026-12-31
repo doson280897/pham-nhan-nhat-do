@@ -327,7 +327,9 @@ function vTui() {
 const card = (c, on) => `<button class="mate q${c.roots.length - 1}" data-a="comp:${c.id}" style="--c:${QC[c.roots.length - 1]}"><canvas data-p="${c.look}"></canvas><b>${c.name}</b><small>Cấp ${c.lv}</small><span>${c.roots.map(i => `<i style="background:${RC5[i]}"></i>`).join('')}</span>${on ? '<em>Ra trận</em>' : ''}</button>`;
 const pcard = p => `<button class="mate" data-a="pet:${p.id}" style="--c:${p.mut ? '#ffc53d' : 'var(--line)'}"><canvas data-pet="${p.k},${+p.mut}"></canvas><b>${L.petName(p)}</b><small>Cấp ${p.lv}${p.mut ? ', dị bản' : ''}</small>${p.id === st.pet ? '<em>Ra trận</em>' : ''}</button>`;
 /* đội đứng thành hàng trên sân đài: hai hàng, hàng trước lớn hơn */
-const SEAT6 = [[.5, .585, 1], [.18, .57, .96], [.82, .57, .96], [.5, .335, .8], [.18, .35, .8], [.82, .35, .8]], slots = () => SEAT6.map((_, i) => i < L.seats(st) ? st.comp.find(c => c.id === st.team[i]) || null : undefined);
+/* sáu chỗ đứng trên sân đá, hai hàng: hàng trước lớn, hàng sau nhỏ hơn và lùi vào. Tính theo chiều cao màn để không đè nút */
+const seat6 = () => { const h = $('#app').clientHeight || 672, f = Math.min(.67, 1 - 222 / h), k = Math.min(1, h / 640), s = f - Math.max(.245, 150 / h); return [[.5, f, 1.08 * k], [.175, f - .022, 1.02 * k], [.825, f - .022, 1.02 * k], [.5, s, .9 * k], [.21, s - .016, .86 * k], [.79, s - .016, .86 * k]]; };
+const slots = () => [0, 1, 2, 3, 4, 5].map((_, i) => i < L.seats(st) ? st.comp.find(c => c.id === st.team[i]) || null : undefined);
 const crewAt = n => n < 2 ? [[.5, .56, 1.5]] : n < 3 ? [[.29, .56, 1.3], [.71, .56, 1.3]] : n < 4 ? [[.5, .56, 1.15], [.18, .53, 1.05], [.82, .53, 1.05]] : [[.18, .565, 1], [.5, .58, 1], [.82, .565, 1], ...(n < 5 ? [[.5, .34, .82]] : n < 6 ? [[.3, .34, .82], [.7, .34, .82]] : [[.18, .35, .82], [.82, .35, .82], [.5, .33, .8]])];
 const crewN = () => Math.min(L.seats(st), L.team(st).length + 1);
 const teamHot = () => L.bestTeam(st).some((id, i) => i < L.seats(st) && id !== (st.team[i] || 0));
@@ -341,13 +343,13 @@ function vDh() {
   }
   const S6 = slots(), wait = st.comp.length - S6.filter(Boolean).length;
   const dots = c => `<span class="rd">${c.roots.map(i => `<i style="background:${RC5[i]}"></i>`).join('')}</span>`;
-  return head + SEAT6.map(([x, y, k], i) => { const c = S6[i]; return c ? `<button class="spot" style="left:${x * 100}%;top:${(y - .2 * k) * 100}%;height:${20 * k}%;width:${27 * k}%" data-a="ghe:${i}" aria-label="${c.name}, cấp ${c.lv}"></button><p class="nm" style="left:${x * 100}%;top:${y * 100 + 1}%"><b>${c.name}</b>${dots(c)}</p>` : `<button class="seat0 ${c === null ? '' : 'shut'}" style="left:${x * 100}%;top:${y * 100 - 6}%" data-a="${c === null ? 'doi:' + i : 'khoa:' + i}" aria-label="${c === null ? 'Ô trống, chọn người' : 'Ô khóa, mở khi tới ' + L.SEATAT[i]}">${c === null ? '+' : LOCK}<small>${c === null ? 'Chọn người' : L.SEATAT[i]}</small></button>`; }).join('')
+  return head + seat6().map(([x, y, k], i) => { const c = S6[i]; return c ? `<button class="spot" style="left:${x * 100}%;top:${(y - .2 * k) * 100}%;height:${20 * k}%;width:${27 * k}%" data-a="ghe:${i}" aria-label="${c.name}, cấp ${c.lv}"></button><p class="nm" style="left:${x * 100}%;top:${y * 100 + 1}%"><b>${c.name}</b>${saoN(c)}</p>` : `<button class="seat0 ${c === null ? '' : 'shut'}" style="left:${x * 100}%;top:${y * 100 - 5}%" data-a="${c === null ? 'doi:' + i : 'khoa:' + i}" aria-label="${c === null ? 'Ô trống, chọn người' : 'Ô khóa, mở khi tới ' + L.SEATAT[i]}">${c === null ? '+' : LOCK}<small>${c === null ? 'Chọn người' : L.SEATAT[i]}</small></button>`; }).join('')
     + `<div class="low"><div class="hang9"><button class="all9 ${st.comp.some(L.saoOk) ? 'can' : ''}" data-a="doi:-1" ${st.comp.length ? '' : 'disabled'}>${ic('dh')}${st.comp.length ? `${st.comp.length} người${wait ? `, ${wait} nghỉ` : ''}` : 'Chưa có ai đi cùng'}</button>${st.comp.length ? `<button class="all9 nhanh9 ${teamHot() ? 'can' : ''}" data-a="nhanh">${ic('len')}Ra trận nhanh</button>` : ''}</div>
   <div class="act1"><span class="ib">${mx(0)}${num(st.stone)}</span><button class="go" data-a="trieu">Chiêu mộ</button><span class="ib">${ic('lenh')}${num(st.lenh)}</span></div></div>`;
 }
 /* động phủ: bấm thẳng vào lò, vườn, đe, đài sen trong hang */
-const CAVE = [['up:dan', 'Luyện đan', 195, 500, 116, 112, () => 1], ['garden', 'Dược viên', 86, 574, 150, 82, () => L.gardenOpen(st)], ['forge', 'Luyện khí', 310, 562, 140, 116, () => L.gardenOpen(st)], ['soul', 'Đệ Nhị Nguyên Anh', 195, 330, 140, 130, () => 1]];
-const caveT = () => { const a = $('#app'), w = a.clientWidth, h = a.clientHeight, k = Math.max(w / 390, h / 760); return { s: k, x: (w - 390 * k) / 2, y: Math.min(0, Math.max(h - 760 * k, h * .8 - 585 * k)) }; };
+const CAVE = [['up:dan', 'Luyện đan', 195, 513, 112, 130, () => 1], ['garden', 'Dược viên', 86, 577, 150, 90, () => L.gardenOpen(st)], ['forge', 'Luyện khí', 308, 557, 136, 130, () => L.gardenOpen(st)], ['soul', 'Đệ Nhị Nguyên Anh', 195, 322, 150, 180, () => 1]];
+const caveT = () => { const a = $('#app'), w = a.clientWidth, h = a.clientHeight, k = Math.max(w / 390, h / 760); return { s: k, x: (w - 390 * k) / 2, y: Math.min(0, Math.max(h - 760 * k, h * .74 - 585 * k)) }; };
 function vDp() {
   const t = caveT(), hot = { garden: L.gardenOpen(st) && gardenHot(), 'up:dan': st.herb >= L.brewCost(st, 'khi').herb, soul: L.realm(st.lv) >= 3 && L.soulReady(st) && st.na < L.SOULMAX && st.van >= L.soulCost(st).van };
   return CAVE.filter(c => c[6]()).map(([a, n, x, y, w, h]) => `<button class="spot cave" style="left:${t.x + x * t.s}px;top:${t.y + (y - h / 2) * t.s}px;width:${w * t.s}px;height:${(h + 26) * t.s}px" data-a="${a}"><span class="${hot[a] ? 'hot' : ''}">${n}</span></button>`).join('');
@@ -492,7 +494,7 @@ function thuSheet() {
 function drawFight() {
   const T0 = B.mates.filter(o => o.c);
   $('#who').innerHTML = `<canvas data-p="${B.K.id}"></canvas><span class="g"><b id="wz"></b>${B.soul ? '<i id="soul" role="img" aria-label="Còn một mạng: Đệ Nhị Nguyên Anh"></i>' : ''}<span class="hp"><i id="hb"></i><em id="hn"></em></span><span class="xb"><i id="xb"></i></span></span><span class="pw"><b id="wt"></b><small id="wk"></small></span><button class="mini" data-a="flee" aria-label="Tạm dừng">${ic('nghi')}</button>`;
-  $('#hud').innerHTML = `<div class="crew">${T0.map(o => `<canvas data-p="${o.c.look}" style="--c:${QC[o.c.roots.length - 1]}"></canvas>`).join('')}</div><div id="rs"></div><div id="feed" role="status"></div><div class="sk ${st.wins > 2 ? 'nolab' : ''}">${B.K.skills.map((k, i) => !B.has[i] ? '' : `<button data-k="${i}" aria-label="${k.name}: ${k.note}"><span>${ic(sIcon(k, i))}<i hidden></i></span><em>${k.name}</em></button>`).join('')}<button ${B.has.some(Boolean) ? '' : 'hidden'} class="${st.auto ? 'auto' : ''}" data-a="auto" id="au" aria-pressed="${st.auto}"><span>${ic('xoay')}</span><em>Tự tung</em></button></div>`; drawStats(); pics($('#app'));
+  $('#hud').innerHTML = `<div class="crew">${T0.map(o => `<span style="--c:${QC[o.c.roots.length - 1]}"><canvas data-p="${o.c.look}"></canvas>${saoN(o.c)}</span>`).join('')}</div><div id="rs"></div><div id="feed" role="status"></div><div class="sk ${st.wins > 2 ? 'nolab' : ''}">${B.K.skills.map((k, i) => !B.has[i] ? '' : `<button data-k="${i}" aria-label="${k.name}: ${k.note}"><span>${ic(sIcon(k, i))}<i hidden></i></span><em>${k.name}</em></button>`).join('')}<button ${B.has.some(Boolean) ? '' : 'hidden'} class="${st.auto ? 'auto' : ''}" data-a="auto" id="au" aria-pressed="${st.auto}"><span>${ic('xoay')}</span><em>Tự tung</em></button></div>`; drawStats(); pics($('#app'));
 }
 const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 function tick() {
@@ -1066,18 +1068,18 @@ function hang(b, t) {
   [[32, 309, 1], [358, 312, 1], [114, 319, .55], [266, 319, .55]].forEach(([x, y, k], i) => { P(halo('#ff9c40').a, x, y, 92 * k, 92 * k, .5 * lua(i)); P(halo('#ffd890').a, x, y - 2, 20 * k, 26 * k, .7 * lua(i + 3)); });
   [[93, 361, 1], [73, 388, 1.2], [294, 361, 1.3], [243, 323, .7]].forEach(([x, y, k], i) => P(halo('#3fd9e6').a, x, y, 60 * k, 60 * k, .34 + .16 * Math.sin(t * 1.1 + i * 1.9)));
   for (let i = 0; i < 9; i++) P(halo('#bfeaf0').a, 118 + i * 71 % 160, 404 + i * 5 % 17, 26 + i % 3 * 10, 2.4, .32 * Math.max(0, Math.sin(t * 1.3 + i * 2.2))); // mặt nước lấp lánh
-  const l = lua(9); P(halo('#ff7a30').a, 195, 494, 74, 46, .75 * l); P(halo('#ffc070').a, 195, 495, 30, 15, .7 * l); P(halo('#ff7a30').a, 195, 572, 220, 60, .22 * l);
-  for (let i = 0; i < 6; i++) { const f = (t * (.4 + i % 3 * .13) + i * .31) % 1; P(mo(2), 195 + Math.sin(i * 3.1 + t) * 9 + f * 5 * (i % 2 ? 1 : -1), 490 - f * 34, 3, 3, (1 - f) * .8); }
+  const l = lua(9); P(halo('#ff7a30').a, 195, 513, 68, 42, .75 * l); P(halo('#ffc070').a, 195, 514, 27, 14, .7 * l); P(halo('#ff7a30').a, 195, 584, 220, 60, .22 * l);
+  for (let i = 0; i < 6; i++) { const f = (t * (.4 + i % 3 * .13) + i * .31) % 1; P(mo(2), 195 + Math.sin(i * 3.1 + t) * 9 + f * 5 * (i % 2 ? 1 : -1), 510 - f * 32, 3, 3, (1 - f) * .8); }
   if (op) {
-    const m = lua(5); P(halo('#ff4a28').a, 320, 499, 92, 26, .6 * m); P(halo('#ff7a30').a, 312, 560, 130, 60, .13 * m);
-    for (let i = 0; i < 8; i++) { const f = (t * (.55 + i % 3 * .2) + i * .29) % 1; P(mo(4), 318 + (i * 13 % 44 - 22) + f * (i % 2 ? 14 : -12), 497 - f * 44 + f * f * 26, 2.6, 2.6, (1 - f) * .85); }
-    for (let i = 0; i < 9; i++) { const f = (t * (.05 + i % 3 * .02) + i * .37) % 1; P(mo(1), 86 + Math.sin(i * 2.4 + t * .5) * 62, 606 - f * 78, 4 + i % 3, 4 + i % 3, Math.sin(f * Math.PI) * (.5 + .4 * Math.sin(t * 3 + i * 2))); }
+    const m = lua(5); P(halo('#ff4a28').a, 318, 503, 90, 26, .6 * m); P(halo('#ff7a30').a, 312, 560, 130, 60, .13 * m);
+    for (let i = 0; i < 8; i++) { const f = (t * (.55 + i % 3 * .2) + i * .29) % 1; P(mo(4), 318 + (i * 13 % 44 - 22) + f * (i % 2 ? 14 : -12), 501 - f * 44 + f * f * 26, 2.6, 2.6, (1 - f) * .85); }
+    for (let i = 0; i < 9; i++) { const f = (t * (.05 + i % 3 * .02) + i * .37) % 1; P(mo(1), 86 + Math.sin(i * 2.4 + t * .5) * 62, 602 - f * 78, 4 + i % 3, 4 + i % 3, Math.sin(f * Math.PI) * (.5 + .4 * Math.sin(t * 3 + i * 2))); }
   }
   // khói đan
-  c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 7; i++) { const f = (t * .085 + i / 7) % 1; P(halo('#b9cfc6').a, 195 + Math.sin(f * 5 + i * 1.7 + t * .3) * (4 + f * 20), 440 - f * 120, 22 + f * 62, 22 + f * 62, Math.sin(f * Math.PI) * .1); }
+  c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 7; i++) { const f = (t * .085 + i / 7) % 1; P(halo('#b9cfc6').a, 195 + Math.sin(f * 5 + i * 1.7 + t * .3) * (4 + f * 20), 462 - f * 120, 22 + f * 62, 22 + f * 62, Math.sin(f * Math.PI) * .1); }
   // nguyên anh thứ hai: chưa luyện thì chỉ thấy bóng mờ
-  const im = naSp(st.hero), n = st.na, co = L.realm(st.lv) >= 3 && st.lv, y = 334 - (n ? 7 : 3) - Math.sin(t * 1.1) * 3.2, w = 104;
-  c.globalCompositeOperation = 'lighter'; P(halo('#9c86ff').a, 195, 332, 128, 34, .28 + n * .05); P(halo('#a994ff').a, 195, y - 44, 170 + n * 6, 170 + n * 6, (n ? .3 + n * .05 : co ? .2 : .1) + .05 * Math.sin(t * 1.6));
+  const im = naSp(st.hero), n = st.na, co = L.realm(st.lv) >= 3 && st.lv, y = 328 - (n ? 7 : 3) - Math.sin(t * 1.1) * 3.2, w = 104;
+  c.globalCompositeOperation = 'lighter'; P(halo('#9c86ff').a, 195, 326, 128, 34, .28 + n * .05); P(halo('#a994ff').a, 195, y - 44, 170 + n * 6, 170 + n * 6, (n ? .3 + n * .05 : co ? .2 : .1) + .05 * Math.sin(t * 1.6));
   if (im) { const h = w * im.height / im.width, k = 1 + Math.sin(t * 1.4) * .007; c.globalCompositeOperation = 'source-over'; P(im, 195, y - h * k / 2, w, h * k, n ? .93 : co ? .42 : .24); c.globalCompositeOperation = 'lighter'; P(im, 195, y - h * k / 2, w, h * k, n ? .1 + .06 * Math.sin(t * 1.6) : .1); }
   for (let i = 0; i < 5 + n * 2; i++) { const a = t * .6 + i * 6.283 / (5 + n * 2), z = 4 + i % 2 * 2; P(mo(3), 195 + Math.cos(a) * 62, y - 34 + Math.sin(a) * 13 - Math.sin(t + i) * 8, z, z, n ? .85 : .35); }
   c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
@@ -1086,10 +1088,10 @@ function hang(b, t) {
 function home(dt) {
   if (!$('#veil').hidden && $('#veil').classList.contains('hnv')) return; // màn thông tin che kín thì khỏi vẽ phía sau
   if (burst > 0) burst = Math.max(0, burst - dt / 2.3);
-  const cave = tab === 'dp', key = tab + W + 'x' + H + st.lv + (cave ? CAVE.map(c => !!c[6]()).join() : ''), hy = tab === 'ai' ? H - 186 : tab === 'nv' ? H - 214 : tab === 'tui' ? H * .4 - 16 : H * .57;
+  const cave = tab === 'dp', san = tab === 'dh' && mate !== 'thu', key = tab + (san ? 6 : '') + W + 'x' + H + st.lv + (cave ? CAVE.map(c => !!c[6]()).join() : ''), hy = tab === 'ai' ? H - 186 : tab === 'nv' ? H - 214 : tab === 'tui' ? H * .4 - 16 : H * .57;
   if (bgn !== key) {
     bgc = document.createElement('canvas'); bgc.width = cv.width; bgc.height = cv.height; const g = bgc.getContext('2d'); g.scale(D, D); g.imageSmoothingQuality = 'high';
-    const ok = V.scene(g, cave ? 'd' : tab === 'tui' ? 'b' : 's', W, H, cave ? .8 : tab === 'tui' ? .7 : hy / H); bgn = ok ? key : -1;
+    const im6 = san && V.get('bgs'), ok = im6 ? (y6 => { const s = Math.max(W / 390, H * (1 - y6) / 265), y = H - 760 * s; g.fillStyle = '#141a22'; g.fillRect(0, 0, W, H); g.drawImage(im6, (W - 390 * s) / 2, y, 390 * s, 760 * s); return { s, x: 0, y }; })(seat6()[3][1] - .06) : V.scene(g, cave ? 'd' : tab === 'tui' ? 'b' : 's', W, H, cave ? .74 : tab === 'tui' ? .7 : hy / H); bgn = ok ? key : -1;
     if (cave && ok) for (const [, , x, y, w, , open] of CAVE) if (!open()) { const X = ok.x + x * ok.s, Y = ok.y + y * ok.s, G = g.createRadialGradient(X, Y, 8, X, Y, w * ok.s * .95); G.addColorStop(0, '#060a10e8'); G.addColorStop(.6, '#060a10b0'); G.addColorStop(1, '#060a1000'); g.fillStyle = G; g.fillRect(0, 0, W, H); }
     const G = g.createLinearGradient(0, 0, 0, H); for (const [a, b] of (scrim.find(x => x[0] === tab) || scrim[2])[1]) G.addColorStop(a, b); g.fillStyle = G; g.fillRect(0, 0, W, H);
   }
@@ -1105,7 +1107,7 @@ function home(dt) {
     V.lead.show(c, { hero: st.hero, r, q, t: calm ? 0 : time, dt, calm, burst, W, H, D, foot: hy, top: TOP, shade: shade() }) || V.lead.hide(); if (burst > 0) V.canh.rise(c, x, hy, hy, 1 - burst, auC(), time); if (tab === 'tui') relic(x - 34 * k, hy - 66 * k, Math.max(26, 11 * k), t);
   } else if (tab === 'dh') {
     if (mate === 'thu') { const p = L.petOf(st); if (p) { const k = Math.min(W * .0062, H * .0034); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .7; c.drawImage(halo(p.mut ? '#ffc53d' : '#7fc8ff').a, W / 2 - 110 * k, H * .555 - 40 * k, 220 * k, 70 * k); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.drawImage(shade(), W / 2 - 40 * k, H * .555 - 9 * k, 80 * k, 18 * k); c.save(); c.translate(W / 2, H * .555); c.scale(k, k * (1 + Math.sin(t * 2) * .01)); V.pet(c, L.PETS[p.k].id, p.mut); c.restore(); } }
-    else { const T0 = slots(), P = SEAT6, k0 = Math.min(W * .3, H * .168) / 100; T0.map((m, i) => [m, i]).filter(x => x[0]).sort((a, b) => P[a[1]][1] - P[b[1]][1]).forEach(([m, i]) => { const [x, y, z] = P[i], k = k0 * z; c.globalCompositeOperation = 'lighter'; c.globalAlpha = .35 + .1 * m.roots.length; c.drawImage(halo(QC[m.roots.length - 1]).a, W * x - 48 * k, H * y - 16 * k, 96 * k, 32 * k); if (m.roots.length > 2) c.drawImage(halo(QC[m.roots.length - 1]).a, W * x - 62 * k, H * y - 120 * k, 124 * k, 130 * k); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; put2(m.look, W * x, H * y, k, x > .5 ? -1 : 1, { off: i, wet: y > .5 ? 1 : 0 }); }); }
+    else { const T0 = slots(), P = seat6(), k0 = Math.min(W * .31, H * .19) / 100, bx = P[0][1] - P[3][1]; V.hinh.tranDo(c, W / 2, H * (P[3][1] + bx * .56), W * 1.02, H * bx * 1.55, t, '#8fd8c4'); T0.map((m, i) => [m, i]).filter(x => x[0]).sort((a, b) => P[a[1]][1] - P[b[1]][1]).forEach(([m, i]) => { const [x, y, z] = P[i], k = k0 * z; V.hinh.nen(c, W * x, H * y, 112 * k, { sao: L.sao(m), n: m.roots.length, col: QC[m.roots.length - 1], cols: m.roots.map(i => RC5[i]) }, t); c.globalAlpha = 1; put2(m.look, W * x, H * y, k, x > .5 ? -1 : 1, { off: i, wet: y > .5 ? 1 : 0 }); }); }
   } else if (tab === 'tr') {
     c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; const P = TRAIL.map(p => [W * p[3], H * p[4]]); c.strokeStyle = '#ffd98a';
     for (const [w, a] of [[14, .06], [5, .16], [1.6, .8]]) { c.lineWidth = w; c.globalAlpha = a; c.beginPath(); c.moveTo(W * .62, H * .88); c.bezierCurveTo(W * .5, H * .8, W * .2, H * .82, ...P[0]); c.bezierCurveTo(W * .4, H * .58, W * .62, H * .62, ...P[1]); c.bezierCurveTo(W * .78, H * .38, W * .4, H * .44, ...P[2]); c.bezierCurveTo(W * .26, H * .22, W * .6, H * .24, W * .68, H * .16); c.stroke(); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
