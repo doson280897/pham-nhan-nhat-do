@@ -4,7 +4,7 @@
 
 ## Truyện riêng của Nam Cung Uyển (gửi dần)
 
-Tiến độ: 15/45 cảnh có giọng, 44 câu (cập nhật 2026-12-31 23:19 giờ Việt Nam). Cảnh: 101d, 102d, 103d, 104d, 105d, 106d, 107d, 108d, 110d, 201d, 202d, 203d, 204d, 205d, 206d
+Tiến độ: 33/45 cảnh có giọng, 97 câu (cập nhật 2026-12-31 23:37 giờ Việt Nam). Cảnh: 101d, 102d, 103d, 104d, 105d, 106d, 107d, 108d, 110d, 201d, 202d, 203d, 204d, 205d, 206d, 207d, 209d, 301d, 302d, 303d, 304d, 306d, 307d, 403d, 401d, 402d, 404d, 406d, 501d, 504d, 508d, 701d, 603d
 
 - `truyen/nam-cung-uyen/story-nu.js`: lời tiếng Việt, đủ 45 cảnh
 - `truyen/nam-cung-uyen/am/truyen-nu.json` và `truyen-nu-<vùng>.mp3`: giọng tiếng Trung, thêm dần. Cảnh chưa có giọng vẫn hiện chữ
