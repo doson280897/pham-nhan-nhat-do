@@ -2,6 +2,11 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
+## 2027-01-01, việc cần làm: làm lại Trúc Ảnh Y của Nam Cung Uyển
+
+- `ncu-of-truc.png` trên Drive đã được thay khoảng 04:40 sáng (giờ Việt Nam), bản mới sửa lại bàn tay phải
+- `game/img/nv1struc.webp` lắp lúc 03:55 là từ bản cũ, nên tải lại ảnh từ Drive và làm lại file này
+
 ## 2027-01-01: 8 câu giọng lúc chọn hệ vũ khí (theo giong/YEU-CAU.md)
 
 - `giong/chon/<han|uyen>_<kiem|cung|thuong|quat>.mp3`: mỗi câu một file, đủ 8 câu
