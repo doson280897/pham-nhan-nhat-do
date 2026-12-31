@@ -33,7 +33,7 @@ function unit(c, id, t, o = {}) {
   ht ? c.drawImage(g, x, y, w, ht, -49.4, -117, 98.8, 121.6) : c.drawImage(g, x, y, w, w, -50, -117, 130, 130);
   return true;
 }
-function pet(c, id, mut) { const g = get('pets'), i = PS.indexOf(id) * 2 + (mut ? 1 : 0); if (g) c.drawImage(g, i % 4 * 240, (i >> 2) * 210, 240, 210, -43, -72, 86.4, 75.6); }
+function pet(c, id, mut) { const g = get('pets'), i = PS.indexOf(id) * 2 + (mut ? 1 : 0); if (g) c.drawImage(g, i % 4 * 480, (i >> 2) * 420, 480, 420, -43, -72, 86.4, 75.6); }
 function deco(c, n, i) { const g = get('deco'), k = n * 3 + i; if (g) c.drawImage(g, k % 9 * 256, (k / 9 | 0) * 296, 256, 296, -56, -117, 112, 129.5); }
 function ground(c, n, S) { const g = get('g' + n); if (g) c.drawImage(g, 0, 0, S, S); else { c.fillStyle = ['#5d7a6a', '#6a3a42', '#56649a', '#b4c4d8', '#6f8c68', '#c0a672', '#9a724c', '#54729a', '#d3c093', '#8a9c55'][n]; c.fillRect(0, 0, S, S); } }
 // đường chân của nhân vật trong tranh nằm ở 77% chiều cao, đặt trùng với foot * H
@@ -42,7 +42,7 @@ function scene(c, n, W, H, foot) {
   const s = Math.max(W / 390, H / 760), y = Math.min(0, Math.max(H - 760 * s, H * foot - 585 * s)), x = (W - 390 * s) / 2; c.drawImage(g, x, y, 390 * s, 760 * s); return { s, x, y };
 }
 const fit = (cv, S) => { cv.width = cv.height = S; const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; return c; };
-const petPic = (cv, id, mut) => { const c = fit(cv, 170), i = PS.indexOf(id) * 2 + (mut ? 1 : 0); when('pets', g => c.drawImage(g, i % 4 * 240, (i >> 2) * 210, 240, 210, 0, 12, 170, 149)); };
+const petPic = (cv, id, mut) => { const c = fit(cv, 170), i = PS.indexOf(id) * 2 + (mut ? 1 : 0); when('pets', g => c.drawImage(g, i % 4 * 480, (i >> 2) * 420, 480, 420, 0, 12, 170, 149)); };
 const full = (cv, id, skin, w) => { const c = fit(cv, 220); when(big(id, skin, w), g => c.drawImage(g, 0, 0, 620, 620, -5, 0, 222, 222)); };
 const portrait = (cv, id) => { const c = fit(cv, 150), i = PORT.indexOf(id); if (i >= 0) when('ports', g => c.drawImage(g, i % 6 * 150, (i / 6 | 0) * 150, 150, 150, 0, 0, 150, 150)); };
 function herb(c, i, x, y, s) { const g = get('vuon'); if (g) c.drawImage(g, i % 5 * 120, (i / 5 | 0) * 127, 120, 127, x, y, s, s * 127 / 120); }
