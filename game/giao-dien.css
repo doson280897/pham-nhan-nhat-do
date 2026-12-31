@@ -227,3 +227,6 @@ header button{color:#c4cfd4}
 /* máy thấp: bảng dùng gần hết chiều cao, món đồ gọn lại để không phải cuộn */
 #sheet{max-height:96%}
 @media(max-height:620px){#sheet{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#sheet .pwr{margin:2px 0}#sheet .clb{max-height:37vh}#sheet .trang9{height:30px}#sheet .cmpi .it{width:52px;height:52px}#sheet .cmp2{margin-bottom:4px}#sheet .chg{margin:4px 0;font-size:13.5px}#sheet .pair{margin-top:8px!important}#sheet .pwr b{font-size:22px}#sheet .big{min-height:44px}}
+
+/* số bản code ở bảng Cài đặt */
+#sheet h2:has(.ban){display:flex;align-items:center;justify-content:space-between;gap:10px}.ban{min-height:44px;padding:0;border:0;background:none;text-align:right;color:#a9b7be;font:500 13px/1.3 'Be Vietnam Pro',sans-serif}.ban i{display:block;font-style:normal;color:#7fd8b0}.ban.cu i{color:#ffd98a}
