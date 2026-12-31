@@ -4,13 +4,18 @@
 
 ## Truyện riêng của Nam Cung Uyển (gửi dần)
 
-Tiến độ: 4/45 cảnh có giọng, 12 câu (cập nhật 2026-12-31 23:11 giờ Việt Nam). Cảnh: 101d, 102d, 103d, 104d
+Tiến độ: 15/45 cảnh có giọng, 44 câu (cập nhật 2026-12-31 23:19 giờ Việt Nam). Cảnh: 101d, 102d, 103d, 104d, 105d, 106d, 107d, 108d, 110d, 201d, 202d, 203d, 204d, 205d, 206d
 
 - `truyen/nam-cung-uyen/story-nu.js`: lời tiếng Việt, đủ 45 cảnh
 - `truyen/nam-cung-uyen/am/truyen-nu.json` và `truyen-nu-<vùng>.mp3`: giọng tiếng Trung, thêm dần. Cảnh chưa có giọng vẫn hiện chữ
 - Lắp: từ thư mục gốc chạy `python -X utf8 tu-web/truyen/nam-cung-uyen/lap.py`. Mỗi lần có giọng mới thì `git pull` rồi chạy lại. Đã chạy thử với `game/` hiện tại
 - Nhớ mở thêm `!/game/story-nu.js` trong `.gitignore`, nếu không trang chơi sẽ thiếu file này
 - Chi tiết: `truyen/nam-cung-uyen/HUONG-DAN.md`
+
+## 2026-12-31, đợt 2: cung và quạt của Hàn Lập trong trận
+
+- `anh/vu-khi-tran/vk-hl-cung.webp`, `vk-hl-quat.webp`: vũ khí rời, nền trong suốt. Trong `than.js` là hai ô còn thiếu `v01` (cung) và `v03` (quạt)
+- `anh/vu-khi-tran/vu-khi.json`: `size` cỡ ảnh, `grip` điểm tay cầm (điểm ảnh), `points` hướng mũi như các vũ khí trước
 
 ## 2026-12-31, đợt 1: rương, vật liệu, đồ thường, thẻ
 

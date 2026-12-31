@@ -19,7 +19,7 @@ Nó chép các file của gói vào `game/`, không đè file nào của game, v
 1. Chép `story-nu.js` vào `game/`, chép mọi file trong `am/` vào `game/am/`.
 2. `index.html`: ngay sau dòng nạp `story.js`, thêm `<script src="story-nu.js"></script>`.
 3. `main.js`, hàm `tales` (chọn cảnh cho đợt sắp tới): trước `.filter(k => !st.seen.includes(k))` thêm `.map(k => T.cua(k, st.hero))`.
-4. `main.js`, hàm `talesSheet` (màn xem lại Cốt truyện): đổi `a.map(k => [k, n, st.seen.includes(k)])` thành `a.map(k => T.cua(k, st.hero)).map(k => [k, n, st.seen.includes(k)])`.
+4. `main.js`, hàm `talesSheet` (màn xem lại Cốt truyện): đổi `a.map(k => [k, n, st.seen.includes(k)])` thành `a.map(k => T.cua(k, st.hero)).map(k => [k, n, st.seen.includes(k)])`. Ở bản cũ của `main.js`, chỗ này viết là `a.filter(k => st.seen.includes(k))`, khi đó đổi thành `a.map(k => T.cua(k, st.hero)).filter(k => st.seen.includes(k))`.
 5. `loi.js`, hàm `tale`: nạp cả hai mục lục rồi gộp lại, thay `fetch('am/truyen.json').then(r => r.json())` bằng
    `Promise.all(['am/truyen.json', 'am/truyen-nu.json'].map(f => fetch(f).then(r => r.json()))).then(a => Object.assign({}, ...a))`.
 6. `loi.js`, hàm `bagOf`: thay `'truyen-' + k[0] + '.mp3'` bằng `'truyen-' + (k[3] === 'd' ? 'nu-' : '') + k[0] + '.mp3'`.
