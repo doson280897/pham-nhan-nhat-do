@@ -530,7 +530,7 @@
     return g;
   }
 
-  const newState = () => ({ v: 2, path: -1, ct: 0, kl: [0, 0, 0], pf: 0, t: 0, hero: 0, cl: 1, cx: 0, stone: 0, chosen: false, npc: [], comp: [], team: [0, 0, 0, 0, 0, 0], pets: [], pet: 0, lenh: 1, pity: 0, best: 0, book: {}, bookOn: [], skins: [], skin: '', meat: 0, egg: Array(13).fill(0), khi: Array(13).fill(0), herb: 0, dot: Array(13).fill(0), the: 0, than: 0, fail: 0, seen: [], pn: 1, plot: [null, null, null, null, null, null], seed: { thao: 1, lt: 0, ml: 0, tm: 0, cn: 0 }, dew: 3, gt: 0, wood: { lt: [0, 0], ml: [0, 0], tm: [0, 0], cn: [0, 0] }, mat: { lt: 0, ml: 0, tm: 0, cn: 0 }, van: 0, na: 0, col: [], day: null, lv: 0, xp: 0, open: 1, rec: {}, eq: [null, null, null, null, null], bag: [], nextId: 1, wins: 0, mute: false, auto: true, tip: 0 });
+  const newState = () => ({ v: 2, path: -1, ct: 0, kl: [0, 0, 0], pf: 0, t: 0, hero: 0, cl: 1, cx: 0, stone: 0, chosen: false, npc: [], comp: [], team: [0, 0, 0, 0, 0, 0], pets: [], pet: 0, lenh: 1, pity: 0, best: 0, book: {}, bookOn: [], skins: [], skin: '', meat: 0, egg: Array(13).fill(0), khi: Array(13).fill(0), herb: 0, dot: Array(13).fill(0), the: 0, than: 0, fail: 0, seen: [], pn: 1, plot: [null, null, null, null, null, null], seed: { thao: 1, lt: 0, ml: 0, tm: 0, cn: 0 }, dew: 3, gt: 0, wood: { lt: [0, 0], ml: [0, 0], tm: [0, 0], cn: [0, 0] }, mat: { lt: 0, ml: 0, tm: 0, cn: 0 }, van: 0, na: 0, col: [], dem: { kill: 0, boss: 0, lien: 0, cay: 0 }, tt: {}, day: null, lv: 0, xp: 0, open: 1, rec: {}, eq: [null, null, null, null, null], bag: [], nextId: 1, wins: 0, mute: false, auto: true, tip: 0 });
 
   function clean(o) { // bản lưu hỏng hoặc bị sửa thì chỉ giữ phần hợp lệ
     const s = newState(), int = (v, a, b, d) => Number.isFinite(v) ? Math.min(b, Math.max(a, Math.floor(v))) : d;
@@ -545,10 +545,12 @@
     for (const k of ['egg', 'khi', 'dot']) if (Array.isArray(o[k])) s[k] = s[k].map((_, i) => int(o[k][i], 0, 1e4, 0));
     if (Number.isFinite(o.dot)) s.dot[0] = int(o.dot, 0, 1e4, 0); // bản lưu của bản đầu
     s.xp = int(o.xp, 0, 1e9, 0); s.kl = [0, 1, 2].map(i => Array.isArray(o.kl) ? int(o.kl[i], 0, KLMAX, 0) : s.lv >= 8 ? 1 : 0);
+    for (const k in s.dem) s.dem[k] = int(o.dem?.[k], 0, 1e9, 0); for (const k in TTUU) { const n = int(o.tt?.[k], 0, 5, 0); if (n) s.tt[k] = n; }
     s.cl = int(o.cl, 1, CMAX, Math.max(1, s.lv)); s.cx = int(o.cx, 0, 1e9, 0);
     s.open = int(o.open, 1, 9999, 1); s.best = int(o.best, 0, 9999, 0);
     if (o.rec && typeof o.rec === 'object') { for (const M of MAPS) if (o.rec[M.id]) s.rec[M.id] = { k: int(o.rec[M.id].k, 0, 999, 0), b: int(o.rec[M.id].b, 0, 1e6, 0), h: int(o.rec[M.id].h, 0, 999, 0), t: int(o.rec[M.id].t, 0, 999, 0) }; }
     else if (s.best) s.rec.tn = { k: Math.min(9, s.best), b: s.open > 5 ? 1 : 0 }; // bản lưu của map nối vùng
+    if (!o.dem) s.dem.boss = MAPS.reduce((a, m) => a + (s.rec[m.id]?.b || 0), 0); // bản lưu trước khi có thành tựu
     for (const k in ARTBOOK) if (o.book?.[k]) s.book[k] = { lv: int(o.book[k].lv, 1, ALV, 1), n: int(o.book[k].n, 0, 9999, 0) };
     if (Array.isArray(o.skins)) s.skins = Object.keys(SKINS).filter(k => o.skins.includes(k));
     s.skin = s.skins.includes(o.skin) ? o.skin : ''; s.hide = !!o.hide && !!s.skin; // hide: không hiện trang phục, hiện từng món trang bị
@@ -605,8 +607,22 @@
     const a = Object.keys(TASKS).filter(k => !TASKS[k].g || gardenOpen(st)).sort((x, y) => hashS(d + x) - hashS(d + y)).slice(0, 3), m = MAPS.filter((_, i) => mapOpen(st, i));
     return st.day = { d, map: m[hashS(d) % m.length].id, t: a.map(k => ({ k, n: 0, got: 0 })), all: 0 };
   }
-  const bump = (st, k, n = 1) => { for (const t of st.day?.t || []) if (t.k === k) t.n = Math.min(TASKS[k].n, t.n + n); };
+  const bump = (st, k, n = 1) => { if (k in st.dem) st.dem[k] += n; for (const t of st.day?.t || []) if (t.k === k) t.n = Math.min(TASKS[k].n, t.n + n); };
   const dayPay = st => Math.round(rollCost(st) * 1.5);
+  /* thành tựu: tám đường, mỗi đường năm bậc, tới bậc nào nhận quà bậc đó. st.dem: bộ đếm, st.tt: bậc đã nhận */
+  const TTUU = {
+    kill: { name: 'Sát phạt', note: n => `Diệt ${n} quái`, at: [100, 1000, 5000, 20000, 100000], v: st => st.dem.kill },
+    boss: { name: 'Đồ ma', note: n => `Hạ ${n} trùm`, at: [1, 10, 50, 200, 1000], v: st => st.dem.boss },
+    lien: { name: 'Liên trảm', note: n => `Giết liền tay ${n} quái`, at: [50, 100, 200, 400, 800], v: st => st.dem.lien },
+    xa: { name: 'Viễn chinh', note: n => `Tổng đợt xa nhất ở các map đạt ${n}`, at: [5, 15, 35, 70, 120], v: st => MAPS.reduce((a, m) => a + (st.rec[m.id]?.k || 0), 0) },
+    canh: { name: 'Vấn đạo', note: (n, i) => `Đạt ${['Luyện Khí', 'Trúc Cơ', 'Kết Đan', 'Nguyên Anh', 'Hóa Thần'][i]}`, at: [1, 14, 18, 22, 26], v: st => st.lv },
+    ban: { name: 'Kết giao', note: n => `Có ${n} đồng hành`, at: [1, 5, 12, 20, 28], v: st => st.comp.length },
+    bo: { name: 'Tàng bảo', note: n => `Tìm thấy ${n} món đồ bộ`, at: [3, 10, 20, 30, 40], v: st => page(st, 'bo').n },
+    cay: { name: 'Dược nông', note: n => `Thu hoạch ${n} lần`, at: [1, 10, 40, 120, 300], v: st => st.dem.cay },
+  };
+  function tuu(st, k) { const T = TTUU[k], b = st.tt[k] || 0, n = T.v(st), at = T.at[Math.min(4, b)]; return { b, n, at, xong: b > 4, ok: b < 5 && n >= at, thach: Math.round(rollCost(st) * (1.5 + b * 1.5)), lenh: b > 1 ? b - 1 : 0, note: T.note(at, Math.min(4, b)) }; }
+  function nhanTuu(st, k) { const t = tuu(st, k); if (!t.ok) return null; st.tt[k] = t.b + 1; st.stone += t.thach; st.lenh += t.lenh; return t; }
+  const tuuHot = st => Object.keys(TTUU).some(k => tuu(st, k).ok);
   function claim(st, i) {
     const D = st.day; if (!D) return false;
     if (i > 2) { if (D.all || D.t.some(t => !t.got)) return false; D.all = 1; st.khi[realm(st.lv)]++; st.lenh++; if (gardenOpen(st)) st.dew = Math.min(DEWMAX, st.dew + 3); return true; }
@@ -637,7 +653,7 @@
   function water(st, i) { const p = st.plot[i]; if (!p || st.dew < 1 || p.y >= 10000) return false; st.dew--; bump(st, 'water'); p.y = Math.min(20000, Math.max(p.y + 25, p.y * (p.k === 'thao' ? 1.5 : 1.3))); return true; }
   function reap(st, i) { // thảo thì ra linh thảo, cây linh mộc thì ra gỗ để luyện vũ khí
     const p = st.plot[i], a = p ? ageOf(p.y) : 0; if (!a || (p.k !== 'thao' && a < 2)) return null;
-    st.plot[i] = null; const o = { k: p.k, a };
+    st.plot[i] = null; bump(st, 'cay'); const o = { k: p.k, a };
     if (p.k === 'thao') { st.herb += o.herb = HERB[a]; if (a === 3) st.van += o.van = 1; } else st.wood[p.k][a - 2]++;
     return o;
   }
@@ -1218,7 +1234,7 @@
     }
     finish() { // gọi một lần khi thua hoặc rút lui
       while (this.chests.length) this.unbox(this.chests[0], true); // rương chưa kịp mở vẫn mang về
-      this.bank(); this.st.wins++; if (this.st.skin && !this.st.skins.includes(this.st.skin)) this.st.skin = '';
+      this.bank(); this.st.wins++; this.st.dem.lien = Math.max(this.st.dem.lien, this.ltM); if (this.st.skin && !this.st.skins.includes(this.st.skin)) this.st.skin = '';
       return { near: goals(this.st, this) };
     }
   }
@@ -1236,6 +1252,6 @@
     for (let k = 0; k < PETS.length; k++) for (const mut of [false, true]) s.pets.push({ id: s.nextId++, k, lv: Math.max(1, Math.round(PLV * f)), mut, top: Math.max(1, Math.round(PLV * f)) }); s.pet = s.pets[1].id;
     jot(s); return clean(JSON.parse(JSON.stringify(s)));
   }
-  const api = { beQuan, xuatQuan, SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
+  const api = { TTUU, tuu, nhanTuu, tuuHot, beQuan, xuatQuan, SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
   if (typeof module !== 'undefined') module.exports = api; else root.Luat = api;
 })(this);
