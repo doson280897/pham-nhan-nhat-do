@@ -4,6 +4,8 @@ const V = window.Ve;
 // tọa độ theo điểm ảnh của ảnh gốc: e = hai mắt, es = cỡ mắt, ea = góc nghiêng mắt, el = mép mắt, skin = màu mí, cx = trục thân, hx = tâm đầu, hr = mép mặt và mép tóc, neck, waist, sw = đoạn cứng không bay, kr = bán kính giữ cứng
 // khóa là tên ảnh. Thêm dáng riêng cho một cảnh giới: thêm img/nv0r3.webp và hàng nv0r3 (r0 phàm nhân, r1 Luyện Khí ... r5 Hóa Thần)
 const C = {
+  nv0w3: {w:868,h:1685,e:[324.5,164.5,372,162.5],es:.92,ea:-.04,el:[-3.6,0,0,4.6],skin:[.5,.35,.285],cx:370,hx:348,hr:[60,100],neck:255,waist:660,sw:[240,690,255,470],kr:170,gs:2,male:1},
+  nv0w1: {w:853,h:1669,e:[420,170.5,468.5,167.5],es:.92,ea:-.04,el:[-3.6,0,0,4.6],skin:[.5,.35,.285],cx:430,hx:443,hr:[60,100],neck:262,waist:625,sw:[275,1280,15,40],kr:100,gs:2,male:1},
   nv1w1: {w:789,h:1805,e:[344,328,403,301],es:1.55,ea:-.43,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:455,hx:377,hr:[80,135],neck:413,waist:735,sw:[610,1550,660,50],kr:120,bh:1730,hy:320,male:0},
   nv1w0: {w:933,h:1629,e:[472,223,532,195],es:1.57,ea:-.43,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:585,hx:505,hr:[80,135],neck:310,waist:605,sw:[345,810,15,1612],kr:10,male:0},
   nv0w2: {w:838,h:1800,e:[383,409,426,407.5],es:.84,ea:0,el:[-3.6,0,0,4.6],skin:[.5,.35,.285],cx:385,hx:405,hr:[52,94],neck:490,waist:828,sw:[105,1755,82,0],kr:10,gs:.8,ts:[84,385,75,670],bh:1690,hy:405,male:1},
@@ -21,6 +23,8 @@ const B = {
 };
 const K = {
   nvk0w0: {w:865,h:93,g:[86,46],L:700,a:116,kr:12,gs:.2},
+  nvk0w1: {w:84,h:909,doc:1,g:[71,454],L:1400,a:-90,kr:90,gs:2},
+  nvk0w3: {w:551,h:320,doc:1,g:[276,301],L:225,a:118,kr:150,gs:2},
   nvk0w2: {w:1149,h:69,g:[483,34],L:1790,a:-90,dat:1,kr:14,gs:.8,tua:[893,722,60]},
   nvk1w0: {w:908,h:98,g:[91,49],L:800,a:112,kr:12,gs:.2},
   nvk1w1: {w:174,h:932,doc:1,g:[148,466],L:1500,a:-90,kr:120,gs:1},
