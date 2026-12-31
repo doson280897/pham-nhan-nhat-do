@@ -384,3 +384,8 @@ header button{color:#c4cfd4}
 .ch8{display:block;width:100%;height:100%;border-radius:50%;background:url(img/chieu.webp) calc(var(--i)*25%) calc(var(--h)*100%)/500% 200%}.sk span .ch8{position:absolute;inset:0}.sk [data-k] span{position:relative;overflow:hidden}.sk [data-k] span>i{z-index:1}.cu9 i .ch8{width:88%;height:88%}
 /* tủ trang phục: năm cột cho đủ một trang */
 #panel .box .skins{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px 0}#panel .box .skins button{font-size:12.5px;line-height:1.2;padding:0 1px 4px!important}#panel .box .skins canvas{width:100%;height:auto}
+/* viên đan: ảnh thật, xanh là Tụ Linh Đan, cam là Phá Cảnh Đan */
+.pill,.mate.pl .pill{background:url(img/ph_ddot.webp) center/contain no-repeat!important;background-blend-mode:normal!important;border:0!important;box-shadow:none!important;border-radius:0!important}.pill[style*="5fc9a4"],.mate.pl .pill[style*="5fc9a4"]{background-image:url(img/ph_dkhi.webp)!important}.mate.pl .pill{width:46px!important;height:46px!important}
+/* vật liệu: năm cột cho vừa một màn */
+#panel .box.things{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px 2px!important}#panel .box.things div{font-size:12.5px;line-height:1.2}
+@media(max-height:730px){#panel .box.things{gap:4px 2px!important}#panel .box.things .mx,#panel .box.things .kl,#panel .box.things .ct,#panel .box.things .vu,#panel .box.things i,#panel .box.things canvas{zoom:.8}#panel .box.things div{font-size:11.5px;line-height:1.12;padding:2px 0!important}#panel .box.things b{font-size:14px}}
