@@ -2,6 +2,16 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
+## Truyện riêng của Nam Cung Uyển (gửi dần)
+
+Tiến độ: 4/45 cảnh có giọng, 12 câu (cập nhật 2026-12-31 23:11 giờ Việt Nam). Cảnh: 101d, 102d, 103d, 104d
+
+- `truyen/nam-cung-uyen/story-nu.js`: lời tiếng Việt, đủ 45 cảnh
+- `truyen/nam-cung-uyen/am/truyen-nu.json` và `truyen-nu-<vùng>.mp3`: giọng tiếng Trung, thêm dần. Cảnh chưa có giọng vẫn hiện chữ
+- Lắp: từ thư mục gốc chạy `python -X utf8 tu-web/truyen/nam-cung-uyen/lap.py`. Mỗi lần có giọng mới thì `git pull` rồi chạy lại. Đã chạy thử với `game/` hiện tại
+- Nhớ mở thêm `!/game/story-nu.js` trong `.gitignore`, nếu không trang chơi sẽ thiếu file này
+- Chi tiết: `truyen/nam-cung-uyen/HUONG-DAN.md`
+
 ## 2026-12-31, đợt 1: rương, vật liệu, đồ thường, thẻ
 
 Làm nhanh: chép đè 3 file trong `anh/ghep-san/` vào `game/img/`, cùng cách xếp ô như file đang có, không phải sửa code.
