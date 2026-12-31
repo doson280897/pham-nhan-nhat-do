@@ -772,7 +772,7 @@ const foeSp = (k, sw, big, v = 0) => realSp(k, k, L.FOES[k].boss ? 1.24 : big * 
 const foeInk = (k, sw, big) => sprite(k + sw + big, 150, 150, 75, 128, .54 * (L.FOES[k].boss ? 1.8 : big), g => { V.unit(g, k, .3, { swing: sw }); mood(g, .72, .92); });
 /* đang mặc trang phục thì hiện trang phục, không thì hiện từng món trang bị */
 const meO = () => { if (st.skin && !st.hide) return { skin: st.skin, w: L.styleOf(st), key: 'h' + st.skin + L.styleOf(st) }; const k = V.lookOf(st); return { look: k, key: 'l' + k.key }; };
-const manSp = (id, sw, o, z, key) => sprite('m' + id + sw + key + z, 180, 170, 90, 140, z, g => { o.look ? (i => i && g.drawImage(i, -50, -117, 130, 130))(V.wear(o.look, 240, sw)) : V.unit(g, id, .3, { ...o, swing: sw }); mood(g, .62, .84); });
+const manSp = (id, sw, o, z, key) => sprite('m' + id + sw + key + z, 180, 170, 90, 140, z, g => { o.look ? (i => i && g.drawImage(i, -50, -117, 130, 130))(V.wear(o.look, 240, sw)) : V.unit(g, id, .3, { ...o, swing: sw }); V.that.has(id) ? mood(g, .92, 1.02, .12) : mood(g, .62, .84); });
 /* nhân vật chính trong trận dựng từ đúng tấm ảnh ở Sảnh, thu nhỏ thật mịn và viền sáng nhẹ cho nổi khỏi nền */
 /* dáng thật của nhân vật chính: 0 đứng, 1-3 chạy, 4-5 đánh, 6 cưỡi kiếm. Vũ khí vẽ vào đúng bàn tay */
 // một chỗ quyết định diện mạo cho cả Sảnh, túi đồ lẫn trận: V.lead.now. Ảnh nào chưa gỡ được vũ khí thì tạm lấy thân áo kiếm của người đó

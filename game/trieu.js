@@ -154,7 +154,7 @@ function open(o) {
   fc.addEventListener('click', tap); q('.tn').addEventListener('click', () => busy && tap()); q('.ts').addEventListener('click', () => { skip = 2; tapped?.(); }); ui(); last = performance.now(); rid = requestAnimationFrame(frame);
 }
 const ui = () => { if (on) q('.tu').innerHTML = opt.html(); };
-function close() { if (!on) return; on = false; cancelAnimationFrame(rid); skip = 2; waits.forEach(w => w.r()); tapped?.(); gl?.getExtension('WEBGL_lose_context')?.loseContext(); el.remove(); el = null; busy = false; }
+function close() { if (!on) return; on = false; cancelAnimationFrame(rid); waits = []; tapped = null; /* bỏ phần diễn dở, đừng đánh thức nó khi khung đã mất */ gl?.getExtension('WEBGL_lose_context')?.loseContext(); el.remove(); el = null; busy = false; }
 addEventListener('resize', () => on && size());
 V.trieu = { open, play, close, ui, get on() { return on; }, get busy() { return busy; } };
 }
