@@ -4,7 +4,7 @@ Gói này dành cho game "Phàm Nhân Nhặt Đồ" (thư mục `game/`). Khi ng
 
 ## Trong gói có gì
 - `story-nu.js`: lời tiếng Việt của 45 cảnh, đủ 8 vùng
-- `am/truyen-nu.json`, `am/truyen-nu-1.mp3` tới `truyen-nu-8.mp3`: giọng đọc tiếng Trung, cùng kiểu với `am/truyen.json` và `truyen-1.mp3`. Giọng được đưa vào dần theo từng nhóm cảnh. Cảnh nào chưa có trong `truyen-nu.json` thì game vẫn hiện chữ, chỉ là chưa có tiếng; khi gói có bản mới thì chép lại cả thư mục `am/` (json và mp3 phải đi cùng một lần)
+- `am/truyen-nu.json`, `am/truyen-nu-1.mp3` tới `truyen-nu-8.mp3`: giọng đọc tiếng Trung, cùng kiểu với `am/truyen.json` và `truyen-1.mp3`. Đủ 45 cảnh, 138 câu. Khi có bản giọng mới thì chép lại cả thư mục `am/`, vì json và mp3 phải đi cùng nhau
 - `lap.py`: tự lắp vào game
 - `tranh-can-them.md`: ba tranh nên vẽ thêm (không có cũng chạy bình thường)
 
@@ -34,7 +34,7 @@ Nó chép các file của gói vào `game/`, không đè file nào của game, v
 Mở game, bánh răng, đổi nhân vật sang Nam Cung Uyển, vào Thiên Nam. Cảnh đầu phải là "Yểm Nguyệt Tông, Thiên Nam...". Xem lại ở mục Cốt truyện.
 
 ## Đưa lên trang chơi
-Khi đủ giọng, tải lên 10 file mới (`story-nu.js`, `am/truyen-nu.json`, 8 mp3) cùng ba file đã sửa: `index.html`, `main.js`, `loi.js`.
+Tải lên 10 file mới (`story-nu.js`, `am/truyen-nu.json`, 8 mp3) cùng ba file đã sửa: `index.html`, `main.js`, `loi.js`.
 
 ## Mạch truyện, để ai viết tiếp giữ cho khớp
 Nàng là trưởng lão Kết Đan của Yểm Nguyệt Tông. Luân Hồi Công làm tu vi tan sạch, nên nàng khởi đầu lại từ phàm nhân, đúng như người chơi. Trên đường xuống núi nàng nhiều lần đi ngang đời Hàn Lập mà không biết tên hắn, tới Huyết Sắc Cấm Địa mới gặp. Ở cảnh 209d nàng lén bỏ vào tay áo hắn một chiếc vòng nhỏ tách từ Chu Tước Hoàn. Từ đó, khi nàng bị giam (Loạn Tinh Hải) và khi ngủ trong quan băng (từ 406d tới 608d), thần hồn nàng theo chiếc vòng đi cùng hắn, và chỉ Ngân Nguyệt nghe được nàng nói. Tới 608d mới lộ ra là hắn vẫn đoán được.

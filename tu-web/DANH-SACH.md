@@ -2,14 +2,15 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
-## Truyện riêng của Nam Cung Uyển (gửi dần)
+## Truyện riêng của Nam Cung Uyển (ĐỦ 45 cảnh, bản cuối)
 
-Tiến độ: 33/45 cảnh có giọng, 97 câu (cập nhật 2026-12-31 23:37 giờ Việt Nam). Cảnh: 101d, 102d, 103d, 104d, 105d, 106d, 107d, 108d, 110d, 201d, 202d, 203d, 204d, 205d, 206d, 207d, 209d, 301d, 302d, 303d, 304d, 306d, 307d, 403d, 401d, 402d, 404d, 406d, 501d, 504d, 508d, 701d, 603d
+Tiến độ: 45/45 cảnh có giọng, 138 câu (cập nhật 2026-12-31 23:50 giờ Việt Nam). Cảnh: 101d, 102d, 103d, 104d, 105d, 106d, 107d, 108d, 110d, 201d, 202d, 203d, 204d, 205d, 206d, 207d, 209d, 301d, 302d, 303d, 304d, 306d, 307d, 403d, 401d, 402d, 404d, 406d, 501d, 504d, 508d, 701d, 603d, 408d, 702d, 703d, 705d, 601d, 606d, 801d, 803d, 805d, 608d, 610d, 309d
 
 - `truyen/nam-cung-uyen/story-nu.js`: lời tiếng Việt, đủ 45 cảnh
-- `truyen/nam-cung-uyen/am/truyen-nu.json` và `truyen-nu-<vùng>.mp3`: giọng tiếng Trung, thêm dần. Cảnh chưa có giọng vẫn hiện chữ
-- Lắp: từ thư mục gốc chạy `python -X utf8 tu-web/truyen/nam-cung-uyen/lap.py`. Mỗi lần có giọng mới thì `git pull` rồi chạy lại. Đã chạy thử với `game/` hiện tại
-- Nhớ mở thêm `!/game/story-nu.js` trong `.gitignore`, nếu không trang chơi sẽ thiếu file này
+- `truyen/nam-cung-uyen/am/truyen-nu.json` và `truyen-nu-<vùng>.mp3`: giọng tiếng Trung, đủ 8 vùng
+- Game đang có 33 cảnh. Thêm 12 cảnh còn lại: `git pull`, rồi từ thư mục gốc chạy lại `python -X utf8 tu-web/truyen/nam-cung-uyen/lap.py`. Lệnh báo "đã có sẵn" cho 5 chỗ sửa mã và không đụng vào mã nữa, chỉ chép file
+- Chép tay thì cần đúng các file này, đi cùng một lần: `story-nu.js` vào `game/`; `truyen-nu.json`, `truyen-nu-3.mp3`, `-4`, `-6`, `-7`, `-8` vào `game/am/`. Vùng 1, 2, 5 không đổi
+- Đã thử trên bản sao `game/` mới nhất: cả 45 cảnh, 138 câu đều đọc được
 - Chi tiết: `truyen/nam-cung-uyen/HUONG-DAN.md`
 
 ## 2026-12-31, đợt 3: Hàn Lập cầm cung và quạt ở sảnh
