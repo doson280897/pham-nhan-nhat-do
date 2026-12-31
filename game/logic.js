@@ -732,7 +732,7 @@
       this.st = st; this.s = heroStats(st); this.K = HEROES[st.hero]; this.buff = { thu: 0, ne: 0, no: 0 };
       this.hero = { x: 0, y: 0, hp: this.s.hp, max: this.s.hp, cd: 0.4, sh: 0, face: 1, move: 0, safe: 0 };
       this.n = SKN(st.lv); this.sp = SKP(st.lv); this.cd = [0, 0, 0, 0, 0].slice(0, this.n); this.has = []; // vào trận chỉ có đánh thường; chiêu rút được khi lên cấp trong trận
-      this.time = 0; this.over = null; this.ev = []; this.loot = []; this.dmg = {}; this.src = ''; this.sum = { xp: 0, stone: 0, herb: 0, meat: 0, lenh: 0, up: 0, book: [], skin: [], pills: {}, join: [], lost: 0, seed: {}, mat: {}, dew: 0 }; this.soul = st.na;
+      this.time = 0; this.over = null; this.ev = []; this.loot = []; this.dmg = {}; this.src = ''; this.lt = 0; this.ltT = 0; this.ltM = 0; this.sum = { xp: 0, stone: 0, herb: 0, meat: 0, lenh: 0, up: 0, book: [], skin: [], pills: {}, join: [], lost: 0, seed: {}, mat: {}, dew: 0 }; this.soul = st.na;
       for (const k of ['xp', 'stone', 'herb', 'meat', 'lenh', 'kills']) this[k] = 0;
       this.foes = []; this.orbs = []; this.shots = []; this.bolts = []; this.zones = []; this.pools = []; this.chests = []; this.far = 290; this.acts = 0; this.slow = 0; this.mq = []; this.fid = 0; this.spT = 0.3; this.rush = 8; this.chief = null; this.chiefT = 0;
       this.orb = 0; this.rank = 1; this.need = 2; this.boon = {}; this.evo = {}; this.choice = null; this.spin = 0; this.setT = 2; this.hoaT = 1; this.bangT = 3; this.auraT = 0;
@@ -816,7 +816,7 @@
       if (this.five.tm && kind !== 'no') this.booms.push([f.x, f.y]);
       if (this.five.dt && this.shots.length < 60 && rnd() < 0.35) { let t = null, m = 260 * 260; for (const o of this.foes) if (!o.dead && o !== f) { const q = d2(o, f); if (q < m) { m = q; t = o; } } if (t) { const a = Math.atan2(t.y - f.y, t.x - f.x); this.shots.push({ x: f.x, y: f.y - 14, vx: Math.cos(a) * 300, vy: Math.sin(a) * 300, a, t: 1, p: 2, hit: [f.id], mul: 1.3, col: 6 }); } }
       if (f.k === 'trung' && this.pools.length < 8 && rnd() < 0.22) this.pools.push({ x: f.x, y: f.y, r: 34, t: 3, T: 3, k: 'doc', d: f.atk * 0.45, n: 0.5 });
-      f.dead = true; f.hp = 0; this.breakOff(f); this.kills++; this.got++; bump(this.st, 'kill');
+      f.dead = true; f.hp = 0; this.breakOff(f); this.kills++; this.got++; bump(this.st, 'kill'); this.ltT = 2.6; if (++this.lt > this.ltM) this.ltM = this.lt; if (this.lt === 25 || this.lt % 50 === 0) { const n = Math.max(1, Math.round(this.def.st * Math.min(12, 2 + this.lt / 25))); this.stone += n; this.emit('lien', { n: this.lt, st: n }); } // liên trảm: giết liền tay không ngắt quá 2,6 giây
       const big = f.chief ? 14 : f.elite ? 7 : 1, u = 0.24 * big, D = this.def;
       this.xp += D.xp * u; this.stone += D.st * u;
       if (rnd() < (D.kind === 0 ? 0.6 : 0.25) * u) this.herb += Math.ceil(big / 6);
@@ -1119,6 +1119,7 @@
           else if (!(f.av > 0)) f.hold = 0;
         }
       }
+      if (this.lt && (this.ltT -= dt) <= 0) this.lt = 0;
       this.hazard(dt); if (this.over) return;
       this.escort(dt);
       if ((h.cd -= dt) <= 0) this.attack();
