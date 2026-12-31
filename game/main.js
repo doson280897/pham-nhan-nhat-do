@@ -1384,5 +1384,6 @@ function moQuan() {
 // chỉ ghi khi bản trong máy là của chính tab này, kẻo tab cũ đè lên bản mới hơn
 document.addEventListener('visibilitychange', () => { if (B) return; if (document.hidden) { xaT = Date.now(); let t = 0; try { t = JSON.parse(localStorage.getItem(slot()))?.t; } catch {} if (st.t && t === st.t) save(); } else if (xaT) { const q = L.beQuan({ ...st, t: xaT }, Date.now()); xaT = 0; if (q) { quan = q; moQuan(); } } });
 draw(); if (!st.chosen) chooseSheet(); else if (st.path < 0) pathSheet(); else { quan = L.beQuan(st, Date.now()); setTimeout(moQuan, 700); } requestAnimationFrame(frame);
+if ('serviceWorker' in navigator && location.protocol === 'https:' || /[?&]sw\b/.test(location.search)) addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 3000)); // sau khi vào game mới cất dần
 window.__game = { get st() { return st; }, set st(v) { st = v; draw(); }, get B() { return B; }, get D() { return D; }, arena };
 }
