@@ -376,11 +376,17 @@ function doiSheet() {
   const S6 = slots(), cur = S6[doiI], all = st.comp.slice().sort((a, b) => S6.includes(b) - S6.includes(a) || b.roots.length - a.roots.length || L.cPow(b) - L.cPow(a));
   openSheet(`<h2 class="mid">${doiI < 0 ? 'Đồng hành' : `Chọn người cho ô ${doiI + 1}`}</h2><div class="nguoi9">${all.map(c => `<button data-a="${doiI < 0 ? 'comp' : 'ngoi'}:${c.id}" class="${c === cur ? 'on' : ''}" style="--c:${QC[c.roots.length - 1]}" aria-label="${c.name}, cấp ${c.lv}${S6.includes(c) ? ', đang ra trận' : ''}">${fr(c)}<b>${c.name}</b><small>${S6.includes(c) ? 'Ra trận' : 'Cấp ' + c.lv}</small></button>`).join('') || '<p class="empty">Chưa có ai. Chiêu mộ trước đã.</p>'}</div><div class="pair" style="margin-top:10px">${cur ? `<button class="big alt" data-a="team:${cur.id}">Cho nghỉ</button>` : st.comp.length ? '' : '<button class="big" data-a="trieu">Chiêu mộ</button>'}<button class="big alt" data-a="close">Đóng</button></div>`);
 }
+/* cho ra trận: hiện sáu chỗ đứng đúng như màn Đội, chạm chỗ nào vào chỗ đó, có người thì người đó nghỉ */
+let vaoId = 0;
+function vaoSheet(c) {
+  const S6 = slots(); vaoId = c.id;
+  openSheet(`<h2 class="mid">${c.name} đứng chỗ nào?</h2><div class="cho6">${[4, 3, 5, 1, 0, 2].map(i => { const o = S6[i]; return o === undefined ? `<button class="shut" data-a="khoa:${i}" aria-label="Chỗ khóa, mở khi tới ${L.SEATAT[i]}"><i>${LOCK}</i><small>${L.SEATAT[i]}</small></button>` : `<button data-a="vaoo:${i}" aria-label="${o ? 'Thay ' + o.name : 'Chỗ trống'}">${o ? fr(o) : '<i>+</i>'}<b>${o ? o.name : 'Trống'}</b>${o ? `<small>Cấp ${o.lv}</small>` : ''}</button>`; }).join('')}</div><button class="dong9" data-a="comp:${c.id}">Quay lại</button>`);
+}
 function compSheet(c, isNew) {
   const on = L.team(st).includes(c), k = L.cPow(c), cost = L.compCost(c);
   openSheet(`${isNew ? `<p class="up mid">${isNew.neu ? 'Người mới gia nhập' : isNew.pay ? `Duyên đã sâu nhất, nhận ${num(isNew.pay)} linh thạch` : 'Duyên sâu thêm, mạnh thêm 5%'}</p>` : ''}<div class="row" style="align-items:flex-start">${fr(c)}<div class="g"><h2>${c.name}</h2><p class="sub">${L.QUAL[c.roots.length - 1]}, cấp ${c.lv}${c.up ? `, duyên ${c.up}/${L.UPM}` : ''}</p><p style="margin-top:6px">${roots(c)}</p></div></div>
   <p class="sub">${L.MEN[c.look].say}</p><div class="arts">${c.roots.map(i => { const R = L.ROOTS[i]; return `<div><div class="g"><b>${R.sk}: ${R.note}</b><span class="sub">${R.label} +${dec(R.v * k)}%, đánh mỗi ${R.cd} giây</span></div></div>`; }).join('')}</div>
-  <div class="pair" style="margin-top:12px">${on ? `<button class="btn" data-a="doi:${st.team.indexOf(c.id)}">Đổi người</button>` : `<button class="btn hot" data-a="team:${c.id}">Cho ra trận</button>`}<button class="btn" data-a="lvc:${c.id}" ${c.lv >= L.CLV || st.stone < cost ? 'disabled' : ''}>${c.lv >= L.CLV ? 'Cấp tối đa' : `Lên cấp: ${num(cost)} thạch`}</button></div>
+  <div class="pair" style="margin-top:12px">${on ? `<button class="btn" data-a="doi:${st.team.indexOf(c.id)}">Đổi người</button>` : `<button class="btn hot" data-a="vao:${c.id}">Cho ra trận</button>`}<button class="btn" data-a="lvc:${c.id}" ${c.lv >= L.CLV || st.stone < cost ? 'disabled' : ''}>${c.lv >= L.CLV ? 'Cấp tối đa' : `Lên cấp: ${num(cost)} thạch`}</button></div>
   <button class="big alt" style="margin-top:8px" data-a="close">Đóng</button>`);
 }
 function petSheet(p, note) {
@@ -670,6 +676,7 @@ const act = {
   cho() { choK = 'mua'; choSheet(); V.loi.tiem('chao'); }, chot(k) { if (k === 'ban') { act.clean(); choBack = 1; return; } choK = k; choSheet(); }, mua(i) { const x = L.market(st, dstr()).o[+i]; if (x.s) return; if (st.stone < x.c) { say($('#sheet .sap9'), `Thiếu ${num(x.c - st.stone)} linh thạch`); return V.loi.tiem('thieu'); } if (L.buyMarket(st, +i)) { V.am.play('hiem', .3); save(); choSheet(); V.loi.tiem('mua'); } },
   bocc(i) { bocT = +i; choSheet(); }, bocgo() { bocGo(); }, bocnua() { V.trieu.close(); bocGo(); }, bocve() { V.trieu.close(); draw(); choSheet(); }, bocxem() { V.trieu.close(); draw(); const it = bocLast && find(bocLast.id); it ? itemSheet(it) : choSheet(); },
   roll(n) { roll(+n || 1); }, trieu() { openTrieu(); }, thoat() { V.trieu.close(); draw(); },
+  vao(id) { const c = st.comp.find(x => x.id === +id); c && vaoSheet(c); }, vaoo(i) { doiI = +i; act.ngoi(vaoId); },
   doi(i) { doiI = +i; doiSheet(); }, ghe(i) { const c = slots()[+i]; if (c) act.comp(c.id); }, khoa(i) { toast('Ô này còn khóa', `Mở khi tới ${L.SEATAT[i]}.`); }, ngoi(id) { if (L.setSeat(st, doiI, +id)) { const c = st.comp.find(x => x.id === +id); beep(500, 900, .15); save(); closeSheet(); draw(); V.loi.mate(c.look, 'vao', 1); } },
   comp(id) { const c = st.comp.find(x => x.id === +id); if (c) { compSheet(c); V.loi.mate(c.look, 'cham'); } }, team(id) { L.setTeam(st, +id); save(); closeSheet(); draw(); },
   lvc(id) { const c = st.comp.find(x => x.id === +id); if (c && L.trainComp(st, c)) { beep(300, 600, .2); save(); draw(); compSheet(c); } },

@@ -243,3 +243,7 @@ header button{color:#c4cfd4}
 .doi9.cu button:not(.on) canvas{filter:brightness(.62) saturate(.8) drop-shadow(0 6px 10px #0009);transform:scale(.94)}.doi9.cu button:not(.on):before{opacity:0}.doi9 .on:before{opacity:1}.doi9.cu button:not(.on) b{color:#a9b7be}
 .doi9 button:active canvas{transform:scale(1.03);filter:none}.doi9 b{font:600 16px/1.3 'Be Vietnam Pro',sans-serif}.doi9 small{font-size:13px;color:#a9b7be}
 .dong9{display:block;margin:8px auto 0;min-height:44px;padding:0 28px;border:0;background:none;color:#c4cfd4;font:500 15px 'Be Vietnam Pro',sans-serif}
+/* chọn chỗ đứng khi cho đồng hành ra trận: hàng sau ở trên, hàng trước ở dưới */
+.cho6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;margin:12px 0 0}.cho6 button{min-width:0;padding:0;border:0;background:none;color:#eef2f0;display:grid;justify-items:center;align-content:start;gap:3px;min-height:96px}
+.cho6 i{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;font:300 30px/1 'Be Vietnam Pro',sans-serif;color:#9fe6d2;background:radial-gradient(closest-side,#7fe8c838,#7fe8c800)}.cho6 .shut{opacity:.5}.cho6 .shut i{color:#a9b7be;background:none}.cho6 i svg{width:22px;height:22px}
+.cho6 b{font:600 14px/1.25 'Be Vietnam Pro',sans-serif}.cho6 small{font-size:12px;color:#a9b7be}.cho6 button:active{transform:scale(1.05)}
