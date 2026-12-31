@@ -31,6 +31,11 @@ function fall(f, s, kind, h, big) {
   if (dead.length > 36) dead.shift(); const o = { x: f.x, y: f.y, vx: Math.cos(a) * v / big, vy: Math.sin(a) * v / big, s, kind, old, big, face: f.face || 1, t: 0, d: old ? big > 1.7 ? 1.3 : .55 : LIVE[kind], r: (Math.cos(a) < 0 ? -1 : 1), sd: Math.random() * 9 }; dead.push(o); if (old) return;
   if (kind === 'set') V.fx.zap(f.x, f.y - 16, 30 * big); else if (kind === 'tho') { V.fx.puff(f.x, f.y + 8, 15 * big); V.fx.rubble(f.x, f.y, 7, ['#6b5a44', '#8a765a', '#4a3e30'], 140); } else if (kind === 'moc') V.fx.land(1, f.x, f.y, a); else if (kind === 'xa') V.fx.dust(f.x, f.y);
 }
+/* mặt nạ cháy: lửa liếm từ đầu xuống theo vân khói, 24 nấc dùng chung cho mọi con; m = 1 là riêng viền than đỏ */
+let van = null, giay = null; const nhap = (w, h) => { giay ||= document.createElement('canvas'); if (giay.width < w) giay.width = w; if (giay.height < h) giay.height = h; return giay; };
+const tro = (j, m) => mk('tro' + m + j, 96, 128, g => {
+  if (!van) { van = new Float32Array(96 * 128); for (const [n, k] of [[5, .5], [11, .3], [23, .2]]) { const R = Array.from({ length: (n + 2) * (n + 3) }, Math.random); for (let y = 0; y < 128; y++) for (let x = 0; x < 96; x++) { const u = x / 96 * n, v = y / 128 * n, i = u | 0, l = v | 0, f = (u - i) ** 2 * (3 - 2 * (u - i)), h = (v - l) ** 2 * (3 - 2 * (v - l)), a = l * (n + 2) + i; van[y * 96 + x] += k * ((R[a] * (1 - f) + R[a + 1] * f) * (1 - h) + (R[a + n + 2] * (1 - f) + R[a + n + 3] * f) * h); } } }
+  const I = g.createImageData(96, 128), z = j / 23 * 1.24 - .06; for (let y = 0; y < 128; y++) for (let x = 0; x < 96; x++) { const i = y * 96 + x, d = y / 128 * .66 + van[i] * .5 - z; I.data[i * 4] = I.data[i * 4 + 1] = I.data[i * 4 + 2] = 255; I.data[i * 4 + 3] = 255 * (m ? d < 0 ? 0 : Math.max(0, 1 - d / .13) ** 1.4 : cl(d / .035)); } g.putImageData(I, 0, 0); });
 function bodies(c, dt, X, Y, q) {
   for (let i = dead.length; i--;) { const o = dead[i], p = (o.t += dt) / o.d; if (p >= 1) { dead.splice(i, 1); continue; } o.x += o.vx * dt; o.y += o.vy * dt; o.vx *= 1 - 3 * dt; o.vy *= 1 - 3 * dt; const s = o.s, K = o.kind, W = s.a.width, H = s.a.height, foot = Math.min(H, s.oy), x = X(o.x), y = Y(o.y);
     if (o.old) {
@@ -48,8 +53,9 @@ function bodies(c, dt, X, Y, q) {
     } else if (K === 'xa') { const u = ease(cl(p * 1.5)); put(u * 1.5 * o.r, 1, 1, 0, -Math.sin(cl(p * 1.5) * 3.14) * 34 * q); c.drawImage(s.a, -s.ox, -s.oy); if (!o.b && p > .62) { o.b = 1; V.fx.dust(o.x, o.y); } }
     else if (K === 'gio') { const u = p * p, k = 1 - u * .55; put(p * 8 * o.r, k, k, Math.sin(p * 9 + o.sd) * 16 * q, -ease(p) * 62 * q); c.drawImage(s.a, -s.ox, -s.oy + foot * .4); }
     else if (K === 'hoa') { // cháy đen, viền than đỏ ăn từ đầu xuống chân, tro bay lên
-      const e = cl((p - .18) / .72), cy = Math.round(foot * e), h = Math.max(2, foot * .05) | 0, n = 12, w = W / n, at = j => Math.max(0, Math.round(cy + (Math.sin(o.sd + j * 2.3) + Math.sin(o.sd * 3 + j * 1.1 + p * 5)) * foot * .075 * Math.min(1, e * 6))); put(0, 1, 1); c.globalAlpha = 1; for (let j = 0; j < n; j++) { const y0 = at(j); if (y0 < H) c.drawImage(tinted(s, 'hoa'), j * w, y0, w, H - y0, j * w - s.ox, y0 - s.oy, w + .5, H - y0); }
-      c.globalCompositeOperation = 'lighter'; if (e > 0 && e < 1) for (let j = 0; j < n; j++) { const y0 = at(j); if (y0 + h < H) c.drawImage(tinted(s, 'than'), j * w, y0, w, h, j * w - s.ox, y0 - s.oy, w + .5, h); } c.globalCompositeOperation = 'source-over';
+      const e = cl((p - .14) / .78), cy = Math.round(foot * e), j = Math.min(23, e * 24 | 0), A = nhap(W, H), g = A.getContext('2d'); put(0, 1, 1); c.globalAlpha = 1;
+      g.globalCompositeOperation = 'copy'; g.drawImage(tinted(s, 'hoa'), 0, 0); g.globalCompositeOperation = 'destination-in'; g.drawImage(tro(j, 0), 0, -foot * .04, W, foot * 1.08); c.drawImage(A, 0, 0, W, H, -s.ox, -s.oy, W, H);
+      if (e > 0) { g.globalCompositeOperation = 'copy'; g.drawImage(tinted(s, 'than'), 0, 0); g.globalCompositeOperation = 'destination-in'; g.drawImage(tro(j, 1), 0, -foot * .04, W, foot * 1.08); c.globalCompositeOperation = 'lighter'; c.drawImage(A, 0, 0, W, H, -s.ox, -s.oy, W, H); c.globalCompositeOperation = 'source-over'; }
       if ((o.n = (o.n || 0) + dt) > .07 && e < 1) { o.n = 0; const z = (foot - cy) / q; V.fx.rubble(o.x, o.y, 1, ['#3a332e', '#575049'], 34, -50, z); V.fx.bits(o.x, o.y, 1, '#ff8a3c', 36, { z, up: 60, g: -20, s: 5 }); }
     } else if (K === 'bang') { // đông cứng, rồi vỡ thành mảnh
       if (p < .36) { put(0, 1, 1); c.globalAlpha = 1; c.drawImage(tinted(s, 'bang'), -s.ox, -s.oy); }
