@@ -12,6 +12,14 @@ Tiến độ: 15/45 cảnh có giọng, 44 câu (cập nhật 2026-12-31 23:19 g
 - Nhớ mở thêm `!/game/story-nu.js` trong `.gitignore`, nếu không trang chơi sẽ thiếu file này
 - Chi tiết: `truyen/nam-cung-uyen/HUONG-DAN.md`
 
+## 2026-12-31, đợt 3: Hàn Lập cầm cung và quạt ở sảnh
+
+- `anh/vu-khi/nv0w1.webp` (cung), `nv0w3.webp` (quạt): ảnh sảnh theo hệ vũ khí
+- `anh/trang-phuc/nvk0w1.webp`, `nvk0w3.webp`: cung và quạt để ghép vào tay khi mặc trang phục
+- Lắp: chép 4 file `.webp` vào `game/img/`, rồi từ thư mục gốc chạy `python -X utf8 tu-web/anh/trang-phuc/va-ghep.py game/dan.js`
+- Đã chạy thử trên bản sao `game/` ở repo: không cần sửa tay, cả hai ảnh sảnh và trang phục Hồng Liên, Dạ Hành đều cầm đúng vũ khí. Chưa thử trong trận
+- Trong trận, `than.js` chưa có thân `nv0w1`, `nv0w3` nên game vẫn dùng thân `nv0`. Muốn đúng áo thì đóng gói lại bằng `than.py` trên laptop
+
 ## 2026-12-31, đợt 2: cung và quạt của Hàn Lập trong trận
 
 - `anh/vu-khi-tran/vk-hl-cung.webp`, `vk-hl-quat.webp`: vũ khí rời, nền trong suốt. Trong `than.js` là hai ô còn thiếu `v01` (cung) và `v03` (quạt)
