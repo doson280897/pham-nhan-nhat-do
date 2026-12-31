@@ -260,10 +260,12 @@ function forgeSheet() {
   <button class="big alt" style="margin-top:12px" data-a="close">Đóng</button>`);
 }
 /* Đệ Nhị Nguyên Anh */
-function soulSheet() {
-  const rdy = L.soulReady(st), c = L.soulCost(st), n = st.na, b = st.rec.ml?.b || 0, ok = rdy && n < L.SOULMAX && st.van >= c.van && st.stone >= c.stone, it = (t, v, y) => `<li class="${y ? 'on' : ''}"><b>${y ? '✓' : ''}</b>${t}: ${v}</li>`;
-  openSheet(`<h2>Đệ Nhị Nguyên Anh</h2><p>Khi ngã xuống trong trận, nguyên anh thứ hai đứng lên thay ngay tại chỗ. Mỗi lượt một lần.</p><div class="set" style="--b:#b79cff"><p class="sh"><b>${n ? `Tầng ${n}/${L.SOULMAX}` : 'Chưa luyện'}</b><span>${n ? `đứng dậy với ${L.soulHp(n)}% máu` : ''}</span></p>${n < L.SOULMAX ? `<ul class="bon">${n ? '' : it('Cảnh giới', 'Nguyên Anh', L.realm(st.lv) >= 3) + it('Hạ Trọng Thần Sư', `${Math.min(b, L.SOULB)}/${L.SOULB} lần`, b >= L.SOULB)}${it('Linh dược vạn năm', `${st.van}/${c.van}`, st.van >= c.van)}${it('Linh thạch', `${num(st.stone)}/${num(c.stone)}`, st.stone >= c.stone)}</ul><p class="sub">Tầng ${n + 1}: ${L.soulHp(n + 1)}% máu, bất tử ${dec(1.8 + .3 * (n + 1))} giây. Linh dược vạn năm hái trong dược viên.</p>` : '<p class="sub">Đã luyện tới tầng cao nhất.</p>'}</div>
-  <div class="pair" style="margin-top:12px"><button class="btn" data-a="close">Đóng</button><button class="btn ${ok ? 'hot' : ''}" data-a="soulup" ${ok ? '' : 'disabled'}>${n ? 'Luyện lên tầng ' + (n + 1) : 'Ngưng tụ'}</button></div>`);
+function soulSheet(len) {
+  const rdy = L.soulReady(st), c = L.soulCost(st), n = st.na, b = st.rec.ml?.b || 0, ok = rdy && n < L.SOULMAX && st.van >= c.van && st.stone >= c.stone;
+  const cot9 = '#b79cff', dk = (i, t, v, y) => gem(GEM[i], y ? '#8fd8b0' : '#66727c', t, v), G = n >= L.SOULMAX ? [gem(GEM[4], cot9, 'Tầng cao nhất', `Đứng dậy với ${L.soulHp(n)}% máu`)] : [...(n ? [] : [dk(3, 'Cảnh giới', 'Nguyên Anh', L.realm(st.lv) >= 3), dk(0, 'Hạ Trọng Thần Sư', `${Math.min(b, L.SOULB)}/${L.SOULB} lần`, b >= L.SOULB)]), dk(1, 'Linh dược vạn năm', `${st.van}/${c.van}`, st.van >= c.van), dk(2, 'Linh thạch', `${num(st.stone)}/${num(c.stone)}`, st.stone >= c.stone)];
+  hinhSheet({ thu: 1, mo: !n, im: 'na' + st.hero, col: cot9, cols: ['#c9b6ff', '#8fb4ff'], n: 3, s: Math.max(1, Math.min(5, n)), bung: len, name: 'Đệ Nhị Nguyên Anh', sub: n ? `Tầng ${n}/${L.SOULMAX} · đứng dậy với ${L.soulHp(n)}% máu` : 'Chưa ngưng tụ', di: [], on: !ok, gem: G,
+    say: `Ngã xuống trong trận thì nguyên anh thứ hai đứng lên thay, mỗi lượt một lần.${n < L.SOULMAX ? ` Tầng ${n + 1}: ${L.soulHp(n + 1)}% máu, bất tử ${dec(1.8 + .3 * (n + 1))} giây.` : ''}`,
+    trai: '<span></span>', go: ['soulup', n >= L.SOULMAX ? 'Đã tối đa' : n ? 'Luyện lên tầng ' + (n + 1) : 'Ngưng tụ', !ok], phai: '<span></span>' });
 }
 /* bộ trang bị và lưu phái */
 
@@ -344,7 +346,7 @@ function vDh() {
   <div class="act1"><span class="ib">${mx(0)}${num(st.stone)}</span><button class="go" data-a="trieu">Chiêu mộ</button><span class="ib">${ic('lenh')}${num(st.lenh)}</span></div></div>`;
 }
 /* động phủ: bấm thẳng vào lò, vườn, đe, đài sen trong hang */
-const CAVE = [['up:dan', 'Luyện đan', 195, 420, 104, 120, () => 1], ['garden', 'Dược viên', 82, 552, 150, 130, () => L.gardenOpen(st)], ['forge', 'Luyện khí', 312, 540, 130, 120, () => L.gardenOpen(st)], ['soul', 'Nguyên Anh thứ hai', 195, 316, 120, 70, () => L.realm(st.lv) >= 3 && st.lv]];
+const CAVE = [['up:dan', 'Luyện đan', 195, 500, 116, 112, () => 1], ['garden', 'Dược viên', 86, 574, 150, 82, () => L.gardenOpen(st)], ['forge', 'Luyện khí', 310, 562, 140, 116, () => L.gardenOpen(st)], ['soul', 'Đệ Nhị Nguyên Anh', 195, 330, 140, 130, () => 1]];
 const caveT = () => { const a = $('#app'), w = a.clientWidth, h = a.clientHeight, k = Math.max(w / 390, h / 760); return { s: k, x: (w - 390 * k) / 2, y: Math.min(0, Math.max(h - 760 * k, h * .8 - 585 * k)) }; };
 function vDp() {
   const t = caveT(), hot = { garden: L.gardenOpen(st) && gardenHot(), 'up:dan': st.herb >= L.brewCost(st, 'khi').herb, soul: L.realm(st.lv) >= 3 && L.soulReady(st) && st.na < L.SOULMAX && st.van >= L.soulCost(st).van };
@@ -698,7 +700,7 @@ const act = {
   sow(k) { if (L.plant(st, plotSel, k)) { beep(300, 500, .15); save(); gardenSheet(); } }, water() { if (L.water(st, plotSel)) { chime([660, 990]); save(); gardenSheet(); $('.plots .on')?.classList.add('wet'); } },
   reap() { const o = L.reap(st, plotSel); if (!o) return; chime([523, 659, 880]); save(); gardenSheet(); const e = document.createElement('p'); e.className = 'tease ok'; e.setAttribute('role', 'status'); e.textContent = o.herb ? `+${o.herb} linh thảo${o.van ? ', +1 linh dược vạn năm' : ''}` : `+1 gỗ ${L.PLANT[o.k].name} ${L.AGEN[o.a]}`; $('#sheet .plots').append(e); },
   mk(a) { const it = L.forge(st, armSel, +a); if (it) { chime([392, 523, 659, 784, 1047]); save(); draw(); itemSheet(it); } }, temper(id) { if (L.temper(st, find(id))) { chime([440, 659, 880]); save(); draw(); forgeSheet(); } },
-  soulup() { if (L.soulUp(st)) { chime([392, 523, 659, 784, 1047]); save(); draw(); soulSheet(); } },
+  soulup() { if (L.soulUp(st)) { chime([392, 523, 659, 784, 1047]); save(); draw(); soulSheet(1); } },
   sets() { setSel = ''; setSheet(); }, set(k) { setSel = k; setSheet(); }, schools() { schSel = ''; schoolSheet(); }, sch(k) { schSel = k; schoolSheet(); },
   dt(i) { if (!L.mapOpen(st, +i)) return tease($('#sheet .tiers')); dt0 = +i; act.info('rot'); }, info(k) { if ($('#veil').hidden) dt0 = lastMap(); openSheet(vAi(0, k)); }, bag(k) { bagTab = k; draw(); }, mate(k) { mate = k; draw(); },
   go() { mapSel = -1; hardSel = ui.hard || 0; mapSheet(); }, hard(d) { if (!L.hardOpen(st, mapSel, +d)) { const b = $('#sheet .hard'); b.querySelector('.tease')?.remove(); const e = document.createElement('p'); e.className = 'tease'; e.setAttribute('role', 'status'); e.textContent = `Qua đợt ${L.HARDAT} ở bậc ${L.HARD[d - 1].name} đã nhé`; b.append(e); return beep(260, 180, .16); } hardSel = +d; mapInfo(); },
@@ -1053,6 +1055,33 @@ function put2(id, x, y, k, face, o = {}) { // nhân vật cỡ lớn, ăn theo �
 function relic(x, y, s, t) { const it = st.eq[4]; if (!it) return; y += Math.sin(t * 1.6) * s * .12; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .55 + .15 * Math.sin(t * 2.3); c.drawImage(halo(it.b ? L.SETS[it.b].c : V.RC[it.r]).a, x - s, y - s, s * 2, s * 2); c.restore(); V.item(c, rowOf(it), it.r, x - s / 2, y - s / 2, s); }
 let shd = null; const shade = () => { if (shd) return shd; shd = document.createElement('canvas'); shd.width = 128; shd.height = 32; const g = shd.getContext('2d'); g.scale(1, .25); const G = g.createRadialGradient(64, 64, 4, 64, 64, 62); G.addColorStop(0, '#05080ccc'); G.addColorStop(.5, '#05080c66'); G.addColorStop(1, '#05080c00'); g.fillStyle = G; g.fillRect(0, 0, 128, 128); return shd; };
 const scrim = [['ai', [[0, '#070c14e0'], [.16, '#0a142070'], [.45, '#0a142048'], [.74, '#070c1466'], [1, '#05080ef5']]], ['dp', [[0, '#04070cc0'], [.16, '#04070c00'], [.8, '#04070c00'], [1, '#04070cf0']]], ['x', [[0, '#070c14d8'], [.3, '#0a121c80'], [.6, '#070c1499'], [1, '#05080efa']]]];
+/* sức sống trong động phủ: tia trời, lửa, khói đan, linh thạch, mặt nước, đom đóm và nguyên anh thứ hai trên đài sen. Tọa độ theo tranh 390 x 760 */
+let naS = {};
+const naSp = g => { if (naS[g]) return naS[g]; const im = V.get('na' + g); if (!im) return null; const a = document.createElement('canvas'); a.width = im.width; a.height = im.height; const x = a.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop'; const G = x.createLinearGradient(0, 0, 0, a.height); G.addColorStop(0, '#34406a38'); G.addColorStop(1, '#2c3566a8'); x.fillStyle = G; x.fillRect(0, 0, a.width, a.height); return naS[g] = a; };
+function hang(b, t) {
+  const P = (im, x, y, w, h, al) => { if (al > .004) { c.globalAlpha = Math.min(1, al); c.drawImage(im, b.x + (x - w / 2) * b.s, b.y + (y - h / 2) * b.s, w * b.s, h * b.s); } }, lua = i => .72 + .16 * Math.sin(t * 7.3 + i * 2.1) + .12 * Math.sin(t * 12.7 + i * 4.7), mo = V.aura.mote, op = L.gardenOpen(st);
+  c.globalCompositeOperation = 'lighter';
+  P(halo('#a9cfe6').a, 206, 170, 210, 520, .15 + .05 * Math.sin(t * .5)); P(halo('#d6ecf6').a, 212, 60, 190, 170, .16 + .05 * Math.sin(t * .37 + 1));
+  for (let i = 0; i < 14; i++) { const f = (t * (.022 + i % 4 * .006) + i * .381) % 1; P(mo(0), 206 + Math.sin(i * 2.4 + t * .24) * 56, 60 + f * 330, 3 + i % 3, 3 + i % 3, Math.sin(f * Math.PI) * .5); }
+  [[32, 309, 1], [358, 312, 1], [114, 319, .55], [266, 319, .55]].forEach(([x, y, k], i) => { P(halo('#ff9c40').a, x, y, 92 * k, 92 * k, .5 * lua(i)); P(halo('#ffd890').a, x, y - 2, 20 * k, 26 * k, .7 * lua(i + 3)); });
+  [[93, 361, 1], [73, 388, 1.2], [294, 361, 1.3], [243, 323, .7]].forEach(([x, y, k], i) => P(halo('#3fd9e6').a, x, y, 60 * k, 60 * k, .34 + .16 * Math.sin(t * 1.1 + i * 1.9)));
+  for (let i = 0; i < 9; i++) P(halo('#bfeaf0').a, 118 + i * 71 % 160, 404 + i * 5 % 17, 26 + i % 3 * 10, 2.4, .32 * Math.max(0, Math.sin(t * 1.3 + i * 2.2))); // mặt nước lấp lánh
+  const l = lua(9); P(halo('#ff7a30').a, 195, 494, 74, 46, .75 * l); P(halo('#ffc070').a, 195, 495, 30, 15, .7 * l); P(halo('#ff7a30').a, 195, 572, 220, 60, .22 * l);
+  for (let i = 0; i < 6; i++) { const f = (t * (.4 + i % 3 * .13) + i * .31) % 1; P(mo(2), 195 + Math.sin(i * 3.1 + t) * 9 + f * 5 * (i % 2 ? 1 : -1), 490 - f * 34, 3, 3, (1 - f) * .8); }
+  if (op) {
+    const m = lua(5); P(halo('#ff4a28').a, 320, 499, 92, 26, .6 * m); P(halo('#ff7a30').a, 312, 560, 130, 60, .13 * m);
+    for (let i = 0; i < 8; i++) { const f = (t * (.55 + i % 3 * .2) + i * .29) % 1; P(mo(4), 318 + (i * 13 % 44 - 22) + f * (i % 2 ? 14 : -12), 497 - f * 44 + f * f * 26, 2.6, 2.6, (1 - f) * .85); }
+    for (let i = 0; i < 9; i++) { const f = (t * (.05 + i % 3 * .02) + i * .37) % 1; P(mo(1), 86 + Math.sin(i * 2.4 + t * .5) * 62, 606 - f * 78, 4 + i % 3, 4 + i % 3, Math.sin(f * Math.PI) * (.5 + .4 * Math.sin(t * 3 + i * 2))); }
+  }
+  // khói đan
+  c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 7; i++) { const f = (t * .085 + i / 7) % 1; P(halo('#b9cfc6').a, 195 + Math.sin(f * 5 + i * 1.7 + t * .3) * (4 + f * 20), 440 - f * 120, 22 + f * 62, 22 + f * 62, Math.sin(f * Math.PI) * .1); }
+  // nguyên anh thứ hai: chưa luyện thì chỉ thấy bóng mờ
+  const im = naSp(st.hero), n = st.na, co = L.realm(st.lv) >= 3 && st.lv, y = 334 - (n ? 7 : 3) - Math.sin(t * 1.1) * 3.2, w = 104;
+  c.globalCompositeOperation = 'lighter'; P(halo('#9c86ff').a, 195, 332, 128, 34, .28 + n * .05); P(halo('#a994ff').a, 195, y - 44, 170 + n * 6, 170 + n * 6, (n ? .3 + n * .05 : co ? .2 : .1) + .05 * Math.sin(t * 1.6));
+  if (im) { const h = w * im.height / im.width, k = 1 + Math.sin(t * 1.4) * .007; c.globalCompositeOperation = 'source-over'; P(im, 195, y - h * k / 2, w, h * k, n ? .93 : co ? .42 : .24); c.globalCompositeOperation = 'lighter'; P(im, 195, y - h * k / 2, w, h * k, n ? .1 + .06 * Math.sin(t * 1.6) : .1); }
+  for (let i = 0; i < 5 + n * 2; i++) { const a = t * .6 + i * 6.283 / (5 + n * 2), z = 4 + i % 2 * 2; P(mo(3), 195 + Math.cos(a) * 62, y - 34 + Math.sin(a) * 13 - Math.sin(t + i) * 8, z, z, n ? .85 : .35); }
+  c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+}
 /* cảnh ngoài trận: sân đài trên biển mây, hoặc hang động phủ */
 function home(dt) {
   if (!$('#veil').hidden && $('#veil').classList.contains('hnv')) return; // màn thông tin che kín thì khỏi vẽ phía sau
@@ -1080,7 +1109,7 @@ function home(dt) {
   } else if (tab === 'tr') {
     c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; const P = TRAIL.map(p => [W * p[3], H * p[4]]); c.strokeStyle = '#ffd98a';
     for (const [w, a] of [[14, .06], [5, .16], [1.6, .8]]) { c.lineWidth = w; c.globalAlpha = a; c.beginPath(); c.moveTo(W * .62, H * .88); c.bezierCurveTo(W * .5, H * .8, W * .2, H * .82, ...P[0]); c.bezierCurveTo(W * .4, H * .58, W * .62, H * .62, ...P[1]); c.bezierCurveTo(W * .78, H * .38, W * .4, H * .44, ...P[2]); c.bezierCurveTo(W * .26, H * .22, W * .6, H * .24, W * .68, H * .16); c.stroke(); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-  } else if (cave) { const b = caveT(); c.globalCompositeOperation = 'lighter'; for (const [a, x, y, g] of [['up:dan', 195, 440, 2], ['garden', 82, 540, 1], ['forge', 330, 515, 4], ['soul', 195, 305, 3]]) if (CAVE.find(k => k[0] === a)[6]()) for (let i = 0; i < 7; i++) { const f = (t * (.16 + i % 3 * .05) + i * .37) % 1, z = (4 + i % 3 * 2) * b.s; c.globalAlpha = Math.sin(f * Math.PI) * .9; c.drawImage(V.aura.mote(g), b.x + (x + Math.sin(i * 2.4 + t * .5) * 34) * b.s, b.y + (y - f * 80) * b.s, z, z); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
+  } else if (cave) hang(caveT(), t);
   if (flash > 0) { c.fillStyle = `rgba(255,240,205,${flash * .7})`; c.fillRect(0, 0, W, H); flash = Math.max(0, flash - dt * .8); }
 }
 let tdK = '', tdV = new Set(); const todoIds = () => { const k = [st.lv, st.xp, st.stone, st.the, st.than, st.bag.length].join(); if (k !== tdK) { tdK = k; tdV = new Set(todo().map(x => x.id)); } return tdV; };
