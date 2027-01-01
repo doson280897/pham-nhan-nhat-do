@@ -2,6 +2,9 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Mục 28, màn hình giật trên iPhone: bản 69 (bên web sửa)
+- Chỉ sửa `game/san.js`. Chưa thử trên iPhone thật.
+
 ## Bản 68
 - **Bày trận:** câu lúc bày trận đổi thành "Di chuyển trong vòng trận, đòn mạnh dần".
 - **Tranh truyện:** lắp thêm 7 tấm `101c 101d 104d 107c 107d 108c 108d`, tất cả đã soi. Dải tối sau chữ nay gắn vào khối chữ, chữ dài thì dải cao, không đặt số pixel theo máy. Tranh cũ vẽ lại giữ nguyên tên thì lần lắp sau tự lấy bản mới hơn. Ba tấm 101c, 101d, 104d nửa dưới vẫn đen kín từ trong tranh.

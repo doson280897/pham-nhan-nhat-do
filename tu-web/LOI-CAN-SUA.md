@@ -7,13 +7,12 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 - `.gitignore` đang chặn `game/DA-SUA.md`. Thêm dòng `!/game/DA-SUA.md` để file này lên được GitHub.
 - Số dòng dưới đây tính theo bản 46, có thể lệch khi code đổi. Tìm theo tên trong dấu `` ` `` thì chắc hơn.
 - **Ai đang giữ mã.** Bình thường laptop sửa `game/`, bên web thử. Nếu 60 phút laptop không đẩy gì dưới `game/` mà danh sách còn việc, bên web được sửa thay (người chơi nhờ, 09:51 ngày 01/01/2027: "tự mần đi tôi k vào local được"). Bên nào nhận thay thì ghi ngay dưới dòng này "Bên web đang sửa mục ... từ ..." và đẩy lên trước khi sửa. Laptop thấy dòng đó thì bỏ qua các mục ấy, làm mục khác, hoặc đợi. Laptop đẩy lại thì bên web làm nốt mục dở, xóa dòng và trả mã.
-- **Bên web đang sửa mục 28 (màn hình giật trên iPhone, `game/san.js`) từ 12:56, 01/01/2027.** Laptop đừng đụng `game/san.js`, việc khác làm bình thường.
 
 ## VIỆC CỦA LAPTOP, LÀM NGAY
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 27: chồng chữ, tự co giãn theo màn hình.** Người chơi đang bực chỗ này, làm trước mọi việc. Bốn lệnh.
+1. **Mục 28: `git pull` trước khi làm gì tiếp.** Bên web đã sửa `game/san.js` và lên bản 69. Đừng chép đè bằng `san.js` cũ trên máy.
 2. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
 3. **Câu chữ trận pháp:** bày trận thì game nhắc "Đứng trong trận càng lâu càng mạnh", vài giây sau lại nhắc "Đứng lâu, khí huyết ngưng trệ". Hai câu ngược nhau. Đổi câu đầu thành "Di chuyển trong vòng trận, đòn mạnh dần".
 4. **Mục 23 và 24:** tải sẵn phần trận, hết khựng.
@@ -22,6 +21,14 @@ Người chơi không vào được máy laptop để dán lệnh, nên việc n
 7. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
+
+## 28. Màn hình giật lên xuống trên iPhone (bên web đã sửa, bản 69)
+
+Người chơi quay màn hình lúc 12:52, 01/01/2027: "lỗi gì đây". Mở từ màn hình chính, cả cảnh nhảy qua lại 62 điểm gần như mỗi khung.
+
+**Vì sao.** Lỗi của `san.js` mục 27. iOS báo cao 894, `san.js` kéo trang lên 956; trang cao lên thì iOS báo đủ 956, `san.js` tưởng không thiếu nên thả về 894, rồi lặp mãi.
+
+**Đã sửa.** Chiều cao chốt một lần cho mỗi bề ngang, chỉ đo lại khi xoay máy. Thêm cầu chì: hai số đo thay nhau liên tục thì đứng yên. `soat.js` nay giả đúng kiểu báo số này của iOS: bản cũ báo "màn hình giật: 35 lần", bản mới sạch. `tu-web/giao-dien/san.js` cũng là bản mới nên chạy lại `va-san.py` không làm lỗi quay lại.
 
 ## 27. Chồng chữ ở Động phủ, chỗ đứng ghim theo một máy (LÀM TRƯỚC HẾT)
 

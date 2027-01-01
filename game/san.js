@@ -6,15 +6,21 @@
 const V = window.Ve, $ = q => document.querySelector(q), app = $('#app'), goc = document.documentElement, S = V.san = { o: { W: 390, H: 760, tren: 70, duoi: 90, h: 600, T: 110, B: 560 }, vat: [], node: {}, doi: null };
 const tham = document.createElement('i'); tham.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)'; document.body.append(tham);
 const dat = (k, v) => { if (S[k] !== v) { S[k] = v; goc.style.setProperty(k, v); } };
-// mở từ màn hình chính, iOS báo chiều cao thiếu đúng phần tai thỏ trong khi trang vẫn phủ kín máy: lấy lại phần thiếu đó
-const cao = () => { const h = innerHeight, tai = parseFloat(getComputedStyle(tham).paddingTop) || 0, d = screen.height - h; return navigator.standalone && innerWidth < h && tai > 0 && d > 0 && d <= tai + 2 ? screen.height : h; };
+// Mở từ màn hình chính, iOS báo chiều cao thiếu đúng phần tai thỏ trong khi trang vẫn phủ kín máy. Trang cao lên thì iOS lại báo đủ,
+// nên không được suy ra từ số vừa bị chính mình làm đổi: chốt một lần cho mỗi bề ngang, chỉ đo lại khi xoay máy.
+let chot = null; const cao = () => {
+  const w = innerWidth, h = innerHeight; if (chot && chot.w === w) return chot.H;
+  const tai = parseFloat(getComputedStyle(tham).paddingTop) || 0, d = screen.height - h; chot = null;
+  if (navigator.standalone && w < h && tai > 0 && d > 0 && d <= tai + 2) { chot = { w, H: screen.height }; return chot.H; } return h; };
+// cầu chì: hai số đo cứ thay nhau liên tục là đang tự kéo nhau thì đứng yên, tới khi có số đo thứ ba. Thanh Safari trượt thì số đi một chiều, không dính
+let k1 = '', k2 = '', luc = 0, dem = 0; const qua = o => { const k = Object.values(o).join(), t = performance.now(); if (k === k1) return dem > 5; dem = k === k2 && t - luc < 150 ? dem + 1 : 0; k2 = k1; k1 = k; luc = t; return dem > 5; };
 S.do = () => {
-  const H = cao(), hut = H - innerHeight; dat('--cao', hut ? H + 'px' : '100%'); dat('--hut', hut + 'px');
+  const H = cao(), hut = H - innerHeight; dat('--cao', chot ? H + 'px' : '100%'); dat('--hut', hut + 'px');
   const a = app.getBoundingClientRect(), n = $('#nav'), hd = $('#app>header'); if (!a.height || app.classList.contains('bat')) return;
   const nr = n.getBoundingClientRect(), to = [...n.querySelectorAll('button')].reduce((m, b) => Math.min(m, b.getBoundingClientRect().top), nr.bottom);
   const o = { W: a.width, H: a.height, tren: Math.round(hd.getBoundingClientRect().bottom - a.top), duoi: Math.round(a.bottom - to) + 8 }; o.h = o.H - o.tren - o.duoi; // 8: huy hiệu đang mở phóng to lên trên
   const mot = (q, d, k) => { const e = $(q); return e ? Math.round(e.getBoundingClientRect()[k] - a.top) : d; }; o.T = mot('#panel>.sw', o.tren, 'bottom') + 2; o.B = mot('#panel>.low', mot('.t-ai #panel .go', o.H - o.duoi, 'top'), 'top') - 4; // T, B: khoảng trống của riêng mục đang mở
-  const cu = S.o, khac = Object.keys(o).some(k => Math.abs(o[k] - cu[k]) > .5); S.o = o; dat('--tren', o.tren + 'px'); dat('--duoi', o.duoi + 'px'); dat('--H', o.H + 'px'); dat('--h', o.h + 'px'); return khac;
+  const cu = S.o, khac = Object.keys(o).some(k => Math.abs(o[k] - cu[k]) > .5); if (khac && qua(o)) return; S.o = o; dat('--tren', o.tren + 'px'); dat('--duoi', o.duoi + 'px'); dat('--H', o.H + 'px'); dat('--h', o.h + 'px'); return khac;
 };
 /* các huy hiệu nổi trên cảnh: chia đều khoảng trống thật giữa mục nhỏ ở trên và hàng nút ở dưới; chật thì cùng nhỏ lại */
 S.xep = () => {

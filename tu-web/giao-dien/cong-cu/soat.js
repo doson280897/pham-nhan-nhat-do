@@ -29,10 +29,14 @@ const DO = () => { // chạy trong trang
   let loi = 0; if (ANH) fs.mkdirSync(ANH, { recursive: true });
   const mot = async ([w, h, t, b, full]) => {
     const ctx = await br.newContext({ viewport: { width: w, height: h }, screen: { width: w, height: full || h + (t ? 0 : 92) }, hasTouch: true, isMobile: true, ignoreHTTPSErrors: true, reducedMotion: 'reduce' }), p = await ctx.newPage(), cd = await ctx.newCDPSession(p), ten = `${w}x${h}${full ? '-app' : ''}`, ra = [];
-    p.on('pageerror', e => ra.push('lỗi mã: ' + e.message.slice(0, 120))); if (full) await p.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+    p.on('pageerror', e => ra.push('lỗi mã: ' + e.message.slice(0, 120))); if (full) await p.addInitScript(([thap, du]) => { // iPhone mở từ màn hình chính: trang cao đủ thì máy báo đủ, trang thấp lại thì báo thiếu. Đo sai kiểu là giật mãi
+      Object.defineProperty(navigator, 'standalone', { value: true }); let cu = thap; Object.defineProperty(window, 'innerHeight', { get: () => document.documentElement?.getBoundingClientRect().height >= du - 1 ? du : thap }); window.__giat = 0;
+      const xem = () => { const h = innerHeight; if (h !== cu) { cu = h; window.__giat++; dispatchEvent(new Event('resize')); } requestAnimationFrame(xem); }; requestAnimationFrame(xem);
+    }, [h, full]);
     await cd.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: t, bottom: b } }); await p.goto(url); await p.waitForTimeout(1500);
     await p.evaluate(([lv, hero]) => __ev(`{st=L.testSave(${lv},${hero});st.path<0&&(st.pf=1,L.setPath(st,2),st.pf=0);st.seen=Object.keys(window.Truyen?.scenes||{});try{st.seen=Object.keys(T.scenes)}catch{};st.chosen=1;save();closeSheet();draw();ui.keo=1}`), [+(process.env.LV || 26), +(process.env.HERO || 0)]); await p.waitForTimeout(600);
     for (const k of MAN ? MAN.split(',') : Object.keys(M)) { try { await p.evaluate(c => { __ev('closeSheet()'); __ev(c); document.querySelector('#gain').className = ''; }, M[k]); } catch (e) { ra.push(`${k}: không mở được, ${e.message.split('\n')[0].slice(0, 90)}`); continue; } await p.waitForTimeout(ANH ? 900 : 260); for (const s of await p.evaluate(DO)) ra.push(`${k}: ${s}`); if (ANH) await p.screenshot({ path: path.join(ANH, `${k}-${ten}.png`) }); }
+    if (full) { const n = await p.evaluate(() => window.__giat); if (n > 2) ra.push(`màn hình giật: cỡ trang đổi qua lại ${n} lần`); }
     console.log(`== ${ten}: ${ra.length ? ra.length + ' chỗ' : 'sạch'}`); for (const s of ra) console.log('  ' + s); loi += ra.length; await ctx.close();
   };
   const Q = [...C]; await Promise.all([0, 1, 2].map(async () => { while (Q.length) await mot(Q.shift()); })); await br.close(); srv.close(); console.log(loi ? `Tổng ${loi} chỗ cần sửa` : 'Sạch hết'); process.exit(loi ? 1 : 0);
