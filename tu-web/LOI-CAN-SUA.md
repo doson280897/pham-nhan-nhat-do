@@ -18,24 +18,25 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 - Bên web khoảng mỗi tiếng xem có bản mới không, có thì chơi thử rồi ghi "Bên web kiểm" ngay dưới mục: đạt, hoặc chưa đạt vì sao. Mục ghi chưa đạt thì làm lại trước khi sang mục mới.
 - `.gitignore` đang chặn `game/DA-SUA.md`. Thêm dòng `!/game/DA-SUA.md` để file này lên được GitHub.
 - Số dòng dưới đây tính theo bản 46, có thể lệch khi code đổi. Tìm theo tên trong dấu `` ` `` thì chắc hơn.
-- **Ai đang giữ mã.** Bình thường laptop sửa `game/`, bên web thử. Nếu 60 phút laptop không đẩy gì dưới `game/` mà danh sách còn việc, bên web được sửa thay (người chơi nhờ, 09:51 ngày 01/01/2027: "tự mần đi tôi k vào local được"). Bên nào nhận thay thì ghi ngay dưới dòng này "Bên web đang sửa mục ... từ ..." và đẩy lên trước khi sửa. Laptop thấy dòng đó thì bỏ qua các mục ấy, làm mục khác, hoặc đợi. Laptop đẩy lại thì bên web làm nốt mục dở, xóa dòng và trả mã.
+- **Ai đang giữ mã.** Bên web, từ 16:23 ngày 01/01/2027. Laptop đã nghỉ.
 
 ## VIỆC CỦA BÊN WEB (laptop không làm nữa)
 
 Bên web đang làm từ trên xuống, từ 16:25 ngày 01/01/2027.
 
-1. **Mục 40, lỗi người chơi gặp, một dòng:** mốc cuối Kết giao không ai đạt được.
 2. **Hình mới trên Drive** (thư mục `anh`, lấy lại theo tên, chỉ dùng khung chạy khi có file, không có thì giữ hình đứng):
    - **Bên web kiểm ở bản 85: cây, đá, cỏ bảy vùng và ba quái (rắn biển, cóc lửa, sư tử đá) đạt.** Vào đủ bảy vùng, không lỗi, quái không còn mảng đất dưới chân.
    - Vẽ lại, bỏ mảng đất dưới chân, TÊN CŨ: `hs-trum-vkl`, `ml-trum-dtt`, `tm-trum-mth`, `dt-trum-su`, `cn-trum-tst`. Mới: `tn-trum-loi`. Xong thêm: `lt-trum-chu`, `tc-trum-bp`. Ở bản 84, màn Đại yêu đang lộ mảng đất dưới chân Ngân Sí Dạ Xoa.
    - Quái bước đi: `<quái>-chay-1.png`, `-chay-2.png`, cùng khung và chân với `<quái>.png`. Lúc đi thì đổi lần lượt `<quái>`, `-chay-1`, `<quái>`, `-chay-2`, mỗi khung khoảng 130 mili giây. Có rồi: `tn-quai-tac`, `tn-quai-soi`. Tối nay thêm 24 loại và 6 trùm. Hồn, rắn, cóc, cua, nhện (`lt-quai-cua`, `hs-quai-trung` và loại 2) không có, giữ hình đứng.
    - Đồng hành chạy: `dh-<x>-chay-1..4.png`, cùng khung với `dh-<x>-tran.png`. Có rồi: `dh-mong`, `dh-ngan`. 26 người còn lại khoảng 16:20 tới 17:40.
-   - Tranh truyện cũ vẽ lại. **Bên web so ở bản 90: 14 tấm đã lên đúng bản mới, tám trùm và màn Đại yêu đạt, hết mảng đất.** Chưa lắp: `306c`, `307c`, `404c`, `406c`, `608c`, và `209c` bản vẽ lại lần hai (đã soi, mảng xám hết rồi, dùng được). Còn đang vẽ: `506c 604c 610c 803c 102d 102c 105d 110d`.
+   - Tranh truyện cũ vẽ lại: lắp xong tới bản 91. Còn đợi hình: `506c 604c 610c 803c 102d 102c 105d 110d`.
    - 21 vật nhìn từ trên cho bảy vùng, phần nào chưa lắp. Khôi lỗi mới: `khoi-loi-ho`, `khoi-loi-cung`.
 3. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi.
 4. Các mục còn mở ở dưới.
 
 ## 40. Mốc cuối "Kết giao" không ai đạt được
+
+**Xong ở bản 91.**
 
 Người chơi chiêu mộ rất nhiều mà chỉ có 27 đồng hành. Đúng luật: Trương Thiết biến thành Khúc Hồn, có người này thì thôi người kia, nên nhiều nhất là 27. Nhưng thành tựu `ban` trong `TTUU` của `logic.js` lại đặt mốc cuối là 28.
 

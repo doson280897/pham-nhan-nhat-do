@@ -710,7 +710,7 @@
     lien: { name: 'Liên trảm', note: n => `Giết liền tay ${n} quái`, at: [50, 100, 200, 400, 800], v: st => st.dem.lien },
     xa: { name: 'Viễn chinh', note: n => `Vượt tổng ${n} đợt ở các map`, at: [5, 15, 35, 70, 120], v: st => MAPS.reduce((a, m) => a + (st.rec[m.id]?.k || 0), 0) },
     canh: { name: 'Vấn đạo', note: (n, i) => `Đạt ${['Luyện Khí', 'Trúc Cơ', 'Kết Đan', 'Nguyên Anh', 'Hóa Thần'][i]}`, at: [1, 14, 18, 22, 26], v: st => st.lv },
-    ban: { name: 'Kết giao', note: n => `Có ${n} đồng hành`, at: [1, 5, 12, 20, 28], v: st => st.comp.length },
+    ban: { name: 'Kết giao', note: n => `Có ${n} đồng hành`, at: [1, 5, 12, 20, 27], v: st => st.comp.length },
     bo: { name: 'Tàng bảo', note: n => `Tìm thấy ${n} món đồ bộ`, at: [3, 10, 20, 30, 40], v: st => page(st, 'bo').n },
     cay: { name: 'Dược nông', note: n => `Thu hoạch dược viên ${n} lần`, at: [1, 10, 40, 120, 300], v: st => st.dem.cay },
   };

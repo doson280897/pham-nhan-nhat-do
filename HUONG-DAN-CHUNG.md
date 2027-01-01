@@ -2,7 +2,7 @@
 
 - Laptop sửa toàn bộ code.
 - Bên web chỉ thêm file vào `tu-web/`, không sửa code hay file nào khác. Laptop lấy về rồi lắp vào `game/`.
-- Ngoại lệ: laptop im 60 phút mà `tu-web/LOI-CAN-SUA.md` còn việc thì bên web được sửa `game/`, sau khi ghi tên mục đang sửa vào đầu file đó và đẩy lên. Laptop đẩy lại thì bên web trả mã.
+- Từ 16:23 ngày 01/01/2027, người chơi cho laptop nghỉ hẳn: bên web giữ và sửa `game/`, thử rồi mới đẩy. Laptop không nhận việc mới.
 - Luôn `git pull` trước khi làm.
 - Chạy thử rồi mới commit và push.
 - Không force push. Push bị từ chối thì `git pull` rồi push lại.

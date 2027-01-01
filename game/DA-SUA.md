@@ -2,6 +2,13 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Bên web báo
+- Người chơi cho laptop nghỉ lúc 16:23, 01/01/2027. Từ bản 91 bên web sửa game.
+
+## Mốc Kết giao và sáu tranh truyện, bản 91
+- Mục 40: mốc cuối "Kết giao" là 27 đồng hành, không còn là 28. Thử bản lưu đủ 27 người: nhận được quà, bốn mốc trước giữ nguyên.
+- Thay tranh 306c, 307c, 404c, 406c, 608c và 209c (bản vẽ lại lần hai, hết mảng xám).
+
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
 - 16:19, 01/01/2027. Mới nhất: bản 91.
