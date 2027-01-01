@@ -104,7 +104,7 @@ function step(dt) {
   if (t > 1.5) return end(); view = ease(cl(t / .25)) * (1 - ease(cl((t - 1) / .5))); zoom(view * .2); return t < 1.1 ? .16 : .16 + .84 * cl((t - 1.1) / .4);
 }
 function end() { if (cine?.f) cine.f.drop = 0; cine = null; view = null; if (el) el.className = ''; zoom(0); return 1; }
-V.canh = { slow(d, h) { cine = { k: 'cham', t: 0, d, f: { x: h.x, y: h.y } }; }, D(v) { D = v; }, weather, fall, bodies, pillar, light, rise, boss, down, step, warm(s) { for (const k in TINT) tinted(s, k); },
+V.canh = { slow(d, h) { cine = { k: 'cham', t: 0, d, f: { x: h.x, y: h.y } }; }, D(v) { D = v; }, weather, fall, bodies, pillar, light, rise, boss, down, step, warm(s) { for (const k in TINT) tinted(s, k); }, warmTro: [0, 4, 8, 12, 16, 20].map(j => () => { for (let i = j; i < j + 4; i++) { tro(i, 0); tro(i, 1); } }),
   freeze(s = .05) { if (clock - stopAt > .9) { stopAt = clock; stop = s; } }, skip() { if (cine?.k === 'ra' && cine.t > 1.1 && cine.t < 1.75) cine.t = 1.75; },
   get on() { return !!cine; }, eye: h => cine && view ? { x: h.x + (cine.f.x - h.x) * view * .86, y: h.y + (cine.f.y - h.y) * view * .86 } : null, clear() { dead.length = beams.length = 0; stop = 0; end(); } };
 })();

@@ -1252,6 +1252,7 @@ function steps() {
   for (const m of B.mates) m.pet ? thuSp(m.pet, 0) ? [1, 2].forEach(i => a.push(() => thuSp(m.pet, i))) : all(d => gait('p' + m.pet.k + m.pet.mut + 0, petSp(m.pet, 0), petK(m.pet), d)) : fly ? a.push(() => manSp(m.c.look, 0, {}, .56, '')) : buoc('dh_' + m.c.look) ? [1, 2, 3, 4].forEach(i => a.push(() => buocMan(m.c.look, i))) : walk('m' + m.c.look, () => manSp(m.c.look, 0, {}, .56, ''));
   for (const k of [...B.def.foes, trum]) for (const v of L.FOES[k].boss ? [0] : [0, 1, 2, 3]) a.push(() => V.canh.warm(foeSp(k, 0, 1, v)));
   for (const [k, g] of [...B.def.foes.flatMap(k => [1, 1.45, 1.8].map(g => [k, g])), [trum, 1]]) for (const v of g > 1 || L.FOES[k].boss ? [0] : [0, 1, 2, 3]) buoc(foeK(k, v)) ? [1, 2].forEach(i => a.push(() => buocFoe(k, g, v, i))) : V.chay.KIND[k] ? all(d => gait(k + g + 'v' + v, foeSp(k, 0, g, v), V.chay.KIND[k], d)) : walk(k + g + 'v' + v, () => foeSp(k, 0, g, v));
+  a.push(...V.canh.warmTro); for (const r of [0, 1, 2, 3]) for (const o of [0, 1]) a.push(() => boxSp(r, o)); // mặt nạ cháy và rương: trước đây con đầu tiên bị thiêu, rương đầu tiên rơi ra làm khựng
   return a;
 }
 /* bóng mềm, vũng nước, bụi cỏ, ánh sáng và sương của từng map */
