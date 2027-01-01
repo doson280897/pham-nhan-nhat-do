@@ -47,7 +47,7 @@ if (!ui.thu) sync();
 /* ---------- âm thanh ---------- */
 V.loi.off = () => !ui.vl.v || st.mute; const say1 = (k, must) => V.loi.moment(st.hero ? 'uyen' : 'han', k, must); V.am.mute = () => st.mute; V.am.im(!!st.mute);
 // nhạc theo chỗ đang đứng: sảnh, map, trùm
-const tune = () => (V.am.nen(B ? { tn: 'gio', hs: 'rung', lt: 'bien', ml: 'gio', tm: 'luanen', dt: 'mua', cn: 'gio', tc: 'tuyet' }[L.MAPS[B.map].id] : ''), V.am.nhac(!B ? 'sanh' : B.chief?.f.boss && !B.chief.dead ? 'boss' : { tn: 'thien-nam', hs: 'huyet-sac', lt: 'loan-tinh', ml: 'mo-lan', tm: 'truy-ma', dt: 'dai-tan', cn: 'con-ngo', tc: 'tieu-cuc' }[L.MAPS[B.map].id])).catch(() => {});
+const tune = () => (V.am.nen(B ? NEN[L.MAPS[B.map].id] : ''), V.am.nhac(!B ? 'sanh' : B.chief?.f.boss && !B.chief.dead ? 'boss' : NHAC[L.MAPS[B.map].id])).catch(() => {});
 function beep(f0, f1, d, type = 'triangle', v = .12) {
   const AC = V.am.C; if (st.mute || !AC) return;
   const o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime;
@@ -974,15 +974,16 @@ addEventListener('keydown', e => { if ('12345'.includes(e.key)) cast(e.key - 1);
 
 /* ---------- sân khấu ---------- */
 const cv = $('#cv'), c = cv.getContext('2d', { alpha: false }), fx = [];
-V.ready = n => { if (B && !need().includes(n)) return; sprites.clear(); bgn = -1; if (B) warm(); };
+let RK = 1, DT = 0; /* RK: nét thật của mặt vẽ so với D, chỉ khác 1 khi máy đuối hạ nét giữa trận; DT: nét thật */ { const dat = c.setTransform; c.setTransform = (a, b, e, f, x, y) => dat.call(c, a * RK, b * RK, e * RK, f * RK, x * RK, y * RK); }
+V.ready = n => { if (B && !need().includes(n)) return; if (B && !B.hold) return dungLai(); sprites.clear(); bgn = -1; if (B) warm(); };
 // những ảnh một trận cần: tải đủ rồi mới vào, đang đánh không phải chờ gì nữa
 const need = (m = B ? B.map : 0) => [...V.lead.files(V.lead.now(st.hero, rlm())), 'than', ...(window.THAN[TK() + 'x1']?.[9] ? [window.THAN[TK() + 'x1'][9]] : []), ...(Object.values(st.bao).some(x => x[0]) ? ['bao'] : []), ...(THAT[L.MAPS[m].id] ? ['v_' + L.MAPS[m].id, 'd_' + L.MAPS[m].id] : []), 'qua', 'batquai', 'chieu', 'foes', 'boss', 'pets', 'mates', 'ruong', 'deco', 'items', 'mon', 'mats', 'vuon', 'meet', 'card', 'wb', 'wm', 'wp', 'poi', 'gs', 'ports', 'heroes', ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : []), 'g' + L.MAPS[m].bg];
 let W = 0, H = 0, D = 1, bgc = null, bgn = -1, A = {}, shake = 0, flash = 0, endT = 0, time = 0, banner = null, trail = [], look = {}, slow = ui.net?.[0] === BAN.n ? ui.net[1] : 0; // mức nét máy này theo kịp, đo lại sau mỗi bản
 const net = () => Math.min([3, 2.5, 2, 1.4][slow] || 1.4, devicePixelRatio || 1); // độ nét nền vẽ: đủ pixel thật của máy (iPhone Pro Max 3x), máy đuối thì hạ từng nấc
 // ngoài sảnh có nhân vật trên nền vẽ riêng (3x), còn tranh nền gốc rộng 780 pixel nên vẽ 2x là đủ nét
 const dpi = () => { const d = slow === 9 ? truoc : net(); return B || !['ai', 'nv', 'tui', 'pt', 'tr'].includes(tab) ? d : Math.min(2, d); };
-const ro = new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; D = dpi(); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; bgn = -1; if (B && !B.hold && Math.abs(Z() * D / (A.z0 || 1) - 1) < .1) return; sprites.clear(); });
-const sprites = new Map();
+const ro = new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; DT = dpi(); if (B && !B.hold && D) RK = DT / D; else { D = DT; RK = 1; } cv.width = W * DT; cv.height = H * DT; bgn = -1; if (B && !B.hold && Math.abs(Z() * D / (A.z0 || 1) - 1) < .1) return; sprites.clear(); });
+let sprites = new Map();
 ro.observe(cv); V.san.doi = () => { bgn = -1; if (!B) draw(); };
 const K = () => Math.min(H / 215, W / 330) * 1.12;
 const SZ = .7, Z = () => Math.sqrt(W * H) / 570 * SZ; // độ phóng của map
@@ -1121,7 +1122,10 @@ let cam = null;
 /* vẽ sẵn mọi hình của map ngay lúc vào trận, để đang chạy không bị khựng khi gặp thứ mới */
 let gen = 0;
 // đang ở Sảnh và rảnh tay thì tải dần ảnh của các trang khác, mỗi lần một tấm
-const idle = () => { const a = [...V.lead.files(V.lead.now(st.hero, rlm())), ...(window.THAN[TK() + 'x1']?.[9] ? [window.THAN[TK() + 'x1'][9]] : []), 'gs', 'gw', 'gh', 'gf', 'gb' + V.lookOf(st).b, 'bgt', 'bgb', 'bgd', 'dpv', 'co', 'bgs', 'bgh', ...L.MAPS.filter((_, i) => L.mapOpen(st, i)).flatMap(m => ['bg' + m.bg, 'g' + m.bg]), ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : [])].filter(n => !V.has(n)); const go = () => { if (B) return setTimeout(go, 4000); const n = a.shift(); if (n) V.load([n]).then(() => setTimeout(go, 160)); }; go(); };
+const NEN = { tn: 'gio', hs: 'rung', lt: 'bien', ml: 'gio', tm: 'luanen', dt: 'mua', cn: 'gio', tc: 'tuyet' };
+const NHAC = { tn: 'thien-nam', hs: 'huyet-sac', lt: 'loan-tinh', ml: 'mo-lan', tm: 'truy-ma', dt: 'dai-tan', cn: 'con-ngo', tc: 'tieu-cuc' };
+// ở Sảnh, tải dần từng file: trước hết mọi thứ của trận sắp đánh (hình rồi tiếng), sau mới tới các màn khác. Người mới đang chọn nhân vật thì khoan, nhường mạng cho hình đang cần
+const idle = () => { if (!st.chosen || st.path < 0) { V.dau(); return setTimeout(idle, 1500); } const mp = lastMap(), a = [...need(mp), ...['tran.mp3', 'tran.json', NHAC[L.MAPS[mp].id] + '.mp3', 'nen-' + NEN[L.MAPS[mp].id] + '.mp3', 'loi-trum.mp3', 'loi-tran.mp3', 'loi-chieu.mp3', ...new Set(L.team(st).flatMap(c => Object.values(V.loi.data?.dong_hanh?.[c.look] || {}).map(x => x.p?.[0]).filter(Boolean)))].map(f => 'am/' + f), 'quai', 'sach', 'phu', ...L.MAPS.map(m => CANH.includes(m.id) ? 'm_' + m.id : 'bg' + m.bg), ...V.lead.files(V.lead.now(st.hero, rlm())), ...(window.THAN[TK() + 'x1']?.[9] ? [window.THAN[TK() + 'x1'][9]] : []), 'gs', 'gw', 'gh', 'gf', 'gb' + V.lookOf(st).b, 'bgt', 'bgb', 'bgd', 'dpv', 'co', 'bgs', 'bgh', ...L.MAPS.filter((_, i) => L.mapOpen(st, i)).flatMap(m => ['bg' + m.bg, 'g' + m.bg]), ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : []), ...Object.keys(L.SKINFROM).filter(k => L.mapOpen(st, L.MAPS.findIndex(m => m.id === L.SKINFROM[k].map))).map(k => `nv${st.hero}s${k}`)].filter((n, i, A) => !V.has(n) && A.indexOf(n) === i); const go = () => { if (B) return setTimeout(go, 4000); const n = a.shift(); if (n) (n.startsWith('am/') ? fetch(n, { priority: 'low' }).then(r => r.arrayBuffer()).catch(() => {}) : V.load([n])).then(() => setTimeout(go, 60)); }; go(); };
 addEventListener('load', () => setTimeout(idle, 1800));
 async function enter(map, thap = 0) {
   const m = L.MAPS[map], id = ++gen, box = $('#tai'), bar = box.querySelector('i'); box.style.setProperty('--b', `url(img/${CANH.includes(m.id) ? 'm_' + m.id : 'bgh'}.webp)`); box.querySelector('b').textContent = thap ? 'Trấn Yêu Tháp' : m.name; bar.style.transform = 'scaleX(.02)'; box.hidden = false; const go = v => { bar.style.transform = `scaleX(${v})`; }, wait = ms => new Promise(r => setTimeout(r, ms));
@@ -1132,12 +1136,12 @@ async function enter(map, thap = 0) {
 }
 // mọi hình của trận, chia thành từng việc nhỏ
 function steps() {
-  const a = [warm, ...V.fx.steps(st.hero)], o = meO(), fly = rlm() > 1, all = f => { for (let i = 0; i < V.chay.N; i++) a.push(() => f(i / V.chay.N + .001)); };
+  const trum = B.def.boss || L.MAPS[B.map].boss, a = [...warmS(), ...V.fx.steps(st.hero)], o = meO(), fly = rlm() > 1, all = f => { for (let i = 0; i < V.chay.N; i++) a.push(() => f(i / V.chay.N + .001)); };
   const walk = (k, f) => { for (const l of [.33, .66, 1]) for (let i = 0; i < STEP; i++) a.push(() => stepSp(k, f(), (i + .1) / STEP, l)); };
   if (posed()) { a.push(() => { poseSp(); if (L.styleOf(st) >= 0) armSp(L.styleOf(st)); }); if (!fly) if (chayThat()) for (let i = 1; i < 5; i++) a.push(() => poseSp('x' + i)); else walk('d' + TK(), () => poseSp()); } else fly ? a.push(() => heroSp(B.K.id, 0, o)) : walk(heroKey(B.K.id, 0, o), () => heroSp(B.K.id, 0, o));
   for (const m of B.mates) m.pet ? all(d => gait('p' + m.pet.k + m.pet.mut + 0, petSp(m.pet, 0), petK(m.pet), d)) : fly ? a.push(() => manSp(m.c.look, 0, {}, .42, '')) : walk('m' + m.c.look, () => manSp(m.c.look, 0, {}, .42, ''));
-  for (const k of [...B.def.foes, ...(B.def.boss ? [B.def.boss] : [])]) for (const v of L.FOES[k].boss ? [0] : [0, 1, 2, 3]) a.push(() => V.canh.warm(foeSp(k, 0, 1, v)));
-  for (const [k, g] of [...B.def.foes.flatMap(k => [1, 1.45, 1.8].map(g => [k, g])), ...(B.def.boss ? [[B.def.boss, 1]] : [])]) for (const v of g > 1 || L.FOES[k].boss ? [0] : [0, 1, 2, 3]) V.chay.KIND[k] ? all(d => gait(k + g + 'v' + v, foeSp(k, 0, g, v), V.chay.KIND[k], d)) : walk(k + g + 'v' + v, () => foeSp(k, 0, g, v));
+  for (const k of [...B.def.foes, trum]) for (const v of L.FOES[k].boss ? [0] : [0, 1, 2, 3]) a.push(() => V.canh.warm(foeSp(k, 0, 1, v)));
+  for (const [k, g] of [...B.def.foes.flatMap(k => [1, 1.45, 1.8].map(g => [k, g])), [trum, 1]]) for (const v of g > 1 || L.FOES[k].boss ? [0] : [0, 1, 2, 3]) V.chay.KIND[k] ? all(d => gait(k + g + 'v' + v, foeSp(k, 0, g, v), V.chay.KIND[k], d)) : walk(k + g + 'v' + v, () => foeSp(k, 0, g, v));
   return a;
 }
 /* bóng mềm, vũng nước, bụi cỏ, ánh sáng và sương của từng map */
@@ -1155,12 +1159,16 @@ function air(cx, cy) {
   const g = grain(), o = calm ? 0 : (time * 24 | 0) * 37 % 128; c.globalAlpha = .5; for (let x = -o; x < W; x += 256) for (let y = -(o * 3 % 128); y < H; y += 256) c.drawImage(g, x, y, 256, 256); c.globalAlpha = 1;
 }
 const grain = () => bake1('hat', 256, 256, g => { const I = g.createImageData(256, 256); for (let i = 0; i < I.data.length; i += 4) { const v = Math.random(); I.data[i] = I.data[i + 1] = I.data[i + 2] = v > .5 ? 255 : 0; I.data[i + 3] = Math.abs(v - .5) * 44; } g.putImageData(I, 0, 0); });
-function warm() {
-  const n = B.def.bg, o = meO(), k = o.key; tileSp(n);
-  for (let i = 0; i < 3; i++) decoSp(n, i); if (flat()) for (const k of ['ao', 'nha', 'caya', 'cayb', 'cayc', 'cayd', 'caye', 'daa', 'dab', 'dac', 'dad']) flatSp(k); else { landSp(n, { k: 'b' }, B.map); for (const x of [0, 1]) { landSp(n, { k: 'd', i: 1, x, y: 0 }, B.map); landSp(n, { k: 'b', x, y: 0 }, B.map); } landSp(n, { k: 'm' }, B.map); } for (const t of PT) landSp(n, { k: 'poi', t }, B.map);
-  for (const s of [0, 1]) { manSp(B.K.id, s, o, .68, k); for (const m of B.mates) m.pet ? petSp(m.pet, s) : manSp(m.c.look, s, {}, .42, ''); for (const f of B.def.foes) for (const g of [1, 1.45, 1.8]) foeSp(f, s, g); if (B.def.boss) foeSp(B.def.boss, s, 1); }
-  manSp(B.K.id, 0, o, .68, k); fruitSp(); bladeSp(0); bladeSp(1); shotSp(1); shotSp(9); shotSp(3); for (const x of ['#5dff9a', '#ffe58a', ...V.RC, ...QC]) halo(x);
-  const l = B.world.view(B.hero.x - 900, B.hero.y - 900, B.hero.x + 900, B.hero.y + 900); for (const d of l) if (d.k === 'p') { V.land(c, 'p', B.map); break; }
+const warm = () => warmS().forEach(f => f());
+function warmS() { // từng hình một, để trải ra nhiều khung được
+  const n = B.def.bg, o = meO(), k = o.key, a = [() => tileSp(n)], on = f => a.push(f);
+  for (let i = 0; i < 3; i++) on(() => decoSp(n, i));
+  if (flat()) for (const k of ['ao', 'nha', 'caya', 'cayb', 'cayc', 'cayd', 'caye', 'daa', 'dab', 'dac', 'dad']) on(() => flatSp(k)); else { on(() => landSp(n, { k: 'b' }, B.map)); for (const x of [0, 1]) { on(() => landSp(n, { k: 'd', i: 1, x, y: 0 }, B.map)); on(() => landSp(n, { k: 'b', x, y: 0 }, B.map)); } on(() => landSp(n, { k: 'm' }, B.map)); }
+  for (const t of PT) on(() => landSp(n, { k: 'poi', t }, B.map));
+  for (const s of [0, 1]) { on(() => manSp(B.K.id, s, o, .68, k)); for (const m of B.mates) on(() => m.pet ? petSp(m.pet, s) : manSp(m.c.look, s, {}, .42, '')); for (const f of B.def.foes) for (const g of [1, 1.45, 1.8]) on(() => foeSp(f, s, g)); on(() => foeSp(B.def.boss || L.MAPS[B.map].boss, s, 1)); } // trùm dựng sẵn từ đầu, lúc nó ra không khựng
+  for (const f of [fruitSp, () => bladeSp(0), () => bladeSp(1), () => shotSp(1), () => shotSp(9), () => shotSp(3)]) on(f); for (const x of ['#5dff9a', '#ffe58a', ...V.RC, ...QC]) on(() => halo(x));
+  on(() => {const l = B.world.view(B.hero.x - 900, B.hero.y - 900, B.hero.x + 900, B.hero.y + 900); for (const d of l) if (d.k === 'p') { V.land(c, 'p', B.map); break; } });
+  return a;
 }
 
 /* đồ rơi: nằm trên đất, tỏa sáng theo phẩm chất, tự bay về khi nhân vật tới gần. Đồ đã vào túi ngay lúc rớt nên không bao giờ mất. */
@@ -1342,7 +1350,7 @@ function hang(d, t) {
 }
 /* cảnh ngoài trận: sân đài trên biển mây, hoặc hang động phủ */
 function home(dt) {
-  if (D !== dpi()) { D = dpi(); cv.width = W * D; cv.height = H * D; }
+  if (DT !== dpi() || D !== DT) { D = DT = dpi(); RK = 1; cv.width = W * D; cv.height = H * D; }
   if (!$('#veil').hidden && $('#veil').classList.contains('hnv')) return; // màn thông tin che kín thì khỏi vẽ phía sau
   if (burst > 0) burst = Math.max(0, burst - dt / 2.3);
   const cave = tab === 'dp', san = tab === 'dh' && mate !== 'thu', key = tab + (san ? 6 : '') + W + 'x' + H + st.lv + (cave ? CAVE.map(c => !!c[6]()).join() : ''), hy = tab === 'ai' ? V.san.o.B - 14 : tab === 'nv' ? V.san.o.B - 22 : tab === 'tui' ? H * .4 - 16 : H * .57;
@@ -1373,14 +1381,14 @@ function home(dt) {
 }
 let tdK = '', tdV = new Set(); const todoIds = () => { const k = [st.lv, st.xp, st.stone, st.the, st.than, st.bag.length].join(); if (k !== tdK) { tdK = k; tdV = new Set(todo().map(x => x.id)); } return tdV; };
 function arena(dt) {
-  if (D !== dpi()) sharp(dpi());
+  if (DT !== dpi() || B.hold && D !== DT) sharp(dpi());
   const z = Z(), q = z * D, h = B.hero, n = B.def.bg, id = B.K.id;
   if (!cam || !V.canh.on && Math.abs(cam.x - h.x) + Math.abs(cam.y - h.y) > 260) cam = { x: h.x, y: h.y }; { const g = 1 - Math.exp(-dt * 16); cam.x += (h.x - cam.x) * g; cam.y += (h.y - cam.y) * g; } const eye = V.canh.eye(h); if (eye) cam = eye;
   let cx = cam.x, cy = cam.y - 24; if (shake > 0) { if (!calm) { cx += Math.sin(time * 90) * 5 * shake; cy += Math.cos(time * 70) * 3 * shake; } shake = Math.max(0, shake - dt * 3); }
-  const ox = Math.round(cv.width / 2 - cx * q), oy = Math.round(cv.height * .47 - cy * q), X = x => x * q + ox, Y = y => y * q + oy, vw = W / z / 2 + 80, vh = H / z / 2 + 120;
+  const ox = Math.round(W * D / 2 - cx * q), oy = Math.round(H * D * .47 - cy * q), X = x => x * q + ox, Y = y => y * q + oy, vw = W / z / 2 + 80, vh = H / z / 2 + 120;
   c.setTransform(1, 0, 0, 1, 0, 0);
   const T0 = tileSp(n), ts = T0.width, sx = ((ox % ts) + ts) % ts - ts, sy = ((oy % ts) + ts) % ts - ts;
-  for (let x = Math.floor(sx); x < cv.width; x += ts) for (let y = Math.floor(sy); y < cv.height; y += ts) c.drawImage(T0, x, y);
+  for (let x = Math.floor(sx); x < W * D; x += ts) for (let y = Math.floor(sy); y < H * D; y += ts) RK === 1 ? c.drawImage(T0, x, y) : c.drawImage(T0, x, y, ts + 2, ts + 2);
   // lớp dưới chân: vùng cảnh báo, linh khí, bóng
   c.setTransform(q, 0, 0, q, ox, oy);
   if (B.tran) tranVe(c, B.tran);
@@ -1493,12 +1501,21 @@ function drawFx(e, p) {
 }
 /* đo nhịp khung hình. Máy không kịp thì giảm độ nét của nền vẽ, hiệu ứng giữ nguyên; nếu giảm mà không nhanh hơn (máy khóa 30 khung) thì trả lại độ nét cũ */
 let heavy = 0, fN = 0, fT = 0, fMax = 0, tryT = 0, tryN = 0, was = 0, truoc = 0;
-const sharp = d => { const r = cv.getBoundingClientRect(); D = d; cv.width = r.width * D; cv.height = r.height * D; sprites.clear(); words.clear(); warm(); };
+/* hạ nét giữa trận: hình đã dựng giữ nguyên ở độ nét D, chỉ mặt vẽ nhỏ lại và mọi nét vẽ co theo RK, nên không phải dựng lại hình nào */
+const sharp = d => { const r = cv.getBoundingClientRect(); if (B.hold) { D = d; RK = 1; sprites.clear(); } else RK = d / D; DT = d; cv.width = r.width * d; cv.height = r.height * d; words.clear(); if (B.hold) warm(); };
+/* ảnh vừa tải xong giữa trận: dựng bộ hình mới dần dần, mỗi khung một ít, xong hết mới thay một lượt */
+let net9 = null, khung0 = 0; // khung0: lúc bắt đầu khung này
+const dungLai = () => { net9 = { b: B, S: steps(), i: 0, nghi: 0, m: new Map() }; };
+function dungDan() {
+  const n = net9, t = performance.now(), cu = sprites; if (!n) return; if (n.b !== B) { net9 = null; return; } if (t - khung0 > 10 && ++n.nghi < 4 || n.vua) { n.vua = 0; return; } n.nghi = 0; n.vua = 1; // khung nào đã nặng thì để khung sau, và không dựng hai khung liền
+  sprites = n.m; try { do n.S[n.i++]?.(); while (n.i < n.S.length && performance.now() - t < 4); } finally { sprites = cu; }
+  if (n.i >= n.S.length) { net9 = null; sprites = n.m; }
+}
 function pace(raw) {
   if (raw <= 0 || raw > .4) return;
   fN++; fT += raw; fMax = Math.max(fMax, raw);
   if (fT >= .5) { const e = $('#fps'); if (e) e.textContent = `${Math.round(fN / fT)}`; fN = fT = fMax = 0; }
-  if (slow === 9 || raw > .1) return; // khung kẹt lẻ tẻ (đang tải ảnh) thì bỏ qua
+  if (net9) { tryN = tryT = 0; return; } if (slow === 9 || raw > .1) return; // khung kẹt lẻ tẻ (đang tải ảnh) thì bỏ qua
   tryT += raw; if (++tryN < 100) return; const tb = tryT / tryN; tryN = tryT = 0;
   if (truoc) { const t = truoc; truoc = 0; if (tb > was * .93) { slow = 9; truoc = t; ui.net = [BAN.n, Math.max(0, ui.net[1] - 1)]; saveUi(); if (B) sharp(t); return; } } // hạ nét mà không nhanh hơn: máy khóa 30 khung, trả lại nét cũ
   heavy = tb > .0186 ? heavy + 1 : 0; if (heavy > 1 && D > 1.4 && slow < 3) { truoc = net(); was = tb; slow++; heavy = 0; ui.net = [BAN.n, slow]; saveUi(); if (B) sharp(net()); }
@@ -1507,7 +1524,7 @@ let last = 0;
 function frame(now) {
   if (V.kiep.on) { last = now; return requestAnimationFrame(frame); } // đang độ kiếp thì sảnh nghỉ
   requestAnimationFrame(frame);
-  const raw = (now - last) / 1000 || 0, dt = Math.min(.05, raw); last = now; time += dt;
+  khung0 = performance.now(); const raw = (now - last) / 1000 || 0, dt = Math.min(.05, raw); last = now; time += dt;
   if (!W || V.trieu.on) return;
   if (B?.hold) return arena(0);
   if (B && $('#veil').hidden) {
@@ -1516,7 +1533,7 @@ function frame(now) {
     if (B.choice) acc = 0;
     if (st.auto && !B.over) auto();
     events(); tick(); feedStep(dt);
-    pace(raw);
+    pace(raw); dungDan();
     B.hero.px === undefined ? arena(dt) : between2(Math.min(1, acc * 60), () => arena(dt * Math.max(.3, sp)));
     if (B.over && (endT += dt) > 1.2) finish(); else if (B.choice && !B.over && !V.canh.on) milestone();
     return;
@@ -1538,7 +1555,7 @@ function moQuan() {
 }
 // chỉ ghi khi bản trong máy là của chính tab này, kẻo tab cũ đè lên bản mới hơn
 document.addEventListener('visibilitychange', () => { if (B) return; if (document.hidden) { xaT = nay(); let t = 0; try { t = JSON.parse(localStorage.getItem(slot()))?.t; } catch {} if (st.t && t === st.t) save(); } else if (xaT) { const t = xaT; xaT = 0; gioMang().then(() => { const q = L.beQuan({ ...st, t }, nay()); if (q) quan = q; moQuan(); }); } });
-draw(); if (!st.chosen) chooseSheet(); else if (st.path < 0) pathSheet(); else { const t = st.t, s0 = st; gioMang().then(() => { quan = L.beQuan(s0 === st ? { ...st, t } : st, nay()); setTimeout(moQuan, 500); }); } requestAnimationFrame(frame);
+if (st.chosen && st.path >= 0) V.dau(); draw(); if (!st.chosen) chooseSheet(); else if (st.path < 0) pathSheet(); else { const t = st.t, s0 = st; gioMang().then(() => { quan = L.beQuan(s0 === st ? { ...st, t } : st, nay()); setTimeout(moQuan, 500); }); } requestAnimationFrame(frame);
 if ('serviceWorker' in navigator && location.protocol === 'https:' || /[?&]sw\b/.test(location.search)) addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 3000)); // sau khi vào game mới cất dần
 window.__game = { get st() { return st; }, set st(v) { st = v; draw(); }, get B() { return B; }, get D() { return D; }, arena };
 }

@@ -50,8 +50,8 @@ const SH = { b: ['wb', 8, 128, 148, 64, 74, 32, 62], m: ['wm', 4, 304, 298, 190,
 function land(c, k, i) { const [n, m, w, h, W, H, x, y] = SH[k], g = get(n); if (g) c.drawImage(g, i % m * w, (i / m | 0) * h, w, h, -x, -y, W, H); return !!g; }
 function meet(c, i, x, y, w) { const g = get('meet'); if (g) c.drawImage(g, i * 480, 0, 480, 416, x - w / 2, y - w * .77, w, w * 208 / 240); }
 function item(c, row, r, x, y, s) { const g = get('items'); if (g) c.drawImage(g, r * 120, row * 120, 120, 120, x, y, s, s); }
-['heroes', 'mates', 'foes', 'boss', 'pets', 'ruong', 'deco', 'ports', 'items', 'vuon', 'meet', 'card', 'wb', 'wm', 'wp', 'poi'].forEach(get);
+const dau = () => ['heroes', 'mates', 'foes', 'boss', 'pets', 'ruong', 'deco', 'ports', 'items', 'vuon', 'meet', 'card', 'wb', 'wm', 'wp', 'poi', 'gs', 'mon'].forEach(get); // ảnh dùng chung: main.js gọi khi đã chọn người và hệ, người mới chỉ tải hai nhân vật đang hiện
 /* ảnh nhân vật cỡ lớn, chưa tải xong thì null */
 const bigImg = (id, skin, w) => get(big(id, skin, w)) || get(big(id, skin));
-window.Ve = Object.assign(api, { that: THATM, bigImg, pet, petPic, unit, scene, ground, deco, full, portrait, item, herb, meet, land, get, when, load, has: n => !!store[n]?.ok, RC, f, INK });
+window.Ve = Object.assign(api, { dau, that: THATM, bigImg, pet, petPic, unit, scene, ground, deco, full, portrait, item, herb, meet, land, get, when, load, has: n => !!store[n]?.ok, RC, f, INK });
 }

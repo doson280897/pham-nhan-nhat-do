@@ -18,5 +18,5 @@ function wear(l, F = 720, s = 0) {
   a.key = key; if (wore.size > 16) wore.delete(wore.keys().next().value); wore.set(key, a); return a;
 }
 const full = (cv, l) => { const go = () => { const i = wear(l, 720); if (!i || !cv.isConnected) return !!i; cv.width = cv.height = 220; const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(i, -5, 0, 222, 222); return true; }; let n = 0; const f = () => { if (!go() && n++ < 40) setTimeout(f, 150); }; f(); };
-V.get('gs'); V.get('mon'); Object.assign(V, { mon: it => it.s === 4 ? it.b && OK.includes(it.b) ? [4 + OK.indexOf(it.b), 7] : [it.r, 7 + (it.k || 0)] : [no(it) - 1, it.s ? it.s + 3 : it.w], lookOf, wear, fullLook: full });
+Object.assign(V, { mon: it => it.s === 4 ? it.b && OK.includes(it.b) ? [4 + OK.indexOf(it.b), 7] : [it.r, 7 + (it.k || 0)] : [no(it) - 1, it.s ? it.s + 3 : it.w], lookOf, wear, fullLook: full });
 }

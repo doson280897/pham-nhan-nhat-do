@@ -2,6 +2,20 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Mục 23 và 24, bản 70
+**23, tải sẵn phần trận: đạt.** Đo trên máy chủ cục bộ không nén, bộ nhớ đệm trống:
+- Người mới, tới lúc bấm được: 5,68 MB xuống 2,04 MB (cần dưới 4). Ảnh dùng chung (đồ, linh thú, đồng hành) tải sau đó, trong lúc người chơi đang chọn.
+- Đứng ở Sảnh 15 giây rồi vào trận ở vùng đánh lần trước: còn tải thêm 0,15 MB, trước là 9,21 MB (cần dưới 1,5). Mạng thật chậm thì 15 giây có thể chưa tải xong; bên web nên đo với mạng 4G giả.
+
+**24, hết khựng: bớt nhiều, CHƯA đạt trọn mức "không khung nào quá 35 mili giây".** Đo 36 giây trận ở cấp 28, Chrome vẽ bằng phần mềm (máy này không có card đồ họa trong lúc thử):
+- Kiếm, trước: 8 khung quá 35, dài nhất 238. Sau: 3 khung, dài nhất 101. Lần chạy khác lúc máy bận: 14 khung, dài nhất 163.
+- Cung 6 khung, dài nhất 77; thương 7, dài nhất 107; quạt 6, dài nhất 118.
+- Ghi mẫu CPU ở thương: phần lớn giờ trong các khung dài là trình duyệt tự vẽ hoặc chờ, mã game chiếm ít. Chưa biết trên iPhone thật còn lại bao nhiêu.
+
+**Đã đổi:** tô màu hiệu ứng bằng card đồ họa (so từng điểm ảnh: lệch trung bình dưới 0,13 trên 255); hạ nét giữa trận không dựng lại hình nào nữa; trùm của vùng dựng sẵn lúc vào trận; ảnh về muộn thì dựng dần. Không bớt hiệu ứng nào.
+
+**Bên web thử giúp:** số khung trên 35 mili giây của mã game trong 3 phút ở mỗi hệ; vào trận ngay khi mạng chậm.
+
 ## Mục 28, màn hình giật trên iPhone: bản 69 (bên web sửa)
 - Chỉ sửa `game/san.js`. Chưa thử trên iPhone thật.
 
