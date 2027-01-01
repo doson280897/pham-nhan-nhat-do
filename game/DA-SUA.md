@@ -2,7 +2,14 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
-## Mục 17 và 18: đứng lâu bị phạt, năm lá trận kỳ: bản 64
+## Đồ mặc chạy bốn khung vẽ thật, nền Động phủ mới: bản 66
+- Tám bộ theo vùng (Thiên Nam tới Tiểu Cực Cung) của cả hai người nay chạy bằng bốn khung vẽ thật như trang phục. Giày từng khung đã nhuộm đúng màu giày của bộ.
+- Áo thường chưa lắp: Hàn Lập mới có hai khung thật, Nam Cung Uyển chưa có khung nào. Tạm thời vẫn dùng bước chân tự tính.
+- Động phủ: nền đá kéo dài xuống tận dưới, hết khoảng đen quanh dược viên, bàn phù và trận kỳ. Vị trí đồ vật, lửa, khói không đổi.
+- Bên web nên thử: mặc đủ áo từng vùng rồi chạy qua lại, chân đổi bước thật, thân và vũ khí không nhảy; giày không còn trắng.
+- Đo mục 18 bản 24 bậc ở laptop, 58 giờ, hệ thương: Nguyên Anh 23 lượt trống trên 90, Hóa Thần 102 trên 221 (trước 118 trên 209), đỉnh ở giờ 49,8. **Chưa đạt** theo máy đo của laptop, khác số của bên web (0 trên 112 và 29 trên 194). Máy laptop mỗi lượt chỉ đủ linh thạch cho khoảng nửa bậc trận kỳ, cuối đường mới tới bậc 15, còn dư 48 nghìn Huyền Thiết và 1.600 Canh Tinh. Nếu muốn hai máy cùng đạt thì hạ phần linh thạch trong `kyGia`. Laptop chưa tự sửa số.
+
+## Mục 17 và 18: đứng lâu bị phạt, năm lá trận kỳ: bản 65
 Luật lắp bằng lệnh `va-muc-17-18.py`, bản 24 bậc của bên web, không sửa số nào. Phần hình và chữ:
 - **Đứng lâu:** thanh máu ngả xám khi khí huyết ngưng trệ, hiện câu "Đứng lâu, khí huyết ngưng trệ" nhiều nhất hai lần mỗi lượt, vòng đỏ giáng dưới chân như mọi đòn báo trước. Bước ra thì thanh máu xanh lại.
 - **Trận kỳ:** chỗ mới trong Động phủ, góc dưới bên phải, hiện từ Nguyên Anh. Một màn, không cuộn: năm lá cờ cắm quanh vòng trận, dưới mỗi lá là bậc, chỉ số và giá; thiếu món nào thì số đó đỏ. Chạm lá nào nâng lá đó. Nâng được thì lá sáng viền, tên ở Động phủ có chấm. Nút "Nâng nhanh hết" nâng luôn trận kỳ, lá thấp trước.
