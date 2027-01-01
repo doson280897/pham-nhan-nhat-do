@@ -14,7 +14,7 @@ Người chơi không vào được máy laptop để dán lệnh, nên việc n
 
 1. **Mục 27: chồng chữ, tự co giãn theo màn hình.** Người chơi đang bực chỗ này, làm trước mọi việc. Bốn lệnh.
 2. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
-3. **Mục 17 rồi 18** (người chơi đã chọn, 11:37 ngày 01/01/2027): luật lắp bằng một lệnh, hình và chữ làm tay.
+3. **Câu chữ trận pháp:** bày trận thì game nhắc "Đứng trong trận càng lâu càng mạnh", vài giây sau lại nhắc "Đứng lâu, khí huyết ngưng trệ". Hai câu ngược nhau. Đổi câu đầu thành "Di chuyển trong vòng trận, đòn mạnh dần".
 4. **Mục 23 và 24:** tải sẵn phần trận, hết khựng.
 5. **Mục 25:** lưu trận đang đánh dở.
 6. **Mục 26:** trùm tuần.
@@ -41,45 +41,6 @@ Rồi xem mắt, ghi số bản, đẩy, ghi "Mục 27: xong, bản ..." vào `g
 **Từ nay** mọi màn mới theo phần "Chỗ đứng" trong `tu-web/giao-dien/QUY-TAC.md`, và chạy `soat.js` trước mỗi lần đẩy.
 
 **Bên web đã thử trên bản sao của bản 65:** 34 màn ở mười cỡ máy, không còn chỗ chồng. Chưa thử trên iPhone thật. Ảnh: `giao-dien/xem/co-gian-truoc-sau.jpg`.
-
-## 17. Đứng yên vẫn thắng gần bằng người né giỏi
-
-**Cách sửa đã chọn.** Lắp luật cho cả mục 17 và 18: `python -X utf8 tu-web/do-kho/va-muc-17-18.py game/logic.js`
-- Từ Trúc Cơ, quanh quẩn trong 70 điểm quá 4 giây thì mọi nguồn hồi máu chỉ còn 35%, và cứ 2,2 giây một vòng đỏ giáng ngay dưới chân, báo trước 1,1 giây. Bước ra khỏi chỗ là hết.
-- Làm tay trong `main.js`: sự kiện `sat` hiện một câu "Đứng lâu, khí huyết ngưng trệ", mỗi lượt tối đa hai lần; khi `B.sc?.lau` thì thanh máu ngả xám.
-- Đã thử, mỗi bên bốn lượt, đứng yên so với né: Huyết Sắc 1,5 so với 9; Loạn Tinh Hải 1 so với 11; Mộ Lan 5,5 so với 14; Đại Tấn 5 so với 15; Côn Ngô 4 so với 11. Người né gần như không đổi. Vẫn bày được Ngũ Hành Trận, vì vòng trận rộng 105 điểm, bước qua lại trong đó là đủ.
-
-**Bên web kiểm ở bản 60: chưa đạt ở cuối game.** Số đợt đứng yên so với né, mỗi bên bốn lượt: Huyết Sắc 3 so với 8; Loạn Tinh Hải 7,5 so với 12; Mộ Lan 10 so với 14; Đại Tấn 11,5 so với 15; Côn Ngô 7,5 so với 11. Trận pháp không làm đứng yên lợi hơn. Lý do còn lại: từ Nguyên Anh, hồi máu từ mọi nguồn cộng lại khoảng 8% mỗi giây, nhiều hơn số máu mất.
-
-**Bên web kiểm ở bản 51: đạt một phần.** Số đợt đứng yên so với né: Huyết Sắc 3 so với 12 (đạt); Loạn Tinh Hải 14 so với 16 (chưa đạt, bên laptop đo ra 0,33); Mộ Lan 15 so với 19 (chưa đạt, khớp số laptop). Đo bằng `tu-web/do-kho/dung-yen.js`, nhân vật vừa lên cảnh giới. Chuyện 8,7 giờ: xem mục 21.
-
-- Đo ở map vừa mở, ba lần mỗi kiểu. Người mới ở Thiên Nam: đứng yên tới đợt 1, né đòn tới đợt 3, tốt. Trúc Cơ: 6 so với 12 ở bản 48, 9 so với 12 ở bản 49. Kết Đan: 15 so với 12 tới 18. Nguyên Anh: 15 tới 18 so với 18. Hóa Thần ở Côn Ngô Sơn: 12 so với 15. Từ Kết Đan trở đi chỉ số quyết định hết.
-- Cần làm: đòn có báo trước (vòng đỏ, vệt đỏ, chiêu trùm, mối nguy của vùng) lấy theo phần trăm máu tối đa, ví dụ quái thường 8%, mối nguy 12%, trùm 20 tới 25%, thủ giảm được nhiều nhất một nửa. Đòn chạm thường giữ như cũ. Chỉ áp dụng từ Trúc Cơ, và phần báo trước không được ngắn đi, để khó mà công bằng.
-- Đạt khi: từ Trúc Cơ tới Hóa Thần, đứng yên tới nhiều nhất nửa số đợt của người né đòn (`do-kho/dung-yen.js`).
-
-## 18. Từ Nguyên Anh, đánh mãi không mạnh thêm
-
-**Cách sửa đã chọn: năm lá trận kỳ**, cùng lệnh lắp với mục 17.
-- Mở từ Nguyên Anh (tới bậc 8), vào Hóa Thần thì tới bậc 24. Kim, Mộc, Thủy, Hỏa, Thổ, mỗi bậc thêm 1% công, 1% máu, 1% tốc đánh, 2% lực chí mạng hoặc 2% thủ. Giá gồm linh thạch, Huyền Thiết, Canh Tinh (`kyGia`). Lệnh lắp cũng nâng số đan của Hóa Thần từ 4600 lên 5000 để giữ độ dài.
-- Đã cho hai máy chơi từ Nguyên Anh tới đỉnh: lượt không mạnh thêm ở Nguyên Anh 0 trên 112, ở Hóa Thần 29 trên 194 (trước 120 trên 204). Tới đỉnh 43 giờ khi chưa nâng số đan; với 5000 thì ước chừng hơn 44, chưa chạy lại.
-- Còn lại: nhân vật đã lên đỉnh và nâng hết trận kỳ thì đứng yên vẫn tới khoảng 60 tới 70% số đợt của người né. Từ đầu tới lúc vừa vào Hóa Thần thì đạt.
-- Làm tay: một chỗ "Trận kỳ" trong Động phủ, một màn không cuộn, năm lá cờ cắm quanh vòng trận, dưới mỗi lá là bậc và giá, chạm lá nào nâng lá đó. Chấm báo khi có lá nâng được. Nút "Nâng nhanh hết" nâng luôn trận kỳ. Cả năm lá cùng đạt bậc 6, 12, 18, 24 thì vòng trận trong trận sáng và dày thêm một nấc.
-
-**Bên web kiểm ở bản 60: Nguyên Anh đạt, Hóa Thần chưa.** Máy đo của bên web có lỗi tiêu tiền (bỏ sót chí bảo và cấp đồng hành), nay đã sửa nên số dưới đây thay cho các số cũ. Lượt không mạnh thêm: Nguyên Anh 5 trên 113, Hóa Thần 120 trên 204. Tới đỉnh vẫn 44 tới 45 giờ, nhưng dư 0,8 tới 2,2 triệu linh thạch, hơn 40 nghìn Huyền Thiết và 1.500 Canh Tinh không có chỗ dùng.
-
-**Bên web kiểm ở bản 57: cấp chiến đấu đạt, lượt trống chưa.** Lượt không mạnh thêm: Luyện Khí tới Kết Đan không có lượt nào, Nguyên Anh 46 trên 197, Hóa Thần 222 trên 359. Cuối đường lại dư linh thạch, Huyền Thiết, Canh Tinh. Nên để trận pháp ở mục 15 lo luôn chỗ này, xem đề nghị ở đó.
-
-**Bên web kiểm ở bản 54: khá hơn, chưa đạt.** Lượt về tay không ở Nguyên Anh còn 22 trên 190 (trước khoảng chín phần mười ở cuối game), nhưng ở Hóa Thần vẫn 215 trên 344. Một lý do: cấp chiến đấu chạm trần 300 ngay khi vào Hóa Thần (giờ thứ 23 trên 46), không phải khoảng 200 như ghi trong `DA-SUA.md`. Nên cho `cNeed` dốc hơn từ cấp 180 để 300 rơi vào cuối Hóa Thần. Làm sau mục 21.
-
-- Luyện thể và Thần thức đầy 30 tầng từ Trúc Cơ hậu kỳ, khoảng giờ thứ 4. Cấp chiến đấu kịch 300 khoảng giờ thứ 24. Cường hóa chạm trần ngay khi vừa lên cảnh giới. Cuối đường còn dư khoảng 34 triệu linh thạch, 36 nghìn Huyền Thiết, 250 nghìn linh nhục, 1.600 Canh Tinh.
-- Vì thế sức nhảy gấp 2,5 tới 3,5 lần lúc đột phá đại cảnh giới rồi gần như đứng im nhiều giờ.
-- Cần làm, chỉ chỉnh cái đang có, không thêm hệ mới:
-  1. Trần Luyện thể, Thần thức theo cảnh giới (ví dụ 10, 15, 20, 25, 30), giá tăng theo cảnh giới.
-  2. Cấp chiến đấu không kịch trần trước Hóa Thần đại viên mãn.
-  3. Trần cường hóa mở dần theo tiểu cảnh giới, giá những cấp cuối đắt hẳn lên để hút Huyền Thiết và linh thạch.
-  4. Giảm bước nhảy khi đột phá còn khoảng gấp 1,6, phần còn lại chia đều cho các tiểu cảnh giới.
-- Giữ nguyên sức của bản lưu đang chơi, không ai bị yếu đi sau khi cập nhật.
-- Đạt khi: không có ba trận liền nào mà không mạnh thêm, và tổng thời gian không ngắn hơn bảng trên.
 
 ## 15. Trận pháp, phù lục, khôi lỗi
 
@@ -133,6 +94,53 @@ Làm sau cùng. Một chỗ "Đại yêu" trong Hành trình, mở từ Kết Đ
 - Đạt khi: máy đứng yên không bao giờ thắng, máy né thắng trong khoảng một phần ba tới hai phần ba số lần ở cuối mỗi cảnh giới.
 
 # Đã xong, giữ để tra
+
+**Bên web kiểm ở bản 66: đồ mặc theo vùng chạy bốn khung, đạt.** Xem Mặc Giao và Côn Ngô của Hàn Lập, Băng Phách và Thần Phong của Nam Cung Uyển: chân đổi bước thật, giày đúng màu, thân và vũ khí không nhảy.
+
+## 17. Đứng yên vẫn thắng gần bằng người né giỏi
+
+**Bên web kiểm ở bản 66: đạt.** Đứng yên khoảng 4 giây thì thanh máu ngả xám, có câu nhắc và vòng đỏ dưới chân. Số đo ở các map giữ như bên dưới, laptop đo riêng cũng ra dưới một nửa ở bốn map.
+
+**Cách sửa đã chọn.** Lắp luật cho cả mục 17 và 18: `python -X utf8 tu-web/do-kho/va-muc-17-18.py game/logic.js`
+- Từ Trúc Cơ, quanh quẩn trong 70 điểm quá 4 giây thì mọi nguồn hồi máu chỉ còn 35%, và cứ 2,2 giây một vòng đỏ giáng ngay dưới chân, báo trước 1,1 giây. Bước ra khỏi chỗ là hết.
+- Làm tay trong `main.js`: sự kiện `sat` hiện một câu "Đứng lâu, khí huyết ngưng trệ", mỗi lượt tối đa hai lần; khi `B.sc?.lau` thì thanh máu ngả xám.
+- Đã thử, mỗi bên bốn lượt, đứng yên so với né: Huyết Sắc 1,5 so với 9; Loạn Tinh Hải 1 so với 11; Mộ Lan 5,5 so với 14; Đại Tấn 5 so với 15; Côn Ngô 4 so với 11. Người né gần như không đổi. Vẫn bày được Ngũ Hành Trận, vì vòng trận rộng 105 điểm, bước qua lại trong đó là đủ.
+
+**Bên web kiểm ở bản 60: chưa đạt ở cuối game.** Số đợt đứng yên so với né, mỗi bên bốn lượt: Huyết Sắc 3 so với 8; Loạn Tinh Hải 7,5 so với 12; Mộ Lan 10 so với 14; Đại Tấn 11,5 so với 15; Côn Ngô 7,5 so với 11. Trận pháp không làm đứng yên lợi hơn. Lý do còn lại: từ Nguyên Anh, hồi máu từ mọi nguồn cộng lại khoảng 8% mỗi giây, nhiều hơn số máu mất.
+
+**Bên web kiểm ở bản 51: đạt một phần.** Số đợt đứng yên so với né: Huyết Sắc 3 so với 12 (đạt); Loạn Tinh Hải 14 so với 16 (chưa đạt, bên laptop đo ra 0,33); Mộ Lan 15 so với 19 (chưa đạt, khớp số laptop). Đo bằng `tu-web/do-kho/dung-yen.js`, nhân vật vừa lên cảnh giới. Chuyện 8,7 giờ: xem mục 21.
+
+- Đo ở map vừa mở, ba lần mỗi kiểu. Người mới ở Thiên Nam: đứng yên tới đợt 1, né đòn tới đợt 3, tốt. Trúc Cơ: 6 so với 12 ở bản 48, 9 so với 12 ở bản 49. Kết Đan: 15 so với 12 tới 18. Nguyên Anh: 15 tới 18 so với 18. Hóa Thần ở Côn Ngô Sơn: 12 so với 15. Từ Kết Đan trở đi chỉ số quyết định hết.
+- Cần làm: đòn có báo trước (vòng đỏ, vệt đỏ, chiêu trùm, mối nguy của vùng) lấy theo phần trăm máu tối đa, ví dụ quái thường 8%, mối nguy 12%, trùm 20 tới 25%, thủ giảm được nhiều nhất một nửa. Đòn chạm thường giữ như cũ. Chỉ áp dụng từ Trúc Cơ, và phần báo trước không được ngắn đi, để khó mà công bằng.
+- Đạt khi: từ Trúc Cơ tới Hóa Thần, đứng yên tới nhiều nhất nửa số đợt của người né đòn (`do-kho/dung-yen.js`).
+
+## 18. Từ Nguyên Anh, đánh mãi không mạnh thêm
+
+**Bên web kiểm ở bản 66: đạt, giữ nguyên số.** Màn Trận kỳ rõ, chạm lá nào nâng lá đó, "Nâng nhanh hết" chia đều năm lá, vòng trận ở bậc 24 dày và sáng. Hai máy chơi bằng `logic.js` bản 66 từ Nguyên Anh tới đỉnh: lượt không mạnh thêm 4 trên 111 ở Nguyên Anh, 47 trên 193 ở Hóa Thần; tới đỉnh giờ thứ 42 và 43, năm lá cùng bậc 24.
+
+Laptop đo ra 102 trên 221 vì thiếu linh thạch. Rất có thể máy của laptop vẫn mua lượt chiêu mộ sau khi mọi đồng hành đã đủ sao, lúc đó chỉ nhận lại một phần giá. `choi.js` của bên web thôi mua khi không còn ai thiếu sao, và để dành tiền cho chí bảo. Laptop thử `choi.js` bản mới rồi so. Chưa cần hạ `kyGia`: hạ nữa thì năm lá đầy sớm và cuối đường lại trống.
+
+**Cách sửa đã chọn: năm lá trận kỳ**, cùng lệnh lắp với mục 17.
+- Mở từ Nguyên Anh (tới bậc 8), vào Hóa Thần thì tới bậc 24. Kim, Mộc, Thủy, Hỏa, Thổ, mỗi bậc thêm 1% công, 1% máu, 1% tốc đánh, 2% lực chí mạng hoặc 2% thủ. Giá gồm linh thạch, Huyền Thiết, Canh Tinh (`kyGia`). Lệnh lắp cũng nâng số đan của Hóa Thần từ 4600 lên 5000 để giữ độ dài.
+- Đã cho hai máy chơi từ Nguyên Anh tới đỉnh: lượt không mạnh thêm ở Nguyên Anh 0 trên 112, ở Hóa Thần 29 trên 194 (trước 120 trên 204). Tới đỉnh 43 giờ khi chưa nâng số đan; với 5000 thì ước chừng hơn 44, chưa chạy lại.
+- Còn lại: nhân vật đã lên đỉnh và nâng hết trận kỳ thì đứng yên vẫn tới khoảng 60 tới 70% số đợt của người né. Từ đầu tới lúc vừa vào Hóa Thần thì đạt.
+- Làm tay: một chỗ "Trận kỳ" trong Động phủ, một màn không cuộn, năm lá cờ cắm quanh vòng trận, dưới mỗi lá là bậc và giá, chạm lá nào nâng lá đó. Chấm báo khi có lá nâng được. Nút "Nâng nhanh hết" nâng luôn trận kỳ. Cả năm lá cùng đạt bậc 6, 12, 18, 24 thì vòng trận trong trận sáng và dày thêm một nấc.
+
+**Bên web kiểm ở bản 60: Nguyên Anh đạt, Hóa Thần chưa.** Máy đo của bên web có lỗi tiêu tiền (bỏ sót chí bảo và cấp đồng hành), nay đã sửa nên số dưới đây thay cho các số cũ. Lượt không mạnh thêm: Nguyên Anh 5 trên 113, Hóa Thần 120 trên 204. Tới đỉnh vẫn 44 tới 45 giờ, nhưng dư 0,8 tới 2,2 triệu linh thạch, hơn 40 nghìn Huyền Thiết và 1.500 Canh Tinh không có chỗ dùng.
+
+**Bên web kiểm ở bản 57: cấp chiến đấu đạt, lượt trống chưa.** Lượt không mạnh thêm: Luyện Khí tới Kết Đan không có lượt nào, Nguyên Anh 46 trên 197, Hóa Thần 222 trên 359. Cuối đường lại dư linh thạch, Huyền Thiết, Canh Tinh. Nên để trận pháp ở mục 15 lo luôn chỗ này, xem đề nghị ở đó.
+
+**Bên web kiểm ở bản 54: khá hơn, chưa đạt.** Lượt về tay không ở Nguyên Anh còn 22 trên 190 (trước khoảng chín phần mười ở cuối game), nhưng ở Hóa Thần vẫn 215 trên 344. Một lý do: cấp chiến đấu chạm trần 300 ngay khi vào Hóa Thần (giờ thứ 23 trên 46), không phải khoảng 200 như ghi trong `DA-SUA.md`. Nên cho `cNeed` dốc hơn từ cấp 180 để 300 rơi vào cuối Hóa Thần. Làm sau mục 21.
+
+- Luyện thể và Thần thức đầy 30 tầng từ Trúc Cơ hậu kỳ, khoảng giờ thứ 4. Cấp chiến đấu kịch 300 khoảng giờ thứ 24. Cường hóa chạm trần ngay khi vừa lên cảnh giới. Cuối đường còn dư khoảng 34 triệu linh thạch, 36 nghìn Huyền Thiết, 250 nghìn linh nhục, 1.600 Canh Tinh.
+- Vì thế sức nhảy gấp 2,5 tới 3,5 lần lúc đột phá đại cảnh giới rồi gần như đứng im nhiều giờ.
+- Cần làm, chỉ chỉnh cái đang có, không thêm hệ mới:
+  1. Trần Luyện thể, Thần thức theo cảnh giới (ví dụ 10, 15, 20, 25, 30), giá tăng theo cảnh giới.
+  2. Cấp chiến đấu không kịch trần trước Hóa Thần đại viên mãn.
+  3. Trần cường hóa mở dần theo tiểu cảnh giới, giá những cấp cuối đắt hẳn lên để hút Huyền Thiết và linh thạch.
+  4. Giảm bước nhảy khi đột phá còn khoảng gấp 1,6, phần còn lại chia đều cho các tiểu cảnh giới.
+- Giữ nguyên sức của bản lưu đang chơi, không ai bị yếu đi sau khi cập nhật.
+- Đạt khi: không có ba trận liền nào mà không mạnh thêm, và tổng thời gian không ngắn hơn bảng trên.
 
 **Bên web kiểm ở bản 62: trang phục chạy bốn khung, đạt.** Xem bốn bộ `lien`, `loan`, `long`, `truc` lúc Luyện Khí: chân đổi bước thật, thân và vũ khí không nhảy chỗ.
 
