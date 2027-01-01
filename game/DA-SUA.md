@@ -2,6 +2,14 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Mục 31 (giao diện dịu mắt, khung máy tính), bản 73
+- Chạy đủ bốn lệnh. `soat.js`: lượt đầu "Sạch hết" ở mọi cỡ. Lượt hai báo bốn chỗ "Trần Xảo Thiến × Chiêu mộ" ở hai cỡ 375, là báo nhầm đã gặp từ bản 69: máy bận thì màn Đội chưa xếp xong lúc đo.
+- Xem lại bằng mắt ở 440x796 và 1366x760: Sảnh, chọn map, Hành trình, Nhân vật, Đội. Huy hiệu Điểm danh, chọn map và thanh dưới còn nguyên.
+- Thêm một chỗ: trên khung máy tính, chữ "Động phủ" và "Hành trình" ở thanh dưới dính nhau, đã cho cỡ chữ theo bề ngang khung.
+
+## Tranh truyện, bản 73
+Lắp thêm 13 tấm: `403d` (bản vẽ lại, hai người đã đứng riêng) `501c 501d 502c 503c 504c 504d 508c 508d 601c 601d 602c` và `408d` ghi lại.
+
 ## Điểm danh mở lại được, bản 73
 Người chơi hỏi: đóng bảng điểm danh rồi mở lại ở đâu. Trước đây không có chỗ nào.
 - Hành trình có thêm huy hiệu **Điểm danh** trên cùng: chưa nhận thì sáng và ghi "Nhận quà", nhận rồi ghi "Ngày n/7" và vẫn mở xem được. Chấm ở mục Hành trình cũng tính nó.

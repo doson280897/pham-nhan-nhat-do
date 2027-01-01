@@ -2,9 +2,9 @@
 {
 const V = window.Ve, T = Math.PI * 2, tex = {};
 // mỗi cảnh giới: màu chính, màu sáng; năm hàng đầu của nam, năm hàng sau của nữ
-const AU = [['#2f9f78', '#bff5dc'], ['#1fd07a', '#d4ffa0'], ['#f07800', '#ffd23c'], ['#5a1fff', '#3fb4ff'], ['#ff3d00', '#ffc21a'],
-  ['#9fc4ff', '#e6f0ff'], ['#6fb2ff', '#dff0ff'], ['#ff9a2e', '#ffdc70'], ['#b52bff', '#ff8df2'], ['#ff2f86', '#ffc95c']];
-const PW = [.35, .7, 1, 1.2, 1.45], RN = [1, 2, 2, 3, 3], GL = [.4, .42, .56, .68, .78], SEG = [[.4, .35, 3], [.32, -.6, 6], [.46, .2, 9]];
+const AU = [['#2f9f78', '#bff5dc'], ['#2b9f74', '#cdeec8'], ['#a87436', '#f0d9a2'], ['#4b4fa8', '#a3c8ea'], ['#b5602f', '#f0d095'],
+  ['#9fc4ff', '#e6f0ff'], ['#6fb2ff', '#dff0ff'], ['#b98a4e', '#f2dfae'], ['#8263b4', '#dcc3ee'], ['#b5628a', '#f2d6b0']];
+const PW = [.35, .7, 1, 1.2, 1.45], RN = [1, 2, 2, 3, 3], GL = [.34, .36, .42, .48, .54], SEG = [[.4, .35, 3], [.32, -.6, 6], [.46, .2, 9]];
 const mk = (key, w, h, f) => tex[key] || (tex[key] = (() => { const a = document.createElement('canvas'); a.width = w; a.height = h; const g = a.getContext('2d'); f(g, w, h); return a; })());
 const glow = e => mk('g' + e, 256, 256, g => { const G = g.createRadialGradient(128, 128, 4, 128, 128, 128); G.addColorStop(0, AU[e][0]); G.addColorStop(.5, AU[e][0] + '74'); G.addColorStop(1, AU[e][0] + '00'); g.fillStyle = G; g.fillRect(0, 0, 256, 256); });
 const lit2 = (g, e, w) => { g.strokeStyle = g.fillStyle = AU[e][1]; g.shadowColor = AU[e][0]; g.shadowBlur = w; };
@@ -26,9 +26,9 @@ function back(c, x, y, k, r, q, t, b = 0, her = 0, z) {
   if (r < 0 && !b) return; r = Math.max(0, Math.min(4, r)); const e = r + (her ? 5 : 0), p = .8 + .2 * q, { w, m, h, s } = z || BOX(y, k), bs = 1 + b * .9;
   c.save(); st(c, glow(e), x, m, 1.24 * w * bs, 1.36 * w * bs, GL[r] * p + b * .3);
   if (r > 2) for (const [R, v, n] of r > 3 ? [[.17, .25, 24], [.225, -.18, 12]] : [[.18, .25, 16]]) spin(c, halo(e, n), x, h, R * w * s * 360 / 136 * bs, .85 * p + b * .3, t * v);
-  if (r > 3) for (let i = 0; i < 6; i++) { const u = [-1, -.72, -.44, .44, .72, 1][i] * 1.1, R = (w * .44 + Math.sin(t * 1.5 + i) * w * .013) * (z ? 1 : 1.12) * bs, H = w * (z ? .22 : .29); c.save(); c.translate(x + Math.sin(u) * R, m - w * .06 - Math.cos(u) * R * (z ? .72 : 1)); c.rotate(u); st(c, blade(e), 0, 0, H / 2, H, .95); c.restore(); }
+  if (r > 3) for (let i = 0; i < 6; i++) { const u = [-1, -.72, -.44, .44, .72, 1][i] * 1.1, R = (w * .44 + Math.sin(t * 1.5 + i) * w * .013) * (z ? 1 : 1.12) * bs, H = w * (z ? .22 : .29); c.save(); c.translate(x + Math.sin(u) * R, m - w * .06 - Math.cos(u) * R * (z ? .72 : 1)); c.rotate(u); st(c, blade(e), 0, 0, H / 2, H, .62); c.restore(); }
   c.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < RN[r]; i++) { const [R, v, n] = SEG[i]; spin(c, ring(e, i), x, y, R * w * 512 / 226 * bs, (.62 + .2 * Math.sin(t * 2 + n)) * p + b * .4, t * v, .27); }
+  for (let i = 0; i < RN[r]; i++) { const [R, v, n] = SEG[i]; spin(c, ring(e, i), x, y, R * w * 512 / 226 * bs, (.44 + .1 * Math.sin(t * 2 + n)) * p + b * .4, t * v, .27); }
   if (b) { const v = 1 - b; for (let i = 0; i < 3; i++) { const u = (v * 1.6 + i * .28) % 1; spin(c, ring(e, 2), x, y, (.8 + 3 * u) * w, (1 - u) * b * 1.3, t, .3); } st(c, glow(e), x, m - .3 * w, .7 * w * (1 + b), 3.8 * w, b * .9); }
   c.restore();
 }

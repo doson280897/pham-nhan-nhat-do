@@ -23,9 +23,9 @@ function play(cv, o) {
     const put = (s, X, Y, a, b, al) => { if (al <= 0) return; c.globalAlpha = Math.min(1, al); c.drawImage(s, X - a / 2, Y - b / 2, a, b); };
     c.globalCompositeOperation = 'lighter';
     // sau lưng: quầng theo phẩm
-    put(glow(col), x, giua, h0 * (.8 + n * .09), h0 * (1 + n * .08), .13 + n * .055 + tho * .02);
+    put(glow(col), x, giua, h0 * (.8 + n * .09), h0 * (1 + n * .08), .12 + n * .035 + tho * .02);
     if (n > 2) C.forEach((k, i) => { const a = t * .35 + i * T / C.length; put(glow(k), x + Math.cos(a) * h0 * .17, giua + Math.sin(a) * h0 * .2, h0 * .55, h0 * .55, .1 + n * .02); });
-    if (n > 3) { c.save(); c.translate(x, giua - h * .1); c.rotate(t * .06); put(rays(col), 0, 0, h0 * 1.35, h0 * 1.35, .3 + n * .05); c.rotate(-t * .13); put(rays(col), 0, 0, h0 * 1.1, h0 * 1.1, .25); c.restore(); }
+    if (n > 3) { c.save(); c.translate(x, giua - h * .1); c.rotate(t * .06); put(rays(col), 0, 0, h0 * 1.35, h0 * 1.35, .1 + n * .02); c.rotate(-t * .13); put(rays(col), 0, 0, h0 * 1.1, h0 * 1.1, .1); c.restore(); }
     if (S > 4) { put(cot(vang), x, y - h0 * .62, h0 * .62, h0 * 1.3, .5 + tho * .07); const r = h0 * (o.thu ? .8 : .42); c.save(); c.translate(x, o.thu ? giua : y - h * .885); c.rotate(t * .16); put(vong(vang), 0, 0, r, r, .72 + tho * .1); c.restore(); }
     if (bung > 0) { put(cot(vang), x, y - h0 * .6, h0 * (.5 + .5 * bung), h0 * 1.4, bung); put(glow(vang), x, giua, h0 * 1.5, h0 * 1.5, bung * .7); } // vừa lên sao: sáng bừng phía sau, không che người
     // dưới chân: trận đồ dẹt theo mặt đất
