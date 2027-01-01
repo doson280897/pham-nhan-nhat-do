@@ -13,6 +13,9 @@ Gặp lại người đã đủ sao thì nhận Huyền Thiết hoặc Canh Tinh
 Máy tự chơi của laptop, kiếm và thương, tính cả nghỉ 45 giây mỗi lượt: vào Trúc Cơ 1,6 giờ, xong Trúc Cơ khoảng 5, xong Kết Đan khoảng 11,5, xong Nguyên Anh khoảng 24, hết Hóa Thần đại viên mãn khoảng 49.
 Còn lại: khoảng ba phần mười số trận ở giai đoạn cuối, ba trận liền gần như không mạnh thêm; cuối đường còn dư linh thạch, Huyền Thiết, Canh Tinh. Trận pháp sẽ dùng bớt phần dư này.
 
+## Giao diện thoáng hơn: bản 60
+Người chơi thấy màn đầy, ngộp. Đã thu nhỏ nút và huy hiệu, dịu màu nút và hào quang ở sảnh, nhân vật ở Sảnh và Tu luyện nhỏ lại, chừa khoảng trống trên huy hiệu Sảnh. Lớp giao diện sau xin giữ cỡ này: nút cao khoảng 44, huy hiệu dưới 38, Sảnh 54; đừng làm to và đậm trở lại.
+
 ## Câu nói còn treo khi đổi màn, khung chạy thật: bản 59
 Đổi mục ở thanh dưới hoặc mở Cài đặt thì câu đang nói tắt ngay. Cả hai nhân vật với cả bốn hệ vũ khí nay chạy bằng bốn khung vẽ thật; riêng trang phục còn chờ khung 2 và 4.
 
