@@ -2,6 +2,16 @@
 
 Người chơi dặn: "nên đồng bộ giữa tất cả các giao diện trong game cho giống chủ đề đừng lạc quẻ nha".
 
+**Dịu mắt** (người chơi dặn 13:17, 01/01/2027: "giao diện đừng rối mắt quá nha, không phải cứ màu sắc lòe loẹt là đẹp")
+- Mỗi màn chỉ một thứ nổi nhất. Quầng sáng, tia sáng nằm sau, mờ hơn nhân vật, không lấn chữ.
+- Không dùng màu bão hòa cao cho mảng lớn hay hào quang. Muốn mạnh hơn thì thêm nét, không thêm chói.
+- Chữ nằm trên cảnh sáng thì có vệt mực phía sau.
+
+**Trên máy tính** (cùng lúc: "phải canh giới hạn chiều cao từ đó suy ra bề ngang, chứ đừng có chà bá")
+- Chiều cao cửa sổ quyết định, bề ngang khung bằng nửa chiều cao, từ 360 tới 500. Khung đứng giữa, cao nhất 1000.
+- Trong CSS dùng `cqw`, `cqh`, không dùng `vw`, `vh`: trên máy tính hai đơn vị sau đo cửa sổ chứ không đo khung.
+- Cái gì vuốt được thì phải có cách bấm bằng chuột.
+
 **Chất liệu, chỉ dùng năm thứ này**
 - Đồng cổ: viền, huy hiệu, nét hình. Ngọc xanh sẫm: việc chính, tiến độ. Đá xám: việc phụ. Chu sa đỏ: việc làm mất đồ. Lụa mực: nền bảng.
 - Không dùng: khung bo tròn xám, nút viên thuốc, nút vàng lớn, ô xếp chồng, nhựa bóng, biểu tượng cảm xúc.
@@ -40,4 +50,4 @@ Người chơi dặn (11:58, 01/01/2027): "bạn phải tự scale theo màn hì
 - Vật vẽ trên canvas thì thêm khung của nó vào `Ve.san.vat` để máy dò thấy.
 - Chật thì thu nhỏ vật theo `h`, không xếp chồng.
 
-**Trước mỗi lần đẩy**: `node tu-web/giao-dien/cong-cu/soat.js` phải in "Sạch hết". Lệnh mở mọi màn ở mười cỡ máy, từ 375x553 tới 820x1180, gồm cả hai cỡ mở từ màn hình chính iPhone, mất khoảng một phút. Màn mới thì thêm một dòng vào bảng `M` trong file đó. Máy dò không thấy nhân vật và vũ khí vẽ trên canvas, nên vẫn xem bằng mắt: thêm `--anh thu-muc` để lấy ảnh. Không cuộn, đóng được mà không phải chọn, đặt cạnh màn Nhân vật thấy cùng một game.
+**Trước mỗi lần đẩy**: `node tu-web/giao-dien/cong-cu/soat.js` phải in "Sạch hết". Lệnh mở mọi màn ở mười hai cỡ, từ 375x553 tới 1920x950, gồm hai cỡ mở từ màn hình chính iPhone và hai cỡ cửa sổ máy tính, mất khoảng một phút. Màn mới thì thêm một dòng vào bảng `M` trong file đó. Máy dò không thấy nhân vật và vũ khí vẽ trên canvas, nên vẫn xem bằng mắt: thêm `--anh thu-muc` để lấy ảnh. Không cuộn, đóng được mà không phải chọn, đặt cạnh màn Nhân vật thấy cùng một game.

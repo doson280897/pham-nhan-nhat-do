@@ -12,14 +12,37 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
-2. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
-3. **Mục 25:** lưu trận đang đánh dở.
-4. **Mục 26:** trùm tuần.
-5. **Mục 23 và 24, phần còn sót:** vào trận ngay khi mạng chậm, và một khung 70 mili giây. Xem dòng kiểm ở hai mục đó.
-6. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+1. **Mục 31: giao diện dịu mắt và khung trên máy tính.** Có sẵn script, chạy bốn lệnh rồi lên bản.
+2. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
+3. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
+4. **Mục 25:** lưu trận đang đánh dở.
+5. **Mục 26:** trùm tuần.
+6. **Mục 23 và 24, phần còn sót:** vào trận ngay khi mạng chậm, và một khung 70 mili giây. Xem dòng kiểm ở hai mục đó.
+7. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
+
+## 31. Giao diện dịu mắt, khung máy tính, lời thoại đè chữ (13:35, 01/01/2027)
+
+Người chơi dặn: "giao diện đừng rối mắt quá nha", "chơi trên web máy tính thì vẫn phải canh giới hạn chiều cao từ đó suy ra bề ngang, chứ đừng có chà bá nhé".
+
+**Làm**, từ thư mục gốc:
+```
+python -X utf8 tu-web/giao-dien/va-san.py
+python -X utf8 tu-web/giao-dien/va-muc-31.py
+python -X utf8 tu-web/giao-dien/lap.py
+node tu-web/giao-dien/cong-cu/soat.js
+```
+Dòng cuối phải ra "Sạch hết". `va-muc-31.py` không khớp chỗ nào thì báo và không ghi gì. Ảnh trước và sau: `tu-web/giao-dien/xem/may-tinh-truoc-sau.jpg`, `dien-thoai-truoc-sau.jpg`.
+
+**Trong đó có gì**
+- Máy tính: khung rộng bằng nửa chiều cao cửa sổ, đứng giữa. Trước đây luôn rộng 560, và nền Bốc bảo tràn ra cả cửa sổ. `vw`, `vh` trong `style.css`, `giao-dien.css` đổi thành `cqw`, `cqh`; từ giờ cũng dùng vậy.
+- Máy tính: chọn map có mũi tên, chấm bấm được, lăn chuột, phím trái phải. Trước đây dùng chuột gần như không đổi được map.
+- Hào quang Trúc Cơ tới Hóa Thần và tia sáng sau đồng hành: cùng tông, bớt gắt.
+- Lời thoại dừng khi sang màn khác, không đè lên tên món, nút, giá nữa.
+- Chữ khó đọc: hàng cảnh giới, tỉ lệ bốc, dòng phụ dưới tên màn, giá ở thương nhân trong trận, ghế khóa của đội.
+- Tin "Lên 2 sao" xuống dưới chân, không che mặt. "Thiếu linh thạch" ở sạp hiện giữa sạp, không chìm dưới thanh dưới. Tên ở màn hết trận không bị cắt.
+- Câu sai: đủ dược lực mà thiếu vật liệu thì Sảnh từng ghi "Tìm một công pháp để nhập đạo" dù đã nhập đạo. Lên đỉnh rồi nút vẫn mời "Uống hết". Bấm Chí bảo khi thiếu mảnh thì im.
 
 ## 29. Số hồi ở màn Cốt truyện bị nhảy (13:08, 01/01/2027)
 
