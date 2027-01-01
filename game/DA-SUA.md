@@ -7,13 +7,23 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 - `main.js`: màn linh thú có dòng "Cắn N% công".
 - Đã thử: bản lưu cũ ở đỉnh Hóa Thần mở bình thường, lực chiến không đổi; đánh thật đợt 8 Tiểu Cực Cung, chí bảo khoảng 17 tới 19% sát thương, linh thú 14%. Hiệu ứng giữ cỡ cũ cho đỡ rối mắt. Chưa thử trên iPhone thật.
 ## Mục 33 (màn Đội vẽ lại) và trả lại hào quang cảnh giới, bản 74
+## Mục 32 (tải toàn bộ tài nguyên), bản 76
+- Cài đặt có dòng "Tải toàn bộ tài nguyên" kèm số MB còn thiếu thật. Bấm thì màn tải phủ kín, có thanh, số MB và nút Dừng; xong tự nạp lại game. Mã ở `game/tai.js`, danh sách `game/tai.json` do `thu/so-anh.py` ghi lúc đẩy. Nhạc và giọng nay cũng cất theo dấu trong `anh.json`, `sw.js` phục vụ cả `/am/`.
+- Đo trên laptop (máy chủ thử riêng, `thu/tai-het.py`): tổng 70,8 MB; dừng một lần, mất mạng một lần rồi tải tiếp thì tổng byte là 101,4%; có đủ rồi vào trận tải thêm 0 byte hình và tiếng; tắt máy chủ rồi mở lại vẫn đánh được cả tám vùng, đọc được nhạc và giọng; đổi một hình thì chỉ tải đúng hình đó, bản cũ bị xóa; file 404 bị bỏ qua; hết chỗ thì báo và thoát được. Bản lưu không đổi.
+- Chưa đo bộ nhớ trên iPhone. Mỗi lúc chỉ giữ tối đa bốn file, file lớn nhất 1,5 MB.
+- **Nhờ bên web thử trên iPhone thật:** tải trong app ngoài màn hình chính, bật chế độ máy bay, mở lại và đánh một trận.
+
+## Mục 33 (chí bảo, linh thú, đòn vũ khí), bản 76
+- Chạy `va-muc-33.py`. Màn Chí bảo và màn linh thú ghi sát thương mỗi đòn, chí bảo ghi thêm số của bậc kế. Kiếm giáng to dần theo bậc, Phong Lôi Sí có vòng sét quanh từng con, Hư Thiên Đỉnh thêm vòng băng từ bậc 3, cú cắn của linh thú to dần theo cấp.
+- Chạy `choi.js 1 0 0.8` trên laptop: Trúc Cơ 1,2 giờ, Kết Đan 3,7, Nguyên Anh 9,0, khớp số của bên web. Mới chạy hệ kiếm, chưa tới Hóa Thần nên chưa tự kiểm được mốc 12%, 7%, 13%.
+
+## Tranh truyện, bản 76
+Lắp 15 tấm, đã soi: `606d 701c 701d 702c 702d 703c 703d 705c 705d 707c 801c 801d 802c 805c 805d`.
+
 ## Mục 35 (đồng hành trong trận), bản 75
 - Lắp xong. Xem ảnh trận ở 440x796 và 375x664, đội 1 người và 6 người: nhân vật chính không bị che, rương vẽ trên cùng, vòng lửa nằm dưới đất, quầng và kiếm dưới chân nhạt đi nhưng còn đủ.
 - Lúc đông quái, đồng hành đứng cách nhau rõ hơn. Chưa đo lại số khung trên iPhone.
 - `va-san.py` nay báo không khớp ở một chỗ của màn Đội (`k0 = ...`) vì mục 34 đã thay đoạn đó; nó không ghi gì nên không hại.
-
-## Tranh truyện, bản 75
-Lắp 8 tấm, đã soi: `606d` (bản vẽ lại, chỉ còn một Hàn Lập) `701c 701d 702c 702d 703c 703d 705c`.
 
 ## Mục 34 (màn Đội vẽ lại), bản 75
 - Lắp đủ năm lệnh. `soat.js`: "Sạch hết" cả 12 cỡ, có chụp ảnh; đã xem 375x667, 440x796 và 1366x650.
