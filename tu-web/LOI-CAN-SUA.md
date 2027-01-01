@@ -1,6 +1,6 @@
 # Lỗi cần sửa
 
-Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam, mục mới thêm ở cuối.
+Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam. Làm theo thứ tự trong file từ trên xuống; số mục chỉ để gọi tên, không phải thứ tự.
 
 - Laptop sửa xong thì ghi vào `game/DA-SUA.md`: số mục, đã sửa gì, ở bản nào (số trong `game/ban.js`). Không cần sửa file này.
 - `.gitignore` đang chặn `game/DA-SUA.md`. Thêm dòng `!/game/DA-SUA.md` để file này lên được GitHub.
@@ -49,6 +49,27 @@ Cách sửa đề nghị (của bên web, không phải lời người chơi):
 - Ba trạng thái nhìn là biết: **nhận được** thì lên đầu, hàng sáng, có nút "Nhận"; **đang làm** thì thanh chạy dở; **xong cả năm bậc** thì xuống cuối, mờ đi, có dấu tích. Không có thành tựu nào bị khóa nên không cần trạng thái khóa.
 - Ghi bậc bằng chữ ngắn "Bậc 2/5". Dòng "0/40 huy hiệu" trên đầu đổi thành số phần thưởng đang chờ nhận, ví dụ "4 phần thưởng chờ nhận".
 - Hình thật, rõ nghĩa cho từng việc: quái, đầu trùm, sét, bản đồ, đài sen, hai người, rương đồ bộ, cây thuốc. Có thể dùng lại ảnh quái, trùm, rương, linh thảo đang có trong game.
+
+## 16. Nút "Nhận" ở màn Thành tựu xấu (08:18, 01/01/2027), làm trước mục 3 vì nhỏ
+
+Người chơi gửi ảnh chụp màn Thành tựu mới (bản 47) và viết: "cái nút nhận xấu thế hả"
+
+Chỗ sửa: cột phải trong `tuuSheet` (`game/main.js`, dòng 224), kiểu dáng `.q7 button` và `.tt7>.ok` trong `game/giao-dien.css` (dòng 417 tới 421).
+
+Thấy gì trong ảnh:
+
+- Nút là hình bầu dục xanh lá dày, dính sát vào hình linh thạch và con số ở trên, nặng hơn mọi thứ khác trên màn.
+- Bốn hàng nhận được nằm trên một mảng xám liền nhau, mép trên và mép dưới cắt thẳng. Nền `.tt7>.ok` chỉ mờ dần ở hai bên trái phải.
+
+Cách sửa đề nghị (của bên web, không phải lời người chơi):
+
+- Bỏ nút bầu dục. Phần thưởng chính là chỗ bấm: linh thạch to hơn, con số bên cạnh, quầng vàng dịu phía sau, chữ "Nhận" nhỏ màu vàng ở dưới, không khung không nền.
+- Vùng bấm rộng và cao ít nhất 44 px, cả trên máy màn thấp (`max-height:660px` đang cho 34 px).
+- Chạm thì linh thạch bay lên, hàng chuyển sang bậc kế tiếp.
+- Mảng xám đổi thành quầng sáng rất nhẹ cho từng hàng, mờ dần cả bốn phía, không thấy mép.
+- Hàng chưa nhận được giữ như hiện tại.
+
+Các nút nhận khác (đã rà trong code): chỉ màn Thành tựu có nút bầu dục này. Nhiệm vụ ngày (`dailySheet`) chạm thẳng vào vòng tròn, Điểm danh (`ddSheet`) dùng nút chữ `go`, Sổ sưu tập không có nút nhận. Nên dùng chung quầng vàng và chữ "Nhận" nhỏ cho Nhiệm vụ ngày và Điểm danh để ba màn cùng một kiểu.
 
 # Việc cải thiện, mục 3 tới 15 (08:13, 01/01/2027)
 
