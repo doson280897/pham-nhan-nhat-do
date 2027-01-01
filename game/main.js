@@ -110,7 +110,7 @@ function draw() {
   const p = $('#panel'); $('#app').className = B ? 'bat' : 'home t-' + tab; p.className = B ? 'gone' : ''; if (tab !== 'tui' || B) $('#gear').innerHTML = ''; $('#hud').hidden = !B;
   $('#nav').hidden = !!B; $('#nav').style.display = B ? 'none' : '';
   if (B) { prevS = null; chuongVe(); return drawFight(); }
-  V.lead.path = st.path; mac9(); if (tab !== 'tui' || bagTab !== 'phuc') tryK = ''; V.lead.skin = tryK || (st.skin && !st.hide ? st.skin : ''); const s = L.heroStats(st), s0 = tab === 'tui' ? 'nv' : tab, has = opened();
+  tune(); V.lead.path = st.path; mac9(); if (tab !== 'tui' || bagTab !== 'phuc') tryK = ''; V.lead.skin = tryK || (st.skin && !st.hide ? st.skin : ''); const s = L.heroStats(st), s0 = tab === 'tui' ? 'nv' : tab, has = opened();
   // chấm sáng: chỉ khi có thứ mới kể từ lần cuối mở mục đó
   const sum = a => a.reduce((x, y) => x + y, 0), sig = { nv: (L.canBreak(st) ? 'b' + st.lv : sum(st.khi) ? 'k' + sum(st.khi) : '') + (st.bag.filter(x => L.better(st, x)).map(x => 'i' + x.id).sort().pop() || ''), dh: st.lenh || sum(st.egg) ? `l${st.lenh}e${sum(st.egg)}` : '', dp: (L.gardenOpen(st) && gardenHot() ? 'g' : '') + (kyHot() ? 'k' + Object.values(st.ky).reduce((a, b) => a + b, 0) : ''), tr: (dayHot() ? 'd' + dstr() : '') + (ddHot() ? 'n' + dstr() : '') + (L.tuanCo(st, nay()) ? 'y' + L.tuanSo(nay()) : '') + (L.tuuHot(st) ? 't' : ''), pt: L.marketOpen(st) ? dstr() : '' }, dot = {};
   if (s0 in sig && ui.seen[s0] !== sig[s0]) { ui.seen[s0] = sig[s0]; saveUi(); }
