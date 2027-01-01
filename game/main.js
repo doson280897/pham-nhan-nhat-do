@@ -80,6 +80,7 @@ const nm = it => it.b && !it.x ? L.SETS[it.b].name.slice(3) + (it.s ? BTEN[it.s]
 const rowOf = it => it.s === 4 ? 4 + it.k : it.s ? it.s : it.w ? 7 + it.w : 0;
 const say2 = t => t.replaceAll('{H}', L.HEROES[0].name).replaceAll('{U}', L.HEROES[1].name);
 const nextR = () => st.lv ? L.REALMS[L.realm(st.lv) + 1] : 'Luyện Khí', upV = () => st.lv ? 'Đột phá' : 'Nhập đạo', noBook = () => L.ripe(st) && !L.canBreak(st), kl9 = i => `<i class="mx kl k${i}" style="--i:${7 + i}"></i>`;
+const lc = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.'); // lực chiến: hiện đủ từng chữ số
 const num = n => n < 1e4 ? String(Math.round(n)) : n < 1e6 ? (n / 1e3).toFixed(1).replace('.', ',') + 'k' : n < 1e9 ? (n / 1e6).toFixed(1).replace('.', ',') + 'tr' : (n / 1e9).toFixed(1).replace('.', ',') + 'tỷ';
 const RC5 = ['#e8e2c8', '#62c46b', '#4fb0ea', '#ff7a4d', '#d9a35c'];
 const QC = ['#c3cabd', '#5fb4e6', '#bd8cf0', '#ffc53d', '#ff6a55'];
@@ -110,7 +111,7 @@ function draw() {
   for (const k in sig) dot[k] = sig[k] && sig[k] !== ui.seen[k];
   $('#nav').innerHTML = [['nv', 'Nhân vật', 'nv'], ['dh', 'Đội', 'dh'], ['ai', 'Sảnh', 'sanh'], ['pt', 'Phường thị', 'cho'], ['dp', 'Động phủ', 'dong'], ['tr', 'Hành trình', 'duong']].map(([k, n, i]) => has[k] ? `<button data-a="tab:${k}" class="${s0 === k ? 'on' : ''}" ${s0 === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${n}</span>${dot[k] ? '<b></b>' : ''}</button>` : '<span></span>').join('');
   const full = L.canBreak(st);
-  $('#who').innerHTML = `<canvas data-lead="${st.hero}" style="--c:${auC()}"></canvas><span class="g"><b>${L.HEROES[st.hero].name}</b><small>${L.lvName(st.lv)}</small><i class="xp ${full ? 'full' : ''}"><i style="width:${Math.min(1, st.xp / L.xpNeed(st.lv)) * 100}%"></i></i></span><span class="pw"><b>${num(s.power)}</b><small>lực chiến</small></span>`; V.lead.face($('#who canvas'), st.hero, rlm());
+  $('#who').innerHTML = `<canvas data-lead="${st.hero}" style="--c:${auC()}"></canvas><span class="g"><b>${L.HEROES[st.hero].name}</b><small>${L.lvName(st.lv)}</small><i class="xp ${full ? 'full' : ''}"><i style="width:${Math.min(1, st.xp / L.xpNeed(st.lv)) * 100}%"></i></i></span><span class="pw"><b>${lc(s.power)}</b><small>lực chiến</small></span>`; V.lead.face($('#who canvas'), st.hero, rlm());
   if (ui.thu) $('#who').insertAdjacentHTML('beforeend', '<button class="thu" data-a="thu">Chế độ thử</button>');
   const top = p.scrollTop, bx = p.querySelector('.box')?.scrollTop;
   p.innerHTML = { ai: vAi, nv: vNv, tui: vTui, dh: vDh, dp: vDp, tr: vTr, pt: vPt }[tab](s); if (tab === 'tui') { $('#gear').innerHTML = gearCols(s); pics($('#gear')); }
@@ -167,9 +168,9 @@ function todo() {
   if (st.lenh) add('moi', 'Chiêu mộ miễn phí', `Đang có ${st.lenh} Chiêu Hiền Lệnh`, null, 5e8);
   if (st.egg.some(Boolean) && st.pets.length < L.PETCAP) add('thu', 'Ấp trứng', `Đang có ${st.egg.reduce((x, y) => x + y, 0)} trứng`, null, 4e8);
   if (pt && pt.lv < L.PLV && st.meat >= L.feedCost(pt)) add('thu', `Cho ${L.petName(pt)} ăn`, `Lên cấp ${pt.lv + 1}, tốn ${num(L.feedCost(pt))} linh nhục`, () => L.feed(st, pt), 3e8);
-  for (const k of ['the', 'than']) { const q = L.artCost(st[k]); if (st[k] < 30 && st.stone >= q) { const g = powOf({ [k]: st[k] + 1 }) - p0; add(k, `${L.ARTS[k].name} tầng ${st[k] + 1}`, `+${num(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.train(st, k), g / q * 1e3); } }
+  for (const k of ['the', 'than']) { const q = L.artCost(st[k]); if (st[k] < 30 && st.stone >= q) { const g = powOf({ [k]: st[k] + 1 }) - p0; add(k, `${L.ARTS[k].name} tầng ${st[k] + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.train(st, k), g / q * 1e3); } }
   for (const c of st.comp) if (L.saoOk(c)) add('nguoi', `${c.name} lên ${L.sao(c) + 1} sao`, 'Đủ người trùng để nâng sao', () => L.saoUp(c), 65e7);
-  for (const c of T0) { const q = L.compCost(c); if (c.lv < L.CLV && st.stone >= q) { const g = powOf({ comp: st.comp.map(x => x === c ? { ...c, lv: c.lv + 1 } : x) }) - p0; add('nguoi', `${c.name} lên cấp ${c.lv + 1}`, `+${num(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.trainComp(st, c), g / q * 1e3); } }
+  for (const c of T0) { const q = L.compCost(c); if (c.lv < L.CLV && st.stone >= q) { const g = powOf({ comp: st.comp.map(x => x === c ? { ...c, lv: c.lv + 1 } : x) }) - p0; add('nguoi', `${c.name} lên cấp ${c.lv + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.trainComp(st, c), g / q * 1e3); } }
   return a.sort((x, y) => y.rank - x.rank);
 }
 const lack = q => st.stone >= q ? '' : `Thiếu ${num(q - st.stone)} thạch`;
@@ -587,7 +588,7 @@ function vPt() {
 function hangSheet(i) {
   const x = L.market(st, dstr()).o[i], du = st.stone >= x.c, r = L.realm(st.lv), it = x.it; if (!x || x.s) return choSheet();
   const N = { ct: ['Canh Tinh', ctI, `Đổi hệ vũ khí: kiếm, cung, thương, quạt. Mỗi lần đổi tốn ${L.PATHCOST} viên.`, st.ct], khi: ['Tụ Linh Đan', '<i class="pill" style="--c:#5fc9a4"></i>', `Uống vào tăng tu vi, để lên cấp. Viên này dành cho cảnh giới ${L.REALMS[Math.max(0, r)]}.`, st.khi[Math.max(0, r)]], lenh: ['Chiêu Hiền Lệnh', mx(3), 'Một lệnh chiêu mộ một đồng hành.', st.lenh], herb: ['12 linh thảo', mx(1), 'Nguyên liệu luyện đan ở Động phủ.', st.herb], egg: ['Trứng linh thú', mx(4), 'Ấp ra một linh thú: đi nhặt rương, cắn quái và tăng chỉ số.', st.egg.reduce((a, b) => a + b, 0)], dew: ['3 lục dịch', vu(15), 'Tưới dược viên, cây lớn nhanh hơn nhiều.', st.dew] }[x.k];
-  let mid; if (it) { const a = L.heroStats(st), b = L.heroStats({ ...st, eq: st.eq.map((o, j) => j === it.s ? it : o) }), g = L.gain(st, it), hop = L.fits(st, it); mid = `<p class="sub mid">${loaiT(it)} · ${it.s ? L.SLOTS[it.s].name || 'Trang bị' : 'Vũ khí hệ ' + L.WEAPS[it.w].name}</p>${hop ? `<p class="mid pwr"><b class="${g >= 0 ? 'up' : 'down'}">${g > 0 ? '+' : ''}${num(g)}</b> lực chiến</p><ul class="chg">${moved(a, b).map(([k, t]) => `<li class="${b[k] > a[k] ? 'up' : 'down'}">${b[k] > a[k] ? '▲' : '▼'} ${t} <b>${val(k, Math.abs(b[k] - a[k]))}</b></li>`).join('')}</ul>` : `<p class="mid down">Khác hệ, phải đổi hệ mới cầm được</p><ul class="stat">${statText(it)}</ul>`}`; }
+  let mid; if (it) { const a = L.heroStats(st), b = L.heroStats({ ...st, eq: st.eq.map((o, j) => j === it.s ? it : o) }), g = L.gain(st, it), hop = L.fits(st, it); mid = `<p class="sub mid">${loaiT(it)} · ${it.s ? L.SLOTS[it.s].name || 'Trang bị' : 'Vũ khí hệ ' + L.WEAPS[it.w].name}</p>${hop ? `<p class="mid pwr"><b class="${g >= 0 ? 'up' : 'down'}">${g > 0 ? '+' : ''}${lc(g)}</b> lực chiến</p><ul class="chg">${moved(a, b).map(([k, t]) => `<li class="${b[k] > a[k] ? 'up' : 'down'}">${b[k] > a[k] ? '▲' : '▼'} ${t} <b>${val(k, Math.abs(b[k] - a[k]))}</b></li>`).join('')}</ul>` : `<p class="mid down">Khác hệ, phải đổi hệ mới cầm được</p><ul class="stat">${statText(it)}</ul>`}`; }
   else mid = `<p class="mid cd9">${N[2]}</p><p class="sub mid">Đang có ${num(N[3] || 0)}</p>`;
   openSheet(`<div class="hang8"><span>${it ? pic(it) : N[1]}</span><h2 class="mid" ${it ? `style="color:${V.RC[it.r]}"` : ''}>${it ? nm(it) : N[0]}</h2></div>${mid}<div class="pair" style="margin-top:14px"><button class="big alt" data-a="chot:mua">Quay lại</button><button class="big" data-a="mua:${i}" ${du ? '' : 'disabled'}>${du ? 'Mua' : `Thiếu ${num(x.c - st.stone)}`}<small>${coin(x.c)}</small></button></div>`);
 }
@@ -699,7 +700,7 @@ function itemSheet(it) {
   const on = st.eq.includes(it), n = L.mates(st, it).length, old = st.eq[it.s], a = L.heroStats(st), b = on ? a : L.heroStats({ ...st, eq: st.eq.map((x, i) => i === it.s ? it : x) }), ch = on ? [] : moved(a, b), g = on ? 0 : L.gain(st, it);
   const big = (x, t) => `<div class="cmpi"><div class="it q${x.r}" style="--c:${V.RC[x.r]}">${pic(x)}<small>${x.lv}</small></div><small>${t}</small></div>`;
   openSheet(`<div class="cmp2">${old && !on ? big(old, 'Đang mặc') + `<em class="${g > 0 ? 'up' : g < 0 ? 'down' : ''}">${g > 0 ? '▲' : g < 0 ? '▼' : '='}</em>` : ''}${big(it, on ? 'Đang mặc' : 'Món này')}</div><h2 class="mid" style="color:${V.RC[it.r]}">${nm(it)}</h2><p class="sub mid">${loaiT(it)}${it.sa ? ` · ${it.sa}★` : ''}${it.s ? '' : ' · ' + L.WEAPS[it.w].name}</p>
-  ${on ? `<ul class="stat">${statText(it, st.cu[it.s])}</ul>` : `<p class="mid pwr"><b class="${g >= 0 ? 'up' : 'down'}">${g > 0 ? '+' : ''}${num(g)}</b> lực chiến</p><ul class="chg">${ch.map(([k, t]) => `<li class="${b[k] > a[k] ? 'up' : 'down'}">${b[k] > a[k] ? '▲' : '▼'} ${t} <b>${val(k, Math.abs(b[k] - a[k]))}</b></li>`).join('') || '<li>Chỉ số ngang nhau</li>'}</ul>${it.af.length ? `<p class="sub mid dp9">${L.dongPhu(it, st.cu[it.s]).map(([k, v]) => `${L.AFFIX[k].name} +${dec(v)}%`).join(' · ')}</p>` : ''}`}${it.b ? setBox(it.b) : ''}
+  ${on ? `<ul class="stat">${statText(it, st.cu[it.s])}</ul>` : `<p class="mid pwr"><b class="${g >= 0 ? 'up' : 'down'}">${g > 0 ? '+' : ''}${lc(g)}</b> lực chiến</p><ul class="chg">${ch.map(([k, t]) => `<li class="${b[k] > a[k] ? 'up' : 'down'}">${b[k] > a[k] ? '▲' : '▼'} ${t} <b>${val(k, Math.abs(b[k] - a[k]))}</b></li>`).join('') || '<li>Chỉ số ngang nhau</li>'}</ul>${it.af.length ? `<p class="sub mid dp9">${L.dongPhu(it, st.cu[it.s]).map(([k, v]) => `${L.AFFIX[k].name} +${dec(v)}%`).join(' · ')}</p>` : ''}`}${it.b ? setBox(it.b) : ''}
   <div class="pair ba9" style="margin-top:12px">${on ? `<button class="big" data-a="cuong:${it.s}">Cường hóa</button><button class="big alt" data-a="off:${it.s}">Gỡ</button>` : L.fits(st, it) ? `<button class="big" data-a="wear:${it.id}">Mặc</button>` : `<button class="big alt" data-a="path">Khác hệ, đổi hệ</button>`}${on || !L.ghepOk(st, it.r) ? '' : `<button class="big alt" data-a="merge:${it.id}" ${n < 3 ? 'disabled' : ''}>Ghép ${Math.min(n, 3)}/3</button>`}${on ? '' : `<button class="big alt nguy" data-a="sell1:${it.id}">Bán ${num(L.price(it))} ${mx(0)}</button>`}<button class="big alt" data-a="close">Đóng</button></div>`);
 }
 /* chọn map trước khi vào trận: bên dưới là những gì rớt ở map đang chọn */
@@ -804,12 +805,12 @@ function gained(note) { // so với lần vẽ trước, mọi cách mạnh lên
   const n = snap(), a = prevS; prevS = n;
   if (!a || a.hero !== n.hero) return;
   const d = n.s.power - a.s.power; if (d <= 0 && !note) return;
-  const e = $('#gain'); e.innerHTML = `<b>${d > 0 ? `+${num(d)} lực chiến` : note}</b>` + (d > 0 ? `<span>${moved(a.s, n.s).filter(([k]) => n.s[k] > a.s[k]).slice(0, 4).map(([k, t]) => `${t} +${val(k, n.s[k] - a.s[k])}`).join('</span><span>')}</span>` : '');
+  const e = $('#gain'); e.innerHTML = `<b>${d > 0 ? `+${lc(d)} lực chiến` : note}</b>` + (d > 0 ? `<span>${moved(a.s, n.s).filter(([k]) => n.s[k] > a.s[k]).slice(0, 4).map(([k, t]) => `${t} +${val(k, n.s[k] - a.s[k])}`).join('</span><span>')}</span>` : '');
   e.classList.remove('go1'); void e.offsetWidth; e.classList.add('go1'); if (d > 0) countUp($('#who .pw b'), a.s.power, n.s.power);
 }
 function countUp(e, a, b) { // số chạy từ cũ lên mới
   if (!e || calm) return; const t0 = performance.now(), id = ++tick0; e.parentNode.classList.add('rise');
-  (function f(t) { if (id !== tick0 || !e.isConnected) return; const p = Math.min(1, Math.max(0, (t - t0) / 800)); e.textContent = num(a + (b - a) * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); })(t0);
+  (function f(t) { if (id !== tick0 || !e.isConnected) return; const p = Math.min(1, Math.max(0, (t - t0) / 800)); e.textContent = lc(a + (b - a) * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); })(t0);
 }
 function did(a, n) { // những gì đã nâng giữa hai lần chụp
   const r = [], up = (t, x, y) => y > x && r.push([t, `${x} → ${y}`]);
@@ -824,7 +825,7 @@ function did(a, n) { // những gì đã nâng giữa hai lần chụp
 function riseSheet(title, a, sub = '') {
   $('#gain').classList.remove('go1');
   const n = snap(), w = did(a, n), g = moved(a.s, n.s), use = [[a.stone - n.stone, 'linh thạch'], [a.meat - n.meat, 'linh nhục']].filter(x => x[0] > 0).map(x => `${num(x[0])} ${x[1]}`).join(', '); prevS = n;
-  openSheet(`<div class="risen"><i></i><canvas data-lf></canvas></div><h2 class="mid">${title}</h2><p class="mid pwr">Lực chiến <span>${num(a.s.power)}</span> → <b>${num(n.s.power)}</b></p>${sub ? `<p class="mid">${sub}</p>` : ''}
+  openSheet(`<div class="risen"><i></i><canvas data-lf></canvas></div><h2 class="mid">${title}</h2><p class="mid pwr">Lực chiến <span>${lc(a.s.power)}</span> → <b>${lc(n.s.power)}</b></p>${sub ? `<p class="mid">${sub}</p>` : ''}
   ${g.length ? `<ul class="srcs cmp">${g.map(([k, t]) => `<li>${t}<span>${val(k, a.s[k])} → <b>${val(k, n.s[k])}</b></span><em class="${n.s[k] < a.s[k] ? 'dn' : ''}">${n.s[k] > a.s[k] ? '+' : '-'}${val(k, Math.abs(n.s[k] - a.s[k]))}</em></li>`).join('')}</ul>` : '<p class="mid">Chỉ số chưa đổi. Dược lực chỉ tăng chỉ số khi lên cảnh giới.</p>'}
   ${w.length ? `<p class="did">${w.map(x => `<span>${x[0]} <b>${x[1]}</b></span>`).join('')}</p>` : ''}${use ? `<p class="sub">Đã dùng ${use}.</p>` : ''}<button class="big" style="margin-top:12px" data-a="close">Được</button>`);
   countUp($('#sheet .pwr b'), a.s.power, n.s.power);

@@ -440,3 +440,6 @@ header button{color:#c4cfd4}
 .n-phu .hnf .up{margin:0 auto 14px}
 @media(max-height:700px){#app #veil:not(.hnv):not(.cine):not(.rutv) #sheet{max-height:100%;padding-top:26px}}
 .ch9{bottom:calc(20px + 5vh + env(safe-area-inset-bottom,0px))}.ch9 canvas{height:min(60vh,96vw);width:min(60vh,96vw)}.ch9 button:first-child{left:4px}#sheet .ch9 b{font-size:25px}
+#app:not(.bat) #who .g{flex:1 1 0;min-width:0}#app:not(.bat) #who .g b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:6px;margin-bottom:-6px}#who .pw{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}#app:not(.bat) #who .pw b{font-size:18px}.pwr{font-variant-numeric:lining-nums}.pwr span,.pwr b{white-space:nowrap}
+#app:not(.bat) #who .g small{white-space:nowrap}@media(max-width:385px){#app:not(.bat) #who .pw b{font-size:16px}#app:not(.bat) #who .g small{font-size:11.5px}}
+@media(max-width:420px){#sheet .risen~.pwr{font-size:14px;white-space:nowrap}#sheet .risen~.pwr b{font-size:20px}}
