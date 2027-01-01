@@ -3,7 +3,7 @@
 Người chơi nhắn lúc 16:23: "thôi yêu cầu stop máy local, tắt máy đi" và "đừng chơi với máy local nữa". Laptop đọc tới đây thì làm đúng năm bước, rồi nghỉ:
 
 1. Dừng việc đang làm, bỏ phần chơi thử.
-2. Chỉ đẩy phần đã xong và đã thử. Phần dở thì bỏ, đừng đẩy.
+2. Chỉ đẩy phần đã xong và đã thử. Phần dở thì bỏ, đừng đẩy. **Khôi lỗi người chơi đã bỏ hẳn (16:24): đừng đẩy phần khôi lỗi, kể cả khi đã xong.**
 3. Viết vài dòng bàn giao ở đầu `game/DA-SUA.md`: đang dở gì, cần lưu ý gì.
 4. Tắt lịch chạy mỗi tiếng của laptop.
 5. Tắt máy, như người chơi đã dặn ở laptop.
@@ -30,7 +30,7 @@ Bên web đang làm từ trên xuống, từ 16:25 ngày 01/01/2027.
    - Quái bước đi: `<quái>-chay-1.png`, `-chay-2.png`, cùng khung và chân với `<quái>.png`. Lúc đi thì đổi lần lượt `<quái>`, `-chay-1`, `<quái>`, `-chay-2`, mỗi khung khoảng 130 mili giây. Có rồi: `tn-quai-tac`, `tn-quai-soi`. Tối nay thêm 24 loại và 6 trùm. Hồn, rắn, cóc, cua, nhện (`lt-quai-cua`, `hs-quai-trung` và loại 2) không có, giữ hình đứng.
    - Đồng hành chạy: `dh-<x>-chay-1..4.png`, cùng khung với `dh-<x>-tran.png`. Có rồi: `dh-mong`, `dh-ngan`. 26 người còn lại khoảng 16:20 tới 17:40.
    - Tranh truyện cũ vẽ lại: lắp xong tới bản 91. Còn đợi hình: `506c 604c 610c 803c 102d 102c 105d 110d`.
-   - 21 vật nhìn từ trên cho bảy vùng, phần nào chưa lắp. Khôi lỗi mới: `khoi-loi-ho`, `khoi-loi-cung`.
+   - 21 vật nhìn từ trên cho bảy vùng, phần nào chưa lắp.
 3. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi.
 4. Các mục còn mở ở dưới.
 
@@ -281,7 +281,9 @@ Rồi xem mắt, ghi số bản, đẩy, ghi "Mục 27: xong, bản ..." vào `g
 
 **Bên web đã thử trên bản sao của bản 65:** 34 màn ở mười cỡ máy, không còn chỗ chồng. Chưa thử trên iPhone thật. Ảnh: `giao-dien/xem/co-gian-truoc-sau.jpg`.
 
-## 15. Trận pháp, phù lục, khôi lỗi
+## 15. Trận pháp, phù lục
+
+**Khôi lỗi bỏ hẳn, người chơi quyết lúc 16:24 ngày 01/01/2027.** Không làm, không lắp hai hình khôi lỗi. Các dòng dưới nhắc tới nó là chuyện cũ.
 
 **Bên web kiểm ở bản 60: trận pháp đạt.** Bày được, vòng trận rõ, trúng đòn nặng thì vỡ. Trận kỳ làm theo mục 18, không theo bản đề nghị cũ bên dưới.
 
