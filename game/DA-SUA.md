@@ -4,10 +4,15 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 15:35, 01/01/2027. Mới nhất: bản 87.
-- Vừa xong: mục 39 (không mất món thưởng), mục 23 (bản 86).
-- **Đang làm, mỗi món một bản:** tám trùm vẽ lại, phần sót 24 (khung 70 mili giây), khôi lỗi bản đầu, chơi thử, rồi viết bàn giao và nghỉ.
+- 15:47, 01/01/2027. Mới nhất: bản 88.
+- Vừa xong: khung 70 mili giây (mục 24, bản 88), mục 39 (bản 87).
+- **Đang làm, mỗi món một bản:** tám trùm vẽ lại, chơi thử, rồi viết bàn giao và nghỉ.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Mục 24, phần sót: khung 70 mili giây, bản 88
+- Tìm ra: món đồ đầu tiên rơi trong trận làm máy giải nén cả tấm `mon.webp` ngay trong khung đó. Linh thảo đầu tiên cũng vậy với `vuon.webp`. Nay ba tấm `mon`, `mats`, `vuon` được giải nén sẵn ngoài luồng vẽ. Không bớt hiệu ứng nào.
+- Đo trên laptop (`thu/khung.py`, 32 giây mỗi hệ, cấp 21, khoảng 1.800 khung): khung dài nhất kiếm, cung, thương, quạt từ 80, 70, 63, 71 còn **35, 24, 22, 28 mili giây**. Khung trên 35: kiếm còn 1 khung vừa quá 35, ba hệ kia không có. Ba hệ đạt, kiếm sát mốc.
+- Giá phải trả: khoảng 17 MB bộ nhớ trong trận cho tấm `mon` đã giải nén. Chưa đo trên iPhone.
 
 ## Mục 39 (túi đầy mất món thưởng Đại yêu), bản 87
 - Món có dấu tuần nay được giữ như thần binh: túi đầy thì bỏ món khác. "Chọn nhanh" lúc dọn túi, ghép và dung luyện ("Nâng nhanh hết") không đụng tới nó. Muốn bỏ thì tự tay bán từng món.
