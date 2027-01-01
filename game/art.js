@@ -46,9 +46,9 @@ const petPic = (cv, id, mut) => { const c = fit(cv, 170), i = PS.indexOf(id) * 2
 const full = (cv, id, skin, w) => { const c = fit(cv, 220); when(big(id, skin, w), g => c.drawImage(g, 0, 0, 620, 620, -5, 0, 222, 222)); };
 const portrait = (cv, id) => { const c = fit(cv, 150), i = PORT.indexOf(id); if (i >= 0) when('ports', g => c.drawImage(g, i % 6 * 150, (i / 6 | 0) * 150, 150, 150, 0, 0, 150, 150)); };
 function herb(c, i, x, y, s) { const g = get('vuon'); if (g) c.drawImage(g, i % 5 * 180, (i / 5 | 0) * 191, 180, 191, x, y, s, s * 127 / 120); }
-const SH = { b: ['wb', 8, 128, 148, 64, 74, 32, 62], m: ['wm', 4, 304, 298, 190, 186, 95, 168], p: ['wp', 4, 354, 168, 236, 112, 118, 56], poi: ['poi', 4, 160, 136, 80, 68, 40, 56] }; // ảnh, số cột, ô gốc, cỡ vẽ, gốc chân
+const SH = { b: ['wb', 8, 128, 148, 64, 74, 32, 62], m: ['wm', 4, 304, 298, 190, 186, 95, 168], p: ['wp', 4, 354, 168, 236, 112, 118, 56], poi: ['poi', 4, 320, 272, 80, 68, 40, 56] }; // ảnh, số cột, ô gốc, cỡ vẽ, gốc chân
 function land(c, k, i) { const [n, m, w, h, W, H, x, y] = SH[k], g = get(n); if (g) c.drawImage(g, i % m * w, (i / m | 0) * h, w, h, -x, -y, W, H); return !!g; }
-function meet(c, i, x, y, w) { const g = get('meet'); if (g) c.drawImage(g, i * 240, 0, 240, 208, x - w / 2, y - w * .77, w, w * 208 / 240); }
+function meet(c, i, x, y, w) { const g = get('meet'); if (g) c.drawImage(g, i * 480, 0, 480, 416, x - w / 2, y - w * .77, w, w * 208 / 240); }
 function item(c, row, r, x, y, s) { const g = get('items'); if (g) c.drawImage(g, r * 120, row * 120, 120, 120, x, y, s, s); }
 ['heroes', 'mates', 'foes', 'boss', 'pets', 'ruong', 'deco', 'ports', 'items', 'vuon', 'meet', 'card', 'wb', 'wm', 'wp', 'poi'].forEach(get);
 /* ảnh nhân vật cỡ lớn, chưa tải xong thì null */
