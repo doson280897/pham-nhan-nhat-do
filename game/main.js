@@ -1203,6 +1203,7 @@ function events() {
     else if (e.type === 'book') { spill(e.f || h, '#5ff0d0', 3, ''); feed(sachI(e.k), L.ARTBOOK[e.k].name, '#9ff2df'); chime([523, 784, 1047]); }
     else if (e.type === 'evo') { big({ t: 0, s: L.EVO[e.k].name, c: '#ffd84a' }); flash = .6; call9(e.k + '_lon', 1); chime([523, 659, 784, 1047, 1319]); }
     else if (e.type === 'zone') { big(B.thap ? { t: 0, s: `Tầng ${B.thap + e.z - 1}`, b: B.def.boss ? 'Trùm trấn tháp' : '', c: '#ffe2a0' } : e.z > 1 ? { t: 0, s: `Đợt ${e.z}`, b: B.def.boss ? 'Trùm sắp tới' : '', c: '#fff' } : { t: 0, s: 'Đợt 1', b: '', c: '#fff' }); }
+    else if (e.type === 'trung') note('Trúng đòn liên tiếp, né đi!', '#ff9a86');
     else if (e.type === 'nhatphu') feed(phuI(e.k), L.PHU[e.k].name, '#ffdf9a');
     else if (e.type === 'phu') { add({ d: .9, k: 'phu', i: Object.keys(L.PHU).indexOf(e.k) }); note(L.PHU[e.k].name, '#ffe3a6'); V.am.play(e.k === 'hoa' ? 'no' : e.k === 'kim' ? 'khien' : e.k === 'dinh' ? 'bang' : 'giang');
       if (e.k === 'hoa') { shake = 1; V.fx.ring(h.x, h.y, 300, '#ff8a3c'); V.fx.ring(h.x, h.y, 170, '#ffd06a'); for (let i = 0; i < 10; i++) { const a = i * .628, r = i % 2 ? 190 : 110; V.fx.scorch(h.x + Math.cos(a) * r, h.y + Math.sin(a) * r, 46, '#ff7a2c'); V.fx.puff(h.x + Math.cos(a) * r, h.y + Math.sin(a) * r, 30); } B.pools.push(...[0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ x: h.x + Math.cos(i * .785) * 150, y: h.y + Math.sin(i * .785) * 130, r: 40, t: 1.6, T: 1.6, k: 'lua', d: 0, n: 9 }))); }

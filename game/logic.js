@@ -872,7 +872,7 @@
       f.hp -= d;
       if (push && !f.f.boss) { const a = Math.atan2(f.y - this.hero.y, f.x - this.hero.x), q = push / f.big; f.x += Math.cos(a) * q; f.y += Math.sin(a) * q; }
       this.emit('hit', { f, d, crit, kind });
-      if (this.s.ls) this.heal(Math.min(d, f.max) * this.s.ls / 100 * 0.28, true);
+      if (this.s.ls) { const M = this.hero.max, Q = Math.min(M * 0.06, (this.lsQ ?? M * 0.06) + (this.time - (this.lsT || 0)) * M * 0.03), n = Math.min(Q, Math.min(d, f.max) * this.s.ls / 100 * 0.28); this.lsT = this.time; this.lsQ = this.hero.hp < M ? Q - n : Q; this.heal(n, true); } // hút máu nhiều nhất 3% máu tối đa mỗi giây
       if (kind === 'danh') { // hiệu ứng gắn vào đòn đánh thường
         const g = this.sch;
         if (this.five.tc && rnd() < 0.16) this.stun(f, 0.9);
@@ -1054,13 +1054,15 @@
       if (rk > 1 && ++this.heavy % 8 === 0) { const r = (135 + 22 * rk) * this.area; this.emit('great', { a, r, w }); for (const f of this.near(h.x, h.y, r)) this.hit(f, 0.45 + 0.1 * rk, 'dai', 18); }
       if (this.five.ml && ++this.swings % 4 === 0) for (let i = 0; i < 8; i++) { const b = i * 0.785; this.shots.push({ x: h.x, y: h.y - 12, vx: Math.cos(b) * 380, vy: Math.sin(b) * 380, a: b, t: 0.6, p: 4, hit: [], q: 0.9, w: 9 }); }
     }
-    strike(d0, big, f, by = f) {
+    /* đòn có báo trước: từ Trúc Cơ, mất ít nhất một phần máu tối đa (thủ giảm nhiều nhất một nửa), nên lúc nào cũng phải né */
+    nang(f) { return f?.f?.boss ? 0.24 : f?.chief || f?.elite ? 0.15 : 0.09; }
+    strike(d0, big, f, by = f, pc = 0) {
       const h = this.hero; this.by = by?.k ? by : this.chief && !this.chief.dead ? this.chief : this.by;
       if (this.buff.ne > 0) { if (h.safe <= 0) { h.safe = 0.4; this.emit('miss'); } return; }
       if (!big && h.safe > 0) return;
       h.safe = big ? 0.35 : 0.16;
-      const d = Math.max(1, Math.round(d0 * between(0.9, 1.1) * 70 / (70 + this.s.def) * (this.buff.thu > 0 ? 0.5 : 1)));
-      const ab = Math.min(h.sh, d); h.sh -= ab; h.hp -= d - ab;
+      const gt = 70 / (70 + this.s.def); let d = d0 * between(0.9, 1.1) * gt; if (pc && realm(this.st.lv) > 0 && !(this.pcT > this.time)) { const n = this.pcN = this.time < (this.pcH || 0) ? Math.min(5, this.pcN + 1) : 0; this.pcH = this.time + 6; d = Math.max(d, h.max * pc * (0.8 + 0.2 * realm(this.st.lv)) * (0.5 + 0.5 * gt)) * (1 + 0.5 * n); this.pcT = this.time + 0.45; if (n === 3) this.emit('trung'); } d = Math.max(1, Math.round(d * (this.buff.thu > 0 ? 0.5 : 1)));
+      const ab = Math.min(h.sh, pc && this.pcN > 2 ? Math.round(d / 2) : d); h.sh -= ab; h.hp -= d - ab;
       this.emit('hurt', { d, big, f });
       const rf = (this.five.tn ? 2 : 0) + [0, 0.8, 1.6, 3][this.sch.phan];
       if (rf && this.refT <= this.time) { this.refT = this.time + 0.5; this.emit('ref', { r: 100 }); if (this.five.tn) this.heal(h.max * 0.02, true); for (const o of this.near(h.x, h.y, 100)) this.hit(o, rf, 'no', 10); }
@@ -1106,7 +1108,7 @@
       const v = f.mv, h = this.hero; v.t -= dt;
       if (v.go) { // đang lao đi
         if (v.k === 'nhay') { const q = Math.min(1, dt / Math.max(dt, v.t + dt)); f.x += (v.x - f.x) * q; f.y += (v.y - f.y) * q; f.air = Math.max(0, v.t / 0.26); }
-        else { f.x += Math.cos(v.a) * 520 * dt; f.y += Math.sin(v.a) * 520 * dt; if (!v.hit && d2(f, h) < (f.r + 14) ** 2) { v.hit = 1; this.strike(f.atk * 1.8, true, f); } if (!FLY[f.k] && this.world.push(f, Math.min(18, f.r * 0.75))) v.t = 0; }
+        else { f.x += Math.cos(v.a) * 520 * dt; f.y += Math.sin(v.a) * 520 * dt; if (!v.hit && d2(f, h) < (f.r + 14) ** 2) { v.hit = 1; this.strike(f.atk * 1.8, true, f, f, this.nang(f)); } if (!FLY[f.k] && this.world.push(f, Math.min(18, f.r * 0.75))) v.t = 0; }
         if (v.t <= 0) { f.mv = null; f.air = 0; f.hid = 0; }
         return true;
       }
@@ -1126,11 +1128,11 @@
         if (o.k === 'song') { // tường sóng quét dọc theo vệt báo trước, cuốn cả người lẫn quái
           if ((o.w -= dt) <= 0) { const v = 540, ux = Math.cos(o.a), uy = Math.sin(o.a); o.x += ux * v * dt; o.y += uy * v * dt; const trong = (p, r) => { const a = (p.x - o.x) * ux + (p.y - o.y) * uy, b = (p.y - o.y) * ux - (p.x - o.x) * uy; return Math.abs(a) < 40 + r && Math.abs(b) < 104; };
             for (const f of this.foes) if (!f.dead && trong(f, 0)) { f.x += ux * v * 0.6 * dt; f.y += uy * v * 0.6 * dt; if (!o.hit.includes(f.id)) { o.hit.push(f.id); this.hit(f, 0.9, 'no', 0); } }
-            if (trong(h, 0)) { h.x += ux * v * 0.5 * dt; h.y += uy * v * 0.5 * dt; if (!o.me) { o.me = 1; this.strike(A * 1.5, true, null); if (this.over) return; } } }
+            if (trong(h, 0)) { h.x += ux * v * 0.5 * dt; h.y += uy * v * 0.5 * dt; if (!o.me) { o.me = 1; this.strike(A * 1.5, true, null, null, 0.14); if (this.over) return; } } }
         } else if (o.k === 'loc') { // lốc đuổi theo chậm hơn người chạy, hút quái vào giữa
           const d = Math.sqrt(d2(o, h)) || 1, s = this.time * 1.7; o.x += ((h.x - o.x) / d * 92 + Math.cos(s) * 46) * dt; o.y += ((h.y - o.y) / d * 92 + Math.sin(s) * 46) * dt; o.n -= dt;
           for (const f of this.near(o.x, o.y, 120)) { const e = Math.sqrt(d2(f, o)) || 1; f.x += (o.x - f.x) / e * 70 * dt; f.y += (o.y - f.y) / e * 70 * dt; if (o.n <= 0 && e < 70) this.hit(f, 0.4, 'no', 0); }
-          if (d < 150) { h.x += (o.x - h.x) / d * 34 * dt; h.y += (o.y - h.y) / d * 34 * dt; } if (o.n <= 0) { o.n = 0.5; if (d < 48 && o.t < 6.4) { this.strike(A * 0.8, true, null); if (this.over) return; } }
+          if (d < 150) { h.x += (o.x - h.x) / d * 34 * dt; h.y += (o.y - h.y) / d * 34 * dt; } if (o.n <= 0) { o.n = 0.5; if (d < 48 && o.t < 6.4) { this.strike(A * 0.8, true, null, null, 0.07); if (this.over) return; } }
         } else if ((o.n -= dt) <= 0 && o.c-- > 0) { // rải dần quanh chỗ đang đứng
           const r = o.i++ ? 170 : 0, x = h.x + between(-r, r), y = h.y + between(-r, r); o.n = o.g;
           if (k === 'suong') this.warn(null, x, y, 56, 1.3, 0, { soft: 1, pool: 'doc', d: A * 0.8 });
@@ -1149,9 +1151,9 @@
     }
     hazard(dt) { // vòng, vệt báo trước và vũng độc, lửa
       const h = this.hero; this.acts = 0; for (const f of this.foes) { if (f.mv) this.acts++; if (f.ghost > 0) f.ghost -= dt; if (f.inv > 0) f.inv -= dt; }
-      for (const z of this.zones) if (z.w !== undefined && !z.off) { if (z.by?.dead) { z.off = 1; continue; } if (z.wait > 0) { z.wait -= dt; continue; } if ((z.w -= dt) > 0) continue; z.off = 1; if (!z.soft) this.emit(z.ln ? 'slam' : 'boom', { x: z.x, y: z.y, r: z.r, ln: z.ln, small: !z.by?.f.boss, cold: z.cold }); if (z.da) for (const f of this.near(z.x, z.y, z.r)) this.hit(f, 1, 'no', 16); if (z.pool) this.pools.push({ x: z.x, y: z.y, r: z.r, t: 3.2, T: 3.2, k: z.pool, d: z.d * 0.5, n: 0.4 }); if (z.m && this.inside(z, h)) { this.strike((z.d ?? z.by.atk) * z.m, true, z.by); if (z.cold) this.slow = 1.3; if (this.over) return; } }
+      for (const z of this.zones) if (z.w !== undefined && !z.off) { if (z.by?.dead) { z.off = 1; continue; } if (z.wait > 0) { z.wait -= dt; continue; } if ((z.w -= dt) > 0) continue; z.off = 1; if (!z.soft) this.emit(z.ln ? 'slam' : 'boom', { x: z.x, y: z.y, r: z.r, ln: z.ln, small: !z.by?.f.boss, cold: z.cold }); if (z.da) for (const f of this.near(z.x, z.y, z.r)) this.hit(f, 1, 'no', 16); if (z.pool) this.pools.push({ x: z.x, y: z.y, r: z.r, t: 3.2, T: 3.2, k: z.pool, d: z.d * 0.5, n: 0.4 }); if (z.m && this.inside(z, h)) { this.strike((z.d ?? z.by.atk) * z.m, true, z.by, z.by, z.by ? this.nang(z.by) : 0.13); if (z.cold) this.slow = 1.3; if (this.over) return; } }
       if (this.zones.some(z => z.off)) this.zones = this.zones.filter(z => !z.off);
-      for (const p of this.pools) { p.t -= dt; if ((p.n -= dt) <= 0) { p.n = 0.5; if (d2(p, h) < (p.r + 4) ** 2) { this.strike(p.d, true, null, p.by); if (this.over) return; } } } if (this.pools.length) this.pools = this.pools.filter(p => p.t > 0);
+      for (const p of this.pools) { p.t -= dt; if ((p.n -= dt) <= 0) { p.n = 0.5; if (d2(p, h) < (p.r + 4) ** 2) { this.strike(p.d, true, null, p.by, 0.05); if (this.over) return; } } } if (this.pools.length) this.pools = this.pools.filter(p => p.t > 0);
       for (const q of this.mq) if ((q.t -= dt) <= 0) { q.off = 1; if (!q.by.dead) q.f(); } if (this.mq.length) this.mq = this.mq.filter(q => !q.off);
     }
     /* ---- trùm: mỗi trùm một chuỗi chiêu, mất một phần ba máu thì sang giai đoạn mới ---- */
@@ -1177,7 +1179,7 @@
     brain(f, dt) { // đòn đặc biệt của tinh anh, thủ lĩnh và trùm
       const h = this.hero;
       if (f.wind > 0) {
-        if ((f.wind -= dt) <= 0) { for (const z of this.zones) if (z.by === f) { this.emit('boom', { x: z.x, y: z.y, r: z.r }); if ((z.x - h.x) ** 2 + (z.y - h.y) ** 2 < (z.r + 8) ** 2) this.strike(f.atk * 3.4, true, f); } this.zones = this.zones.filter(z => z.by !== f); f.act = f.f.boss ? 2.1 : 3; }
+        if ((f.wind -= dt) <= 0) { for (const z of this.zones) if (z.by === f) { this.emit('boom', { x: z.x, y: z.y, r: z.r }); if ((z.x - h.x) ** 2 + (z.y - h.y) ** 2 < (z.r + 8) ** 2) this.strike(f.atk * 3.4, true, f, f, this.nang(f)); } this.zones = this.zones.filter(z => z.by !== f); f.act = f.f.boss ? 2.1 : 3; }
         return true;
       }
       if ((f.act -= dt) > 0 || d2(f, h) > 420 * 420) return false;
@@ -1239,7 +1241,7 @@
       if ((h.cd -= dt) <= 0) this.attack();
       for (const s of this.shots) { s.x += s.vx * dt; s.y += s.vy * dt; s.t -= dt; for (const f of this.foes) if (!f.dead && s.p > 0 && !s.hit.includes(f.id) && (f.x - s.x) ** 2 + (f.y - 14 - s.y) ** 2 < (f.r + 9) ** 2) { s.hit.push(f.id); s.p--; if (s.mul) { f.el = s.col; f.ka = s.a; this.emit('sh', { el: s.col, x: f.x, y: f.y, a: s.a }); } this.src = s.who != null ? 'm' + s.who : ''; this.hit(f, s.mul || s.q, s.mul ? 'phu' : s.w === 9 ? 'gio' : 'danh', s.mul ? 0 : s.w === 1 ? 12 : 4); this.src = ''; } }
       this.shots = this.shots.filter(s => s.t > 0 && s.p > 0);
-      for (const b of this.bolts) { if (b.hm) { const s = Math.min(128, Math.hypot(b.vx, b.vy) + 60 * dt), a = Math.atan2(b.vy, b.vx), t = Math.atan2(h.y - b.y, h.x - b.x); let e = t - a; e -= Math.round(e / 6.283) * 6.283; const n = a + Math.max(-1.5 * dt, Math.min(1.5 * dt, e)); b.vx = Math.cos(n) * s; b.vy = Math.sin(n) * s; } b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt; if ((b.x - h.x) ** 2 + (b.y - h.y + 14) ** 2 < 400) { b.t = 0; this.strike(b.d, true, null, b.by); } else if (b.t > 0 && !b.hm && this.world.push({ x: b.x, y: b.y }, 2, true)) { b.t = 0; this.emit('chip', { x: b.x, y: b.y }); } }
+      for (const b of this.bolts) { if (b.hm) { const s = Math.min(128, Math.hypot(b.vx, b.vy) + 60 * dt), a = Math.atan2(b.vy, b.vx), t = Math.atan2(h.y - b.y, h.x - b.x); let e = t - a; e -= Math.round(e / 6.283) * 6.283; const n = a + Math.max(-1.5 * dt, Math.min(1.5 * dt, e)); b.vx = Math.cos(n) * s; b.vy = Math.sin(n) * s; } b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt; if ((b.x - h.x) ** 2 + (b.y - h.y + 14) ** 2 < 400) { b.t = 0; this.strike(b.d, true, null, b.by, b.by?.f?.boss ? 0.1 : b.hm ? 0.08 : 0); } else if (b.t > 0 && !b.hm && this.world.push({ x: b.x, y: b.y }, 2, true)) { b.t = 0; this.emit('chip', { x: b.x, y: b.y }); } }
       this.bolts = this.bolts.filter(b => b.t > 0); if (this.over) return;
       if (this.booms.length) for (const [x, y] of this.booms.splice(0, 10)) { this.emit('fire', { x, y, r: 66 }); for (const f of this.near(x, y, 66)) this.hit(f, 0.55, 'no'); }
       for (const k in this.bao) { // chí bảo tự phát huy
@@ -1304,7 +1306,7 @@
       else if (m.k === 'thuong' && m.seen && d2(m, h) > 90 * 90) m.seen = 0;
       else if (m.k === 'kiep') {
         m.x = h.x; m.y = h.y;
-        for (const z of this.zones) if (z.by?.sky && (z.by.wind -= dt) <= 0) { z.off = 1; this.emit('sky', { x: z.x, y: z.y, r: z.r }); for (const f of this.near(z.x, z.y, z.r)) this.hit(f, 1.5, 'set'); if (d2(z, h) < (z.r + 6) ** 2) { m.bad = (m.bad || 0) + 1; this.strike(D.A * 2.6, true, null); if (this.over) return; } }
+        for (const z of this.zones) if (z.by?.sky && (z.by.wind -= dt) <= 0) { z.off = 1; this.emit('sky', { x: z.x, y: z.y, r: z.r }); for (const f of this.near(z.x, z.y, z.r)) this.hit(f, 1.5, 'set'); if (d2(z, h) < (z.r + 6) ** 2) { m.bad = (m.bad || 0) + 1; this.strike(D.A * 2.6, true, null, null, 0.13); if (this.over) return; } }
         this.zones = this.zones.filter(z => !z.off);
         if ((m.cd -= dt) <= 0 && m.n < 9) { m.n++; m.cd = 1.05; for (let i = 0; i < 3; i++) this.zones.push({ by: { sky: 1, wind: 1.1 }, x: i ? h.x + between(-150, 150) : h.x, y: i ? h.y + between(-150, 150) : h.y, r: 62, T: 1.1 }); }
         if (m.n >= 9 && !this.zones.some(z => z.by?.sky)) { this.meet = null; const g = m.bad ? m.bad > 2 ? 0.5 : 1 : 1.6; this.xp += D.xp * 9 * g; if (rnd() < 0.35 * g) this.pill('khi'); this.heal(this.hero.max * 0.3); this.emit('pass', { bad: m.bad || 0 }); }

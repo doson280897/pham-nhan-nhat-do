@@ -8,6 +8,13 @@ Dung luyện có hình lò nuốt đồ, Thả đi có hình xích đứt, cả 
 ## 2. Màn Thành tựu khó hiểu: xong, bản 47
 Tám hàng vừa một màn: hình, việc cần làm, thanh tiến độ, bậc, phần thưởng. Nhận được thì lên đầu kèm nút Nhận, xong năm bậc thì mờ và xuống cuối.
 
+## 17. Đứng yên vẫn thắng: đã sửa, bản 51, đạt một phần
+Từ Trúc Cơ, đòn có báo trước trừ theo phần trăm máu tối đa (quái thường 9%, tinh anh 15%, mối nguy 13%, trùm 24%, nhân thêm theo cảnh giới, thủ giảm nhiều nhất một nửa). Trúng liên tiếp thì mỗi lần đau thêm, né sạch 6 giây thì hết. Hút máu có trần 3% máu mỗi giây, trước đây có lúc hồi 10% mỗi giây. Thời gian báo trước giữ nguyên.
+Đo bằng máy tự chơi, số đợt đứng yên so với né: Huyết Sắc 0,33; Loạn Tinh Hải 0,33; Trụy Ma Cốc 0,33; Mộ Lan 0,79; Đại Tấn 0,77; Côn Ngô 0,75; Tiểu Cực Cung 0,67. Bốn map cuối chưa xuống được một nửa; tăng nữa thì người né cũng thua sớm. Thời gian lên đỉnh còn khoảng 8,7 giờ (trước 9,5).
+
+## 8. Câu nói sau khi chọn vũ khí: xong, bản 51
+Về sảnh là câu nói nằm dưới nút như mọi câu khác.
+
 ## 20. Giao diện tu tiên: xong, bản 51
 Đã lắp bộ của bên web bằng `lap.py`, soi lại các màn chính và màn vẽ phù.
 
