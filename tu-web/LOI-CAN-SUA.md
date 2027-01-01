@@ -13,9 +13,9 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
 1. **Mục 31: giao diện dịu mắt và khung trên máy tính.** Có sẵn script, chạy bốn lệnh rồi lên bản.
-2. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
-3. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
-4. **Mục 25:** lưu trận đang đánh dở.
+2. **Mục 32:** nút tải toàn bộ tài nguyên. Người chơi yêu cầu.
+3. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
+4. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
 5. **Mục 26:** trùm tuần.
 6. **Mục 23 và 24, phần còn sót:** vào trận ngay khi mạng chậm, và một khung 70 mili giây. Xem dòng kiểm ở hai mục đó.
 7. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
@@ -43,6 +43,40 @@ Dòng cuối phải ra "Sạch hết". `va-muc-31.py` không khớp chỗ nào t
 - Chữ khó đọc: hàng cảnh giới, tỉ lệ bốc, dòng phụ dưới tên màn, giá ở thương nhân trong trận, ghế khóa của đội.
 - Tin "Lên 2 sao" xuống dưới chân, không che mặt. "Thiếu linh thạch" ở sạp hiện giữa sạp, không chìm dưới thanh dưới. Tên ở màn hết trận không bị cắt.
 - Câu sai: đủ dược lực mà thiếu vật liệu thì Sảnh từng ghi "Tìm một công pháp để nhập đạo" dù đã nhập đạo. Lên đỉnh rồi nút vẫn mời "Uống hết". Bấm Chí bảo khi thiếu mảnh thì im.
+
+## 32. Tải toàn bộ tài nguyên (người chơi yêu cầu, 13:35 ngày 01/01/2027)
+
+Lời người chơi: "nên thêm tính năng, trong cài đặt, chọn tải toàn bộ tài nguyên, lúc tải thì lock ở giao diện tải, nào tải xong reload game lại cho mượt mà".
+
+Ở bản 72, `game/` nặng khoảng 72 MB: hình 38, nhạc và giọng 34. `sw.js` đã cất hình theo dấu trong `anh.json`, nhưng bỏ qua `/am/` và chỉ cất thứ đã hiện ra.
+
+**Nút.** Một dòng trong `setSheet0()`: "Tải toàn bộ tài nguyên", bên dưới ghi phần còn thiếu thật, ví dụ "Còn 51 MB". Đủ rồi thì ghi "Đã có đủ trong máy", nút thành "Kiểm lại". Đang trong trận thì mờ nút. Mở bằng Safari thường chứ không phải từ màn hình chính thì nhắc một câu: "Nên tải trong app ngoài màn hình chính", vì iPhone cho hai nơi hai kho riêng, và Safari có thể xóa kho khi lâu không mở.
+
+**Màn tải.** Phủ kín, khóa mọi nút của game. Có thanh tiến độ theo byte thật, số MB đã tải trên tổng, và một nút nhỏ "Dừng". Nền dùng tranh có sẵn, không hộp chồng hộp. Dừng là về Cài đặt, phần đã tải giữ nguyên. Xong thì `save()` rồi tự `location.reload()`.
+
+**Danh sách file do máy tạo.** `thu/day-len.sh` lúc đẩy ghi thêm `game/tai.json`: đường dẫn, dấu, số byte của mọi thứ trong `img/`, `am/`, js, css, json và `index.html`. Không gõ tay. Mở file này trong `.gitignore`. Dấu của nhạc và giọng thêm vào `anh.json` cùng kiểu với hình.
+
+**Cách tải.**
+- Trang tự mở `caches.open('pn-1')`, so dấu, chỉ `fetch` file thiếu hoặc đã đổi, bốn file một lúc, rồi `cache.put` thẳng. Không tạo `Image`, không `decode`, không gom mọi file vào bộ nhớ: hình chỉ giải nén khi game cần, kẻo Safari sập.
+- Khóa cất phải giống hệt khóa trong `anh()` của `sw.js`: `href + '?' + dấu`; code thì theo cách `cat` đang cất. Tính đường dẫn từ địa chỉ trang, vì game nằm dưới `/pham-nhan-nhat-do/game/`.
+- Kiểm số byte nhận đủ rồi mới cất.
+- Service worker phải đang chạy trước khi tải, chưa có thì đăng ký và đợi `ready`. Cho `sw.js` phục vụ cả `/am/` từ kho theo dấu. Nhạc và giọng hiện đều đọc bằng `fetch` cả file; yêu cầu có `range` thì cứ đi thẳng ra mạng.
+- Xin `navigator.storage.persist()`. Giữ màn hình sáng bằng `navigator.wakeLock` nếu có, quay lại trang thì xin lại.
+
+**Bản mới.** Code vẫn hỏi mạng trước như bây giờ, không kẹt bản cũ. Người đã tải đủ mà có bản mới: vào game bình thường, tải ngầm các file đổi dấu lúc rảnh, không khóa màn. Xóa bản cũ của file vừa thay.
+
+**Khi hỏng.**
+- Mất mạng: thử lại ba lần, rồi báo "Mất mạng, đã giữ phần tải rồi" với "Tải tiếp" và "Dừng". Mở lại game rồi bấm tải thì tiếp từ chỗ cũ.
+- Hết chỗ (`QuotaExceededError`): "Điện thoại hết chỗ trống, cần thêm khoảng N MB", có nút thoát.
+- Một file 404 thì bỏ qua, ghi lại, không kẹt cả màn.
+- Bản lưu nằm ở `localStorage`. Không đụng, không xóa gì ngoài kho `pn-*`.
+
+**Đạt khi**
+- Tải xong, tắt mạng, mở lại: vào Sảnh, đánh được ở cả tám vùng, có nhạc và giọng. Phông chữ Google thì được dùng phông thay.
+- Bật mạng, mở lại và vào trận: tải dưới 0,5 MB, không tính code.
+- Ngắt mạng giữa chừng rồi tải tiếp: tổng byte tải không quá 105% kích thước thật.
+- Đổi một hình rồi đẩy bản mới: chỉ hình đó và code tải lại.
+- Bản lưu trước và sau giống hệt. Bộ nhớ lúc tải không tăng quá 60 MB.
 
 ## 29. Số hồi ở màn Cốt truyện bị nhảy (13:08, 01/01/2027)
 
@@ -159,6 +193,8 @@ Có khung hình mất 80 tới 90 mili giây, trong đó `getImageData` ở `fx.
 - Không bớt hiệu ứng. Đạt khi: trong trận không còn khung nào trên 35 mili giây do JS.
 
 ## 25. Lưu trận đang đánh dở
+
+**Người chơi bảo bỏ. Đừng làm.** Thay bằng nhận gì vào túi luôn, bản 72.
 
 iPhone tắt trang khi có cuộc gọi hoặc mở app khác lâu thì mất lượt. Không cần lưu cả chiến trường: lưu **đầu mỗi đợt**.
 - Sau mỗi lần `enter(z)` trong trận ghi vào bản lưu: map, độ khó, đợt, giờ, số quái, kỹ năng đã chọn và bậc, máu, hồi sinh còn hay hết, tổng nhặt được (`sum`), số phù đã dùng, ngày của cơ duyên.
