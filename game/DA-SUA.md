@@ -4,11 +4,19 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 15:02, 01/01/2027. Mới nhất: bản 81.
-- Vừa xong: mục 36 (bảng chọn chiêu), mục 26 bước 2 (bản 80).
-- **Đang làm, mỗi món một bản:** chỗ sót mục 32, máu trùm tuần (còn quá dễ theo số đo của bên web), cây đá mới, mục 37, phần sót 23 và 24, mục 30 phần B, khôi lỗi.
+- 15:08, 01/01/2027. Mới nhất: bản 82.
+- Vừa xong: mục 32 chỗ sót, mục 38.
+- **Đang làm, mỗi món một bản:** máu trùm tuần (còn quá dễ theo số đo của bên web), cây đá mới, mục 37, phần sót 23 và 24, mục 30 phần B, khôi lỗi.
 - Sau danh sách này laptop nghỉ và giao mã cho bên web. Việc mới xin để bên web làm, trừ lỗi người chơi gặp.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Mục 32, chỗ sót khi mất mạng, bản 82
+- `tai.js`: đã ngắt thì không báo số MB nữa, nên chữ "Mất mạng, đã giữ phần tải rồi" và "hết chỗ trống" không bị đè.
+- `sw.js`: mọi file dưới `img/` và `am/` (kể cả `img/*.json`) tìm theo dấu như ảnh; file khác khi mất mạng tìm bỏ qua dấu. `thu/tai-het.py` có thêm hai bước kiểm: chờ 2,5 giây sau khi mất mạng chữ vẫn còn, và đọc được `img/*.json` khi tắt máy chủ.
+- Chưa thử trên iPhone thật.
+
+## Mục 38 (màn Chí bảo), bản 82
+Chạy `lap.py`, `soat.js --man bao` báo sạch ở mười hai cỡ máy.
 
 ## Mục 36 (bảng chọn chiêu đè nút) và màn Chí bảo, bản 81
 - Lúc chọn chiêu, nút chiêu và hàng phù ẩn đi, chọn xong hiện lại. Dùng đúng dòng CSS của bên web. Đo ở mười cỡ máy, cấp 5 và cấp 28 đủ năm chiêu, bốn phù (`thu/chon-chieu.py`): không chỗ nào chạm nhau.

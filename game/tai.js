@@ -27,7 +27,7 @@ async function tai(bao) { // bốn file một lúc; bao(đã, tổng)
   const cat = chay = new AbortController(); let da = 0;
   try {
     const { L, con } = await thieu(), c = await caches.open(KHO), tu = L.slice(); bao(0, con);
-    await Promise.all([0, 1, 2, 3].map(async () => { for (let x; (x = tu.shift()) && !cat.signal.aborted;) { await mot(x, c, cat, n => { da += n; bao(da, con); }); } }));
+    await Promise.all([0, 1, 2, 3].map(async () => { for (let x; (x = tu.shift()) && !cat.signal.aborted;) { await mot(x, c, cat, n => { da += n; if (!cat.signal.aborted) bao(da, con); }); } }));
     if (cat.signal.aborted) return 'dung'; try { localStorage.setItem(CO, '1'); } catch {} return 'xong';
   } catch (e) { const d = cat.signal.aborted; cat.abort(); return d ? 'dung' : e.name === 'QuotaExceededError' ? 'day' : 'mang'; } finally { if (chay === cat) chay = null; }
 }

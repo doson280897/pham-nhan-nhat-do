@@ -13,7 +13,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Pro
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || !u.href.startsWith(GOC) || u.search && q.mode !== 'navigate' || q.headers.has('range') || u.pathname.endsWith('/tai.json')) return;
   if (q.mode === 'navigate') so = docSo(); // mỗi lần mở game hỏi lại sổ dấu ảnh
-  if (/\.(webp|jpg|png|woff2)$/.test(u.pathname) || u.pathname.includes('/am/')) { e.respondWith(anh(q, u)); return; }
+  if (/\.(webp|jpg|png|woff2)$/.test(u.pathname) || /\/(am|img)\//.test(u.pathname)) { e.respondWith(anh(q, u)); return; }
   const cat = r => { if (r && r.status === 200 && r.type === 'basic') { const b = r.clone(); caches.open(KHO).then(c => c.put(q.url, b)).catch(() => {}); } return r; };
-  e.respondWith(fetch(q).then(cat).catch(() => caches.open(KHO).then(c => c.match(q.url)).then(o => o || (q.mode === 'navigate' ? caches.open(KHO).then(c => c.match(GOC)) : null) || Response.error())));
+  e.respondWith(fetch(q).then(cat).catch(() => caches.open(KHO).then(c => c.match(q.url, { ignoreSearch: true })).then(o => o || (q.mode === 'navigate' ? caches.open(KHO).then(c => c.match(GOC)) : null) || Response.error())));
 });
