@@ -4,6 +4,18 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
+## 2027-01-01, 10:30: đồ đang mặc và khung chạy, trên Drive (thư mục pham_nhan)
+
+- **Làm được ngay, mục 3 trong `LOI-CAN-SUA.md`** (nhân vật hiện đúng đồ đang mặc): đủ 18 ảnh sảnh `bo-<hl|ncu>-<bộ>` đã có
+- **Sắp có**, giờ dự kiến:
+  - 10:36: bước chạy 2 và 4 vẽ thật, cho các hệ vũ khí
+  - 10:56: dáng trong trận của 18 bộ đồ mặc
+  - 11:18: bước chạy 2 và 4, cho tám bộ trang phục
+  - 12:05: đủ bốn bước chạy của các bộ đồ mặc, xong bộ nào có bộ đó
+  - 14:05: 74 tranh truyện còn lại, thay cho giờ ghi ở mục 08:33 bên dưới
+- **Khung chạy, chép lại cả bốn**: tên giữ nguyên, `tran-<hl|ncu>-<dáng>-chay-1` tới `-4.png`. Bước 1 và 3 cũng vẽ lại sáng nay, bước 3 giờ đưa chân kia lên trước. Nên chờ bước 2 và 4 là ảnh thật rồi lấy cả bốn một lần
+- File nào còn là bản chép của dáng đứng thì `DANH-SACH.txt` trên Drive có ghi, đừng lắp file đó
+
 ## 2027-01-01, 09:30: ảnh cho màn Bốc bảo, trên Drive (thư mục pham_nhan)
 
 - `nen-boc-bao`: bàn thờ trong động báu tối, làm nền. `nen-boc-bao-2`: bản sáng hơn, chọn một trong hai
@@ -20,7 +32,7 @@
 ## 2027-01-01, khoảng 08:20: ảnh mới trên Drive (thư mục pham_nhan)
 
 - **5 quái dáng thứ hai cần chép lại**, đã vẽ lại cùng tên để bỏ mảng đất dưới chân: `lt-quai-xa-2`, `tc-quai-tuyet-2`, `tc-quai-yeu-2`, `tm-quai-ma-2`, `tm-quai-thiem-2`. Game đang dùng bản cũ: `v_lt.webp`, `v_tc.webp`, `v_tm.webp` đóng gói lúc 07:51, trước khi có ảnh mới. Cần đóng gói lại ba file này
-- **16 dáng trong trận mặc trang phục**: `tran-<hl|ncu>-of-<tên>-dung.png`, mỗi ảnh kèm một `.json` ghi điểm tay cầm vũ khí. Chưa có trong game: `than.webp` có đủ 16 bộ nhưng đóng gói từ trước, lần cuối lúc 04:54, lấy từ ảnh sảnh. Nên thay bằng ảnh mới
+- **16 dáng trong trận mặc trang phục**: `tran-<hl|ncu>-of-<tên>-dung.png`, mỗi ảnh kèm một `.json` ghi điểm tay cầm vũ khí. Đã lắp ở bản 57
 - **10 tranh truyện cuối**: game đang có 21 tranh (`Truyen.pic` trong `story.js`). So tên trên Drive với danh sách đó, tranh nào chưa có thì thêm
 
 ## 2027-01-01, việc cần làm: chép lại vật và nền đất của 7 vùng
