@@ -85,14 +85,12 @@ const I = {
 const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
 const BTEN = [0, ' Y', ' Quan', ' Ngoa', ' Bội']; // đồ bộ gọi theo tên bộ: Mặc Giao Kiếm, Mặc Giao Y...
 const nm = it => it.b && !it.x ? L.SETS[it.b].name.slice(3) + (it.s ? BTEN[it.s] : ' ' + L.WEAPS[it.w].name) : it.x ? it.w === L.SETS[it.b].w ? L.PLANT[it.b].arm : `${L.PLANT[it.b].name} ${L.WEAPS[it.w].name}` : it.s === 4 ? L.TREAS[it.k].name : it.s ? L.SLOTS[it.s].items[it.r] : L.WEAPS[it.w].items[it.r];
-const rowOf = it => it.s === 4 ? 4 + it.k : it.s ? it.s : it.w ? 7 + it.w : 0;
 const say2 = t => t.replaceAll('{H}', L.HEROES[0].name).replaceAll('{U}', L.HEROES[1].name);
 const nextR = () => st.lv ? L.REALMS[L.realm(st.lv) + 1] : 'Luyện Khí', upV = () => st.lv ? 'Đột phá' : 'Nhập đạo', noBook = () => L.ripe(st) && !L.canBreak(st), kl9 = i => `<i class="mx kl k${i}" style="--i:${7 + i}"></i>`;
 const lc = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.'); // lực chiến: hiện đủ từng chữ số
 const num = n => n < 1e4 ? String(Math.round(n)) : n < 1e6 ? (n / 1e3).toFixed(1).replace('.', ',') + 'k' : n < 1e9 ? (n / 1e6).toFixed(1).replace('.', ',') + 'tr' : (n / 1e9).toFixed(1).replace('.', ',') + 'tỷ';
 const RC5 = ['#e8e2c8', '#62c46b', '#4fb0ea', '#ff7a4d', '#d9a35c'];
 const QC = ['#c3cabd', '#5fb4e6', '#bd8cf0', '#ffc53d', '#ff6a55'];
-const roots = c => c.roots.map(i => `<span class="rt" style="--c:${RC5[i]}">${L.ROOTS[i].name}</span>`).join('');
 const dec = v => String(Math.round(v * 10) / 10).replace('.', ',');
 const pics = r => { r.querySelectorAll('canvas[data-p]').forEach(c => { const i = ['kiem', 'van'].indexOf(c.dataset.p); i < 0 ? V.portrait(c, c.dataset.p) : V.lead.face(c, i); }); r.querySelectorAll('canvas[data-lf]').forEach(c => V.lead.full(c, st.hero, rlm(), c.dataset.lf === 'he' ? '' : undefined)); r.querySelectorAll('canvas[data-s]').forEach(c => c.dataset.s && V.lead.has(st.hero, c.dataset.s) ? V.lead.full(c, st.hero, rlm(), c.dataset.s) : c.dataset.s ? V.full(c, L.HEROES[st.hero].id, c.dataset.s, L.styleOf(st)) : V.fullLook(c, V.lookOf(st))); r.querySelectorAll('canvas[data-pet]').forEach(c => { const [k, m] = c.dataset.pet.split(','); V.petPic(c, L.PETS[k].id, +m); }); r.querySelectorAll('canvas[data-f]').forEach(c => { c.width = c.height = 170; const g = c.getContext('2d'), n9 = (window.QUAI || []).indexOf(c.dataset.f); if (n9 >= 0) return V.when('quai', im => g.drawImage(im, n9 % 6 * 180, (n9 / 6 | 0) * 180, 180, 180, 0, 0, 170, 170)); g.translate(85, 150); g.scale(1.05, 1.05); V.unit(g, c.dataset.f, .3, { swing: 0 }); }); };
 const pic = it => { const [x, y] = V.mon(it); return `<i class="ix mo" style="--x:${x};--y:${y}"></i>`; }; // hình món đồ chính là lớp mặc trên người
@@ -132,9 +130,7 @@ const sw2 = (a, cur, list) => `<div class="sw">${list.map(([k, n, d]) => `<butto
 const can3 = () => st.bag.some(x => x.r < 2 && L.mates(st, x).length >= 3);
 const bar2 = (name, right, v, full) => `<div class="row"><b class="g">${name}</b><span class="sub">${right}</span></div><div class="bar ${full ? 'full' : ''}"><i style="width:${v * 100}%"></i></div>`;
 const kl9s = () => `<div class="kls">${L.KIEP.map((n, i) => `<span>${kl9(i)}<b>${st.kl[i]}</b><small>${n}</small></span>`).join('')}</div>`;
-const lvBar = () => { const n = L.xpNeed(st.lv), c = L.canBreak(st); return bar2(L.lvName(st.lv), c ? st.lv ? 'Bình cảnh: cần đột phá' : 'Nhập đạo được rồi' : noBook() ? st.lv ? 'Bình cảnh: thiếu vật liệu độ kiếp' : 'Còn thiếu một công pháp' : `Dược lực ${num(st.xp)}/${num(n)}`, st.xp / n, c); };
 const fBar = () => bar2('Chiến đấu cấp ' + st.cl, `Kinh nghiệm ${num(st.cx)}/${num(L.cNeed(st.cl))}`, st.cx / L.cNeed(st.cl));
-const seg = (a, cur, list) => `<div class="seg">${list.map(([k, n, d]) => `<button data-a="${a}:${k}" class="${cur === k ? 'on' : ''}" aria-pressed="${cur === k}">${n}${d ? '<b></b>' : ''}</button>`).join('')}</div>`;
 const purse = (...ks) => { const N = { stone: ['Linh thạch', st.stone], herb: ['Linh thảo', st.herb], meat: ['Linh nhục', st.meat], lenh: ['Chiêu Hiền Lệnh', st.lenh], egg: ['Trứng', st.egg.reduce((a, b) => a + b, 0)] }; return `<p class="purse">${ks.map(k => `<span>${N[k][0]} <b>${num(N[k][1])}</b></span>`).join('')}</p>`; };
 const LOCK = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg>';
 const TEASE = ['Chưa đủ trình, cày đi nhé!', 'Cảnh giới này vào là nằm đó. Cày tiếp đi!', 'Quái ở đây thở nhẹ là bạn bay rồi. Cày thêm nhé!', 'Từ từ đạo hữu, đan còn chưa uống đủ mà!'];
@@ -183,7 +179,6 @@ function todo() {
   const ky = Object.keys(L.KY).filter(k => L.kyOk(st, k)).sort((x, y) => st.ky[x] - st.ky[y])[0]; if (ky) add('ky', `${L.KY[ky].name} bậc ${st.ky[ky] + 1}`, `+${dec(KYN[ky][0])}% ${KYN[ky][1]}`, () => L.kyUp(st, ky), 5.4e8);
   return a.sort((x, y) => y.rank - x.rank);
 }
-const lack = q => st.stone >= q ? '' : `Thiếu ${num(q - st.stone)} thạch`;
 /* các điểm sáng quanh người: chỗ đứng tính theo tỉ lệ màn hình, dây linh khí vẽ trên nền dùng chung số này */
 const BAOC = { kiem: '#8fffc9', si: '#a9b8ff', dinh: '#7fd0ff' }, baoI = k => `<var class="bao b-${k}"></var>`;
 const NODE = { bao: [.14, .7], than: [.86, .25], canh: [.14, .25], phap: [.13, .415], chieu: [.87, .415], the: [.14, .58], do: [.86, .58] };
@@ -458,14 +453,9 @@ function vTui() {
   return head + `<div class="mini4"><button class="${up ? 'hot' : ''}" data-a="best" ${up ? '' : 'disabled'}>${ic('len')}Mặc tốt nhất</button><button class="${can ? 'hot' : ''}" data-a="mergeall" ${can ? '' : 'disabled'}>${ic('gop')}Ghép</button><button class="${st.bag.length >= L.BAG - 8 ? 'hot' : ''}" data-a="clean" ${bag.length ? '' : 'disabled'}>${ic('don2')}Dọn ${st.bag.length}/${L.BAG}</button>${locN}</div>
   <div class="box">${bag.length ? `<div class="bag">${show.map(x => tile(x, L.fits(st, x) && L.gain(st, x) > 0, 1)).join('')}</div>${show.length ? '' : '<p class="empty">Không có món nào khớp</p>'}` : '<p class="empty">Thủ lĩnh luôn rớt một món</p>'}</div>`;
 }
-const card = (c, on) => `<button class="mate q${c.roots.length - 1}" data-a="comp:${c.id}" style="--c:${QC[c.roots.length - 1]}"><canvas data-p="${c.look}"></canvas><b>${c.name}</b><small>Cấp ${c.lv}</small><span>${c.roots.map(i => `<i style="background:${RC5[i]}"></i>`).join('')}</span>${on ? '<em>Ra trận</em>' : ''}</button>`;
-const pcard = p => `<button class="mate" data-a="pet:${p.id}" style="--c:${p.mut ? '#ffc53d' : 'var(--line)'}"><canvas data-pet="${p.k},${+p.mut}"></canvas><b>${L.petName(p)}</b><small>Cấp ${p.lv}${p.mut ? ', dị bản' : ''}</small>${p.id === st.pet ? '<em>Ra trận</em>' : ''}</button>`;
 /* đội đứng thành hàng trên sân đài: hai hàng, hàng trước lớn hơn */
 /* sáu chỗ đứng trên sân đá, hai hàng: hàng trước lớn, hàng sau nhỏ hơn và lùi vào. Tính theo chiều cao màn để không đè nút */
-const seat6 = () => V.san.doi6().p; // xem san.js
 const slots = () => [0, 1, 2, 3, 4, 5].map((_, i) => i < L.seats(st) ? st.comp.find(c => c.id === st.team[i]) || null : undefined);
-const crewAt = n => n < 2 ? [[.5, .56, 1.5]] : n < 3 ? [[.29, .56, 1.3], [.71, .56, 1.3]] : n < 4 ? [[.5, .56, 1.15], [.18, .53, 1.05], [.82, .53, 1.05]] : [[.18, .565, 1], [.5, .58, 1], [.82, .565, 1], ...(n < 5 ? [[.5, .34, .82]] : n < 6 ? [[.3, .34, .82], [.7, .34, .82]] : [[.18, .35, .82], [.82, .35, .82], [.5, .33, .8]])];
-const crewN = () => Math.min(L.seats(st), L.team(st).length + 1);
 const teamHot = () => L.bestTeam(st).some((id, i) => i < L.seats(st) && id !== (st.team[i] || 0));
 function vDh() {
   const eggs = st.egg.reduce((a, b) => a + b, 0), head = sw2('mate', mate, [['nguoi', 'Đồng hành', st.lenh > 0], ...(eggs || st.pets.length ? [['thu', 'Linh thú', eggs]] : [])]);
@@ -476,7 +466,6 @@ function vDh() {
     <div class="act1"><span class="ib">${mx(2)}${num(st.meat)}</span><button class="go ${eggs ? '' : 'off'}" data-a="hatch" ${eggs && st.pets.length < L.PETCAP ? '' : 'disabled'}>Ấp trứng<small>${eggs}</small></button><button class="ib" data-a="petinfo">${ic('ngoc')}Dị bản</button></div></div>`;
   }
   const S6 = slots(), wait = st.comp.length - S6.filter(Boolean).length;
-  const dots = c => `<span class="rd">${c.roots.map(i => `<i style="background:${RC5[i]}"></i>`).join('')}</span>`;
   return head + V.doi.cho().map((p, i) => { const c = S6[i], x = `left:${p.x * 100}%`, v = `${x};top:${p.top}px;height:${p.cao}px;width:${p.sau ? 27 : 32}%`, n = `${x};top:${p.ten}px`;
     return c ? `<button class="spot" style="${v}" data-a="ghe:${i}" aria-label="${c.name}, cấp ${c.lv}"></button><p class="nm ten10" style="${n}"><b>${c.name}</b><small><i style="--c:${QC[c.roots.length - 1]}"></i>Cấp ${c.lv}<u>${L.sao(c)}${SV}</u></small></p>`
       : `<button class="spot cho10 ${c === null ? '' : 'shut'}" style="${v}" data-a="${c === null ? 'doi:' + i : 'khoa:' + i}" aria-label="${c === null ? 'Ô trống, chọn người' : 'Ô khóa, mở khi tới ' + L.SEATAT[i]}"><i>${c === null ? '+' : LOCK}</i></button><p class="nm ten10 ${c === null ? 'moi' : 'shut'}" style="${n}"><small>${c === null ? 'Chọn người' : L.SEATAT[i]}</small></p>`; }).join('')
@@ -1023,9 +1012,7 @@ const dpi = () => { const d = slow === 9 ? truoc : net(); return B || !['ai', 'n
 const ro = new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; DT = dpi(); if (B && !B.hold && D) RK = DT / D; else { D = DT; RK = 1; } cv.width = W * DT; cv.height = H * DT; bgn = -1; if (B && !B.hold && Math.abs(Z() * D / (A.z0 || 1) - 1) < .1) return; sprites.clear(); });
 let sprites = new Map();
 ro.observe(cv); V.san.doi = () => { bgn = -1; if (!B) draw(); };
-const K = () => Math.min(H / 215, W / 330) * 1.12;
 const SZ = .7, Z = () => Math.sqrt(W * H) / 570 * SZ; // độ phóng của map
-const CX = { kiem: '#fff4c4', van: '#ffb3d6' };
 
 /* điều khiển: chạm đâu cần điều khiển hiện ở đó */
 const TAY = new Path2D('M-2.600 1Q-2.600 -2.200 0 -2.200T2.600 1V9.500Q4 8.300 5.600 9.500 7.400 8.600 8.600 10.300 11.400 9.700 11.800 12.500L11.400 19Q11 24 6.500 24H2.500Q-1 24 -3.200 20.500L-7.500 14Q-7.800 11.800 -5.600 12L-2.600 14.500Z');
@@ -1347,14 +1334,8 @@ function txt(s, x, y, z, col, al = 'center') {
   }
   c.drawImage(o.a, al === 'left' ? x - 4 : x - o.w / 2, y - z * 1.2, o.a.width / q, o.a.height / q);
 }
-function put(id, x, y, k, face, o) { c.fillStyle = '#0c161555'; c.beginPath(); c.ellipse(x, y, 27 * k, 6 * k, 0, 0, 7); c.fill(); c.save(); c.translate(x, y); c.scale(k * face, k); V.unit(c, id, time + (o.off || 0), { ...o, big: 1 }); c.restore(); }
 
 let burst = 0;
-function put2(id, x, y, k, face, o = {}) { // nhân vật cỡ lớn, ăn theo ánh sáng của cảnh
-  const im = o.look ? V.wear(o.look) : V.bigImg(id, o.skin, o.w); if (!im) return; const a = V.lit(im), u = calm ? 0 : Math.sin(time * 1.9 + (o.off || 0)) * .007;
-  c.save(); c.translate(x, y); c.scale(k * face, k); if (o.wet !== 0) { c.save(); c.globalAlpha = .1; c.scale(1, -.42); c.drawImage(a, -50, -117, 130, 130); c.restore(); }
-  c.drawImage(shade(), -34, -8, 68, 16); c.scale(1 - u, 1 + u); c.drawImage(a, -50, -117, 130, 130); c.restore();
-}
 /* bảo vật lơ lửng bên vai, sáng theo phẩm chất */
 function relic(x, y, s, t) { const it = st.eq[4]; if (!it) return; y += Math.sin(t * 1.6) * s * .12; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .55 + .15 * Math.sin(t * 2.3); c.drawImage(halo(it.b ? L.SETS[it.b].c : V.RC[it.r]).a, x - s, y - s, s * 2, s * 2); c.restore(); const m = V.get('mon'), [u, v] = V.mon(it); if (m) c.drawImage(m, u * 180, v * 180, 180, 180, x - s / 2, y - s / 2, s, s); }
 let shd = null; const shade = () => { if (shd) return shd; shd = document.createElement('canvas'); shd.width = 128; shd.height = 32; const g = shd.getContext('2d'); g.scale(1, .25); const G = g.createRadialGradient(64, 64, 4, 64, 64, 62); G.addColorStop(0, '#05080ccc'); G.addColorStop(.5, '#05080c66'); G.addColorStop(1, '#05080c00'); g.fillStyle = G; g.fillRect(0, 0, 128, 128); return shd; };
@@ -1440,7 +1421,7 @@ function arena(dt) {
   c.setTransform(q, 0, 0, q, ox, oy);
   if (B.tran) tranVe(c, B.tran);
   for (const o of B.pools) V.fx.pool(c, o, calm ? 1 : time);
-  for (const o of B.zones) { if (o.wait > 0) continue; const v = 1 - Math.max(0, o.w ?? o.by.wind) / o.T; if (o.ln) V.fx.lane(c, o.ln, v, '#ff3b22'); else V.fx.zone(c, o.x, o.y, o.r, v, o.by?.sky ? '#8a6aff' : o.cold ? '#6fd0ff' : '#ff3b22'); continue; const sk = o.by.sky; c.fillStyle = sk ? '#8a6aff44' : '#ff3b2244'; c.beginPath(); c.ellipse(o.x, o.y, o.r, o.r, 0, 0, 7); c.fill(); c.fillStyle = sk ? '#a88aff77' : '#ff3b2266'; c.beginPath(); c.arc(o.x, o.y, o.r * v, 0, 7); c.fill(); c.strokeStyle = sk ? '#d9c8ff' : '#ff5a3c'; c.lineWidth = 3; c.beginPath(); c.arc(o.x, o.y, o.r, 0, 7); c.stroke(); }
+  for (const o of B.zones) { if (o.wait > 0) continue; const v = 1 - Math.max(0, o.w ?? o.by.wind) / o.T; if (o.ln) V.fx.lane(c, o.ln, v, '#ff3b22'); else V.fx.zone(c, o.x, o.y, o.r, v, o.by?.sky ? '#8a6aff' : o.cold ? '#6fd0ff' : '#ff3b22'); }
   const land = B.world.view(cx - vw - 100, cy - vh - 70, cx + vw + 100, cy + vh + 170), LI = B.map;
   const FL = flat(); if (FL) { c.setTransform(1, 0, 0, 1, 0, 0); for (const d of land) if (low9(d)) blit(flatSp(flatK(d)), X(d.x), Y(d.y - 3), 1, 0, false); c.setTransform(q, 0, 0, q, ox, oy); }
   else for (const d of land) if (d.k === 'p') { c.save(); c.translate(d.x, d.y); V.land(c, 'p', LI); c.restore(); }

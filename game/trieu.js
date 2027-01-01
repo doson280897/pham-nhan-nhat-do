@@ -57,7 +57,6 @@ void main(){
 let pulse = [];
 let el, gc, gl, U = {}, tb, tkT, fc, c, W, H, D, S, X0, Y0, on = false, last = 0, t = 0, opt = {}, dead = false, busy = false, skip = 0, tapped = null, tw = [], waits = [], bits = [], orbs = [], fig = null, buf = document.createElement('canvas'), rid = 0;
 const P = {}, zero = () => Object.assign(P, { op: .12, sp: .28, pl: 0, fl: 0, rv: 0, sw: 0, bu: 0, dim: 0, sh: 0, rb: 0, ta: 0, ts: 1, ty: 690, G: [0, 0, 0, 0, 0], bm: [0, 0, 0, 0, 0], c1: rgb('#7fe8d8'), c2: rgb('#2a6fb8') });
-const IDLE = { op: .12, sp: .28, pl: 0, rv: 0, dim: 0, sh: 0, rb: 0 };
 // đổi dần một tham số; bỏ qua thì tới đích ngay
 const to = (k, v, d = .3, i) => { tw = tw.filter(x => x.k !== k || x.i !== i); const a = i === undefined ? P[k] : P[k][i]; tw.push({ k, i, a: Array.isArray(a) ? a.slice() : a, v, d, s: 0 }); };
 const wait = s => new Promise(r => skip ? r() : waits.push({ s, r }));
