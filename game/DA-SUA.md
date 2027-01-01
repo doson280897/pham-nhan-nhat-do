@@ -4,10 +4,14 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 15:58, 01/01/2027. Mới nhất: bản 89.
-- Vừa xong: tám trùm vẽ lại, lời thoại hết đè nút (bản 89), khung 70 mili giây (bản 88).
-- **Đang làm, mỗi món một bản:** tám tranh truyện, chơi thử, rồi viết bàn giao và nghỉ.
+- 16:03, 01/01/2027. Mới nhất: bản 90.
+- Vừa xong: 13 tranh truyện (bản 90), tám trùm và lời thoại (bản 89).
+- **Đang làm, mỗi món một bản:** chơi thử, rồi viết bàn giao và nghỉ.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Tranh truyện, bản 90
+- Thay 13 tranh bản vẽ lại, hết nửa dưới đen: 101c 101d 103c 104c 104d 105c 106c 110c 203c 204c 303c 304c 304d.
+- **209c bản mới hỏng** (vùng sáng dưới chân thành mảng xám phẳng): giữ bản cũ, cần vẽ lại.
 
 ## Tám trùm vẽ lại, lời thoại trong trận, bản 89
 - Lắp tám trùm mới trên Drive vào trận, hình nhỏ và màn Đại yêu: không còn mảng đất dưới chân. Bỏ luôn lớp làm mờ phần chân ở màn Đại yêu (trước đây để che mảng đất đó).
