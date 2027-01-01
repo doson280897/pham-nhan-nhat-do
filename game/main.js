@@ -6,7 +6,7 @@ let st = L.newState(), tab = 'ai', dt0 = 0, bagTab = 'do', mate = 'nguoi', B = n
 
 /* ---------- lưu ---------- */
 let ui = { dmg: 1, seen: {}, vl: { m: 80, s: 80, v: 80 } };
-try { const o = JSON.parse(localStorage.getItem(KEY + 'ui')); if (o) ui = { map: Number.isInteger(o.map) ? o.map : null, rs: o.rs ? 1 : 0, fps: o.fps ? 1 : 0, net: Array.isArray(o.net) ? o.net : null, vl: Object.fromEntries(['m', 's', 'v'].map(k => [k, Number.isFinite(o.vl?.[k]) ? Math.min(100, Math.max(0, o.vl[k])) : k === 'v' && o.im ? 0 : 80])), dmg: [0, 1, 2].includes(o.dmg) ? o.dmg : 1, seen: o.seen && typeof o.seen === 'object' ? o.seen : {}, thu: o.thu ? 1 : 0, tp: o.tp ? 1 : 0 }; } catch {}
+try { const o = JSON.parse(localStorage.getItem(KEY + 'ui')); if (o) ui = { map: Number.isInteger(o.map) ? o.map : null, rs: o.rs ? 1 : 0, fps: o.fps ? 1 : 0, net: Array.isArray(o.net) ? o.net : null, vl: Object.fromEntries(['m', 's', 'v'].map(k => [k, Number.isFinite(o.vl?.[k]) ? Math.min(100, Math.max(0, o.vl[k])) : k === 'v' && o.im ? 0 : 80])), dmg: [0, 1, 2].includes(o.dmg) ? o.dmg : 1, seen: o.seen && typeof o.seen === 'object' ? o.seen : {}, thu: o.thu ? 1 : 0, tp: o.tp ? 1 : 0, av: Number.isInteger(o.av) ? o.av : 0 }; } catch {}
 const saveUi = () => { try { localStorage.setItem(KEY + 'ui', JSON.stringify(ui)); } catch {} };
 /* chế độ thử (ui.thu): chơi trên bản lưu riêng KEY+'thu', bản thật nằm yên và không đồng bộ gì cho tới khi quay về */
 let fresh = true, real = null; const slot = () => ui.thu ? KEY + 'thu' : KEY;
@@ -118,7 +118,7 @@ function draw() {
   for (const k in sig) dot[k] = sig[k] && sig[k] !== ui.seen[k];
   $('#nav').innerHTML = [['nv', 'Nhân vật', 'nv'], ['dh', 'Đội', 'dh'], ['pt', 'Phường thị', 'cho'], ['ai', 'Sảnh', 'sanh'], ['dp', 'Động phủ', 'dong'], ['tr', 'Hành trình', 'duong']].map(([k, n, i]) => has[k] ? `<button data-a="tab:${k}" class="${s0 === k ? 'on' : ''}" ${s0 === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${n}</span>${dot[k] ? '<b></b>' : ''}</button>` : '<span></span>').join('') + `<button data-a="setting">${$('#mute').innerHTML}<span>Cài đặt</span></button>`; // sảnh ở giữa, mỗi bên ba mục
   const full = L.canBreak(st);
-  $('#who').innerHTML = `<canvas data-lead="${st.hero}" style="--c:${auC()}"></canvas><span class="g"><b>${L.HEROES[st.hero].name}</b><small>${L.lvName(st.lv)}</small><i class="xp ${full ? 'full' : ''}"><i style="width:${Math.min(1, st.xp / L.xpNeed(st.lv)) * 100}%"></i></i></span><span class="pw"><b>${lc(s.power)}</b><small>lực chiến</small></span>`; thu9(() => V.lead.face($('#who canvas'), st.hero, rlm()));
+  $('#who').innerHTML = `${avI()}<span class="g"><b>${L.HEROES[st.hero].name}</b><small>${L.lvName(st.lv)}</small><i class="xp ${full ? 'full' : ''}"><i style="width:${Math.min(1, st.xp / L.xpNeed(st.lv)) * 100}%"></i></i></span><span class="pw"><b>${lc(s.power)}</b><small>lực chiến</small></span>`;
   if (ui.thu) $('#who').insertAdjacentHTML('beforeend', '<button class="thu" data-a="thu">Chế độ thử</button>');
   const top = p.scrollTop, bx = p.querySelector('.box')?.scrollTop;
   p.innerHTML = { ai: vAi, nv: vNv, tui: vTui, dh: vDh, dp: vDp, tr: vTr, pt: vPt }[tab](s); if (tab === 'tui') { $('#gear').innerHTML = gearCols(s); pics($('#gear')); }
@@ -189,6 +189,7 @@ function todo() {
   const bk = Object.keys(st.book).find(k => st.book[k].lv < L.ALV && st.book[k].n >= L.bookNeed(st.book[k].lv)); if (bk) add('phap', `Lên tầng ${L.ARTBOOK[bk].name}`, `Đủ tàn quyển cho tầng ${st.book[bk].lv + 1}`, () => L.upBook(st, bk), 7e8, ['up:phap', 'sach:' + bk, 'bookup:' + bk]);
   if (cuCho()) add('do', 'Cường hóa trang bị', `Có ${num(st.thiet)} Huyền Thiết, những cấp đầu chắc chắn thành công`, cuNhanh, 6.5e8, ['cuong:' + st.eq.findIndex((x, i) => x && L.cuOk(st, i) && L.cuGia(st, i).tl === 100), 'cuonggo']);
   if (can3()) add('do', 'Ghép trang bị', 'Ba món cùng loại, cùng phẩm thành một món phẩm cao hơn', () => L.mergeAll(st), 6e8, ['baggo:do', 'mergeall']);
+  if (avMo() > (ui.av || 0)) add('av', 'Khung avatar mới', 'Vào xem và chọn', null, 1e7, ['avatar']);
   for (const k in L.BAO) if (L.baoOk(st, k)) add('bao', `Luyện ${L.BAO[k].name}`, 'Đủ mảnh để lên một bậc', () => L.luyenBao(st, k), 55e7, ['up:bao', 'luyenbao:' + k]);
   if (st.lenh) add('moi', 'Chiêu mộ miễn phí', `Đang có ${st.lenh} Chiêu Hiền Lệnh`, null, 5e8, ['mategoto:nguoi', 'trieu']);
   if (st.egg.some(Boolean) && st.pets.length < L.PETCAP) add('thu', 'Ấp trứng', `Đang có ${st.egg.reduce((x, y) => x + y, 0)} trứng`, null, 4e8, ['mategoto:thu', 'hatch']);
@@ -264,6 +265,15 @@ function luyenSheet(k) { // vòng ba mươi hạt là ba mươi tầng
     max ? '<p class="hns">Đã luyện tới tầng cao nhất.</p>' : tran ? `<p class="hns">${st.lv < 14 ? 'Tới Trúc Cơ' : 'Lên tiểu cảnh giới kế'} là luyện tiếp được.</p>` : `<p class="hns">${thieuNl(nk, L.nlArt(v)) || `${L.NL[nk].name} rơi từ ${L.NL[nk].at}`}</p><p class="gia7">${du9(nlI(nk), st.nl[nk], L.nlArt(v))}${du9(mx(0), st.stone, q)}</p><div class="hnb"><span></span><button class="go ${n ? '' : 'off'}" data-a="train:${k}" ${n ? '' : 'disabled'}>${n ? 'Luyện' : st.nl[nk] < L.nlArt(v) ? 'Thiếu nguyên liệu' : 'Thiếu linh thạch'}</button>${n > 1 ? vongN('trainmax:' + k, 1, true, ic('len'), 'Luyện hết', `${n} tầng`) : '<span></span>'}</div>`, k === 'the' ? '#ff9a6a' : '#8fb8ff');
 }
 const again = () => { save(); draw(); upk && !$('#veil').hidden && upSheet(upk); };
+/* avatar và khung: hình ở img/avt.webp (hàng trên Hàn Lập, hàng dưới Nam Cung Uyển) và img/khung.webp (sáu khung cảnh giới, tám khung thành tựu) */
+const avO = (a, k) => `<i class="a" style="--x:${a};--y:${st.hero ? 1 : 0}"></i>${k ? `<i class="k" style="--x:${L.KHUNG.indexOf(k) % 7};--y:${L.KHUNG.indexOf(k) / 7 | 0}"></i>` : ''}`;
+const avI = () => { const v = L.avDang(st); return `<button class="av9" data-a="avatar" ${B ? 'tabindex="-1"' : ''} aria-label="Đổi avatar và khung">${avO(v.a, v.k)}</button>`; };
+const AVC = ['Phàm Nhân', ...L.REALMS.slice(0, 5)], avMo = () => L.KHUNG.filter(k => L.khungCo(st, k)).length; let avN = '';
+function avSheet() {
+  const v = L.avDang(st), b = L.bacAv(st), ten = k => k[0] === 'c' && k.length === 2 ? AVC[+k[1]] : L.TTUU[k].name; ui.av = avMo(); saveUi();
+  canh9('av', 'Avatar và khung', 'Lên cảnh giới và làm trọn thành tựu để có thêm', `<div class="avt7"><div class="av9 to">${avO(v.a, v.k)}</div><div class="avl6">${AVC.map((n, i) => `<button class="av9 ${i === v.a ? 'on' : ''} ${i > b ? 'khoa' : ''}" data-a="avchon:a${i}" aria-pressed="${i === v.a}" aria-label="Avatar ${n}${i > b ? ', chưa mở' : ''}">${avO(i)}</button>`).join('')}</div><div class="avl7">${L.KHUNG.map(k => `<button class="av9 ${k === v.k ? 'on' : ''} ${L.khungCo(st, k) ? '' : 'khoa'}" data-a="avchon:k${k}" aria-pressed="${k === v.k}" aria-label="Khung ${ten(k)}${L.khungCo(st, k) ? '' : ', chưa mở'}">${avO(v.a, k)}</button>`).join('')}</div></div>`,
+    `<p class="hns">${avN || `Khung ${ten(v.k)}`}</p>`, '#ffd98a'); avN = '';
+}
 /* bảng chỉ số: chạm con số nào thì số đó sáng và bên dưới kể nó được cộng từ đâu */
 let csK = 'atk';
 const csDi = g => ({ canh: 'up:canh', the: 'up:the', than: 'up:than', ky: 'ky', phap: 'baggo:phap', nguoi: 'mategoto:nguoi', thu: 'mategoto:thu' })[g] || (/^do/.test(g) ? 'slot:' + g[2] : '');
@@ -701,7 +711,7 @@ function thuSheet() {
 }
 function drawFight() {
   const T0 = B.mates.filter(o => o.c);
-  $('#who').innerHTML = `<canvas data-p="${B.K.id}"></canvas><span class="g"><b id="wz"></b>${B.soul ? '<i id="soul" role="img" aria-label="Còn một mạng: Đệ Nhị Nguyên Anh"></i>' : ''}<span class="hp"><i id="hb"></i><em id="hn"></em></span><span class="xb"><i id="xb"></i></span></span><span class="pw"><b id="wt"></b><small id="wk"></small></span><button class="mini" data-a="flee" aria-label="Tạm dừng">${ic('nghi')}</button>`;
+  $('#who').innerHTML = `${avI()}<span class="g"><b id="wz"></b>${B.soul ? '<i id="soul" role="img" aria-label="Còn một mạng: Đệ Nhị Nguyên Anh"></i>' : ''}<span class="hp"><i id="hb"></i><em id="hn"></em></span><span class="xb"><i id="xb"></i></span></span><span class="pw"><b id="wt"></b><small id="wk"></small></span><button class="mini" data-a="flee" aria-label="Tạm dừng">${ic('nghi')}</button>`;
   $('#hud').innerHTML = `${L.gardenOpen(st) ? `<div class="phu4">${Object.keys(L.PHU).map(k => `<button data-phu="${k}" aria-label="${L.PHU[k].name}: ${L.PHU[k].note}">${phuI(k)}<b></b></button>`).join('')}${L.tranMo(st) ? `<button data-tran class="tp9" aria-label="${L.TRAN.name}, ${num(L.tranGia(st))} linh thạch"><i></i><b></b></button>` : ''}</div>` : ''}<div class="crew">${T0.map(o => `<span style="--c:${QC[o.c.roots.length - 1]}"><canvas data-p="${o.c.look}"></canvas>${saoN(o.c)}</span>`).join('')}</div><div id="lt" aria-hidden="true"><b></b><span>liên trảm</span><i></i></div><div id="rs"></div><div id="feed" role="status"></div><div class="sk ${st.wins > 2 ? 'nolab' : ''}">${B.K.skills.map((k, i) => !B.has[i] ? '' : `<button data-k="${i}" aria-label="${k.name}: ${k.note}"><span>${cIc(i)}<i hidden></i></span><em>${k.name}</em></button>`).join('')}<button ${B.has.some(Boolean) ? '' : 'hidden'} class="${st.auto ? 'auto' : ''}" data-a="auto" id="au" aria-pressed="${st.auto}"><span>${ic('xoay')}</span><em>Tự tung</em></button></div>`; drawStats(); pics($('#app'));
 }
 const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
@@ -964,6 +974,12 @@ const act = {
   doi(i) { doiI = +i; doiSheet(); }, ghe(i) { const c = slots()[+i]; if (c) act.comp(c.id); }, khoa(i) { toast('Ô này còn khóa', `Mở khi tới ${L.SEATAT[i]}.`); }, ngoi(id) { if (L.setSeat(st, doiI, +id)) { const c = st.comp.find(x => x.id === +id); beep(500, 900, .15); save(); closeSheet(); draw(); V.loi.mate(c.look, 'vao', 1); } },
   comp(id) { const c = st.comp.find(x => x.id === +id); if (c) { V.loi.stop(); compSheet(c); V.loi.mate(c.look, 'cham'); } }, team(id) { L.setTeam(st, +id); save(); closeSheet(); draw(); },
   nsao(id) { const c = st.comp.find(x => x.id === +id); if (c && L.saoUp(c)) { chime([523, 659, 784, 1047]); save(); draw(); compSheet(c, { sao: 1 }); V.loi.mate(c.look, 'gap', 1); } },
+  avatar() { if (!B) { avN = ''; avSheet(); } }, avchon(x) { // bấm cái chưa có thì nói cách lấy
+    const b = L.bacAv(st), i = +x[1]; let k = x.slice(1);
+    if (x[0] === 'a') { if (i > b) avN = `Lên ${AVC[i]} là có`; else st.av[0] = i === b ? -1 : i; }
+    else if (!L.khungCo(st, k)) avN = /^c\d$/.test(k) ? `Lên ${AVC[+k[1]]} là có` : `Nhận đủ 5 bậc thành tựu ${L.TTUU[k].name} (đang ${st.tt[k] || 0}/5)`; else st.av[1] = k === 'c' + b ? '' : k;
+    if (avN) beep(260, 180, .16); else { beep(500, 800, .12); save(); draw(); } avSheet();
+  },
   vatl(t) { const k = NLK.find(k => L.NL[k].name === t); toast(t, `${k ? `Dùng cho: ${L.NL[k].use}.<br>` : ''}Kiếm từ ${VATO[t]}.`); },
   lvc(id) { const c = st.comp.find(x => x.id === +id); if (c && c.lv < L.CLV && !L.compOk(st, c)) { $('#sheet .hns').textContent = thieuNl('dan', L.nlComp(c)) || 'Thiếu linh thạch'; return beep(260, 180, .16); } if (c && L.trainComp(st, c)) { beep(300, 600, .2); save(); draw(); compSheet(c); } },
 

@@ -25,3 +25,11 @@ if os.path.exists(f'{D}/nl-yeu-cot.png'):
     S=Image.new('RGBA',(720,180))
     for n,k in enumerate(NL):i=hop(f'{D}/nl-{k}.png');i.thumbnail((168,168),3);S.alpha_composite(i,(n*180+90-i.width//2,90-i.height//2))
     luu(S,'nl')
+# avatar 6 cột 2 hàng (Hàn Lập, Nam Cung Uyển), khung 7 cột 2 hàng (khung-cg-1..6, khung-tt-1..8, đúng thứ tự L.KHUNG)
+def o(ten,f,c,w):
+    if not os.path.exists(f'{D}/{f[0]}.png'): return
+    S=Image.new('RGBA',(c*w,2*w))
+    for i,k in enumerate(f):S.alpha_composite(Image.open(f'{D}/{k}.png').convert('RGBA').resize((w,w),3),(i%c*w,i//c*w))
+    luu(S,ten)
+o('avt',[f'avt-{h}-{i}' for h in('hl','ncu') for i in range(1,7)],6,256)
+o('khung',[f'khung-cg-{i}' for i in range(1,7)]+[f'khung-tt-{i}' for i in range(1,9)],7,288)
