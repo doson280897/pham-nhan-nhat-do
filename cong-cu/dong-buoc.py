@@ -47,6 +47,11 @@ for k,fs in sorted(ds.items()):
     ten,D,(ox,oy),net=r;ims=[];kh=[];x=0;loi=[]
     goc=[Image.open(fs[n]).convert('RGBA') for n in sorted(fs)]
     d0,s,x0,y0=do(D,goc[0].crop(goc[0].getbbox()));b0=goc[0].getbbox();X=x0-b0[0]*s;Y=y0-b0[1]*s # mọi khung chung một khung vẽ nên chỉ dò khung đầu
+    du=max((g.getbbox()[3]*s+Y)/D.height-1 for g in goc) # chân bước ra dài quá hình đứng: ép nhẹ nửa dưới để lúc đi và lúc dừng không nhấp nhô
+    if du>.04 and not k.startswith('dh-'):
+        y9=round((D.height*.5-Y)/s);B9=max(g.getbbox()[3] for g in goc);f9=max(.84,1-du*.65*D.height/s/(B9-y9));print('  ép nửa dưới',round(f9,2))
+        for q,g in enumerate(goc):
+            o=Image.new('RGBA',g.size);o.paste(g.crop((0,0,g.width,y9)),(0,0));o.paste(g.crop((0,y9,g.width,B9)).resize((g.width,round((B9-y9)*f9)),Image.LANCZOS),(0,y9));goc[q]=o
     for g in goc:
         b=g.getbbox();j=g.crop(b).resize((round((b[2]-b[0])*s*net),round((b[3]-b[1])*s*net)),Image.LANCZOS);ims.append((j,x));kh.append([x,0,j.width,j.height,round(X+b[0]*s+ox,1),round(Y+b[1]*s+oy,1)]);x+=j.width+2
     S=Image.new('RGBA',(x,max(j.height for j,_ in ims)))

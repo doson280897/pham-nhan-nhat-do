@@ -3,7 +3,7 @@
 // mỗi lượt: { n: 1..5, on: [chỉ số ngọc sáng], cols: [màu theo độ hiếm], draw(c, t), name, dots, line, tag, id }
 {
 const V = window.Ve, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GEM = [[195, 214], [330, 313], [282, 476], [108, 476], [59, 313]], ROOT = ['#fff0c0', '#4fe07a', '#3fb4ff', '#ff5a2a', '#e6a04a'], FEET = 598;
+const GEM = [[195, 180], [337, 287], [284, 462], [106, 462], [53, 287]], ROOT = ['#fff0c0', '#4fe07a', '#3fb4ff', '#ff5a2a', '#e6a04a'], FEET = 598;
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 // chiếu một điểm trên sân đá ra ảnh nền 390x760
 const F = (() => { const l = Math.hypot(.25, 12.6); return [.25 / l, 12.6 / l]; })();
@@ -19,8 +19,8 @@ float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/
 mat2 ro(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 void main(){
  vec2 p=(vec2(gl_FragCoord.x,Q.w*D-gl_FragCoord.y)/D-Q.xy)/Q.z;p+=sh*3.*vec2(sin(t*61.),cos(t*53.));
- vec2 C=vec2(195.,336.),q=p-C;float r=length(q)/120.;vec3 a=vec3(0);vec2 s=p;
- if(r<1.)s=C+ro(op*2.6*(1.-r)*(1.-r))*q;
+ vec2 C=vec2(195.,343.),q=(p-C)*vec2(1.13,.965);float r=length(q)/120.;vec3 a=vec3(0);vec2 s=p;
+ if(r<1.)s=C+ro(op*2.6*(1.-r)*(1.-r))*q/vec2(1.13,.965);
  vec3 b=texture2D(B,clamp(s/vec2(390.,760.),.001,.999)).rgb;
  // cổng xoáy
  float ed=smoothstep(1.02,.93,r);vec3 k1=mix(c1,hue(atan(q.y,q.x)/6.2832+t*.15),rb*.75);
@@ -31,11 +31,6 @@ void main(){
  a+=k1*op*.16/(abs(r-1.)*9.+.14);b+=b*c1*op*1.5*exp(-abs(r-1.25)*3.2);
  // năm ngọc linh căn
  for(int i=0;i<5;i++){float d=length(p-gp[i])/17.;a+=R5[i]*G[i]*(exp(-d*d*1.3)*1.5+.2/(d*d+.4));b+=b*R5[i]*G[i]*2.6*exp(-d*.4);}
- // hai chậu lửa
- for(int i=0;i<2;i++){vec2 e=(p-vec2(i==0?46.:344.,404.))/vec2(19.,-54.);if(abs(e.x)<2.4&&e.y>-.2&&e.y<1.4){float n=nz(vec2(e.x*1.5+float(i)*7.,e.y*2.1-t*2.6)),m=nz(vec2(e.x*3.4,e.y*4.4-t*4.1+float(i)*5.));
-   float x=abs(e.x+(n-.5)*1.1*max(e.y,0.)),w=max(.82*(1.-e.y*.8)*smoothstep(-.28,.12,e.y),.02);float f=smoothstep(w,w*.15,x+(m-.5)*.35)*smoothstep(1.2,.5,e.y);
-   a+=mix(mix(vec3(1.,.28,.05),vec3(1.,.82,.4),f*f),c1*1.2,min(op,1.)*.75)*f*1.25;}
-  float g=length(p-vec2(i==0?46.:344.,385.))/60.;a+=mix(vec3(1.,.42,.12),c1,min(op,1.)*.75)*.2*exp(-g*g*1.4)*(.85+.15*sin(t*9.+float(i)*2.));}
  // trận đồ trên sân
  vec2 uv=vec2(p.x/390.-.5,(380.-p.y)/390.+.02);float ry=${F[0].toFixed(5)}*1.55+${F[1].toFixed(5)}*uv.y,rz=${F[1].toFixed(5)}*1.55-${F[0].toFixed(5)}*uv.y;
  if(ry<-.02){float T=-2.7/ry;vec2 P=vec2(uv.x*T,-9.6+rz*T);float R=length(P),m=smoothstep(526.,540.,p.y)*smoothstep(6.6,5.8,R),lw=.012+.0032*T;
@@ -93,7 +88,7 @@ function frame(now) {
   if (!calm && Math.random() < dt * (6 + 26 * P.op)) spark(1, 195 + (Math.random() - .5) * 250, 585 + (Math.random() - .5) * 50, { a: -1.57, w: .4, v: 60, L: 1.8, s: 4, c: opt.col || '#7fe8d8' });
   if (fig) { fig.t += dt; frameOf(); person(); }
   c.globalCompositeOperation = 'lighter';
-  for (const o of orbs) { o.t += dt; const e = Math.min(1, Math.max(0, (o.t - o.d) / .6)), f = 1 - (1 - e) ** 3, x = 195 + (o.x - 195) * f, y = 336 + (o.y - 336) * f - Math.sin(e * 3.14) * 40, z = (o.n * 7 + 40) * (e ? 1 + .1 * Math.sin(t * 4 + o.x) : 0); c.globalAlpha = o.off ? Math.max(0, 1 - (o.f += dt * 4)) : 1; c.drawImage(dot(o.c), x - z / 2, y - z / 2, z, z); if (o.n > 3) { c.globalAlpha *= .5; c.drawImage(dot(o.c), x - z, y - z / 9, z * 2, z / 4.5); c.drawImage(dot(o.c), x - z / 9, y - z, z / 4.5, z * 2); } }
+  for (const o of orbs) { o.t += dt; const e = Math.min(1, Math.max(0, (o.t - o.d) / .6)), f = 1 - (1 - e) ** 3, x = 195 + (o.x - 195) * f, y = 343 + (o.y - 343) * f - Math.sin(e * 3.14) * 40, z = (o.n * 7 + 40) * (e ? 1 + .1 * Math.sin(t * 4 + o.x) : 0); c.globalAlpha = o.off ? Math.max(0, 1 - (o.f += dt * 4)) : 1; c.drawImage(dot(o.c), x - z / 2, y - z / 2, z, z); if (o.n > 3) { c.globalAlpha *= .5; c.drawImage(dot(o.c), x - z, y - z / 9, z * 2, z / 4.5); c.drawImage(dot(o.c), x - z / 9, y - z, z / 4.5, z * 2); } }
   // linh căn vừa sáng: vòng sáng lan ra từ viên ngọc, tên hiện ngay cạnh
   pulse = pulse.filter(o => (o.t += dt) < 1.5); for (const o of pulse) { const [x, y] = GEM[o.j], u = Math.min(1, o.t / .55), a = Math.min(1, (1.5 - o.t) * 2.2), col = ROOT[o.j]; c.strokeStyle = col; for (const [d, w] of [[0, 3], [.18, 1.4]]) { const v = Math.max(0, u - d); if (v <= 0) continue; c.globalAlpha = (1 - v) * .95; c.lineWidth = w; c.beginPath(); c.arc(x, y, 16 + 40 * v, 0, 7); c.stroke(); } c.globalAlpha = a; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 19, 0, 7); c.stroke(); if (opt.roots) { c.globalCompositeOperation = 'source-over'; c.font = '700 24px Philosopher,serif'; c.textAlign = 'center'; c.lineWidth = 5; c.lineJoin = 'round'; c.strokeStyle = '#04080ed0'; const Y = y - 30 - 6 * u; c.strokeText(opt.roots[o.j], x, Y); c.fillStyle = col; c.fillText(opt.roots[o.j], x, Y); c.globalCompositeOperation = 'lighter'; } } c.globalAlpha = 1;
   bits = bits.filter(b => { b.l += dt; if (b.l > b.L) return false; b.vy += b.g * dt; b.vx *= 1 - dt * 1.4; b.vy *= 1 - dt * 1.1; b.x += b.vx * dt; b.y += b.vy * dt; const z = b.s * 3.2; c.globalAlpha = Math.min(1, (1 - b.l / b.L) * 1.6); c.drawImage(dot(b.c), b.x - z / 2, b.y - z / 2, z, z); return true; }); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
@@ -124,7 +119,7 @@ const tint = (it, i, d = .3) => { const col = it.cols[i]; opt.col = col; to('c1'
 async function charge(it) {
   const n = it.n; for (let i = 0; i < n; i++) { const j = it.on[i]; tint(it, i); to('dim', .42, .3); all('bm', 0, .25); to('G', 1, .16, j); to('bm', .5, .3, j); to('op', .22 + .05 * i, .3); to('sp', .35 + .06 * i, .3); pulse.push({ j, t: 0 }); spark(10, ...GEM[j], { c: ROOT[j], v: 90, L: .7 }); snd('ngoc', i); await wait(.5 + i * .08); }
   if (n > 3) { to('dim', .55 + (n - 4) * .1, .35); to('sh', 0, .2); snd('nin'); await wait(n > 4 ? .85 : .5); }
-  if (n > 4) { to('rb', .5, .5); to('dim', .45, .5); to('sh', .25, .6); snd('rung'); for (let i = 0; i < 6; i++) { spark(7, 195, 336, { c: ROOT[i % 5], v: 260, L: .8 }); await wait(.12); } }
+  if (n > 4) { to('rb', .5, .5); to('dim', .45, .5); to('sh', .25, .6); snd('rung'); for (let i = 0; i < 6; i++) { spark(7, 195, 343, { c: ROOT[i % 5], v: 260, L: .8 }); await wait(.12); } }
 }
 async function boom(it, short) {
   const n = it.n; tint(it, n - 1, .1); to('pl', .22 + n * .04, short ? .16 : .3); to('op', .5, .3); if (!short) snd('cot', n); await wait(short ? .16 : .28 + n * .05);
