@@ -6,7 +6,7 @@ let st = L.newState(), tab = 'ai', dt0 = 0, bagTab = 'do', mate = 'nguoi', B = n
 
 /* ---------- lưu ---------- */
 let ui = { dmg: 1, seen: {}, vl: { m: 80, s: 80, v: 80 } };
-try { const o = JSON.parse(localStorage.getItem(KEY + 'ui')); if (o) ui = { map: Number.isInteger(o.map) ? o.map : null, rs: o.rs ? 1 : 0, fps: o.fps ? 1 : 0, net: Array.isArray(o.net) ? o.net : null, vl: Object.fromEntries(['m', 's', 'v'].map(k => [k, Number.isFinite(o.vl?.[k]) ? Math.min(100, Math.max(0, o.vl[k])) : k === 'v' && o.im ? 0 : 80])), dmg: [0, 1, 2].includes(o.dmg) ? o.dmg : 1, seen: o.seen && typeof o.seen === 'object' ? o.seen : {}, thu: o.thu ? 1 : 0 }; } catch {}
+try { const o = JSON.parse(localStorage.getItem(KEY + 'ui')); if (o) ui = { map: Number.isInteger(o.map) ? o.map : null, rs: o.rs ? 1 : 0, fps: o.fps ? 1 : 0, net: Array.isArray(o.net) ? o.net : null, vl: Object.fromEntries(['m', 's', 'v'].map(k => [k, Number.isFinite(o.vl?.[k]) ? Math.min(100, Math.max(0, o.vl[k])) : k === 'v' && o.im ? 0 : 80])), dmg: [0, 1, 2].includes(o.dmg) ? o.dmg : 1, seen: o.seen && typeof o.seen === 'object' ? o.seen : {}, thu: o.thu ? 1 : 0, tp: o.tp ? 1 : 0 }; } catch {}
 const saveUi = () => { try { localStorage.setItem(KEY + 'ui', JSON.stringify(ui)); } catch {} };
 /* chế độ thử (ui.thu): chơi trên bản lưu riêng KEY+'thu', bản thật nằm yên và không đồng bộ gì cho tới khi quay về */
 let fresh = true, real = null; const slot = () => ui.thu ? KEY + 'thu' : KEY;
@@ -648,7 +648,7 @@ function thuSheet() {
 function drawFight() {
   const T0 = B.mates.filter(o => o.c);
   $('#who').innerHTML = `<canvas data-p="${B.K.id}"></canvas><span class="g"><b id="wz"></b>${B.soul ? '<i id="soul" role="img" aria-label="Còn một mạng: Đệ Nhị Nguyên Anh"></i>' : ''}<span class="hp"><i id="hb"></i><em id="hn"></em></span><span class="xb"><i id="xb"></i></span></span><span class="pw"><b id="wt"></b><small id="wk"></small></span><button class="mini" data-a="flee" aria-label="Tạm dừng">${ic('nghi')}</button>`;
-  $('#hud').innerHTML = `${L.gardenOpen(st) ? `<div class="phu4">${Object.keys(L.PHU).map(k => `<button data-phu="${k}" aria-label="${L.PHU[k].name}: ${L.PHU[k].note}">${phuI(k)}<b></b></button>`).join('')}</div>` : ''}<div class="crew">${T0.map(o => `<span style="--c:${QC[o.c.roots.length - 1]}"><canvas data-p="${o.c.look}"></canvas>${saoN(o.c)}</span>`).join('')}</div><div id="lt" aria-hidden="true"><b></b><span>liên trảm</span><i></i></div><div id="rs"></div><div id="feed" role="status"></div><div class="sk ${st.wins > 2 ? 'nolab' : ''}">${B.K.skills.map((k, i) => !B.has[i] ? '' : `<button data-k="${i}" aria-label="${k.name}: ${k.note}"><span>${cIc(i)}<i hidden></i></span><em>${k.name}</em></button>`).join('')}<button ${B.has.some(Boolean) ? '' : 'hidden'} class="${st.auto ? 'auto' : ''}" data-a="auto" id="au" aria-pressed="${st.auto}"><span>${ic('xoay')}</span><em>Tự tung</em></button></div>`; drawStats(); pics($('#app'));
+  $('#hud').innerHTML = `${L.gardenOpen(st) ? `<div class="phu4">${Object.keys(L.PHU).map(k => `<button data-phu="${k}" aria-label="${L.PHU[k].name}: ${L.PHU[k].note}">${phuI(k)}<b></b></button>`).join('')}${L.tranMo(st) ? `<button data-tran class="tp9" aria-label="${L.TRAN.name}, ${num(L.tranGia(st))} linh thạch"><i></i><b></b></button>` : ''}</div>` : ''}<div class="crew">${T0.map(o => `<span style="--c:${QC[o.c.roots.length - 1]}"><canvas data-p="${o.c.look}"></canvas>${saoN(o.c)}</span>`).join('')}</div><div id="lt" aria-hidden="true"><b></b><span>liên trảm</span><i></i></div><div id="rs"></div><div id="feed" role="status"></div><div class="sk ${st.wins > 2 ? 'nolab' : ''}">${B.K.skills.map((k, i) => !B.has[i] ? '' : `<button data-k="${i}" aria-label="${k.name}: ${k.note}"><span>${cIc(i)}<i hidden></i></span><em>${k.name}</em></button>`).join('')}<button ${B.has.some(Boolean) ? '' : 'hidden'} class="${st.auto ? 'auto' : ''}" data-a="auto" id="au" aria-pressed="${st.auto}"><span>${ic('xoay')}</span><em>Tự tung</em></button></div>`; drawStats(); pics($('#app'));
 }
 const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 function tick() {
@@ -659,7 +659,8 @@ function tick() {
     m.hidden = c <= 0; if (c > 0) { const g = Math.ceil(c / B.K.skills[i].cd * 45) * 8; if (m.g !== g) { m.g = g; m.style.background = `conic-gradient(#0c1615d9 ${g}deg,#0c161555 0)`; } const n = Math.ceil(c); if (m.textContent != n) m.textContent = n; }
     b.classList.toggle('warn', w && c <= 0 && i === 0);
   });
-  document.querySelectorAll('.phu4 button').forEach(b => { const n = Math.min(st.phu[b.dataset.phu], L.PHUDUNG - (B.phuD?.[b.dataset.phu] || 0)); if (b.n !== n) { b.n = n; b.hidden = n < 1; b.lastChild.textContent = n > 1 ? n : ''; } });
+  { const b = $('.tp9'); if (b) { const s = B.tranCd > 0 ? Math.ceil(B.tranCd) : st.stone < L.tranGia(st) ? -1 : 0; if (b.s !== s) { b.s = s; b.classList.toggle('cho', s !== 0); b.lastChild.textContent = s > 0 ? s : ''; } } }
+  document.querySelectorAll('.phu4 [data-phu]').forEach(b => { const n = Math.min(st.phu[b.dataset.phu], L.PHUDUNG - (B.phuD?.[b.dataset.phu] || 0)); if (b.n !== n) { b.n = n; b.hidden = n < 1; b.lastChild.textContent = n > 1 ? n : ''; } });
   const h = B.hero, set = (q, v) => { const e = $(q); if (e && e.textContent !== v) e.textContent = v; };
   set('#wz', B.thap ? `Tháp, tầng ${B.thap + B.z - 1}` : `Đợt ${B.z}, ${B.hard ? B.hd.name : B.def.name}`); set('#wt', clock(B.time)); set('#wk', B.chief ? 'thủ lĩnh' : `${Math.min(B.got, B.quota)}/${B.quota} quái`); set('#hn', `${num(Math.max(0, h.hp))}/${num(h.max)}${h.sh > 0 ? ' +' + num(h.sh) : ''}`);
   const lt = $('#lt'); if (lt && lt.n !== (B.lt < 10 ? 0 : B.lt)) { const n = lt.n = B.lt < 10 ? 0 : B.lt; lt.className = n ? 'on' : ''; if (n) { lt.style.setProperty('--c', n < 50 ? '#ffe3a6' : n < 100 ? '#ffb95a' : n < 200 ? '#ff8a4a' : '#ff5a5a'); const e = lt.firstChild; e.textContent = n; if (!calm) e.animate([{ transform: 'scale(1.32)' }, { transform: 'scale(1)' }], { duration: 170, easing: 'ease-out' }); } }
@@ -946,7 +947,7 @@ $('#app').addEventListener('click', e => {
   else if (e.target.id === 'veil' && (dat9 === 'veil' || !e.detail) && sheetDo !== 'hold') { if (B) closeSheet(); else act.close(); }
 });
 const cast = i => { if (B && $('#veil').hidden) B.cast(i); };
-$('#hud').addEventListener('pointerdown', e => { const u = e.target.closest('[data-phu]'); if (u) { B?.phu(u.dataset.phu) ? save() : beep(160, 120, .12); return; } const b = e.target.closest('[data-k]'); if (b) cast(+b.dataset.k); });
+$('#hud').addEventListener('pointerdown', e => { if (e.target.closest('[data-tran]')) { B?.bay() ? save() : beep(160, 120, .12); return; } const u = e.target.closest('[data-phu]'); if (u) { B?.phu(u.dataset.phu) ? save() : beep(160, 120, .12); return; } const b = e.target.closest('[data-k]'); if (b) cast(+b.dataset.k); });
 $('#hud').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b && e.detail === 0) cast(+b.dataset.k); });
 addEventListener('keydown', e => { if ('12345'.includes(e.key)) cast(e.key - 1); if (e.key === 'Escape' && !$('#veil').hidden && sheetDo !== 'hold') { if (B) closeSheet(); else act.close(); } });
 
@@ -954,7 +955,7 @@ addEventListener('keydown', e => { if ('12345'.includes(e.key)) cast(e.key - 1);
 const cv = $('#cv'), c = cv.getContext('2d', { alpha: false }), fx = [];
 V.ready = n => { if (B && !need().includes(n)) return; sprites.clear(); bgn = -1; if (B) warm(); };
 // những ảnh một trận cần: tải đủ rồi mới vào, đang đánh không phải chờ gì nữa
-const need = (m = B ? B.map : 0) => [...V.lead.files(V.lead.now(st.hero, rlm())), 'than', ...(Object.values(st.bao).some(x => x[0]) ? ['bao'] : []), ...(THAT[L.MAPS[m].id] ? ['v_' + L.MAPS[m].id, 'd_' + L.MAPS[m].id] : []), 'qua', 'chieu', 'foes', 'boss', 'pets', 'mates', 'ruong', 'deco', 'items', 'mon', 'mats', 'vuon', 'meet', 'card', 'wb', 'wm', 'wp', 'poi', 'gs', 'ports', 'heroes', ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : []), 'g' + L.MAPS[m].bg];
+const need = (m = B ? B.map : 0) => [...V.lead.files(V.lead.now(st.hero, rlm())), 'than', ...(Object.values(st.bao).some(x => x[0]) ? ['bao'] : []), ...(THAT[L.MAPS[m].id] ? ['v_' + L.MAPS[m].id, 'd_' + L.MAPS[m].id] : []), 'qua', 'batquai', 'chieu', 'foes', 'boss', 'pets', 'mates', 'ruong', 'deco', 'items', 'mon', 'mats', 'vuon', 'meet', 'card', 'wb', 'wm', 'wp', 'poi', 'gs', 'ports', 'heroes', ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : []), 'g' + L.MAPS[m].bg];
 let W = 0, H = 0, D = 1, bgc = null, bgn = -1, A = {}, shake = 0, flash = 0, endT = 0, time = 0, banner = null, trail = [], look = {}, slow = ui.net?.[0] === BAN.n ? ui.net[1] : 0; // mức nét máy này theo kịp, đo lại sau mỗi bản
 const net = () => Math.min([3, 2.5, 2, 1.4][slow] || 1.4, devicePixelRatio || 1); // độ nét nền vẽ: đủ pixel thật của máy (iPhone Pro Max 3x), máy đuối thì hạ từng nấc
 // ngoài sảnh có nhân vật trên nền vẽ riêng (3x), còn tranh nền gốc rộng 780 pixel nên vẽ 2x là đủ nét
@@ -1214,6 +1215,8 @@ function events() {
     else if (e.type === 'evo') { big({ t: 0, s: L.EVO[e.k].name, c: '#ffd84a' }); flash = .6; call9(e.k + '_lon', 1); chime([523, 659, 784, 1047, 1319]); }
     else if (e.type === 'zone') { big(B.thap ? { t: 0, s: `Tầng ${B.thap + e.z - 1}`, b: B.def.boss ? 'Trùm trấn tháp' : '', c: '#ffe2a0' } : e.z > 1 ? { t: 0, s: `Đợt ${e.z}`, b: B.def.boss ? 'Trùm sắp tới' : '', c: '#fff' } : { t: 0, s: 'Đợt 1', b: '', c: '#fff' }); }
     else if (e.type === 'trung') note('Trúng đòn liên tiếp, né đi!', '#ff9a86');
+    else if (e.type === 'tran') { V.fx.ring(h.x, h.y, L.TRAN.r, '#7fe8c4'); V.am.play('khien'); note(ui.tp ? L.TRAN.name : 'Đứng trong trận càng lâu càng mạnh', '#bff5dc'); if (!ui.tp) { ui.tp = 1; saveUi(); } }
+    else if (e.type === 'tranvo') { V.fx.ring(e.x, e.y, e.r, '#ff9a6a'); V.fx.bits(e.x, e.y, 22, '#9ff0cf', 190, { up: 120, z: 6 }); V.am.play('bang'); note('Trận vỡ', '#ffb08a'); }
     else if (e.type === 'nhatphu') feed(phuI(e.k), L.PHU[e.k].name, '#ffdf9a');
     else if (e.type === 'phu') { add({ d: .9, k: 'phu', i: Object.keys(L.PHU).indexOf(e.k) }); note(L.PHU[e.k].name, '#ffe3a6'); V.am.play(e.k === 'hoa' ? 'no' : e.k === 'kim' ? 'khien' : e.k === 'dinh' ? 'bang' : 'giang');
       if (e.k === 'hoa') { shake = 1; V.fx.ring(h.x, h.y, 300, '#ff8a3c'); V.fx.ring(h.x, h.y, 170, '#ffd06a'); for (let i = 0; i < 10; i++) { const a = i * .628, r = i % 2 ? 190 : 110; V.fx.scorch(h.x + Math.cos(a) * r, h.y + Math.sin(a) * r, 46, '#ff7a2c'); V.fx.puff(h.x + Math.cos(a) * r, h.y + Math.sin(a) * r, 30); } B.pools.push(...[0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ x: h.x + Math.cos(i * .785) * 150, y: h.y + Math.sin(i * .785) * 130, r: 40, t: 1.6, T: 1.6, k: 'lua', d: 0, n: 9 }))); }
@@ -1239,6 +1242,14 @@ const call9 = (k, big) => V.loi.chieu(st.hero ? 'uyen' : 'han', k, big), pal9 = 
 const showFps = () => { $('#fps')?.remove(); if (ui.fps && B) $('#hud').insertAdjacentHTML('beforeend', '<p id="fps"></p>'); };
 /* chữ trong trận, mỗi loại một chỗ: chuyện lớn ở giữa phía trên nhân vật, từng cái một; đồ nhặt được ở mép phải; lời thoại sát đáy */
 const wait9 = []; const big = o => { if (!banner) banner = o; else if (!wait9.some(x => x.s === o.s)) { if (wait9.length > 2) wait9.shift(); wait9.push(o); } };
+/* trận pháp: đĩa bát quái chìm trên đất, sáng dần theo thời gian đứng, vành ngoài cạn dần theo giờ còn lại */
+function tranVe(c, T) {
+  const g = V.get('batquai'), q = Math.min(1, T.a * 4), al = q * Math.min(1, T.t), R = T.r * (.7 + .3 * q), k = T.in ? T.u : 0;
+  c.save(); c.translate(T.x, T.y); V.fx.glow(c, 0, 0, R * 2.9, '#3fc79a', al * (.28 + .3 * k));
+  if (g) { c.save(); c.rotate(calm ? 0 : T.a * (.12 + .3 * k)); c.globalAlpha = al * (.5 + .3 * k); c.drawImage(g, -R * .9, -R * .9, R * 1.8, R * 1.8); if (k > .05) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = al * k * .45; c.drawImage(g, -R * .9, -R * .9, R * 1.8, R * 1.8); } c.restore(); }
+  c.globalAlpha = al * .3; c.strokeStyle = '#9ff0cf'; c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, R, 0, 7); c.stroke();
+  c.globalAlpha = al * .9; c.lineWidth = 2.6; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * T.t / L.TRAN.t); c.stroke(); c.restore();
+}
 const note = (s, c) => s && big({ t: 0, s, c, sm: 1, d: 1.3 });
 const feeds = []; function feed(icon, name, col, key = name, n = 1) { const box = $('#feed'); if (!box) return; let o = feeds.find(x => x.key === key); if (o) { o.n += n; o.t = 3.2; o.el.querySelector('u').textContent = 'x' + o.n; } else { while (feeds.length > 4) feeds.shift().el.remove(); const el = document.createElement('p'); el.style.setProperty('--c', col); el.innerHTML = `${icon}<b></b><u></u>`; el.querySelector('b').textContent = name; if (n > 1) el.querySelector('u').textContent = 'x' + n; box.append(el); feeds.push(o = { key, n, el, t: 3.2 }); } o.el.classList.remove('hi'); void o.el.offsetWidth; o.el.classList.add('hi'); }
 const feedStep = dt => { for (let i = feeds.length; i--;) { const o = feeds[i]; if ((o.t -= dt) < .5) o.el.classList.add('out'); else o.el.classList.remove('out'); if (o.t <= 0) { o.el.remove(); feeds.splice(i, 1); } } };
@@ -1337,6 +1348,7 @@ function arena(dt) {
   for (let x = Math.floor(sx); x < cv.width; x += ts) for (let y = Math.floor(sy); y < cv.height; y += ts) c.drawImage(T0, x, y);
   // lớp dưới chân: vùng cảnh báo, linh khí, bóng
   c.setTransform(q, 0, 0, q, ox, oy);
+  if (B.tran) tranVe(c, B.tran);
   for (const o of B.pools) V.fx.pool(c, o, calm ? 1 : time);
   for (const o of B.zones) { if (o.wait > 0) continue; const v = 1 - Math.max(0, o.w ?? o.by.wind) / o.T; if (o.ln) V.fx.lane(c, o.ln, v, '#ff3b22'); else V.fx.zone(c, o.x, o.y, o.r, v, o.by?.sky ? '#8a6aff' : o.cold ? '#6fd0ff' : '#ff3b22'); continue; const sk = o.by.sky; c.fillStyle = sk ? '#8a6aff44' : '#ff3b2244'; c.beginPath(); c.ellipse(o.x, o.y, o.r, o.r, 0, 0, 7); c.fill(); c.fillStyle = sk ? '#a88aff77' : '#ff3b2266'; c.beginPath(); c.arc(o.x, o.y, o.r * v, 0, 7); c.fill(); c.strokeStyle = sk ? '#d9c8ff' : '#ff5a3c'; c.lineWidth = 3; c.beginPath(); c.arc(o.x, o.y, o.r, 0, 7); c.stroke(); }
   const land = B.world.view(cx - vw - 100, cy - vh - 70, cx + vw + 100, cy + vh + 170), LI = B.map;
