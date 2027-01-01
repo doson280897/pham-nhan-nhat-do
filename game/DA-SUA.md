@@ -15,6 +15,7 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 ## Mục 33, phần thêm ở bản 77
 - Hai bên cùng chạy `va-muc-33.py`; gộp lại chỉ giữ một lần nhân, `logic.js` giống bản 76 của bên web, chỉ thêm hai hàm tính số để hiện.
 - Màn Chí bảo ghi sát thương mỗi đòn và số của bậc kế. Dòng "Cắn N% công" của linh thú ghi thêm số thật mỗi cú. Hiệu ứng giữ cỡ cũ theo bên web.
+- **Lỗi do mục 33 ở bản 76, đã sửa:** máu quái tăng thêm theo vùng làm Trấn Yêu Tháp tầng 41 chỉ còn 62% máu tầng 40. Nay trên tầng 40 khu nào cũng dùng hệ số của vùng cuối.
 - Chạy `choi.js 1 0 0.8` trên laptop: Trúc Cơ 1,2 giờ, Kết Đan 3,7, Nguyên Anh 9,0, khớp số của bên web. Mới chạy hệ kiếm, chưa tới Hóa Thần.
 
 ## Tranh truyện, bản 77

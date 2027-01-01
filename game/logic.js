@@ -219,7 +219,7 @@
   // Trấn Yêu Tháp: năm tầng một khu, mỗi khu là một vùng đất, tầng thứ năm là trùm. Qua tầng nào ghi tầng đó (st.thap), hết 40 tầng thì quay lại vùng đầu và mạnh dần mãi
   const thapMap = F => Math.floor((F - 1) / 5) % MAPS.length;
   function thapTang(F) {
-    const i = thapMap(F), M = MAPS[i], j = (F - 1) % 5, z = F > 40 ? 29.4 + (F - 41) * 0.45 : M.z + 1 + j * ((MAPS[i + 1]?.z ?? M.z + 3.5) - M.z) / 5, T = MAPS[F > 40 ? 7 : i], D = stage(i, z - M.z + 1, T.h);
+    const i = thapMap(F), M = MAPS[i], j = (F - 1) % 5, z = F > 40 ? 29.4 + (F - 41) * 0.45 : M.z + 1 + j * ((MAPS[i + 1]?.z ?? M.z + 3.5) - M.z) / 5, T = MAPS[F > 40 ? 7 : i], D = stage(i, z - M.z + 1, T.h); if (F > 40) D.H *= 1.85 / (1 + 0.85 * i / 7); // trên tầng 40 mọi khu dày máu như vùng cuối, để tầng sau luôn khó hơn tầng trước
     return Object.assign(D, { k: F, kind: j % 3, name: 'Trấn Yêu Tháp', foes: M.foes, boss: j === 4 ? M.boss : null, tier: T.tier, lv: Math.min(T.gear[1], T.gear[0] + j) });
   }
   const thapQua = (st, F) => ({ stone: Math.round(rollCost(st) * (F % 5 ? 5 : 12)), ...(F % 5 ? { khi: 1 } : { lenh: 3, ct: 2, manh: baoMo(st) ? 3 : 0 }) });
