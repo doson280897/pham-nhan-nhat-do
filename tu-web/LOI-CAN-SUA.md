@@ -12,7 +12,7 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 31: giao diện dịu mắt và khung trên máy tính.** Có sẵn script, chạy bốn lệnh rồi lên bản.
+1. **Mục 33 cùng mục 31: màn Đội vẽ lại, giao diện dịu mắt, khung máy tính.** Người chơi đang chờ. Lắp cả hai một lần, năm lệnh ở mục 33, rồi lên bản.
 2. **Mục 32:** nút tải toàn bộ tài nguyên. Người chơi yêu cầu.
 3. **Mục 33:** chí bảo, linh thú, đòn vũ khí mạnh hơn. Có sẵn script, một lệnh.
 4. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
@@ -22,6 +22,25 @@ Người chơi không vào được máy laptop để dán lệnh, nên việc n
 8. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
+
+## 33. Màn đồng hành ra trận nhìn lỏ (13:53, 01/01/2027)
+
+Người chơi: "có cần phải làm lại giao diện các đồng hành ra trận k, hiện tại nhìn nó cứ lỏ lỏ, tôi nghĩ nên chỉnh lại sao cho đẹp xíu".
+
+**Làm**, từ thư mục gốc, lắp luôn mục 31:
+```
+python -X utf8 tu-web/giao-dien/va-san.py
+python -X utf8 tu-web/giao-dien/va-muc-31.py
+python -X utf8 tu-web/giao-dien/va-muc-33.py
+python -X utf8 tu-web/giao-dien/lap.py
+node tu-web/giao-dien/cong-cu/soat.js
+```
+Dòng cuối phải ra "Sạch hết". Ảnh trước và sau: `tu-web/giao-dien/xem/doi-truoc-sau.jpg`.
+
+- Sáu người đứng chung một bức tranh, to gấp đôi, hai hàng, chân tan vào sương. Bỏ vòng trận lớn và nền sàn mờ.
+- Ô trống là bóng người bằng sương có dấu cộng, ô khóa là bóng tối có ổ khóa và tên cảnh giới.
+- Bảng chọn người và bảng chọn chỗ: ảnh nửa người thay mặt nhỏ viền tia chói.
+- File mới `game/doi-hinh.js` (script tự chép, tự thêm vào `index.html` và `.gitignore`). Không thêm ảnh mới.
 
 ## 31. Giao diện dịu mắt, khung máy tính, lời thoại đè chữ (13:35, 01/01/2027)
 
