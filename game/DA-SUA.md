@@ -2,6 +2,13 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Bản 68
+- **Bày trận:** câu lúc bày trận đổi thành "Di chuyển trong vòng trận, đòn mạnh dần".
+- **Tranh truyện:** lắp thêm 7 tấm `101c 101d 104d 107c 107d 108c 108d`, tất cả đã soi. Dải tối sau chữ nay gắn vào khối chữ, chữ dài thì dải cao, không đặt số pixel theo máy. Tranh cũ vẽ lại giữ nguyên tên thì lần lắp sau tự lấy bản mới hơn. Ba tấm 101c, 101d, 104d nửa dưới vẫn đen kín từ trong tranh.
+- **Áo thường của cả hai người** chạy bốn khung vẽ thật, vậy là đủ 18 bộ.
+- **Mục 14, số đo máu mất mỗi cú trúng mối nguy** (phần trăm máu tối đa, từ Huyết Sắc tới Tiểu Cực Cung): 2,9 / 10,2 / 5,5 / 3,9 / 2,5 / 10,7 / 11,1. Đo bằng người giả lập đứng yên, chưa đo với người thật.
+- Chưa thử trên iPhone thật.
+
 ## Mục 27: xong, bản 67
 - Đã chạy `va-san.py`, `lap.py`. `soat.js`: 34 màn ở mười cỡ máy, in "Sạch hết".
 - Lưu ý cho bên web: khi máy chạy nặng, `soat.js` chờ 260 mili giây là hơi ngắn, màn Đội báo chồng nhầm vài chỗ (đo lúc chưa vẽ lại theo số mới). Chạy với `--anh` thì nó chờ 900 mili giây và sạch.

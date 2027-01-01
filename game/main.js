@@ -1240,7 +1240,7 @@ function events() {
     else if (e.type === 'zone') { big(B.thap ? { t: 0, s: `Tầng ${B.thap + e.z - 1}`, b: B.def.boss ? 'Trùm trấn tháp' : '', c: '#ffe2a0' } : e.z > 1 ? { t: 0, s: `Đợt ${e.z}`, b: B.def.boss ? 'Trùm sắp tới' : '', c: '#fff' } : { t: 0, s: 'Đợt 1', b: '', c: '#fff' }); }
     else if (e.type === 'sat') { if ((B.satN = (B.satN || 0) + 1) < 3) note('Đứng lâu, khí huyết ngưng trệ', '#c9c4bd'); }
     else if (e.type === 'trung') note('Trúng đòn liên tiếp, né đi!', '#ff9a86');
-    else if (e.type === 'tran') { V.fx.ring(h.x, h.y, L.TRAN.r, '#7fe8c4'); V.am.play('khien'); note(ui.tp ? L.TRAN.name : 'Đứng trong trận càng lâu càng mạnh', '#bff5dc'); if (!ui.tp) { ui.tp = 1; saveUi(); } }
+    else if (e.type === 'tran') { V.fx.ring(h.x, h.y, L.TRAN.r, '#7fe8c4'); V.am.play('khien'); note(ui.tp ? L.TRAN.name : 'Di chuyển trong vòng trận, đòn mạnh dần', '#bff5dc'); if (!ui.tp) { ui.tp = 1; saveUi(); } }
     else if (e.type === 'tranvo') { V.fx.ring(e.x, e.y, e.r, '#ff9a6a'); V.fx.bits(e.x, e.y, 22, '#9ff0cf', 190, { up: 120, z: 6 }); V.am.play('bang'); note('Trận vỡ', '#ffb08a'); }
     else if (e.type === 'nhatphu') feed(phuI(e.k), L.PHU[e.k].name, '#ffdf9a');
     else if (e.type === 'phu') { add({ d: .9, k: 'phu', i: Object.keys(L.PHU).indexOf(e.k) }); note(L.PHU[e.k].name, '#ffe3a6'); V.am.play(e.k === 'hoa' ? 'no' : e.k === 'kim' ? 'khien' : e.k === 'dinh' ? 'bang' : 'giang');
