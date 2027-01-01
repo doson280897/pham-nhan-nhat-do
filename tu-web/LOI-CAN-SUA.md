@@ -49,3 +49,75 @@ Cách sửa đề nghị (của bên web, không phải lời người chơi):
 - Ba trạng thái nhìn là biết: **nhận được** thì lên đầu, hàng sáng, có nút "Nhận"; **đang làm** thì thanh chạy dở; **xong cả năm bậc** thì xuống cuối, mờ đi, có dấu tích. Không có thành tựu nào bị khóa nên không cần trạng thái khóa.
 - Ghi bậc bằng chữ ngắn "Bậc 2/5". Dòng "0/40 huy hiệu" trên đầu đổi thành số phần thưởng đang chờ nhận, ví dụ "4 phần thưởng chờ nhận".
 - Hình thật, rõ nghĩa cho từng việc: quái, đầu trùm, sét, bản đồ, đài sen, hai người, rương đồ bộ, cây thuốc. Có thể dùng lại ảnh quái, trùm, rương, linh thảo đang có trong game.
+
+# Việc cải thiện, mục 3 tới 15 (08:13, 01/01/2027)
+
+Bên web chơi thử bản 46 trên máy giả lập cỡ iPhone rồi liệt kê. Người chơi xem danh sách và viết: "thêm vào task cho local đi". Xếp từ đáng làm nhất, làm lần lượt từ trên xuống. Cách sửa là đề nghị của bên web.
+
+Muốn thấy lại các màn sau này: Cài đặt, bật Chế độ thử, chọn Cảnh giới.
+
+## 3. Mặc đồ mà hình nhân vật không đổi
+
+- Thấy gì: mặc đủ 5/5 bộ Mặc Giao (đỏ) hay Băng Phách (trắng), Hàn Lập vẫn áo xanh, kiếm ngọc ở sảnh, túi đồ và trong trận.
+- Cần làm: có trang phục thì hiện trang phục, không thì hiện đồ đang mặc, ô trống giữ áo của hệ. Sảnh và trận dùng cùng một hình. Ít nhất vũ khí và áo phải đúng.
+- Ảnh: máy thuê đang vẽ 18 bộ theo đồ mặc, kèm hình trong trận, dự kiến khoảng 10:30 sáng 01/01 giờ Việt Nam có trong thư mục Drive `pham_nhan`. Chưa có thì làm mục khác trước.
+- Chỗ chọn hình: `V.lead.now` trong `game/dan.js`.
+
+## 4. Truyện thiếu tranh
+
+- Thấy gì: 11 trong 98 cảnh có tranh riêng (`Truyen.pic` trong `game/story.js`), 45 cảnh của Nam Cung Uyển chưa có cảnh nào. Cảnh đầu kể về thôn nghèo mà nền là sảnh.
+- Cần làm trước: trong `story()` (`game/main.js`), cảnh không có tranh đang dùng ảnh `bgs`. Đổi sang tranh vùng đất của cảnh đó, chính là tranh ở màn chọn map. Tranh riêng vẽ dần sau.
+
+## 5. Người mới không được chỉ cách chạy
+
+- Thấy gì: vào trận đầu không có gì báo phải kéo ngón tay để chạy. Đứng yên thì chết sau 27 giây.
+- Cần làm: trận đầu hiện hình ngón tay kéo, chữ thật ngắn, tắt ngay khi người chơi kéo lần đầu, không hiện lại.
+
+## 6. Loạn Tinh Hải không giống biển
+
+- Thấy gì: nền trận là đất và cỏ, gần như Thiên Nam, trong khi tranh chọn map là biển đảo.
+- Cần làm: nền cát ướt, san hô, vũng nước (`game/img/d_lt.webp`). Vẫn phẳng, nhìn từ trên, ít tương phản. Xem trước bản `lt-dat` mới trên Drive (phần "chép lại vật và nền đất của 7 vùng" trong `DANH-SACH.md`), có thể đã đủ.
+
+## 7. Nhân vật chính bị chìm khi đã mạnh
+
+- Thấy gì: vòng lửa luôn bao quanh người, kiếm khổng lồ phủ màn hình, sáu đồng hành nhỏ và hay dồn một cục.
+- Cần làm: vòng lửa mỏng và mờ hơn, đồng hành đứng tách nhau. Không cắt bớt hiệu ứng để lấy độ mượt.
+
+## 8. Lời thoại đè lên nhân vật ở sảnh
+
+- Thấy gì: chữ nằm ngang tóc Nam Cung Uyển và ngang mũi thương của Hàn Lập.
+- Cần làm: dời xuống dưới chân, trên nút Xuất trận. Không che góc trên bên trái.
+
+## 9. Màn Chí bảo chật
+
+- Thấy gì: lửa của Hư Thiên Đỉnh che dòng giá "Luyện bậc 6" của Phong Lôi Sí.
+- Cần làm: giãn ba món ra, rút ngắn chữ, vẫn vừa một màn. Chỗ sửa: `baoSheet` trong `game/main.js`.
+
+## 10. Mười cuốn công pháp nhìn như nhau
+
+- Thấy gì: cùng một quyển sổ đổi màu, không đoán được cuốn nào làm gì.
+- Cần làm: mỗi cuốn một bìa theo công dụng. Trong lúc chờ ảnh, đặt một biểu tượng công dụng lên bìa.
+
+## 11. Bốc bảo sơ sài
+
+- Thấy gì: linh thạch ba phẩm là hình năm cạnh phẳng, nửa dưới màn trống.
+- Cần làm: dùng ảnh đá thật, bày vài món có thể trúng ở phần trống. Giữ tỉ lệ đang hiện. Chỗ sửa: `vPt` trong `game/main.js`.
+
+## 12. Túi đồ quá nhiều nút
+
+- Thấy gì: ba hàng nút và bộ lọc nằm trên mười món đồ, phần dưới danh sách lại trống.
+- Cần làm: gom bộ lọc vào một nút, lấy chỗ đó hiện thêm đồ. Chỗ sửa: `vTui` trong `game/main.js`.
+
+# Ý tưởng, làm sau khi xong các mục trên
+
+## 13. Màn thua chỉ đường đi tiếp
+
+Nói bị con gì hạ và nên nâng gì trước, có nút bấm tới luôn. Chỗ sửa: `result` trong `game/main.js`.
+
+## 14. Mỗi vùng một mối nguy riêng
+
+Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để tám map chơi khác nhau.
+
+## 15. Trận pháp, phù lục, khôi lỗi
+
+Thêm lối đánh mới. Chưa có thiết kế, nên viết kế hoạch ngắn cho người chơi xem trước khi code.
