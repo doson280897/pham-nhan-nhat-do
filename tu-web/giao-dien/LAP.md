@@ -4,7 +4,7 @@ Một lớp giao diện chung phủ lên mọi màn: huy hiệu đồng cổ kh�
 
 1. Từ thư mục gốc: `python -X utf8 tu-web/giao-dien/lap.py`
 2. Mở game xem qua các màn, ghi số bản mới, cập nhật `game/anh.json` bằng cách đẩy như thường, rồi đẩy.
-3. Ghi "Mục 17: xong, bản ..." vào `game/DA-SUA.md`.
+3. Ghi "Mục 20: xong, bản ..." vào `game/DA-SUA.md`.
 
 `lap.py` chép `tu-tien.css`, `tu-tien.js` vào `game/`, bốn ảnh `tt-*.webp` vào `game/img/`, thêm hai dòng vào `index.html` (sau `giao-dien.css` và sau `main.js`) và mở hai file mới trong `.gitignore`. Chạy lại không bị thêm trùng. Muốn gỡ: thêm chữ `go` ở cuối lệnh.
 

@@ -7,6 +7,14 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 - `.gitignore` đang chặn `game/DA-SUA.md`. Thêm dòng `!/game/DA-SUA.md` để file này lên được GitHub.
 - Số dòng dưới đây tính theo bản 46, có thể lệch khi code đổi. Tìm theo tên trong dấu `` ` `` thì chắc hơn.
 
+## 20. Giao diện đậm chất tu tiên, đồng bộ mọi màn (08:50, 01/01/2027), làm trước các mục còn lại vì lắp bằng một lệnh
+
+Người chơi viết: "bạn có thể cải thiện giao diện nhé, thiệt là đẹp, thiệt là tu tiên" và "nên đồng bộ giữa tất cả các giao diện trong game cho giống chủ đề đừng lạc quẻ nha".
+
+- Lắp: `python -X utf8 tu-web/giao-dien/lap.py`. Chi tiết: `tu-web/giao-dien/LAP.md`, ảnh trước và sau: `tu-web/giao-dien/xem/`.
+- Từ nay màn hình mới nào cũng theo `tu-web/giao-dien/QUY-TAC.md`.
+- Đã gồm phần hình của mục 16 (chữ "Nhận" vàng, quầng sáng, không nút bầu dục) và viền đỏ của mục 1. Mục 16 còn lại: chạm thì linh thạch bay lên, chạm được cả vào phần thưởng, và dùng chung kiểu cho Nhiệm vụ ngày, Điểm danh.
+
 ## 1. Nút gây mất đồ trông như nút quay lại (08:00, 01/01/2027)
 
 **Bên web kiểm ở bản 47: đạt.** Đã bấm thử Dung luyện, Thả đi, bảng xác nhận Thả đi, Bán ở bảng xem món và Reset: hình đúng nghĩa, viền đỏ rõ. Chưa bấm Xóa tiến trình và Bán món thường cuối trận.

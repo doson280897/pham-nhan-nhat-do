@@ -4,7 +4,7 @@
 --nn:@@ngoc-l@@ 0 50%/25px 100% no-repeat,@@ngoc-r@@ 100% 50%/25px 100% no-repeat,@@ngoc-m@@ 50% 50%/calc(100% - 49px) 100% no-repeat;
 --nd:@@da-l@@ 0 50%/25px 100% no-repeat,@@da-r@@ 100% 50%/25px 100% no-repeat,@@da-m@@ 50% 50%/calc(100% - 49px) 100% no-repeat;
 --ns:@@son-l@@ 0 50%/25px 100% no-repeat,@@son-r@@ 100% 50%/25px 100% no-repeat,@@son-m@@ 50% 50%/calc(100% - 49px) 100% no-repeat;
---bg-bang:url(img/tt-may.webp) 50% 5px/40px auto no-repeat,@@bang-l@@ 0 0/40px 40px no-repeat,@@bang-r@@ 100% 0/40px 40px no-repeat,@@bang-m@@ 50% 0/calc(100% - 79px) 40px no-repeat,linear-gradient(#0d161b00 30%,#0b1318cc 92%) 0 100%/100% 190px no-repeat,url(img/tt-nui.webp) 50% 100%/560px 190px repeat-x,linear-gradient(#101c21,#0b1318) 0 100%/100% calc(100% - 39px) no-repeat;
+--bg-bang:url(img/tt-may.webp) 50% 5px/40px auto no-repeat,@@bang-l@@ 0 0/40px 40px no-repeat,@@bang-r@@ 100% 0/40px 40px no-repeat,@@bang-m@@ 50% 0/calc(100% - 79px) 40px no-repeat,linear-gradient(#0d161b00 30%,#0b1318cc 92%) 0 100%/100% 190px no-repeat,url(img/tt-nui.webp) 50% 100%/560px 190px repeat-x,linear-gradient(#122127,#0e191e 130px,#0b1318) 0 100%/100% calc(100% - 39px) no-repeat;
 --vach:linear-gradient(90deg,#0000,#d9b56f8c 22%,#d9b56f8c 78%,#0000)}
 
 /* chữ: thư pháp cho tên màn và nút, chữ thường cho phần đọc */
