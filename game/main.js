@@ -109,7 +109,7 @@ function draw() {
   if (B) { prevS = null; return drawFight(); }
   V.lead.path = st.path; mac9(); if (tab !== 'tui' || bagTab !== 'phuc') tryK = ''; V.lead.skin = tryK || (st.skin && !st.hide ? st.skin : ''); const s = L.heroStats(st), s0 = tab === 'tui' ? 'nv' : tab, has = opened();
   // chấm sáng: chỉ khi có thứ mới kể từ lần cuối mở mục đó
-  const sum = a => a.reduce((x, y) => x + y, 0), sig = { nv: (L.canBreak(st) ? 'b' + st.lv : sum(st.khi) ? 'k' + sum(st.khi) : '') + (st.bag.filter(x => L.better(st, x)).map(x => 'i' + x.id).sort().pop() || ''), dh: st.lenh || sum(st.egg) ? `l${st.lenh}e${sum(st.egg)}` : '', dp: L.gardenOpen(st) && gardenHot() ? 'g' : '', tr: (dayHot() ? 'd' + dstr() : '') + (L.tuuHot(st) ? 't' : ''), pt: L.marketOpen(st) ? dstr() : '' }, dot = {};
+  const sum = a => a.reduce((x, y) => x + y, 0), sig = { nv: (L.canBreak(st) ? 'b' + st.lv : sum(st.khi) ? 'k' + sum(st.khi) : '') + (st.bag.filter(x => L.better(st, x)).map(x => 'i' + x.id).sort().pop() || ''), dh: st.lenh || sum(st.egg) ? `l${st.lenh}e${sum(st.egg)}` : '', dp: (L.gardenOpen(st) && gardenHot() ? 'g' : '') + (kyHot() ? 'k' + Object.values(st.ky).reduce((a, b) => a + b, 0) : ''), tr: (dayHot() ? 'd' + dstr() : '') + (L.tuuHot(st) ? 't' : ''), pt: L.marketOpen(st) ? dstr() : '' }, dot = {};
   if (s0 in sig && ui.seen[s0] !== sig[s0]) { ui.seen[s0] = sig[s0]; saveUi(); }
   for (const k in sig) dot[k] = sig[k] && sig[k] !== ui.seen[k];
   $('#nav').innerHTML = [['nv', 'Nhân vật', 'nv'], ['dh', 'Đội', 'dh'], ['pt', 'Phường thị', 'cho'], ['ai', 'Sảnh', 'sanh'], ['dp', 'Động phủ', 'dong'], ['tr', 'Hành trình', 'duong']].map(([k, n, i]) => has[k] ? `<button data-a="tab:${k}" class="${s0 === k ? 'on' : ''}" ${s0 === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${n}</span>${dot[k] ? '<b></b>' : ''}</button>` : '<span></span>').join('') + `<button data-a="setting">${$('#mute').innerHTML}<span>Cài đặt</span></button>`; // sảnh ở giữa, mỗi bên ba mục
@@ -174,6 +174,7 @@ function todo() {
   for (const k of ['the', 'than']) { const q = L.artCost(st[k]); if (st[k] < L.artMax(st) && st.stone >= q) { const g = powOf({ [k]: st[k] + 1 }) - p0; add(k, `${L.ARTS[k].name} tầng ${st[k] + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.train(st, k), g / q * 1e3); } }
   for (const c of st.comp) if (L.saoOk(c)) add('nguoi', `${c.name} lên ${L.sao(c) + 1} sao`, 'Đủ người trùng để nâng sao', () => L.saoUp(c), 65e7);
   for (const c of T0) { const q = L.compCost(c); if (c.lv < L.CLV && st.stone >= q) { const g = powOf({ comp: st.comp.map(x => x === c ? { ...c, lv: c.lv + 1 } : x) }) - p0; add('nguoi', `${c.name} lên cấp ${c.lv + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.trainComp(st, c), g / q * 1e3); } }
+  const ky = Object.keys(L.KY).filter(k => L.kyOk(st, k)).sort((x, y) => st.ky[x] - st.ky[y])[0]; if (ky) add('ky', `${L.KY[ky].name} bậc ${st.ky[ky] + 1}`, `+${dec(KYN[ky][0])}% ${KYN[ky][1]}`, () => L.kyUp(st, ky), 5.4e8);
   return a.sort((x, y) => y.rank - x.rank);
 }
 const lack = q => st.stone >= q ? '' : `Thiếu ${num(q - st.stone)} thạch`;
@@ -350,6 +351,15 @@ const MIENG = [.505, .345], BUNG = [.505, .625]; // miệng và bụng lò trên
 /* Đệ Nhị Nguyên Anh */
 /* bàn phù */
 let phuSel = 'hoa', phuN9 = ''; const phuI = k => `<i class="ph4" style="--i:${Object.keys(L.PHU).indexOf(k)}"></i>`;
+const KYV = { kim: [50, 41.5], moc: [17.5, 50.5], hoa: [83, 50.5], thuy: [26, 66.5], tho: [74.5, 66.5] }, KYN = { kim: [1, 'công'], moc: [1, 'máu'], thuy: [.5, 'hồi chiêu'], hoa: [2, 'lực chí mạng'], tho: [2, 'thủ'] }, KYC = { kim: '#fff0c0', moc: '#7dffb4', thuy: '#7fc4ff', hoa: '#ff8a66', tho: '#f0c070' };
+const kyNac = () => Math.floor(Math.min(...Object.values(st.ky)) / 3); // cả năm lá cùng đạt bậc 3, 6, 9, 12 thì vòng trận đổi một nấc
+let kyM = '', kyS = '';
+function kySheet() { // trận kỳ: năm lá cắm quanh vòng trận, chạm lá nào nâng lá đó
+  const T = L.kyTran(st), n = kyNac(), K = Object.keys(KYV), thieu = (v, c) => v < c ? 'class="thieu"' : '';
+  canh9('ky', 'Trận kỳ', n ? `Vòng trận nấc ${n}/4` : 'Năm lá cùng bậc 3 thì vòng trận sáng thêm', `<div class="kyb">${K.map((k, i) => { const b = st.ky[k], [x, y] = KYV[k], full = b >= L.KYMAX, g = L.kyGia(st, k), ok = L.kyOk(st, k); return `<button data-a="kyup:${k}" class="${ok ? 'ok' : ''} ${x > 60 ? 'ph' : x < 40 ? 'tr' : ''} ${kyM === k ? 'moi' : ''}" style="left:${x}%;top:${y}%;--c:${KYC[k]};--i:${Object.keys(L.KY).indexOf(k)}" aria-label="${L.KY[k].name} bậc ${b}"><i></i><span><b>${L.KY[k].name} ${b}<small>/${T}</small></b><em>+${dec(KYN[k][0] * b)}% ${KYN[k][1]}</em>${full || b >= T ? '' : `<u ${thieu(st.stone, g.stone)}>${mx(0)}${num(g.stone)}</u><u ${thieu(st.thiet, g.thiet)}>${thI}${g.thiet}</u><u ${thieu(st.ct, g.ct)}>${ctI}${g.ct}</u>`}</span></button>`; }).join('')}</div>`,
+    `<p class="hns ${kyS ? 'up' : ''}">${kyS || (K.every(k => st.ky[k] >= T) ? T < L.KYMAX ? 'Lên tiểu cảnh giới nữa mới nâng tiếp được.' : 'Cả năm lá đã tới đỉnh.' : K.some(k => L.kyOk(st, k)) ? 'Chạm lá cờ để nâng.' : 'Chưa đủ nguyên liệu.')}</p><p class="gia7">${mx(0)}${num(st.stone)} ${thI}${num(st.thiet)} ${ctI}${num(st.ct)}</p>`, '#9ff0cf');
+  $('#sheet .n-ky').style.setProperty('--n', n); kyM = kyS = '';
+}
 function phuSheet() {
   const k = phuSel, P = L.PHU[k], g = L.phuGia(st), day = st.phu[k] >= L.PHUMAX;
   const cu = $('#sheet .n-phu .cst canvas'); canh9('phu', P.name, P.note, cu ? '' : '<canvas class="ve9"></canvas>',
@@ -460,10 +470,11 @@ function vDh() {
   <div class="act1"><span class="ib">${mx(0)}${num(st.stone)}</span><button class="go" data-a="trieu">Chiêu mộ</button><span class="ib">${ic('lenh')}${num(st.lenh)}</span></div></div>`;
 }
 /* động phủ: bấm thẳng vào lò, vườn, đe, đài sen trong hang */
-const CAVE = [['up:dan', 'Luyện đan', 78, 481, 116, 128, () => 1], ['garden', 'Dược viên', 203, 610, 164, 94, () => L.gardenOpen(st)], ['forge', 'Luyện khí', 312, 482, 136, 126, () => L.gardenOpen(st)], ['soul', 'Đệ Nhị Nguyên Anh', 195, 314, 150, 180, () => 1], ['phu', 'Vẽ phù', 68, 628, 100, 72, () => L.gardenOpen(st)]];
+const CAVE = [['up:dan', 'Luyện đan', 78, 481, 116, 128, () => 1], ['garden', 'Dược viên', 203, 610, 164, 94, () => L.gardenOpen(st)], ['forge', 'Luyện khí', 312, 482, 136, 126, () => L.gardenOpen(st)], ['soul', 'Đệ Nhị Nguyên Anh', 195, 314, 150, 180, () => 1], ['phu', 'Vẽ phù', 68, 628, 100, 72, () => L.gardenOpen(st)], ['ky', 'Trận kỳ', 327, 630, 76, 78, () => L.kyMo(st)]];
+const kyHot = () => Object.keys(L.KY).some(k => L.kyOk(st, k));
 const caveT = () => { const a = $('#app'), w = a.clientWidth, h = a.clientHeight, k = Math.max(w / 390, h / 760); return { s: k, x: (w - 390 * k) / 2, y: Math.min(0, Math.max(h - 760 * k, h * .72 - 585 * k)) }; };
 function vDp() {
-  const t = caveT(), hot = { garden: L.gardenOpen(st) && gardenHot(), 'up:dan': st.herb >= L.brewCost(st, 'khi').herb, soul: L.realm(st.lv) >= 3 && L.soulReady(st) && st.na < L.SOULMAX && st.van >= L.soulCost(st).van };
+  const t = caveT(), hot = { ky: kyHot(), garden: L.gardenOpen(st) && gardenHot(), 'up:dan': st.herb >= L.brewCost(st, 'khi').herb, soul: L.realm(st.lv) >= 3 && L.soulReady(st) && st.na < L.SOULMAX && st.van >= L.soulCost(st).van };
   return CAVE.filter(c => c[6]()).map(([a, n, x, y, w, h]) => `<button class="spot cave" style="left:${t.x + x * t.s}px;top:${t.y + (y - h / 2) * t.s}px;width:${w * t.s}px;height:${(h + 26) * t.s}px" data-a="${a}"><span class="${hot[a] ? 'hot' : ''}">${n}</span></button>`).join('');
 }
 // tim dòng sông trong tranh bgh, theo phần của tranh, từ dưới lên trên; tranh phủ kín màn nên phải đổi ra tọa độ màn
@@ -666,7 +677,7 @@ function tick() {
   const lt = $('#lt'); if (lt && lt.n !== (B.lt < 10 ? 0 : B.lt)) { const n = lt.n = B.lt < 10 ? 0 : B.lt; lt.className = n ? 'on' : ''; if (n) { lt.style.setProperty('--c', n < 50 ? '#ffe3a6' : n < 100 ? '#ffb95a' : n < 200 ? '#ff8a4a' : '#ff5a5a'); const e = lt.firstChild; e.textContent = n; if (!calm) e.animate([{ transform: 'scale(1.32)' }, { transform: 'scale(1)' }], { duration: 170, easing: 'ease-out' }); } }
   if (lt && lt.n) lt.lastChild.style.transform = `scaleX(${Math.max(0, B.ltT / 2.6)})`;
   if (!B.soul) $('#soul')?.remove();
-  $('#hb').style.transform = `scaleX(${Math.max(0, h.hp / h.max)})`; $('#hb').className = h.hp < h.max * .3 ? 'low' : ''; $('#xb').style.transform = `scaleX(${Math.min(1, B.orb / B.need)})`;
+  $('#hb').style.transform = `scaleX(${Math.max(0, h.hp / h.max)})`; $('#hb').className = (h.hp < h.max * .3 ? 'low' : '') + (B.sc?.lau ? ' tre' : ''); $('#xb').style.transform = `scaleX(${Math.min(1, B.orb / B.need)})`;
 }
 
 /* ---------- bảng nổi ---------- */
@@ -886,6 +897,7 @@ const act = {
   petinfo() { toast('Dị bản', 'Mạnh gấp 1,6 lần. Có thể nở ra sẵn, hoặc hóa khi nuôi: 25% ở các cấp 5, 10, 15, 20.'); },
   hero(i) { st.hero = +i; if (st.path < 0) { pSel = -1; draw(); pathSheet(); return noi9('nguoi'); } st.chosen = true; save(); closeSheet(); draw(); st.lv ? V.lead.voice(st.hero) : noi9('nguoi'); }, path() { pSel = st.path; pathSheet(); }, pick(i) { pSel = +i; V.am.play(['chem', 'ban', 'dam', 'quat'][i]); pathSheet(); noi9(['kiem', 'cung', 'thuong', 'quat'][i]); }, pathgo() { if (!L.setPath(st, pSel)) return; st.chosen = true; V.am.play('hiem'); save(); closeSheet(); doneMsg = `Theo hệ ${L.WEAPS[st.path].name}`; draw(); }, choose() { chooseSheet(); },
   tease(k) { tease(document.querySelector('.' + k)); }, why(k) { const [a, i] = k.split('_'), T = { plots: `Ô này mở khi tới ${L.REALMS[i - 2]}`, arm: 'Linh mộc của vũ khí này rớt ở map chưa mở', set: 'Bộ này rớt ở map chưa mở', crew: `Chỗ này mở khi tới ${L.SEATAT[i]}` }; say(document.querySelector({ plots: '.plots', arm: '#sheet .tiers', set: '#sheet .tiers', crew: '.crew6' }[a]), T[a]); }, free1() { const o = st.comp.find(x => !L.team(st).includes(x)); if (o) { L.setTeam(st, o.id); beep(500, 900, .15); save(); draw(); } else if (st.lenh || st.stone >= L.rollCost(st)) act.roll(); else toast('Chưa có ai để thêm', 'Kiếm thêm linh thạch hoặc Chiêu Hiền Lệnh rồi bấm Chiêu mộ.'); },
+  ky() { kySheet(); }, kyup(k) { const n = kyNac(); if (!L.kyUp(st, k)) { const g = L.kyGia(st, k); return tease($('#sheet .hnf'), st.ky[k] >= L.KYMAX ? 'Lá này đã tới đỉnh' : st.ky[k] >= L.kyTran(st) ? 'Lên tiểu cảnh giới nữa mới nâng tiếp' : st.ct < g.ct ? 'Thiếu Canh Tinh' : st.thiet < g.thiet ? 'Thiếu Huyền Thiết' : 'Thiếu linh thạch'); } kyM = k; kyS = kyNac() > n ? `Năm lá cùng bậc ${kyNac() * 3}, vòng trận sáng thêm một nấc` : ''; chime(kyS ? [392, 523, 659, 784, 1047] : [523, 659, 784]); V.am.play(kyS ? 'hiem' : 'nhat'); save(); draw(); kySheet(); },
   phu() { phuSheet(); }, phusel(k) { phuSel = k; phuSheet(); }, garden() { gardenSheet(); }, thap() { thapSheet(); }, duyen() { duyenSheet(); }, leo() { closeSheet(); tday(); enter(L.thapMap(st.thap + 1), st.thap + 1); }, daily() { dailySheet(); }, luyenbao(k) { if (!L.luyenBao(st, k)) return; chime([392, 523, 659, 784, 1047]); V.am.play('hiem'); save(); draw(); baoSheet(); }, dd() { ddSheet(); }, ddnhan() { const qua = document.querySelector('.dd9 .nay .o9>i'); if (!L.diemDanh(st, dstr())) return; bay9(qua); chime([523, 659, 784, 1047]); V.am.play('nhat'); save(); draw(); ddSheet(); setTimeout(() => $('#sheet .cs9.n-dd') && closeSheet(), 1500); }, tuu() { tuuSheet(); }, tuuk(k) { bay9(document.querySelector(`[data-a="tuuk:${k}"] .mx`)); const t = L.nhanTuu(st, k); if (t) { tuuN = `Nhận ${num(t.thach)} linh thạch${t.lenh ? `, ${t.lenh} Chiêu Hiền Lệnh` : ''}`; chime([523, 659, 784, 1047]); save(); draw(); } tuuSheet(); }, album() { albumSheet(); }, alb(k) { albK = k; albumSheet(); }, rot() { dt0 = mapSel; openSheet(vAi(0, 'rot')); }, claim(i) { tday(); if (L.claim(st, +i)) { chime([523, 659, 880]); save(); dailySheet(); } }, nogarden() { toast('Dược viên chưa mở', 'Hạ thủ lĩnh đợt 2 ở Thiên Nam để nhặt được Chưởng Thiên Bình.'); }, plot(i) { plotSel = +i; gardenSheet(); }, forge() { forgeSheet(); }, arm(k) { armSel = k; forgeSheet(); }, soul() { soulSheet(); },
   sow(k) { const i = plotSel; if (st.plot[i] || !L.plant(st, i, k)) return; V.phong.gieo(i); beep(300, 500, .15); save(); const n = st.plot.findIndex((p, j) => !p && j < L.plots(st)); if (n >= 0 && Object.values(st.seed).some(Boolean)) plotSel = n; gardenSheet(); },
   water() { const i = plotSel; if (V.phong.ban || !L.water(st, i)) return; V.phong.lam('tuoi', 1.2, { i }); setTimeout(() => chime([660, 990]), 600); save(); gardenSheet(); },
@@ -1226,6 +1238,7 @@ function events() {
     else if (e.type === 'book') { spill(e.f || h, '#5ff0d0', 3, ''); feed(sachI(e.k), L.ARTBOOK[e.k].name, '#9ff2df'); chime([523, 784, 1047]); }
     else if (e.type === 'evo') { big({ t: 0, s: L.EVO[e.k].name, c: '#ffd84a' }); flash = .6; call9(e.k + '_lon', 1); chime([523, 659, 784, 1047, 1319]); }
     else if (e.type === 'zone') { big(B.thap ? { t: 0, s: `Tầng ${B.thap + e.z - 1}`, b: B.def.boss ? 'Trùm trấn tháp' : '', c: '#ffe2a0' } : e.z > 1 ? { t: 0, s: `Đợt ${e.z}`, b: B.def.boss ? 'Trùm sắp tới' : '', c: '#fff' } : { t: 0, s: 'Đợt 1', b: '', c: '#fff' }); }
+    else if (e.type === 'sat') { if ((B.satN = (B.satN || 0) + 1) < 3) note('Đứng lâu, khí huyết ngưng trệ', '#c9c4bd'); }
     else if (e.type === 'trung') note('Trúng đòn liên tiếp, né đi!', '#ff9a86');
     else if (e.type === 'tran') { V.fx.ring(h.x, h.y, L.TRAN.r, '#7fe8c4'); V.am.play('khien'); note(ui.tp ? L.TRAN.name : 'Đứng trong trận càng lâu càng mạnh', '#bff5dc'); if (!ui.tp) { ui.tp = 1; saveUi(); } }
     else if (e.type === 'tranvo') { V.fx.ring(e.x, e.y, e.r, '#ff9a6a'); V.fx.bits(e.x, e.y, 22, '#9ff0cf', 190, { up: 120, z: 6 }); V.am.play('bang'); note('Trận vỡ', '#ffb08a'); }
@@ -1256,10 +1269,11 @@ const showFps = () => { $('#fps')?.remove(); if (ui.fps && B) $('#hud').insertAd
 const wait9 = []; const big = o => { if (!banner) banner = o; else if (!wait9.some(x => x.s === o.s)) { if (wait9.length > 2) wait9.shift(); wait9.push(o); } };
 /* trận pháp: đĩa bát quái chìm trên đất, sáng dần theo thời gian đứng, vành ngoài cạn dần theo giờ còn lại */
 function tranVe(c, T) {
-  const g = V.get('batquai'), q = Math.min(1, T.a * 4), al = q * Math.min(1, T.t), R = T.r * (.7 + .3 * q), k = T.in ? T.u : 0;
-  c.save(); c.translate(T.x, T.y); V.fx.glow(c, 0, 0, R * 2.9, '#3fc79a', al * (.28 + .3 * k));
+  const g = V.get('batquai'), q = Math.min(1, T.a * 4), al = q * Math.min(1, T.t), R = T.r * (.7 + .3 * q), k = T.in ? T.u : 0, N = kyNac(); // N: nấc trận kỳ, mỗi nấc thêm một vành và sáng hơn
+  c.save(); c.translate(T.x, T.y); V.fx.glow(c, 0, 0, R * 2.9, '#3fc79a', al * (.28 + .3 * k + .07 * N));
+  for (let i = 0; i < N; i++) { const a = (calm ? 0 : T.a * (i % 2 ? -.5 : .4)) + i, r = R * (1.07 + i * .065); c.globalAlpha = al * (.34 + .1 * N); c.strokeStyle = ['#bff7dc', '#8fd8ff', '#ffe09a', '#ffb0e0'][i]; c.lineWidth = 1.6 + N * .25; for (let j = 0; j < 5; j++) { c.beginPath(); c.arc(0, 0, r, a + j * 1.2566, a + j * 1.2566 + .86); c.stroke(); } }
   if (g) { c.save(); c.rotate(calm ? 0 : T.a * (.12 + .3 * k)); c.globalAlpha = al * (.5 + .3 * k); c.drawImage(g, -R * .9, -R * .9, R * 1.8, R * 1.8); if (k > .05) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = al * k * .45; c.drawImage(g, -R * .9, -R * .9, R * 1.8, R * 1.8); } c.restore(); }
-  c.globalAlpha = al * .3; c.strokeStyle = '#9ff0cf'; c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, R, 0, 7); c.stroke();
+  c.globalAlpha = al * (.3 + .1 * N); c.strokeStyle = '#9ff0cf'; c.lineWidth = 1.5 + N * .5; c.beginPath(); c.arc(0, 0, R, 0, 7); c.stroke();
   c.globalAlpha = al * .9; c.lineWidth = 2.6; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * T.t / L.TRAN.t); c.stroke(); c.restore();
 }
 const note = (s, c) => s && big({ t: 0, s, c, sm: 1, d: 1.3 });
