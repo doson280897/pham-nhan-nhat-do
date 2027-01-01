@@ -224,7 +224,7 @@
   }
   // Đại yêu của tuần: mỗi thứ hai đổi một trùm và một luật. Chỉ có trùm, ba phút, máu và công theo cảnh giới người chơi. Thắng lần đầu trong tuần mới có thưởng
   const TUANL = [{ k: 'nhanh', name: 'Cuồng Phong', note: 'Lao nhanh hơn, ra đòn liên tục' }, { k: 'vong', name: 'Song Hoàn', note: 'Sau mỗi đòn bắn thêm hai vòng đạn' }, { k: 'goi', name: 'Triệu Hoán', note: 'Cứ vài đòn lại gọi bầy quái' }, { k: 'hut', name: 'Phệ Huyết', note: 'Đánh trúng ngươi thì hồi máu' }, { k: 'khien', name: 'Hộ Thể', note: 'Mỗi chặng máu có thêm một lớp khiên' }];
-  const TUANR = 2, TUANG = 180, TUANH = { 2: 6.6e7, 3: 2.7e8, 4: 8.3e8 }, TUANA = { 2: 1500, 3: 4300, 4: 13500 }, TUANK = { nhanh: 1.5, vong: 1.42, goi: 0.56, hut: 0.96, khien: 1.27 };
+  const TUANR = 2, TUANG = 180, TUANH = { 2: 4.6e7, 3: 2.15e8, 4: 8.3e8 }, TUANA = { 2: 1500, 3: 4300, 4: 13500 }, TUANK = { nhanh: 1.5, vong: 1.42, goi: 0.56, hut: 0.96, khien: 1.27 };
   const tuanSo = t => { const d = new Date(t); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 3) / 7); }; // tuần bắt đầu từ thứ hai, theo giờ của máy
   const tuanMo = st => realm(st.lv) >= TUANR, tuanNay = t => { const w = tuanSo(t), L = TUANL[w % 5]; return { w, map: w % MAPS.length, k: L.k, name: L.name, note: L.note }; }, tuanCo = (st, t) => tuanMo(st) && st.tw < tuanSo(t);
   function tuanTang(st, T) { const M = MAPS[T.map], F = FOES[M.boss], R = Math.min(4, realm(st.lv)), D = stage(T.map, 3); return Object.assign(D, { kind: 2, name: 'Đại yêu', boss: M.boss, tier: R, lv: gearCap(st.lv), H: TUANH[R] * TUANK[T.k] / F.hp, A: TUANA[R] / F.atk }); }
@@ -299,7 +299,7 @@
   const cuOk = (st, s) => { const g = cuGia(st, s); return !!g && !!st.eq[s] && st.cu[s] < cuMax(st) && st.thiet >= g.thiet && st.stone >= g.stone; };
   function cuongHoa(st, s) { if (!cuOk(st, s)) return null; const g = cuGia(st, s), ok = rnd() * 100 < g.tl; st.thiet -= g.thiet; st.stone -= g.stone; if (ok) { st.cu[s]++; st.cf[s] = 0; } else st.cf[s]++; return ok; }
   /* dung luyện: món chính phải từ Pháp bảo, món nuốt cùng ô và không thấp loại hơn; ưu tiên nuốt món kém nhất mà vẫn nâng được */
-  const moi = (st, it) => it.r < 2 ? [] : st.bag.filter(x => x !== it && x.s === it.s && x.r === it.r && !x.x && (x.s || x.w === it.w) && ((it.sa || 0) < DSAO || x.lv > it.lv)).sort((a, b) => !!a.b - !!b.b || a.p - b.p || (a.sa || 0) - (b.sa || 0) || b.lv - a.lv);
+  const moi = (st, it) => it.r < 2 ? [] : st.bag.filter(x => x !== it && x.s === it.s && x.r === it.r && !x.x && !x.tu && (x.s || x.w === it.w) && ((it.sa || 0) < DSAO || x.lv > it.lv)).sort((a, b) => !!a.b - !!b.b || a.p - b.p || (a.sa || 0) - (b.sa || 0) || b.lv - a.lv);
   function dungLuyen(st, it, x = moi(st, it)[0]) { if (!x || !moi(st, it).includes(x)) return false; st.bag = st.bag.filter(y => y !== x); let n = (it.sn || 0) + 1 + DSN.slice(0, x.sa || 0).reduce((a, b) => a + b, 0) + (x.sn || 0); it.sa ||= 0; while (it.sa < DSAO && n >= DSN[it.sa]) n -= DSN[it.sa++]; it.sn = it.sa < DSAO ? n : 0; it.lv = Math.max(it.lv, x.lv); return true; }
   /* sao: hai người cùng sao thành một người hơn một sao, nên 5 sao cần 16 người giống nhau. up = số người trùng đã gặp */
   const SAOM = 5, SAOK = [1, 1.15, 1.35, 1.6, 2], saoOf = up => Math.min(SAOM, Math.floor(Math.log2((up || 0) + 1) + 1e-9) + 1), sao = c => c.sa || 1;
@@ -397,7 +397,7 @@
     }
     return n;
   }
-  const mates = (st, it) => st.bag.filter(x => x.s === it.s && x.r === it.r && x.b === it.b && !x.x && !it.x);
+  const mates = (st, it) => st.bag.filter(x => x.s === it.s && x.r === it.r && x.b === it.b && !x.x && !it.x && !x.tu && !it.tu); // món có dấu tuần không bị ghép, luyện, tự bán; muốn bỏ thì tự tay bán
   const ghepOk = (st, r) => r < 1 || r === 1 && realm(st.lv) >= 2; // ghép ra Pháp bảo phải từ Kết Đan
   function merge(st, it) {
     const g = mates(st, it);
@@ -420,7 +420,7 @@
   function addItem(st, it) { // túi đầy thì món yếu nhất trong túi bị bỏ
     st.bag.push(it); if (it.b && !st.col.includes(it.b + it.s)) st.col.push(it.b + it.s);
     if (st.bag.length <= BAG) return null;
-    const v = x => x.x ? 99 : x.r + (x.b ? 2 : 0), w = st.bag.reduce((a, b) => (v(a) - v(b) || a.lv - b.lv) <= 0 ? a : b);
+    const v = x => x.x || x.tu ? 99 : x.r + (x.b ? 2 : 0), w = st.bag.reduce((a, b) => (v(a) - v(b) || a.lv - b.lv) <= 0 ? a : b);
     st.bag = st.bag.filter(x => x !== w);
     return w;
   }

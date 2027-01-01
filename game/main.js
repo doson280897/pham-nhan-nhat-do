@@ -407,7 +407,7 @@ function schoolSheet() {
 }
 /* dọn túi: chọn phẩm muốn đổi, chạm từng món để giữ lại. Đồ mạnh hơn món đang mặc và vũ khí tự luyện không bao giờ tự chọn */
 let cl = null;
-const clPick = () => st.bag.filter(x => cl.yes.has(x.id) || !cl.no.has(x.id) && cl.q[x.r] && !x.x && (cl.set || !x.b) && !L.better(st, x));
+const clPick = () => st.bag.filter(x => cl.yes.has(x.id) || !cl.no.has(x.id) && cl.q[x.r] && !x.x && !x.tu && (cl.set || !x.b) && !L.better(st, x));
 function cleanSheet() {
   cl ||= { q: [1, 1, 0, 0], set: 0, no: new Set(), yes: new Set() }; const a = clPick(), n = Math.min(L.hanCon(st, 'stone'), a.reduce((s, x) => s + L.price(x), 0)), top = $('#sheet .clb')?.scrollTop, all = st.bag.slice().sort((p, q) => p.r - q.r || L.price(p) - L.price(q));
   openSheet(`${choBack ? `<div class="cho9"><h2>Bán đồ</h2>${coin(st.stone)}</div>` : '<h2>Dọn túi</h2>'}<div class="clq">${L.RARITY.map((r, i) => `<button data-a="clq:${i}" class="${cl.q[i] ? 'on' : ''}" aria-pressed="${!!cl.q[i]}" style="--c:${V.RC[i]}"><i></i>${r.name}<small>${st.bag.filter(x => x.r === i).length}</small></button>`).join('')}<button data-a="cls" class="${cl.set ? 'on' : ''}" aria-pressed="${!!cl.set}" style="--c:#7fe8c8"><i></i>Đồ bộ<small>${st.bag.filter(x => x.b).length}</small></button></div>

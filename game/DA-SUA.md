@@ -4,11 +4,16 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 15:31, 01/01/2027. Mới nhất: bản 86.
-- Vừa xong: vào trận nhanh khi mạng chậm (mục 23).
-- **Đang làm, mỗi món một bản:** phần sót 24 (khung 70 mili giây), rồi chơi thử và viết bàn giao.
-- Sau danh sách này laptop nghỉ và giao mã cho bên web. Việc mới xin để bên web làm, trừ lỗi người chơi gặp.
+- 15:35, 01/01/2027. Mới nhất: bản 87.
+- Vừa xong: mục 39 (không mất món thưởng), mục 23 (bản 86).
+- **Đang làm, mỗi món một bản:** tám trùm vẽ lại, phần sót 24 (khung 70 mili giây), khôi lỗi bản đầu, chơi thử, rồi viết bàn giao và nghỉ.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Mục 39 (túi đầy mất món thưởng Đại yêu), bản 87
+- Món có dấu tuần nay được giữ như thần binh: túi đầy thì bỏ món khác. "Chọn nhanh" lúc dọn túi, ghép và dung luyện ("Nâng nhanh hết") không đụng tới nó. Muốn bỏ thì tự tay bán từng món.
+- Thử (`thu/tuan.js`): túi 60 món bộ, thắng mười tuần khác nhau, còn đủ mười món, rồi bấm ghép hết, dung luyện hết vẫn đủ mười.
+- Máu trùm theo số bên web: Kết Đan `4,6e7`, Nguyên Anh `2,15e8`. Laptop không đo lại.
+- Người đã mất món ở bản 80 tới 86 thì không lấy lại được, tuần này đã tính là nhận rồi.
 
 ## Mục 23, phần sót: vào trận ngay khi mạng chậm, bản 86
 - Mỗi trang phục trong trận một tấm riêng (`than_<tên>.webp`, khoảng 30 KB) thay cho tấm chung 1,5 MB. Trận chỉ đợi hình phải có mới đánh được; hình đồ nhặt và hình vẽ tay dự phòng tải ngay sau khi trận chạy. Gói tiếng ngắn 1,5 MB nhường mạng cho tới khi vào trận, nên mấy giây đầu có thể chưa có tiếng.
