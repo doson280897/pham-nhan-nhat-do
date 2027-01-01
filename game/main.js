@@ -1095,7 +1095,7 @@ function arm(g, w, k) { // vũ khí nằm ngang, tay cầm ở gốc tọa độ
 }
 const cut = (r, z, g) => { g.imageSmoothingQuality = 'high'; g.drawImage(V.get(r[9] || 'than'), r[0], r[1], r[2], r[3], r[4], r[5], r[2] / z, r[3] / z); };
 // mũ và giày đang mang, đè lên từng khung trong trận: mũ xoá trâm cũ rồi đặt theo đầu, giày nhuộm đúng màu món
-const doMac = () => { const [, u, f] = V.lead.now(st.hero, rlm()).split('_x'), k = TK(), T = window.MAC.tran; return { u: u && T.dau[k] ? u : '', f: f && T.de[k] ? f : '', a: [...(u && T.dau[k] ? ['mutran' + st.hero] : []), ...(f && T.de[k] ? ['de_' + k] : [])] }; };
+const doMac = () => { const [, u, f] = V.lead.now(st.hero, rlm()).split('_x'), k = TK(), T = window.MAC?.tran; if (!T) return { u: '', f: '', a: [] }; return { u: u && T.dau[k] ? u : '', f: f && T.de[k] ? f : '', a: [...(u && T.dau[k] ? ['mutran' + st.hero] : []), ...(f && T.de[k] ? ['de_' + k] : [])] }; };
 function dapMac(g, k, m) {
   const T = window.MAC.tran, r = window.THAN[k], z = window.THAN.q, d = T.de[k], h = T.dau[k]; g.save(); g.translate(r[4], r[5]); g.scale(1 / z, 1 / z);
   if (m.f && d) { const im = V.get('de_' + TK()), c = document.createElement('canvas'); c.width = d[1]; c.height = d[2]; const q = c.getContext('2d'), ve = () => q.drawImage(im, d[0], 0, d[1], d[2], 0, 0, d[1], d[2]); ve(); q.globalCompositeOperation = 'multiply'; q.fillStyle = T.mau[m.f]; q.fillRect(0, 0, d[1], d[2]); q.globalCompositeOperation = 'destination-in'; ve(); g.drawImage(c, d[3], d[4]); }

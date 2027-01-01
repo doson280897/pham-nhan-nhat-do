@@ -15,5 +15,6 @@ self.addEventListener('fetch', e => {
   if (q.mode === 'navigate') so = docSo(); // mỗi lần mở game hỏi lại sổ dấu ảnh
   if (/\.(webp|jpg|png|woff2)$/.test(u.pathname) || /\/(am|img)\//.test(u.pathname)) { e.respondWith(anh(q, u)); return; }
   const cat = r => { if (r && r.status === 200 && r.type === 'basic') { const b = r.clone(); caches.open(KHO).then(c => c.put(q.url, b)).catch(() => {}); } return r; };
-  e.respondWith(fetch(q).then(cat).catch(() => caches.open(KHO).then(c => c.match(q.url, { ignoreSearch: true })).then(o => o || (q.mode === 'navigate' ? caches.open(KHO).then(c => c.match(GOC)) : null) || Response.error())));
+  // hỏi lại máy chủ từng file code: bộ nhớ tạm của trình duyệt giữ bản cũ 10 phút, trộn file cũ với file mới là hỏng
+  e.respondWith((q.mode === 'navigate' ? fetch(u.href, { cache: 'no-cache' }).then(r => r.redirected ? fetch(q) : r) : fetch(q, { cache: 'no-cache' })).then(cat).catch(() => caches.open(KHO).then(c => c.match(q.url, { ignoreSearch: true })).then(o => o || (q.mode === 'navigate' ? caches.open(KHO).then(c => c.match(GOC)) : null) || Response.error())));
 });
