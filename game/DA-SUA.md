@@ -2,6 +2,11 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Chọn map: lướt qua ảnh mà chữ chưa đổi: bản 63
+Trước đây chữ đợi cuộn dừng hẳn rồi thêm 90 mili giây mới đổi. Nay ảnh qua nửa màn là tên, lời và đồ rớt đổi ngay trong khung hình đó. Bảng của các map được dựng sẵn lúc tay không vuốt. Khung giữ chiều cao, tên và nút đứng yên khi đổi map, kể cả map khóa. Chạm để nhảy xa thì chữ không nháy qua các map giữa đường.
+- Đo bằng vuốt cảm ứng thật trong Chrome: từ lúc ảnh qua nửa màn tới lúc chữ đổi 0 tới 1 khung hình (cần dưới 50 mili giây), vuốt nhanh năm map liền cũng vậy, không khung nào quá 17 mili giây.
+- Thử trên iPhone thật: vuốt chậm, vuốt nhanh liền mấy map, vuốt tới map khóa rồi vuốt lại. Laptop chưa thử được trên iPhone.
+
 ## Khung chạy vẽ lại lúc 11:36: bản 63
 Đã lấy lại trọn bộ dáng đứng, bốn khung chạy và `.json` của bốn hệ và tám trang phục, cho cả hai nhân vật. Hết mép vuông cạnh tay trái và áo choàng bị cắt (Tử Điện, Thanh Loan, Trúc). Đồ mặc theo vùng sẽ lắp khung chạy khi Drive đủ cả 18 bộ.
 - Thử: ở Luyện Khí, chạy qua lại với Tử Điện và Thanh Loan, nhìn cạnh tay trái. Đạt khi không còn ô vuông tối.

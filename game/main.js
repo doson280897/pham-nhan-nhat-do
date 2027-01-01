@@ -715,24 +715,33 @@ function itemSheet(it) {
 }
 /* chọn map trước khi vào trận: bên dưới là những gì rớt ở map đang chọn */
 let mapSel = -1, hardSel = 0;
-let mapT = 0;
+let mapT = 0, mapP = [], mapDi = -1, mapW = 0; // mapP: bảng của từng map dựng sẵn; mapDi: map đang tự cuộn tới (chạm), -1 là tay đang vuốt; mapW: bề ngang một ảnh
+addEventListener('resize', () => { mapW = 0; });
 const CANH = 'tn hs lt ml tm dt cn tc'.split(' '); // vùng đất đã có tranh thật (ve/that/canh.py ghi)
 function mapSheet() { // cả màn là tranh vùng đất, vuốt ngang để đổi
   if (mapSel < 0) mapSel = lastMap(); V.loi.hush(); $('#gain').classList.remove('go1');
   openSheet(`<div class="bd9"><div class="maps" aria-label="Vuốt ngang để đổi map">${L.MAPS.map((g, j) => { const o = L.mapOpen(st, j); return `<button data-a="map:${j}" class="${o ? '' : 'shut'}" aria-label="${g.name}${o ? '' : ', đang khóa'}" style="--b:url(img/${CANH.includes(g.id) ? 'm_' + g.id : 'bg' + g.bg}.webp)"></button>`; }).join('')}</div><button class="hnl" data-a="close" aria-label="Quay lại">${ic('lui')}</button><div class="chan9"><div class="cham9">${L.MAPS.map(() => '<i></i>').join('')}</div><div id="mi"></div></div></div>`);
-  $('#veil').classList.add('mapv', 'hnv'); const e = $('#sheet .maps'); e.scrollLeft = e.children[mapSel].offsetLeft - (e.clientWidth - e.children[mapSel].offsetWidth) / 2; mapInfo();
-  e.addEventListener('scroll', () => { clearTimeout(mapT); mapT = setTimeout(() => { if (!e.isConnected) return; const m = e.scrollLeft + e.clientWidth / 2; let k = 0, d = 1e9; [...e.children].forEach((b, j) => { if (!b.matches('button')) return; const q = Math.abs(b.offsetLeft + b.offsetWidth / 2 - m); if (q < d) { d = q; k = j; } }); if (k !== mapSel) { mapSel = k; mapInfo(); } }, 90); }, { passive: true });
+  $('#veil').classList.add('mapv', 'hnv'); const e = $('#sheet .maps'); e.scrollLeft = e.children[mapSel].offsetLeft - (e.clientWidth - e.children[mapSel].offsetWidth) / 2;
+  mapP = []; mapDi = -1; mapW = 0; e.addEventListener('pointerdown', () => { mapDi = -1; }, { passive: true }); e.addEventListener('touchstart', () => { mapDi = -1; }, { passive: true });
+  e.addEventListener('scroll', () => { // ảnh qua nửa màn là đổi chữ ngay trong khung đó, không đợi cuộn dừng
+    const k = Math.max(0, Math.min(L.MAPS.length - 1, Math.round(e.scrollLeft / (mapW ||= e.clientWidth || 1)))); mapT = performance.now();
+    if (mapDi >= 0) { if (k === mapDi) mapDi = -1; return; } if (k !== mapSel) { mapSel = k; mapInfo(); }
+  }, { passive: true }); e.addEventListener('scrollend', () => { mapDi = -1; }, { passive: true }); mapInfo();
 }
 function mapInfo() {
-  const i = mapSel, G = L.MAPS[i], op = L.mapOpen(st, i), e = $('#mi'); $('#sheet .maps').querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); }); document.querySelectorAll('.cham9 i').forEach((b, j) => { b.className = j === i ? 'on' : L.mapOpen(st, j) ? '' : 'k'; });
+  const i = mapSel, e = $('#mi'); if (!e) return; $('#sheet .maps').querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', j === i); }); document.querySelectorAll('.cham9 i').forEach((b, j) => { b.className = j === i ? 'on' : L.mapOpen(st, j) ? '' : 'k'; });
+  e.replaceChildren(mapP[i] ||= mapBang(i)); const h = e.firstChild.h ||= e.firstChild.offsetHeight; if (h > (e.h || 0)) e.style.minHeight = (e.h = h) + 'px'; // giữ chiều cao để tên map và nút không nhảy
+  if (!e.cho) { e.cho = 1; const sap = () => { if (!e.isConnected) return; const n = L.MAPS.map((_, j) => j).filter(j => !mapP[j]).sort((a, b) => Math.abs(a - mapSel) - Math.abs(b - mapSel))[0]; if (n === undefined) { e.cho = 0; return; } if (performance.now() - mapT > 160) mapP[n] = mapBang(n); setTimeout(sap, 70); }; setTimeout(sap, 120); } // dựng sẵn bảng các map kế bên lúc tay không vuốt
+}
+function mapBang(i) {
+  const G = L.MAPS[i], op = L.mapOpen(st, i), e = document.createElement('div'), hs = L.hardOpen(st, i, hardSel) ? hardSel : 0; e.className = 'mi9';
   const dau = `<h2>${G.name}</h2>`;
-  if (!op) { e.innerHTML = `${dau}<p class="hns">${LOCK} Chưa đủ trình, cày đi nhé.<br>Mở khi tới ${L.lvName(G.lv)}.</p><button class="go off" data-a="map:${i}">Vào map</button>`; return; }
-  if (!L.hardOpen(st, i, hardSel)) hardSel = 0;
+  if (!op) { e.innerHTML = `${dau}<p class="hns">${LOCK} Chưa đủ trình, cày đi nhé.<br>Mở khi tới ${L.lvName(G.lv)}.</p><button class="go off" data-a="map:${i}">Vào map</button>`; return e; }
   const R = L.rarityAt(G.tier), sk = Object.keys(L.SKINFROM).filter(k => L.SKINFROM[k].map === G.id), rc = st.rec[G.id], tip = t => `data-a="tip:${t}" aria-label="${t}"`;
-  e.innerHTML = `${dau}<p class="say9">${[rc?.k ? 'Xa nhất đợt ' + rc.k : 'Chưa từng đặt chân', tday().map === G.id ? `<b>hôm nay đồ rớt x${dec(L.DAYDROP)}</b>` : ''].filter(Boolean).join(', ')}</p><div class="tiers hard">${L.HARD.map((x, d) => { const o = L.hardOpen(st, i, d); return `<button data-a="hard:${d}" class="${d === hardSel ? 'on' : ''} ${o ? '' : 'shut'}" aria-pressed="${d === hardSel}">${x.name}${o ? '' : LOCK}</button>`; }).join('')}</div>
-  <p class="sub mid">${hardSel ? `Quái x${dec(L.HARD[hardSel].H)}, đồ rớt x${dec(L.HARD[hardSel].drop)}` : `Trang bị bậc ${G.gear[0]}-${G.gear[1]}`} · ${L.RARITY.map((q, j) => j && R[j] ? `<i style="color:${V.RC[j]}">◆ ${R[j]}%</i>` : '').join(' ')}</p>
+  e.innerHTML = `${dau}<p class="say9">${[rc?.k ? 'Xa nhất đợt ' + rc.k : 'Chưa từng đặt chân', tday().map === G.id ? `<b>hôm nay đồ rớt x${dec(L.DAYDROP)}</b>` : ''].filter(Boolean).join(', ')}</p><div class="tiers hard">${L.HARD.map((x, d) => { const o = L.hardOpen(st, i, d); return `<button data-a="hard:${d}" class="${d === hs ? 'on' : ''} ${o ? '' : 'shut'}" aria-pressed="${d === hs}">${x.name}${o ? '' : LOCK}</button>`; }).join('')}</div>
+  <p class="sub mid">${hs ? `Quái x${dec(L.HARD[hs].H)}, đồ rớt x${dec(L.HARD[hs].drop)}` : `Trang bị bậc ${G.gear[0]}-${G.gear[1]}`} · ${L.RARITY.map((q, j) => j && R[j] ? `<i style="color:${V.RC[j]}">◆ ${R[j]}%</i>` : '').join(' ')}</p>
   <div class="drops"><button ${tip('Trùm ' + L.FOES[G.boss].name + (rc?.b ? `, đã hạ ${rc.b} lần` : ''))}><canvas data-f="${G.boss}"></canvas></button>${[0, 1, 2].map(s => `<button ${tip(`Bộ ${L.SETS[G.id].name}, đang mặc ${L.setCount(st.eq)[G.id] || 0} trên 5`)} style="--c:${L.SETS[G.id].c}">${pcOf(G.id, s)}</button>`).join('')}${G.books.map(k => `<button ${tip(`Công pháp ${L.ARTBOOK[k].name}, ${st.book[k] ? 'tầng ' + st.book[k].lv : 'chưa có'}`)} class="${st.book[k] ? '' : 'new'}">${sachI(k)}</button>`).join('')}${sk.map(k => `<button ${tip(`Trang phục ${L.SKINS[k]}, ${st.skins.includes(k) ? 'đã có' : L.FOES[L.SKINFROM[k].foe].name + ' rớt, rất hiếm'}`)} class="${st.skins.includes(k) ? '' : 'dark'}"><canvas data-s="${k}"></canvas></button>`).join('')}</div>
-  <div class="vao9"><button class="go" data-a="enter">Vào map</button><button class="rot9" data-a="rot">Tỉ lệ rớt</button></div>`; pics(e);
+  <div class="vao9"><button class="go" data-a="enter">Vào map</button><button class="rot9" data-a="rot">Tỉ lệ rớt</button></div>`; pics(e); return e;
 }
 const tales = (m, z) => (T.at[L.MAPS[m].id][z] || []).map(k => T.cua(k, st.hero)).filter(k => !st.seen.includes(k));
 function tell(ks, then) { ks.length ? story(ks[0], () => tell(ks.slice(1), then)) : then(); }
@@ -886,8 +895,8 @@ const act = {
   soulup() { if (L.soulUp(st)) { chime([392, 523, 659, 784, 1047]); save(); draw(); soulSheet(1); } },
   sets() { setSel = ''; setSheet(); }, set(k) { setSel = k; setSheet(); }, schools() { schSel = ''; schoolSheet(); }, sch(k) { schSel = k; schoolSheet(); },
   dt(i) { if (!L.mapOpen(st, +i)) return tease($('#sheet .tiers')); dt0 = +i; act.info('rot'); }, info(k) { if ($('#veil').hidden) dt0 = lastMap(); openSheet(vAi(0, k)); }, bag(k) { bagTab = k; draw(); }, mate(k) { mate = k; draw(); },
-  go() { mapSel = -1; hardSel = ui.hard || 0; mapSheet(); }, hard(d) { if (!L.hardOpen(st, mapSel, +d)) { const b = $('#sheet .hard'); b.querySelector('.tease')?.remove(); const e = document.createElement('p'); e.className = 'tease'; e.setAttribute('role', 'status'); e.textContent = `Qua đợt ${L.HARDAT} ở bậc ${L.HARD[d - 1].name} đã nhé`; b.append(e); return beep(260, 180, .16); } hardSel = +d; mapInfo(); },
-  buy(i) { if (B?.buy(+i)) { chime([659, 880]); save(); shopSheet(); } }, bye() { closeSheet(); }, map(i) { const e = $('#sheet .maps'), b = e.children[+i]; mapSel = +i; e.scrollTo({ left: b.offsetLeft - (e.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); mapInfo(); if (!L.mapOpen(st, +i)) tease($('#mi')); }, enter() { ui.map = mapSel; ui.hard = hardSel; saveUi(); closeSheet(); start(mapSel); }, totu() { closeSheet(); act.tab('tu'); },
+  go() { mapSel = -1; hardSel = ui.hard || 0; mapSheet(); }, hard(d) { if (!L.hardOpen(st, mapSel, +d)) { const b = $('#sheet .hard'); b.querySelector('.tease')?.remove(); const e = document.createElement('p'); e.className = 'tease'; e.setAttribute('role', 'status'); e.textContent = `Qua đợt ${L.HARDAT} ở bậc ${L.HARD[d - 1].name} đã nhé`; b.append(e); return beep(260, 180, .16); } hardSel = +d; mapP = []; mapInfo(); },
+  buy(i) { if (B?.buy(+i)) { chime([659, 880]); save(); shopSheet(); } }, bye() { closeSheet(); }, map(i) { const e = $('#sheet .maps'), b = e.children[+i]; mapSel = mapDi = +i; e.scrollTo({ left: b.offsetLeft - (e.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); mapInfo(); if (!L.mapOpen(st, +i)) tease($('#mi')); }, enter() { if (!L.hardOpen(st, mapSel, hardSel)) hardSel = 0; ui.map = mapSel; ui.hard = hardSel; saveUi(); closeSheet(); start(mapSel); }, totu() { closeSheet(); act.tab('tu'); },
   eat(t, all) { const a = st.lv; let n = 0; while (L.takePill(st, +t)) { n++; if (!all) break; } if (n) { chime(st.lv > a ? [523, 659, 880] : [440, 523]); again(); } }, eatall(t) { act.eat(t, 1); }, eatbest() { let t = 12; while (t && !st.khi[t]) t--; act.eat(t); },
   cho() { choK = 'mua'; choSheet(); V.loi.tiem('chao'); }, chot(k) { if (k === 'ban') { cl = null; choBack = 1; return cleanSheet(); } choK = k; choSheet(); }, xemh(i) { hangSheet(+i); }, mua(i) { const x = L.market(st, dstr()).o[+i]; if (x.s) return; if (st.stone < x.c) { say($('#sheet .hang8') || $('.sap9'), `Thiếu ${num(x.c - st.stone)} linh thạch`); return V.loi.tiem('thieu'); } if (L.buyMarket(st, +i)) { V.am.play('hiem', .3); save(); choSheet(); V.loi.tiem('mua'); } },
   bocc(i) { bocT = +i; choSheet(); }, bocgo() { bocGo(); }, bocnua() { V.trieu.close(); bocGo(); }, bocve() { V.trieu.close(); draw(); choSheet(); }, bocxem() { V.trieu.close(); draw(); const it = bocLast && find(bocLast.id); it ? itemSheet(it) : choSheet(); },
