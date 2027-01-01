@@ -8,6 +8,9 @@ Dung luyện có hình lò nuốt đồ, Thả đi có hình xích đứt, cả 
 ## 2. Màn Thành tựu khó hiểu: xong, bản 47
 Tám hàng vừa một màn: hình, việc cần làm, thanh tiến độ, bậc, phần thưởng. Nhận được thì lên đầu kèm nút Nhận, xong năm bậc thì mờ và xuống cuối.
 
+## 15. Phù lục: xong phần đầu, bản 50 (trận pháp, khôi lỗi làm sau)
+Động phủ có bàn vẽ phù (mở cùng lúc với dược viên). Chọn một trong bốn lá, tô theo nét mờ trên giấy vàng bằng một ngón tay; lệch hay nhấc tay chỉ tô lại nét đó, xong mới trừ linh thảo và linh thạch, đều tay được hai tấm. Trong trận phù nằm mép trái, chạm là dùng, mỗi loại hai tấm một trận: Hỏa Long (lửa quanh người), Kim Cang (khiên), Định Thân (quái đứng yên 3 giây), Tụ Linh (hút linh khí, hồi máu). Thủ lĩnh và trùm đôi khi rơi phù. Save cũ được tặng mỗi loại hai tấm.
+
 ## 16. Nút Nhận xấu: xong, bản 50
 Bỏ nút bầu dục, chính phần thưởng là chỗ bấm: linh thạch to, quầng vàng dịu, chữ "Nhận" nhỏ. Chạm thì món bay lên. Nhiệm vụ ngày và Điểm danh dùng cùng kiểu. Chữ "Vượt tổng 5 đợt ở các map" đã đổi.
 
