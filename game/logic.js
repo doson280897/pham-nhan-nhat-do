@@ -224,7 +224,7 @@
   }
   // Đại yêu của tuần: mỗi thứ hai đổi một trùm và một luật. Chỉ có trùm, ba phút, máu và công theo cảnh giới người chơi. Thắng lần đầu trong tuần mới có thưởng
   const TUANL = [{ k: 'nhanh', name: 'Cuồng Phong', note: 'Lao nhanh hơn, ra đòn liên tục' }, { k: 'vong', name: 'Song Hoàn', note: 'Sau mỗi đòn bắn thêm hai vòng đạn' }, { k: 'goi', name: 'Triệu Hoán', note: 'Cứ vài đòn lại gọi bầy quái' }, { k: 'hut', name: 'Phệ Huyết', note: 'Đánh trúng ngươi thì hồi máu' }, { k: 'khien', name: 'Hộ Thể', note: 'Mỗi chặng máu có thêm một lớp khiên' }];
-  const TUANR = 2, TUANG = 180, TUANH = { 2: 2.8e7, 3: 1.44e8, 4: 8.3e8 }, TUANA = { 2: 1500, 3: 4300, 4: 13500 }, TUANK = { nhanh: 1.5, vong: 1.49, goi: 0.62, hut: 0.84, khien: 1.27 };
+  const TUANR = 2, TUANG = 180, TUANH = { 2: 6.6e7, 3: 2.7e8, 4: 8.3e8 }, TUANA = { 2: 1500, 3: 4300, 4: 13500 }, TUANK = { nhanh: 1.5, vong: 1.42, goi: 0.56, hut: 0.96, khien: 1.27 };
   const tuanSo = t => { const d = new Date(t); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 3) / 7); }; // tuần bắt đầu từ thứ hai, theo giờ của máy
   const tuanMo = st => realm(st.lv) >= TUANR, tuanNay = t => { const w = tuanSo(t), L = TUANL[w % 5]; return { w, map: w % MAPS.length, k: L.k, name: L.name, note: L.note }; }, tuanCo = (st, t) => tuanMo(st) && st.tw < tuanSo(t);
   function tuanTang(st, T) { const M = MAPS[T.map], F = FOES[M.boss], R = Math.min(4, realm(st.lv)), D = stage(T.map, 3); return Object.assign(D, { kind: 2, name: 'Đại yêu', boss: M.boss, tier: R, lv: gearCap(st.lv), H: TUANH[R] * TUANK[T.k] / F.hp, A: TUANA[R] / F.atk }); }
@@ -1108,7 +1108,7 @@
       if (this.buff.ne > 0) { if (h.safe <= 0) { h.safe = 0.4; this.emit('miss'); } return; }
       if (!big && h.safe > 0) return;
       h.safe = big ? 0.35 : 0.16; if (big && this.tran?.in) { this.emit('tranvo', { x: this.tran.x, y: this.tran.y, r: this.tran.r }); this.tran = null; }
-      const gt = 70 / (70 + this.s.def); let d = d0 * between(0.9, 1.1) * gt; if (pc && realm(this.st.lv) > 0 && !(this.pcT > this.time)) { const n = this.pcN = this.time < (this.pcH || 0) ? Math.min(5, this.pcN + 1) : 0; this.pcH = this.time + 6; d = Math.max(d, h.max * pc * (0.8 + 0.2 * realm(this.st.lv)) * (0.5 + 0.5 * gt)) * (1 + 0.5 * n); this.pcT = this.time + 0.45; if (n === 3) this.emit('trung'); } d = Math.max(1, Math.round(d * (this.buff.thu > 0 ? 0.5 : 1)));
+      const gt = 70 / (70 + this.s.def); let d = d0 * between(0.9, 1.1) * gt; if (pc && realm(this.st.lv) > 0 && !(this.pcT > this.time)) { const n = this.pcN = this.time < (this.pcH || 0) ? Math.min(5, this.pcN + 1) : 0; this.pcH = this.time + 6; d = Math.max(d, h.max * pc * (0.8 + 0.2 * realm(this.st.lv)) * (0.5 + 0.5 * gt)) * (1 + 0.5 * n); this.pcT = this.time + 0.45; if (n === 3) this.emit('trung'); } if (this.im > 4) d *= 1.8; /* đại yêu: đứng yên quá 4 giây thì đòn nào cũng đau hơn */ d = Math.max(1, Math.round(d * (this.buff.thu > 0 ? 0.5 : 1)));
       const ab = Math.min(h.sh, pc && this.pcN > 2 ? Math.round(d / 2) : d); h.sh -= ab; h.hp -= d - ab;
       this.emit('hurt', { d, big, f });
       if (this.tuan?.k === 'hut' && big && this.chief && !this.chief.dead) { const c = this.chief, n = Math.min(c.max - c.hp, Math.round(c.max * 0.01)); if (n > 0) { c.hp += n; this.emit('hutc', { f: c, d: n }); } }
@@ -1248,7 +1248,7 @@
     }
     step(dt, mx = 0, my = 0) {
       if (this.over || this.choice) return;
-      const h = this.hero; this.time += dt; if (this.tuan && this.time > TUANG) { this.het = 1; this.over = 'lose'; this.emit('lose'); return; }
+      const h = this.hero; this.time += dt; if (this.tuan) this.im = Math.hypot(mx, my) > 0.1 ? 0 : (this.im || 0) + dt; if (this.tuan && this.time > TUANG) { this.het = 1; this.over = 'lose'; this.emit('lose'); return; }
       for (let i = 0; i < this.n; i++) this.cd[i] = Math.max(0, this.cd[i] - dt);
       this.tranTick(dt); for (const k in this.buff) this.buff[k] = Math.max(0, this.buff[k] - dt);
       h.safe -= dt;

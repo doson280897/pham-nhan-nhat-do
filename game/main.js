@@ -235,7 +235,7 @@ function thapSheet() { // tháp cao dần từ dưới lên: năm tầng của k
 function tuanSheet() {
   const T = L.tuanNay(nay()), M = L.MAPS[T.map], F = L.FOES[M.boss], co = L.tuanCo(st, nay()), con = 7 - (new Date(nay()).getDay() + 6) % 7;
   canh9('tuan', 'Đại yêu', `Còn ${con} ngày thì đổi trùm khác`, `<div class="ty9"><img src="img/b_${M.id}.webp" alt=""><h3>${F.name}</h3><p><b>${T.name}</b>${T.note}</p><div class="da9" aria-label="Dấu ấn đã có ${st.dau.length}/8">${L.MAPS.map(m => `<i class="${st.dau.includes(m.id) ? 'co' : ''} ${m.id === M.id ? 'nay' : ''}"><canvas data-f="${m.boss}"></canvas></i>`).join('')}</div></div>`,
-    `<p class="hns tq9">${co ? `<span>${ic('do')}<b>Pháp bảo, dấu tuần</b></span><span>${ctI}<b>5</b></span>` : `<span>${ic('xong')}<b>Đã nhận thưởng tuần này</b></span>`}</p><button class="go" data-a="danhtuan">Khiêu chiến</button><p class="hns">Hạ trong ba phút. Thua không mất gì, đánh lại tùy ý.</p>`, '#ff9a7a');
+    `<p class="hns tq9">${co ? `<span>${ic('do')}<b>Pháp bảo, dấu tuần</b></span><span>${ctI}<b>5</b></span>` : `<span>${ic('xong')}<b>Đã nhận thưởng tuần này</b></span>`}</p><button class="go" data-a="danhtuan">Khiêu chiến</button><p class="hns">Hạ trong ba phút, đừng đứng yên lâu. Thua không mất gì, đánh lại tùy ý.</p>`, '#ff9a7a');
 }
 function tuuSheet() { // mỗi hàng một việc: hình, việc cần làm kèm tiến độ, phần thưởng. Nhận được lên đầu, xong hết xuống cuối
   const H = { kill: '<canvas data-f="soi"></canvas>', boss: '<canvas data-f="loi"></canvas>', lien: '<i class="ch8" style="--i:3;--h:0"></i>', xa: '<i class="dat9"></i>', canh: `<canvas data-p="${L.HEROES[st.hero].id}"></canvas>`, ban: '<canvas data-p="linh"></canvas>', bo: pcOf('hs', 1), cay: mx(1) };

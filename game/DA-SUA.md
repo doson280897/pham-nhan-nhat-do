@@ -4,11 +4,16 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 15:08, 01/01/2027. Mới nhất: bản 82.
-- Vừa xong: mục 32 chỗ sót, mục 38.
-- **Đang làm, mỗi món một bản:** máu trùm tuần (còn quá dễ theo số đo của bên web), cây đá mới, mục 37, phần sót 23 và 24, mục 30 phần B, khôi lỗi.
+- 15:12, 01/01/2027. Mới nhất: bản 83.
+- Vừa xong: độ khó trùm tuần.
+- **Đang làm, mỗi món một bản:** cây đá mới, mục 37, phần sót 23 và 24, mục 30 phần B, khôi lỗi.
 - Sau danh sách này laptop nghỉ và giao mã cho bên web. Việc mới xin để bên web làm, trừ lỗi người chơi gặp.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Mục 26, chỉnh độ khó sau số đo của bên web, bản 83
+- Máu trùm: Kết Đan `6,6e7` (gấp 2,4 lần bản 78), Nguyên Anh `2,7e8` (gấp 1,9), Hóa Thần giữ nguyên. Máy chơi chỉ số sau mục 33 mạnh hơn số laptop dùng lúc đầu, bên web nói đúng.
+- Đứng yên quá 4 giây thì đòn nào của đại yêu cũng đau gấp 1,8 lần.
+- Đo bằng cách của `do-kho/dai-yeu.js` với bản lưu máy chơi sau mục 33 (bốn hệ): cuối Kết Đan né thắng 19/30, đứng 0/15; cuối Nguyên Anh né 20/40, đứng 0/20. Hóa Thần không đo lại, chỉ có số 9/20 của bên web và 48% của laptop ở bản 78; từ đó ba luật đổi hệ số một chút (Phệ Huyết khó hơn, hai luật kia dễ hơn).
 
 ## Mục 32, chỗ sót khi mất mạng, bản 82
 - `tai.js`: đã ngắt thì không báo số MB nữa, nên chữ "Mất mạng, đã giữ phần tải rồi" và "hết chỗ trống" không bị đè.
