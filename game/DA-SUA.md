@@ -5,6 +5,10 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 ## Bên web báo
 - Người chơi cho laptop nghỉ lúc 16:23, 01/01/2027. Từ bản 91 bên web sửa game.
 
+## Bước đi thật của quái và đồng hành, bản 92
+- Tên cướp và sói ở Thiên Nam, Tống Mông và Ngân Nguyệt có khung bước đi riêng. Con nào chưa có khung thì đi như cũ. Chân chạy theo quãng đường, đứng lại thì về hình đứng.
+- Đóng khung mới: `python3 tu-web/cong-cu/dong-buoc.py <thư mục ảnh>`, nó tự dò cỡ và chỗ đặt cho trùng hình đứng, ghi vào `buoc.js` và `img/buoc_<tên>.webp`. Trận chỉ tải khung của vùng đang đánh và người đang ra trận.
+
 ## Mốc Kết giao và sáu tranh truyện, bản 91
 - Mục 40: mốc cuối "Kết giao" là 27 đồng hành, không còn là 28. Thử bản lưu đủ 27 người: nhận được quà, bốn mốc trước giữ nguyên.
 - Thay tranh 306c, 307c, 404c, 406c, 608c và 209c (bản vẽ lại lần hai, hết mảng xám).
