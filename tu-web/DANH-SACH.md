@@ -4,16 +4,15 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
-## 2027-01-01, 10:30: đồ đang mặc và khung chạy, trên Drive (thư mục pham_nhan)
+## 2027-01-01, cập nhật 11:23: khung chạy và đồ đang mặc, trên Drive (thư mục pham_nhan)
 
-- **Làm được ngay, mục 3 trong `LOI-CAN-SUA.md`** (nhân vật hiện đúng đồ đang mặc): đủ 18 ảnh sảnh `bo-<hl|ncu>-<bộ>` đã có
-- **Sắp có**, giờ dự kiến:
-  - 10:36: bước chạy 2 và 4 vẽ thật, cho các hệ vũ khí
-  - 10:56: dáng trong trận của 18 bộ đồ mặc
-  - 11:18: bước chạy 2 và 4, cho tám bộ trang phục
-  - 12:05: đủ bốn bước chạy của các bộ đồ mặc, xong bộ nào có bộ đó
-  - 14:05: 74 tranh truyện còn lại, thay cho giờ ghi ở mục 08:33 bên dưới
-- **Khung chạy, chép lại cả bốn**: tên giữ nguyên, `tran-<hl|ncu>-<dáng>-chay-1` tới `-4.png`. Bước 1 và 3 cũng vẽ lại sáng nay, bước 3 giờ đưa chân kia lên trước. Nên chờ bước 2 và 4 là ảnh thật rồi lấy cả bốn một lần
+- **Khung chạy, lắp được ngay**: từ 11:19 đủ cả bốn bước vẽ thật, `tran-<hl|ncu>-<dáng>-chay-1` tới `-4.png`, cho cả hai nhân vật:
+  - hệ kiếm, quạt, cung
+  - tám bộ trang phục: `da`, `truc`, `loan`, `dien`, `lien`, `nguyet`, `long`, `ho`
+  - Chép lại cả bốn bước, kể cả bước 1 và 3 đã lấy trước đó: hai bước này vẽ lại sáng nay, bước 3 giờ đưa chân kia lên trước
+- **Khung chạy của đồ mặc, có dần từng bộ**: `bo-tn` đã đủ, kế tiếp là `bo-hs`, xong cả 18 khoảng 12:05
+- **Ảnh sảnh của đồ mặc, lắp được ngay**: đủ 18 ảnh `bo-<hl|ncu>-<bộ>`, dùng cho mục 3 trong `LOI-CAN-SUA.md`
+- Sau đó máy vẽ 74 tranh truyện còn lại, dự kiến xong khoảng 14:05, thay cho giờ ghi ở mục 08:33 bên dưới
 - File nào còn là bản chép của dáng đứng thì `DANH-SACH.txt` trên Drive có ghi, đừng lắp file đó
 
 ## 2027-01-01, 09:30: ảnh cho màn Bốc bảo, trên Drive (thư mục pham_nhan)
