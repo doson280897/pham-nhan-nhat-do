@@ -1,1 +1,1 @@
-window.BAN = { n: 106, luc: '01/01 19:45' }; // tự ghi khi đẩy code (thu/day-len.sh), đừng sửa tay
+window.BAN = { n: 107, luc: '01/01 19:50' }; // tự ghi khi đẩy code (thu/day-len.sh), đừng sửa tay
