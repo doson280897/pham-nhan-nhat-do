@@ -4,11 +4,16 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 14:42, 01/01/2027. Mới nhất: bản 79.
-- Vừa xong: 11 tranh truyện.
-- **Đang làm: mục 26, trùm tuần** (sửa `logic.js`, `main.js`, `giao-dien.css`). Còn bước 2: màn chờ, đồng hồ, khiên, dấu ấn, rồi mới hiện nút.
+- 14:52, 01/01/2027. Mới nhất: bản 80.
+- Vừa xong: trùm tuần (mục 26), chơi được từ Kết Đan.
+- **Đang làm: cây đá mới trên map** (sáu vùng), chỉ đụng `that.js`, hình và một dòng trong `main.js`.
 - Kế tiếp: phần sót mục 23 và 24. Khôi lỗi chưa làm.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Mục 26 (trùm tuần), bước 2 trên 2: màn hình và thưởng, bản 80
+- Hành trình có mục **Đại yêu** (từ Kết Đan): hình lớn của trùm tuần này, luật của tuần, thưởng, nút Khiêu chiến. Trong trận có đếm ngược ba phút và thanh khiên. Hạ rồi thì có dấu ấn trong Sổ sưu tập, trang Trùm. Món thưởng có dấu tuần ở góc.
+- Đã thử trên laptop (`thu/dai-yeu.py`): Trúc Cơ chưa thấy, hết giờ là thua và không được gì, thắng lần đầu có thưởng, thắng lần hai cùng tuần không có thêm, lưu rồi mở lại còn nguyên. Xem ảnh ở 375x664 và 440x796.
+- **Nhờ bên web thử:** đánh tay thật ở cuối Kết Đan và cuối Nguyên Anh xem ba phút có vừa không. Số đo ở bước 1 là của máy chơi, không phải người.
 
 ## Tranh truyện, bản 79
 Đã soi và lắp: `106d 203d 209d 303d 306d 307d 404d 406d 608d 610d`, thay `805c` bằng bản vẽ lại. `803d` bản đầu hỏng, đã lắp bản vẽ lại lúc 14:45. Xem lại ở Hành trình, Cốt truyện.
