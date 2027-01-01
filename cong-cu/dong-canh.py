@@ -33,3 +33,9 @@ def o(ten,f,c,w):
     luu(S,ten)
 o('avt',[f'avt-{h}-{i}' for h in('hl','ncu') for i in range(1,7)],6,256)
 o('khung',[f'khung-cg-{i}' for i in range(1,7)]+[f'khung-tt-{i}' for i in range(1,9)],7,288)
+# bốn chiêu lớn ở cột 6, 7 của tấm chiêu (7 cột, ô 192; hàng trên Hàn Lập, hàng dưới Nam Cung Uyển)
+if os.path.exists(f'{D}/chieu-hl-6.png'):
+    S=Image.open(O+'chieu.webp').convert('RGB')
+    for r,h in enumerate(('hl','ncu')):
+        for c in(6,7):S.paste(Image.open(f'{D}/chieu-{h}-{c}.png').convert('RGB').resize((192,192),3),((c-1)*192,r*192))
+    luu(S,'chieu',88)

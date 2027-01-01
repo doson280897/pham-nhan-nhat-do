@@ -127,7 +127,7 @@
       { name: 'Kiếm Vực', cd: 14, all: 1, mul: 1.3, stun: 1.6, note: 'Choáng quái quanh người' },
       { name: 'Khai Thiên', cd: 22, one: 1, mul: 6, note: 'Bổ thẳng con mạnh nhất' },
       { name: 'Tích Tà Thần Lôi', cd: 12, kn: 'loi', mul: 3.2, stun: 0.7, n: 10, note: 'Sét vàng nhảy qua 10 con' },
-      { name: 'Đại Canh Kiếm Trận', cd: 24, kn: 'tran', mul: 0.9, t: 6, note: 'Vòng kiếm theo người chém 6 giây' }] },
+      { name: 'Thanh Trúc Kiếm Trận', cd: 24, kn: 'tran', mul: 0.9, t: 6, note: 'Vòng kiếm theo người chém 6 giây' }] },
     { id: 'van', name: 'Nam Cung Uyển', job: 'Châm tu', need: 1, atk: 0.92, hp: 0.86, spd: 25, crit: 12, say: 'Đánh nhanh, máu mỏng', skills: [
       { name: 'Phi Châm', cd: 3.6, mul: 2, brk: 3.2, stun: 1.6, note: 'Phóng xuyên một đường, phá gồng' },
       { name: 'Mưa Hoa', cd: 9, all: 1, mul: 0.9, psn: 1.5, note: 'Quái quanh người trúng độc' },
@@ -629,7 +629,7 @@
     return g;
   }
 
-  const newState = () => ({ v: 2, av: [-1, ''], nl: { cot: 0, hon: 0, dan: 0, phu: 0 }, tw: 0, dau: [], ky: { kim: 0, moc: 0, thuy: 0, hoa: 0, tho: 0 }, gio: 0, hn: { d: '', stone: 0, herb: 0, khi: 0 }, am: 0, phu: { hoa: 2, kim: 2, dinh: 2, tu: 2 }, thap: 0, path: -1, ct: 0, thiet: 0, cu: [0, 0, 0, 0, 0], cf: [0, 0, 0, 0, 0], kl: [0, 0, 0], pf: 0, t: 0, hero: 0, cl: 1, cx: 0, stone: 0, chosen: false, npc: [], comp: [], team: [0, 0, 0, 0, 0, 0], pets: [], pet: 0, lenh: 1, pity: 0, best: 0, book: {}, bookOn: [], skins: [], skin: '', meat: 0, egg: Array(13).fill(0), khi: Array(13).fill(0), herb: 0, dot: Array(13).fill(0), the: 0, than: 0, fail: 0, seen: [], pn: 1, plot: [null, null, null, null, null, null], seed: { thao: 1, lt: 0, ml: 0, tm: 0, cn: 0 }, dew: 3, gt: 0, wood: { lt: [0, 0], ml: [0, 0], tm: [0, 0], cn: [0, 0] }, mat: { lt: 0, ml: 0, tm: 0, cn: 0 }, van: 0, na: 0, col: [], bao: { kiem: [0, 0], si: [0, 0], dinh: [0, 0] }, dd: { d: '', n: 0 }, dem: { kill: 0, boss: 0, lien: 0, cay: 0 }, tt: {}, day: null, lv: 0, xp: 0, open: 1, rec: {}, eq: [null, null, null, null, null], bag: [], nextId: 1, wins: 0, mute: false, auto: true, tip: 0 });
+  const newState = () => ({ v: 2, qn: 1, av: [-1, ''], nl: { cot: 0, hon: 0, dan: 0, phu: 0 }, tw: 0, dau: [], ky: { kim: 0, moc: 0, thuy: 0, hoa: 0, tho: 0 }, gio: 0, hn: { d: '', stone: 0, herb: 0, khi: 0 }, am: 0, phu: { hoa: 2, kim: 2, dinh: 2, tu: 2 }, thap: 0, path: -1, ct: 0, thiet: 0, cu: [0, 0, 0, 0, 0], cf: [0, 0, 0, 0, 0], kl: [0, 0, 0], pf: 0, t: 0, hero: 0, cl: 1, cx: 0, stone: 0, chosen: false, npc: [], comp: [], team: [0, 0, 0, 0, 0, 0], pets: [], pet: 0, lenh: 1, pity: 0, best: 0, book: {}, bookOn: [], skins: [], skin: '', meat: 0, egg: Array(13).fill(0), khi: Array(13).fill(0), herb: 0, dot: Array(13).fill(0), the: 0, than: 0, fail: 0, seen: [], pn: 1, plot: [null, null, null, null, null, null], seed: { thao: 1, lt: 0, ml: 0, tm: 0, cn: 0 }, dew: 3, gt: 0, wood: { lt: [0, 0], ml: [0, 0], tm: [0, 0], cn: [0, 0] }, mat: { lt: 0, ml: 0, tm: 0, cn: 0 }, van: 0, na: 0, col: [], bao: { kiem: [0, 0], si: [0, 0], dinh: [0, 0] }, dd: { d: '', n: 0 }, dem: { kill: 0, boss: 0, lien: 0, cay: 0 }, tt: {}, day: null, lv: 0, xp: 0, open: 1, rec: {}, eq: [null, null, null, null, null], bag: [], nextId: 1, wins: 0, mute: false, auto: true, tip: 0 });
 
   function clean(o) { // bản lưu hỏng hoặc bị sửa thì chỉ giữ phần hợp lệ
     const s = newState(), int = (v, a, b, d) => Number.isFinite(v) ? Math.min(b, Math.max(a, Math.floor(v))) : d;
@@ -688,7 +688,8 @@
       const n = { id: s.nextId++, name: MEN[look].name, look, roots: MEN[look].roots.slice(), lv, up, sa }; ids[c.id] = n.id; s.comp.push(n);
     }
     if (Array.isArray(o.team)) s.team = [0, 1, 2, 3, 4, 5].map(i => ids[o.team[i]] || 0).map((x, i, a) => a.indexOf(x) === i ? x : 0);
-    if (!o.nl && (s.lv || s.wins)) { s.nl.cot += 3 * nlArt(s.the); s.nl.hon += 3 * nlArt(s.than); s.nl.dan += 20 + 3 * team(s).reduce((a, c) => a + nlComp(c), 0); s.nl.phu += 30; } // bản lưu trước khi có nguyên liệu riêng: tặng đủ nâng tiếp vài cấp
+    s.qn = 1; if (o.nl && !o.qn && !s.the && !s.than && !Object.values(s.nl).some(Boolean) && (s.wins || s.comp.length)) Object.assign(s.nl, { cot: 9, hon: 9, dan: 20, phu: 30 }); // ván còn ở Phàm Nhân chưa kịp nhận quà của bản 117
+    if (!o.nl && (s.lv || s.wins || s.comp.length)) { s.nl.cot += 3 * nlArt(s.the); s.nl.hon += 3 * nlArt(s.than); s.nl.dan += 20 + 3 * team(s).reduce((a, c) => a + nlComp(c), 0); s.nl.phu += 30; } // bản lưu trước khi có nguyên liệu riêng: tặng đủ nâng tiếp vài cấp
     if (Array.isArray(o.pets)) for (const p of o.pets.slice(0, PETCAP)) if (PETS[p?.k]) { const n = { id: s.nextId++, k: p.k, lv: int(p.lv, 1, PLV, 1), mut: !!p.mut }; n.top = int(p.top, n.lv, PLV, n.lv); if (o.pet === p.id) s.pet = n.id; s.pets.push(n); }
     if (o.cho && typeof o.cho.d === 'string' && Array.isArray(o.cho.o)) { const a = o.cho.o.slice(0, 6).filter(x => x && ['ct', 'khi', 'lenh', 'herb', 'egg', 'dew', 'do'].includes(x.k)).map(x => ({ k: x.k, c: int(x.c, 1, 1e9, 1e9), s: x.s ? 1 : 0, ...(x.k === 'do' ? { it: item(x.it) } : {}) })).filter(x => x.k !== 'do' || x.it); if (a.length) s.cho = { d: o.cho.d.slice(0, 10), o: a }; }
     joinNpc(s);
