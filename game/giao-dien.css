@@ -450,3 +450,4 @@ header button{color:#c4cfd4}
 .pt8.boc .boc9 i{width:58px;height:58px}.pt8.boc .tl9{margin:0;text-shadow:0 1px 4px #000}.pt8.boc .chao9{display:none}@media(max-height:660px){.ban9{width:min(70vw,38vh)}.ban9 span{transform:rotate(var(--a)) translateX(calc(min(70vw,38vh)*.4)) rotate(calc(var(--a)*-1)) scale(.8)}.pt8.boc .boc9 i{width:42px;height:42px}}@media(prefers-reduced-motion:reduce){.ban9>i{animation:none}}
 .pt8.boc .tl9{align-self:center;padding:8px 34px;background:radial-gradient(closest-side,#03080cf2 45%,#03080c00);filter:brightness(1.15)}.pt8.boc .ban9{margin-top:22px}
 @media(max-height:660px){.pt8.boc .ban9{margin-top:30px;width:min(64vw,32vh)}.ban9 span{transform:rotate(var(--a)) translateX(calc(min(64vw,32vh)*.42)) rotate(calc(var(--a)*-1)) scale(.72)}}
+.vh9 i.x{opacity:.16}

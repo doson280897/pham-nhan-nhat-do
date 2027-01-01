@@ -168,7 +168,7 @@ function todo() {
   if (st.lenh) add('moi', 'Chiêu mộ miễn phí', `Đang có ${st.lenh} Chiêu Hiền Lệnh`, null, 5e8);
   if (st.egg.some(Boolean) && st.pets.length < L.PETCAP) add('thu', 'Ấp trứng', `Đang có ${st.egg.reduce((x, y) => x + y, 0)} trứng`, null, 4e8);
   if (pt && pt.lv < L.PLV && st.meat >= L.feedCost(pt)) add('thu', `Cho ${L.petName(pt)} ăn`, `Lên cấp ${pt.lv + 1}, tốn ${num(L.feedCost(pt))} linh nhục`, () => L.feed(st, pt), 3e8);
-  for (const k of ['the', 'than']) { const q = L.artCost(st[k]); if (st[k] < 30 && st.stone >= q) { const g = powOf({ [k]: st[k] + 1 }) - p0; add(k, `${L.ARTS[k].name} tầng ${st[k] + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.train(st, k), g / q * 1e3); } }
+  for (const k of ['the', 'than']) { const q = L.artCost(st[k]); if (st[k] < L.artMax(st) && st.stone >= q) { const g = powOf({ [k]: st[k] + 1 }) - p0; add(k, `${L.ARTS[k].name} tầng ${st[k] + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.train(st, k), g / q * 1e3); } }
   for (const c of st.comp) if (L.saoOk(c)) add('nguoi', `${c.name} lên ${L.sao(c) + 1} sao`, 'Đủ người trùng để nâng sao', () => L.saoUp(c), 65e7);
   for (const c of T0) { const q = L.compCost(c); if (c.lv < L.CLV && st.stone >= q) { const g = powOf({ comp: st.comp.map(x => x === c ? { ...c, lv: c.lv + 1 } : x) }) - p0; add('nguoi', `${c.name} lên cấp ${c.lv + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.trainComp(st, c), g / q * 1e3); } }
   return a.sort((x, y) => y.rank - x.rank);
@@ -227,10 +227,10 @@ function tuuSheet() { // mỗi hàng một việc: hình, việc cần làm kèm
   canh9('tuu', 'Thành tựu', cho ? `${cho} phần thưởng chờ nhận` : 'Làm đủ việc thì về đây nhận thưởng', `<div class="tt7">${A.map(([k, x]) => `<div class="${x.ok ? 'ok' : ''} ${x.xong ? 'xong' : ''}"><span class="h7">${H[k]}</span><span class="v7"><b>${x.note.replace(/\d{4,}/, m => so(+m))}</b><s style="--p:${x.xong ? 100 : Math.min(100, x.n / x.at * 100)}%"></s><small>${k === 'canh' ? `Đang ở ${cap(x.n)}` : `${so(x.xong ? x.n : Math.min(x.n, x.at))}/${so(x.at)}`}<em>Bậc ${Math.min(5, x.b + 1)}/5</em></small></span>${x.ok ? `<button class="q7 nhan9" data-a="tuuk:${k}"><span>${mx(0)}${num(x.thach)}</span>${x.lenh ? `<span>${mx(3)}${x.lenh}</span>` : ''}<em>Nhận</em></button>` : `<span class="q7">${x.xong ? ic('xong') : `<span>${mx(0)}${num(x.thach)}</span>${x.lenh ? `<span>${mx(3)}${x.lenh}</span>` : ''}`}</span>`}</div>`).join('')}</div>`, tuuN ? `<p class="hns up">${tuuN}</p>` : '', '#ffd98a'); tuuN = '';
 }
 function luyenSheet(k) { // vòng ba mươi hạt là ba mươi tầng
-  const s = L.heroStats(st), v = st[k], q = L.artCost(v), F = k === 'the' ? [['Máu', 'hp'], ['Thủ', 'def']] : [['Công', 'atk'], ['Tầm hút', 'mag']], b = L.heroStats({ ...st, [k]: Math.min(30, v + 1) }), max = v >= 30, u = x => x === 'mag' ? '%' : ''; let n = 0, sum = 0; while (v + n < 30 && sum + L.artCost(v + n) <= st.stone) sum += L.artCost(v + n++);
+  const s = L.heroStats(st), v = st[k], q = L.artCost(v), F = k === 'the' ? [['Máu', 'hp'], ['Thủ', 'def']] : [['Công', 'atk'], ['Tầm hút', 'mag']], b = L.heroStats({ ...st, [k]: Math.min(30, v + 1) }), M = L.artMax(st), max = v >= 30, tran = v >= M, u = x => x === 'mag' ? '%' : ''; let n = 0, sum = 0; while (v + n < M && sum + L.artCost(v + n) <= st.stone) sum += L.artCost(v + n++);
   canh9(k, L.ARTS[k].name, k === 'the' ? 'Rèn thân thể dưới thác, thêm máu và thủ' : 'Tĩnh tọa giữa biển thức, thêm công và tầm hút',
-    `<div class="vh9">${Array.from({ length: 30 }, (_, i) => `<i class="${i < v ? 'f' : i === v ? 'n' : ''}" style="--a:${i * 12}deg"></i>`).join('')}<b>${v}</b><small>tầng${max ? ' cao nhất' : ' / 30'}</small></div><div class="cc9">${F.map(([t, x]) => `<p><small>${t}</small><b>${num(s[x])}${u(x)}</b>${max ? '' : `<em>${ic('len')}${num(b[x])}${u(x)}</em>`}</p>`).join('')}</div>`,
-    max ? '<p class="hns">Đã luyện tới tầng cao nhất.</p>' : `<p class="hns">${mx(0)} <b>${num(st.stone)}</b></p><div class="hnb"><span></span><button class="go ${n ? '' : 'off'}" data-a="train:${k}" ${n ? '' : 'disabled'}>${n ? 'Luyện' : 'Thiếu linh thạch'}<small>${num(q)} linh thạch</small></button>${n > 1 ? vongN('trainmax:' + k, 1, true, ic('len'), 'Luyện hết', `${n} tầng`) : '<span></span>'}</div>`, k === 'the' ? '#ff9a6a' : '#8fb8ff');
+    `<div class="vh9">${Array.from({ length: 30 }, (_, i) => `<i class="${i < v ? 'f' : i >= M ? 'x' : i === v ? 'n' : ''}" style="--a:${i * 12}deg"></i>`).join('')}<b>${v}</b><small>tầng${max ? ' cao nhất' : ' / ' + M}</small></div><div class="cc9">${F.map(([t, x]) => `<p><small>${t}</small><b>${num(s[x])}${u(x)}</b>${max ? '' : `<em>${ic('len')}${num(b[x])}${u(x)}</em>`}</p>`).join('')}</div>`,
+    max ? '<p class="hns">Đã luyện tới tầng cao nhất.</p>' : tran ? `<p class="hns">${st.lv < 14 ? 'Tới Trúc Cơ' : 'Lên tiểu cảnh giới kế'} là luyện tiếp được.</p>` : `<p class="hns">${mx(0)} <b>${num(st.stone)}</b></p><div class="hnb"><span></span><button class="go ${n ? '' : 'off'}" data-a="train:${k}" ${n ? '' : 'disabled'}>${n ? 'Luyện' : 'Thiếu linh thạch'}<small>${num(q)} linh thạch</small></button>${n > 1 ? vongN('trainmax:' + k, 1, true, ic('len'), 'Luyện hết', `${n} tầng`) : '<span></span>'}</div>`, k === 'the' ? '#ff9a6a' : '#8fb8ff');
 }
 const again = () => { save(); draw(); upk && !$('#veil').hidden && upSheet(upk); };
 function statSheet(k) {
@@ -833,7 +833,7 @@ function riseSheet(title, a, sub = '') {
 function whyNot() { // bấm mà không nâng được gì thì nói rõ thiếu gì
   const r = [], need = (t, q) => r.push([t, `thiếu ${num(q - st.stone)} linh thạch`]), T0 = L.team(st).filter(c => c.lv < L.CLV), pt = L.petOf(st);
   if (L.canBreak(st)) r.push(['Cảnh giới', 'cần bạn bấm ' + upV().toLowerCase()]); else if (st.lv < L.MAXLV) r.push(['Cảnh giới', noBook() ? st.lv ? 'thiếu vật liệu độ kiếp' : 'thiếu một công pháp' : 'hết Tụ Linh Đan']);
-  for (const k of ['the', 'than']) if (st[k] < 30) need(L.ARTS[k].name, L.artCost(st[k]));
+  for (const k of ['the', 'than']) if (st[k] < L.artMax(st)) need(L.ARTS[k].name, L.artCost(st[k]));
   if (T0.length) need('Đồng hành', Math.min(...T0.map(L.compCost)));
   if (pt && pt.lv < L.PLV) r.push([L.petName(pt), `thiếu ${num(L.feedCost(pt) - st.meat)} linh nhục`]);
   if (st.eq.some(Boolean)) r.push(['Trang bị', 'đang mặc món tốt nhất']);

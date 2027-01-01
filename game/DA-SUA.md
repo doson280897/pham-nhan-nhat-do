@@ -8,6 +8,13 @@ Dung luyện có hình lò nuốt đồ, Thả đi có hình xích đứt, cả 
 ## 2. Màn Thành tựu khó hiểu: xong, bản 47
 Tám hàng vừa một màn: hình, việc cần làm, thanh tiến độ, bậc, phần thưởng. Nhận được thì lên đầu kèm nút Nhận, xong năm bậc thì mờ và xuống cuối.
 
+## 18. Mạnh lên đều từ Nguyên Anh: xong, bản 54
+Tầng Luyện thể, Thần thức và trần cường hóa mở dần theo từng tiểu cảnh giới, ba cấp cường hóa cuối tốn nhiều Huyền Thiết hơn. Phần sức nhảy khi đột phá chia đều cho các tiểu cảnh giới. Cấp chiến đấu ở đỉnh Hóa Thần khoảng 200 trên 300 nên giữ nguyên. Bản lưu cũ giữ nguyên tầng và sức.
+Máy tự chơi: thời gian lên đỉnh vẫn 8,6 giờ; cả 91 trận có 6 lần ba trận liền gần như không mạnh thêm, đều sau khi vào Hóa Thần.
+
+## 19. Hiểm địa, Tuyệt địa: bản 54, đạt một phần
+Linh thảo và số đan nhân theo độ khó, thưởng chung 1,6 và 2,4 lần (trước 1,35 và 1,8), trùm Tuyệt địa chắc chắn rơi đồ bộ. Máy luôn chọn độ khó cao nhất lên đỉnh sau 7,2 giờ, nhanh hơn 16% (mong muốn khoảng 25%).
+
 ## Người chơi báo sáng 01/01: xong, bản 52, 53
 - Màn chọn nam nữ: hai người thu nhỏ, trọn cả kiếm, không chồng nhau.
 - Lực chiến hiện đủ từng chữ số (1.679.099) ở góc trên, bảng mạnh lên, bảng món đồ.
