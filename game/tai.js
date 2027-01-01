@@ -4,17 +4,17 @@
 const KHO = 'pn-1', GOC = new URL('./', location.href).href.split(/[?#]/)[0], CO = 'daocun1tai', theo = p => /^(img|am)\//.test(p);
 const khoa = (p, d) => theo(p) ? GOC + p + '?' + d : p === 'index.html' ? GOC : GOC + p, mb = n => (n / 1048576).toFixed(1).replace('.', ',');
 const duoc = () => 'caches' in window && 'serviceWorker' in navigator && isSecureContext, nghi = ms => new Promise(r => setTimeout(r, ms));
-let chay = null, ngam = false;
+let chay = null, ngam = false; const mat = new Set(); // file trên mạng không có: không tính là còn thiếu, kẻo tải hoài không hết
 async function thieu() { // những file chưa có trong máy hoặc đã đổi dấu
   const so = await (await fetch('tai.json', { cache: 'no-cache' })).json(), c = await caches.open(KHO), co = new Set((await c.keys()).map(r => r.url)), L = [], tong = Object.values(so).reduce((a, x) => a + x[1], 0);
-  for (const p in so) if (!co.has(new URL(khoa(p, so[p][0])).href)) L.push({ p, d: so[p][0], n: so[p][1] });
+  for (const p in so) if (!mat.has(p) && !co.has(new URL(khoa(p, so[p][0])).href)) L.push({ p, d: so[p][0], n: so[p][1] });
   return { L, con: L.reduce((a, x) => a + x.n, 0), tong };
 }
 async function mot(x, c, cat, them) { // một file: thử ba lần, đủ byte mới cất. Có '?' thì sw.js không chen vào
   for (let i = 0; ; i++) {
     let nhan = 0;
     try {
-      const r = await fetch(GOC + x.p + '?' + x.d, { cache: 'no-cache', signal: cat.signal }); if (r.status === 404) { console.warn('thiếu file', x.p); return 'bo'; } if (!r.ok) throw Error(r.status);
+      const r = await fetch(GOC + x.p + '?' + x.d, { cache: 'no-cache', signal: cat.signal }); if (r.status === 404) { console.warn('thiếu file', x.p); mat.add(x.p); return 'bo'; } if (!r.ok) throw Error(r.status);
       const P = [], d = r.body.getReader(); for (;;) { const { done, value } = await d.read(); if (done) break; P.push(value); nhan += value.length; them(value.length); }
       if (nhan !== x.n && theo(x.p)) throw Error('thiếu byte');
       const k = khoa(x.p, x.d); await c.put(k, new Response(new Blob(P), { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'content-length': nhan } }));

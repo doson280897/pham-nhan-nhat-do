@@ -9,7 +9,7 @@ const bags = {}; // trang phục: bốn vũ khí của một bộ gói chung m�
 const from = (n, i, q) => { if (n[0] !== 'h' || n[1] !== '_') { i.src = `img/${n}.webp${q}`; return; } const b = n.replace(/_w\d$/, ''); (bags[b] ||= fetch(`img/${b}.json${q}`).then(r => r.json())).then(o => { i.src = 'data:image/webp;base64,' + o[n]; }).catch(() => { delete bags[b]; i.onerror(); }); };
 function get(n) {
   const s = store[n] || (store[n] = { img: new Image(), ok: false, wait: [], tries: 0 });
-  if (!s.go) { s.go = true; const i = s.img; i.onload = () => { const go = () => { if (s.ok) return; s.ok = true; s.wait.splice(0).forEach(k => k(i)); api.ready?.(n); }; i.decode ? i.decode().then(go, go) : go(); }; i.onerror = () => { if (++s.tries < 4) setTimeout(() => from(n, i, `?r=${s.tries}`), 900 * s.tries); }; from(n, i, ''); }
+  if (!s.go) { s.go = true; const i = s.img; i.onload = () => { const go = () => { if (s.ok) return; s.ok = true; s.wait.splice(0).forEach(k => k(i)); api.ready?.(n); }; i.decode ? i.decode().then(go, go) : go(); }; i.onerror = () => { if (++s.tries > 3) s.hong = true; else setTimeout(() => from(n, i, `?r=${s.tries}`), 900 * s.tries); }; from(n, i, ''); }
   return s.ok ? s.img : null;
 }
 const when = (n, k) => { const i = get(n); i ? k(i) : store[n].wait.push(k); };
@@ -53,5 +53,5 @@ function item(c, row, r, x, y, s) { const g = get('items'); if (g) c.drawImage(g
 const dau = () => ['mates', 'pets', 'ruong', 'ports', 'vuon', 'meet', 'card', 'poi', 'mon'].forEach(get); // ảnh dùng chung: main.js gọi khi đã chọn người và hệ, người mới chỉ tải hai nhân vật đang hiện
 /* ảnh nhân vật cỡ lớn, chưa tải xong thì null */
 const bigImg = (id, skin, w) => get(big(id, skin, w)) || get(big(id, skin));
-window.Ve = Object.assign(api, { dau, that: THATM, bigImg, pet, petPic, unit, scene, ground, deco, full, portrait, item, herb, meet, land, get, when, load, has: n => !!store[n]?.ok, RC, f, INK });
+window.Ve = Object.assign(api, { dau, that: THATM, bigImg, pet, petPic, unit, scene, ground, deco, full, portrait, item, herb, meet, land, get, when, load, has: n => !!store[n]?.ok, hong: n => !!store[n]?.hong, RC, f, INK });
 }

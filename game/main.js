@@ -10,7 +10,7 @@ try { const o = JSON.parse(localStorage.getItem(KEY + 'ui')); if (o) ui = { map:
 const saveUi = () => { try { localStorage.setItem(KEY + 'ui', JSON.stringify(ui)); } catch {} };
 /* chế độ thử (ui.thu): chơi trên bản lưu riêng KEY+'thu', bản thật nằm yên và không đồng bộ gì cho tới khi quay về */
 let fresh = true, real = null; const slot = () => ui.thu ? KEY + 'thu' : KEY;
-try { const o = JSON.parse(localStorage.getItem(slot())); if (o) { st = L.clean(o); fresh = false; } else if (ui.thu) { st = L.testSave(); fresh = false; } } catch {}
+try { const o = JSON.parse(localStorage.getItem(slot())); if (o) { st = L.clean(o); fresh = false; } else if (ui.thu) { st = L.testSave(); fresh = false; } } catch { try { const o = localStorage.getItem(slot()); if (o) localStorage.setItem(slot() + 'hong', o); } catch {} } // bản lưu đọc không được thì cất riêng, không để bản mới đè mất
 /* giờ dùng cho mọi thứ tính theo ngày giờ: không bao giờ lùi; có mạng thì theo giờ mạng nếu máy lệch quá 10 phút */
 let lech = 0; const nay = () => L.gio(st, Date.now() + lech);
 const gioMang = () => Promise.race([fetch('ban.js?' + Date.now(), { cache: 'no-store' }).then(r => { const t = r.ok && Date.parse(r.headers.get('date')); if (!t) return; const x = t - Date.now(); lech = Math.abs(x) > 6e5 ? x : 0; if (!ui.thu) L.gioThat(st, t, ngay(t)); }).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
@@ -117,7 +117,7 @@ function draw() {
   for (const k in sig) dot[k] = sig[k] && sig[k] !== ui.seen[k];
   $('#nav').innerHTML = [['nv', 'Nhân vật', 'nv'], ['dh', 'Đội', 'dh'], ['pt', 'Phường thị', 'cho'], ['ai', 'Sảnh', 'sanh'], ['dp', 'Động phủ', 'dong'], ['tr', 'Hành trình', 'duong']].map(([k, n, i]) => has[k] ? `<button data-a="tab:${k}" class="${s0 === k ? 'on' : ''}" ${s0 === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${n}</span>${dot[k] ? '<b></b>' : ''}</button>` : '<span></span>').join('') + `<button data-a="setting">${$('#mute').innerHTML}<span>Cài đặt</span></button>`; // sảnh ở giữa, mỗi bên ba mục
   const full = L.canBreak(st);
-  $('#who').innerHTML = `<canvas data-lead="${st.hero}" style="--c:${auC()}"></canvas><span class="g"><b>${L.HEROES[st.hero].name}</b><small>${L.lvName(st.lv)}</small><i class="xp ${full ? 'full' : ''}"><i style="width:${Math.min(1, st.xp / L.xpNeed(st.lv)) * 100}%"></i></i></span><span class="pw"><b>${lc(s.power)}</b><small>lực chiến</small></span>`; V.lead.face($('#who canvas'), st.hero, rlm());
+  $('#who').innerHTML = `<canvas data-lead="${st.hero}" style="--c:${auC()}"></canvas><span class="g"><b>${L.HEROES[st.hero].name}</b><small>${L.lvName(st.lv)}</small><i class="xp ${full ? 'full' : ''}"><i style="width:${Math.min(1, st.xp / L.xpNeed(st.lv)) * 100}%"></i></i></span><span class="pw"><b>${lc(s.power)}</b><small>lực chiến</small></span>`; thu9(() => V.lead.face($('#who canvas'), st.hero, rlm()));
   if (ui.thu) $('#who').insertAdjacentHTML('beforeend', '<button class="thu" data-a="thu">Chế độ thử</button>');
   const top = p.scrollTop, bx = p.querySelector('.box')?.scrollTop;
   p.innerHTML = { ai: vAi, nv: vNv, tui: vTui, dh: vDh, dp: vDp, tr: vTr, pt: vPt }[tab](s); if (tab === 'tui') { $('#gear').innerHTML = gearCols(s); pics($('#gear')); }
@@ -1409,7 +1409,7 @@ function home(dt) {
     if (tab === 'nv') { // dây linh khí nối người với từng điểm
       c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; const n = todoIds(); for (const id in NODE) { if (!document.querySelector(`[data-a="up:${id}"]`)) continue; const [X, Y] = V.san.node[id] || [W * NODE[id][0], H * NODE[id][1]], y0 = hy - k * ({ than: 96, bao: 26, canh: 50, phap: 66, chieu: 60, the: 34, do: 44 }[id]), hot = n.has(id); c.strokeStyle = hot ? '#ffd98a' : auC(); for (const [w, a] of [[5, .07], [1.3, hot ? .75 : .3]]) { c.globalAlpha = a; c.lineWidth = w; c.beginPath(); c.moveTo(x, y0); c.quadraticCurveTo((x + X) / 2, y0 + (Y - y0) * .1, X, Y); c.stroke(); } const f = (t * .45 + X * .01) % 1, u = 1 - f, px = u * u * X + 2 * u * f * (x + X) / 2 + f * f * x, py = u * u * Y + 2 * u * f * (y0 + (Y - y0) * .1) + f * f * y0; c.globalAlpha = hot ? 1 : .5; c.drawImage(V.aura.mote(hot ? 2 : Math.max(0, r)), px - 5, py - 5, 10, 10); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     }
-    V.lead.show(c, { hero: st.hero, r, q, t: calm ? 0 : time, dt, calm, burst, W, H, D: slow === 9 ? truoc : net(), foot: hy, top: TOP + (tab === 'ai' ? H * .02 : 0), shade: shade() }) || V.lead.hide(); if (burst > 0) V.canh.rise(c, x, hy, hy, 1 - burst, auC(), time); if (tab === 'tui') relic(x - 34 * k, hy - 66 * k, Math.max(26, 11 * k), t);
+    thu9(() => V.lead.show(c, { hero: st.hero, r, q, t: calm ? 0 : time, dt, calm, burst, W, H, D: slow === 9 ? truoc : net(), foot: hy, top: TOP + (tab === 'ai' ? H * .02 : 0), shade: shade() })) || V.lead.hide(); if (burst > 0) V.canh.rise(c, x, hy, hy, 1 - burst, auC(), time); if (tab === 'tui') relic(x - 34 * k, hy - 66 * k, Math.max(26, 11 * k), t);
   } else if (tab === 'dh') {
     if (mate === 'thu') { const p = L.petOf(st); if (p) { const { y: y8, k: k8 } = V.san.thu(), k = Math.min(W * .0062, k8); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .7; c.drawImage(halo(p.mut ? '#ffc53d' : '#7fc8ff').a, W / 2 - 110 * k, y8 - 40 * k, 220 * k, 70 * k); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.drawImage(shade(), W / 2 - 40 * k, y8 - 9 * k, 80 * k, 18 * k); c.save(); c.translate(W / 2, y8); c.scale(k, k * (1 + Math.sin(t * 2) * .01)); V.pet(c, L.PETS[p.k].id, p.mut); c.restore(); } }
     else V.doi.ve(c, calm ? 0 : t, slots().map(m => m && { look: m.look, col: QC[m.roots.length - 1] }), W, D);
@@ -1580,6 +1580,8 @@ function frame(now) {
   }
   B ? arena(0) : home(dt);
 }
+// lỗi ở một phần thì ghi lại và chạy tiếp, không để cả màn đen
+const loi9 = new Set(), thu9 = (f, khac) => { try { return f(); } catch (e) { if (!loi9.has(e.message)) { loi9.add(e.message); console.error(e); } return khac; } };
 function auto() { // tự tung chiêu khi đáng dùng
   const h = B.hero, m = B.near(h.x, h.y, 200).length, w = B.foes.some(f => f.wind > 0), big = B.foes.some(f => (f.chief || f.elite) && Math.hypot(f.x - h.x, f.y - h.y) < 330);
   if (w || m > 4) B.cast(0); if (m > 6 || big) { B.cast(1); B.cast(3); B.cast(4); } if (h.hp < h.max * .6) B.cast(2);
@@ -1595,7 +1597,7 @@ function moQuan() {
 }
 // chỉ ghi khi bản trong máy là của chính tab này, kẻo tab cũ đè lên bản mới hơn
 document.addEventListener('visibilitychange', () => { if (B) { if (document.hidden) luuAn(); return; } if (document.hidden) { xaT = nay(); let t = 0; try { t = JSON.parse(localStorage.getItem(slot()))?.t; } catch {} if (st.t && t === st.t) save(); } else if (xaT) { const t = xaT; xaT = 0; gioMang().then(() => { const q = L.beQuan({ ...st, t }, nay()); if (q) quan = q; moQuan(); }); } });
-draw(); if (!st.chosen) chooseSheet(); else if (st.path < 0) pathSheet(); else { const t = st.t, s0 = st; gioMang().then(() => { quan = L.beQuan(s0 === st ? { ...st, t } : st, nay()); setTimeout(moQuan, 500); }); } requestAnimationFrame(frame);
+requestAnimationFrame(frame); thu9(draw); if (!st.chosen) chooseSheet(); else if (st.path < 0) pathSheet(); else { const t = st.t, s0 = st; gioMang().then(() => { quan = L.beQuan(s0 === st ? { ...st, t } : st, nay()); setTimeout(moQuan, 500); }); }
 if ('serviceWorker' in navigator && location.protocol === 'https:' || /[?&]sw\b/.test(location.search)) addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 3000)); // sau khi vào game mới cất dần
 window.__game = { get st() { return st; }, set st(v) { st = v; draw(); }, get B() { return B; }, get D() { return D; }, arena };
 }

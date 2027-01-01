@@ -1,5 +1,5 @@
 # Chặn hết, chỉ mở đúng những gì game cần để chạy. Ghi chú, ảnh gốc, bản nháp để ngoài kho.
-# File mới mà game nạp thì thêm một dòng ở đây.
+# File .js, .css mới trong game/ tự được đẩy. Đẩy xong chạy cong-cu/kiem-mang.js để chắc trang trên mạng mở được.
 /*
 !/.gitignore
 !/.gitattributes
@@ -11,42 +11,12 @@
 /game/*
 !/game/img/
 !/game/am/
+!/game/*.js
+!/game/*.css
 !/game/index.html
-!/game/ban.js
-!/game/style.css
-!/game/giao-dien.css
-!/game/san.js
-!/game/tu-tien.css
-!/game/doi-hinh.js
-!/game/tu-tien.js
-!/game/logic.js
-!/game/story.js
-!/game/story-nu.js
-!/game/art.js
-!/game/lop.js
-!/game/mac.js
-!/game/aura.js
-!/game/that.js
-!/game/than.js
-!/game/buoc.js
-!/game/fx.js
-!/game/canh.js
-!/game/hinh.js
-!/game/phu.js
-!/game/phong.js
 !/game/app.webmanifest
-!/game/sw.js
 !/game/anh.json
 !/game/tai.json
-!/game/tai.js
-!/game/nhac.js
-!/game/am.js
-!/game/chay.js
-!/game/dan.js
-!/game/trieu.js
-!/game/loi.js
-!/game/kiep.js
-!/game/main.js
 # ảnh chưa dùng trong game
 /game/img/t_*.webp
 /game/img/*.png

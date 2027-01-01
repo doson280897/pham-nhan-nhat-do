@@ -6,7 +6,7 @@ const docSo = () => { const cu = caches.open(KHO).then(c => c.match(SO)).then(r 
   const moi = fetch(SO, { cache: 'no-cache' }).then(async r => { if (!r.ok) throw 0; const c = await caches.open(KHO); await c.put(SO, r.clone()); return r.json(); });
   return Promise.race([moi, new Promise((_, x) => setTimeout(x, 4000))]).catch(() => cu); };
 const anh = async (q, u) => { const c = await caches.open(KHO), t = decodeURIComponent(u.pathname.slice(new URL(GOC).pathname.length)), d = (await (so = so || docSo()))[t], k = u.href + '?' + (d || 0), o = await c.match(k); if (o && d) return o;
-  try { const r = await fetch(u.href, { cache: 'no-cache' }); if (r.status === 200 && r.type === 'basic') { const b = r.clone(); c.keys(u.href, { ignoreSearch: true }).then(async l => { await c.put(k, b); for (const x of l) if (x.url !== k) c.delete(x); }).catch(() => {}); return r; } return o || r; }
+  try { const r = await fetch(u.href, { cache: 'no-cache' }); if (r.status === 200 && r.type === 'basic') { const b = r.clone(); c.keys(u.href, { ignoreSearch: true }).then(async l => { await c.put(k, b); if (d) for (const x of l) if (x.url !== k) c.delete(x); }).catch(() => {}); return r; } return o || r; }
   catch (e) { return o || await c.match(u.href, { ignoreSearch: true }) || Response.error(); } };
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('pn-') && x !== KHO).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
