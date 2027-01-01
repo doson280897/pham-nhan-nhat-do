@@ -224,3 +224,5 @@ button:not(:disabled),[data-a]{cursor:pointer}button:focus:not(:focus-visible){o
 #app:not(.t-ai) #chuong,#app.bat #chuong,#app:has(#veil:not([hidden])) #chuong,#app:has(#trieu,#kiep) #chuong{display:none}
 .mx.nl9{background:url(img/nl.webp) calc(var(--x)*33.333%) 0/400% 100% no-repeat}.vg9 .g99{display:inline-flex;align-items:center;gap:1px;white-space:nowrap}.vg9 .g99 .mx{width:15px;height:15px;display:inline-block;margin:0;border:0;box-shadow:none}.vg9 .g99.thieu{color:#ff9a8a}
 .n-daily .hnf .hns{text-wrap:balance}
+.stats.cs7{margin:0 0 4px;gap:2px}.stats.n5{grid-template-columns:repeat(5,1fr)}#sheet .cs7 button{font-size:12.5px;padding:5px 0;white-space:nowrap}#sheet .cs7 .on{color:#ffe9b0;background:radial-gradient(closest-side,#e7b65a38,#e7b65a00)}.cs7 .on b{color:#ffd98a;text-shadow:0 0 12px #ffc45a90}
+.srcs.cs8{margin:4px 0 0}.srcs.cs8 li{padding:5px 0;min-height:30px;align-items:center;font-size:14.5px}.cs8 small{margin-left:8px;color:#d9b56a;font-size:12.5px}

@@ -155,7 +155,7 @@
     hon: { name: 'Dưỡng Hồn Mộc', use: 'Thần thức', at: 'thủ lĩnh cuối mỗi đợt' },
     dan: { name: 'Hoàng Long Đan', use: 'Đồng hành lên cấp', at: 'thủ lĩnh, trùm và nhiệm vụ ngày' },
     phu: { name: 'Phù chỉ', use: 'Vẽ phù', at: 'quái thường ở mọi vùng' },
-  }, nlArt = n => Math.round(1.8 * Math.pow(1.2, n)), nlComp = c => Math.round(Math.pow(1.15, c.lv)), NLPHU = 3, nlNgay = st => 4 + 3 * Math.max(0, realm(st.lv)), ARTNL = { the: 'cot', than: 'hon' };
+  }, nlArt = n => Math.round(2.9 * Math.pow(1.2, n)), nlComp = c => Math.round(1.8 * Math.pow(1.15, c.lv)), NLPHU = 3, nlNgay = st => 4 + 3 * Math.max(0, realm(st.lv)), ARTNL = { the: 'cot', than: 'hon' };
   const artCost = n => Math.round(24 * Math.pow(1.3, n)), artOk = (st, k) => st[k] < artMax(st) && st.stone >= artCost(st[k]) && st.nl[ARTNL[k]] >= nlArt(st[k]), compOk = (st, c) => c.lv < CLV && st.stone >= compCost(c) && st.nl.dan >= nlComp(c);
   const PILLS = {
     khi: { name: 'Tụ Linh Đan', herb: 12, stone: 0 },
@@ -340,25 +340,26 @@
   const kyGia = (st, k) => { const n = st.ky[k]; return { stone: Math.round(rollCost(st) * (4 + 1.2 * n)), ct: 3 + Math.floor(n * 0.75) }; };
   const kyOk = (st, k) => { const g = kyGia(st, k); return !!KY[k] && st.ky[k] < kyTran(st) && st.stone >= g.stone && st.ct >= g.ct; };
   function kyUp(st, k) { if (!kyOk(st, k)) return false; const g = kyGia(st, k); st.stone -= g.stone; st.ct -= g.ct; st.ky[k]++; return true; }
-  function heroStats(st, eq = st.eq) {
+  function heroStats(st, eq = st.eq, so) { // so(nguồn, chỉ số, lượng): ghi từng khoản cộng, chỉ bảng chỉ số dùng
     const H = HEROES[st.hero];
     const t = { atk: 10 + 0.8 * (st.lv - 1) + 0.4 * (st.cl - 1), hp: 110 + 5 * (st.lv - 1) + 3.2 * (st.cl - 1), def: 2 * st.the + 0.6 * (st.cl - 1), spd: H.spd, crit: 5 + H.crit, ls: 0, cdr: 0, mv: 0, cm: 0, bs: 0, dh: 0, mag: 3 * st.than, pa: 0, ph: 0, pd: 0 };
+    const c9 = (g, k, v) => { t[k] += v; if (so) so(g, k, v); };
     for (const it of eq) {
       if (!it) continue;
       const b = itemBase(it, st.cu[it.s]);
-      for (const k in b) t[k] += b[k];
-      for (const [k, v] of dongPhu(it, st.cu[it.s])) t[AFFIX[k].to || k] += v;
+      for (const k in b) c9('do' + it.s, k, b[k]);
+      for (const [k, v] of dongPhu(it, st.cu[it.s])) c9('do' + it.s, AFFIX[k].to || k, v);
     }
     let help = 0; const sc = setCount(eq);
-    for (const k in sc) { for (const [n, b] of [[2, SETS[k].two], [3, SETS[k].three]]) if (sc[k] >= n) for (const x in b[1]) t[x] += b[1][x]; if (sc[k] >= 5) help += 0.08; }
-    for (const k in ALBUM) t[ALBUM[k].st] += ALBUM[k].v * page(st, k).tier;
+    for (const k in sc) { for (const [n, b] of [[2, SETS[k].two], [3, SETS[k].three]]) if (sc[k] >= n) for (const x in b[1]) c9('bo', x, b[1][x]); if (sc[k] >= 5) help += 0.08; }
+    for (const k in ALBUM) c9('so', ALBUM[k].st, ALBUM[k].v * page(st, k).tier);
     for (const x of schools(st, eq)) help += 0.03 * x.lvl;
-    for (const c of team(st)) for (const i of c.roots) { t[ROOTS[i].st] += ROOTS[i].v * cPow(c) ** 0.75; help += 0.025 * cPow(c); }
+    for (const c of team(st)) for (const i of c.roots) { c9('nguoi', ROOTS[i].st, ROOTS[i].v * cPow(c) ** 0.75); help += 0.025 * cPow(c); }
     const p = petOf(st);
-    if (p) { t[PETS[p.k].st] += PETS[p.k].v * pPow(p); help += 0.03 * pPow(p); }
-    t.pd += 10 * book(st, 'tho'); t.ls += 1.5 * book(st, 'huyet'); t.cdr += 3 * book(st, 'thuy'); t.mv += 4 * book(st, 'phong');
+    if (p) { c9('thu', PETS[p.k].st, PETS[p.k].v * pPow(p)); help += 0.03 * pPow(p); }
+    c9('phap', 'pd', 10 * book(st, 'tho')); c9('phap', 'ls', 1.5 * book(st, 'huyet')); c9('phap', 'cdr', 3 * book(st, 'thuy')); c9('phap', 'mv', 4 * book(st, 'phong'));
     help += 0.03 * st.bookOn.reduce((a, k) => a + book(st, k), 0);
-    for (const k in KY) t[KY[k].st] += KY[k].v * (st.ky?.[k] || 0);
+    for (const k in KY) c9('ky', KY[k].st, KY[k].v * (st.ky?.[k] || 0));
     help *= 1 + t.dh / 100; const m = realmMul(st.lv);
     t.atk = Math.round(t.atk * H.atk * (1 + 0.03 * st.than) * m * (1 + t.pa / 100));
     t.hp = Math.round(t.hp * H.hp * (1 + 0.04 * st.the) * m * (1 + t.ph / 100));
@@ -369,16 +370,22 @@
     t.power = Math.round(Math.sqrt(dps * ehp) * 3 * (1 + help));
     return t;
   }
-  // Mỗi nguồn sức mạnh đóng góp bao nhiêu: tính lại chỉ số khi bỏ nguồn đó ra.
-  const SOURCES = [
-    ['canh', 'Cảnh giới', st => ({ ...st, lv: 0 })], ['chien', 'Cấp chiến đấu', st => ({ ...st, cl: 1 })],
-    ['the', 'Luyện thể', st => ({ ...st, the: 0 })], ['than', 'Thần thức', st => ({ ...st, than: 0 })],
-    ['do', 'Trang bị', st => ({ ...st, eq: [null, null, null, null, st.eq[4]] })], ['bao', 'Bảo vật', st => ({ ...st, eq: [...st.eq.slice(0, 4), null] })],
-    ['phap', 'Công pháp', st => ({ ...st, bookOn: [] })], ['nguoi', 'Nhân vật phụ', st => ({ ...st, team: [] })], ['thu', 'Linh trùng, linh thú', st => ({ ...st, pet: 0 })],
-  ];
-  function sources(st) {
-    const now = heroStats(st);
-    return SOURCES.map(([id, name, off]) => { const o = heroStats(off(st)), d = {}; for (const k of ['atk', 'crit', 'spd', 'cdr', 'hp', 'def', 'ls', 'mv', 'mag', 'power']) d[k] = Math.round((now[k] - o[k]) * 10) / 10; return { id, name, d }; });
+  // Một chỉ số được cộng từ đâu: lấy đúng các khoản của heroStats, nhân dần theo đúng thứ tự, nên cộng lại bằng số đang hiện.
+  const NGUON = { goc: 'Gốc nhân vật', canh: 'Cảnh giới', chien: 'Cấp chiến đấu', the: 'Luyện thể', than: 'Thần thức', bo: 'Hiệu ứng bộ', so: 'Sổ sưu tập', nguoi: 'Đồng hành', thu: 'Linh thú', phap: 'Công pháp', ky: 'Trận kỳ', qua: 'Vượt mức' };
+  function chiTiet(st, k) {
+    const H = HEROES[st.hero], m = {}, pt = {}, phan = {}, add = (g, v) => { if (v) m[g] = (m[g] || 0) + v; }, P = { atk: 'pa', hp: 'ph', def: 'pd' }[k];
+    const G = { atk: [10, 0.8, 0.4], hp: [110, 5, 3.2], def: [0, 0, 0.6], spd: [H.spd, 0, 0], crit: [5 + H.crit, 0, 0] }[k] || [0, 0, 0];
+    add('goc', G[0]); add('canh', G[1] * (st.lv - 1)); add('chien', G[2] * (st.cl - 1));
+    if (k === 'def') add('the', 2 * st.the); if (k === 'mag') add('than', 3 * st.than);
+    const now = heroStats(st, st.eq, (g, x, v) => { if (x === k) add(g, v); else if (x === P) pt[g] = (pt[g] || 0) + v; })[k], tong = () => Object.values(m).reduce((a, b) => a + b, 0);
+    if (H[k] && (k === 'atk' || k === 'hp')) for (const g in m) m[g] *= H[k];
+    const nhan = (g, v) => { if (v) { const q = tong() * v / 100; phan[g] = v; add(g, q); } };
+    if (k === 'atk') nhan('than', 3 * st.than); if (k === 'hp') nhan('the', 4 * st.the);
+    if (k === 'atk' || k === 'hp') nhan('canh', (realmMul(st.lv) - 1) * 100);
+    const T = tong(); for (const g in pt) if (pt[g]) { phan[g] = pt[g]; add(g, T * pt[g] / 100); }
+    const le = now - tong(); if (le < -0.9) add('qua', le);
+    const a = Object.keys(m).map(g => ({ id: g, name: NGUON[g] || SLOTS[+g[2]].name, v: m[g], phan: phan[g] || 0 })).filter(x => Math.abs(x.v) > 0.04).sort((x, y) => (x.id === 'qua') - (y.id === 'qua') || y.v - x.v);
+    return { now, a };
   }
   function gain(st, it) { // chênh lệch sức mạnh nếu mặc món này
     const eq = st.eq.slice(); eq[it.s] = it;
@@ -1457,6 +1464,6 @@
     if (open.includes('lt')) for (const k in s.bao) s.bao[k] = [Math.min(5, Math.max(1, Math.round(6 * f))), 60];
     jot(s); return clean(JSON.parse(JSON.stringify(s)));
   }
-  const api = { TUANH, TUANA, TUANK, TUANL, TUANG, tuanMo, tuanNay, tuanCo, tuanSo, baoDon, thuCan, KY, KYMAX, kyMo, kyTran, kyGia, kyOk, kyUp, TRAN, tranMo, tranGia, HAN, hanMuc, hanCon, homNay, gio, gioThat, artMax, PHU, PHUMAX, PHUDUNG, phuGia, phuOk, vePhu, makeItem, PHAM, DSAO, DSK, DSN, ghepOk, ghepDuoc, CUONG, CUK, CUD, cuMax, cuGia, cuOk, cuongHoa, thietOf, moi, dungLuyen, dongPhu, phamK, thapMap, thapTang, thapQua, ddOk, ddQua, diemDanh, BAO, NL, nlArt, nlComp, nlNgay, artOk, compOk, BAOMAX, baoCan, baoGia, baoMo, baoOk, luyenBao, TTUU, tuu, nhanTuu, tuuHot, beQuan, xuatQuan, SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, thuDon, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
+  const api = { TUANH, TUANA, TUANK, TUANL, TUANG, tuanMo, tuanNay, tuanCo, tuanSo, baoDon, thuCan, KY, KYMAX, kyMo, kyTran, kyGia, kyOk, kyUp, TRAN, tranMo, tranGia, HAN, hanMuc, hanCon, homNay, gio, gioThat, artMax, PHU, PHUMAX, PHUDUNG, phuGia, phuOk, vePhu, makeItem, PHAM, DSAO, DSK, DSN, ghepOk, ghepDuoc, CUONG, CUK, CUD, cuMax, cuGia, cuOk, cuongHoa, thietOf, moi, dungLuyen, dongPhu, phamK, thapMap, thapTang, thapQua, ddOk, ddQua, diemDanh, BAO, NL, nlArt, nlComp, nlNgay, artOk, compOk, BAOMAX, baoCan, baoGia, baoMo, baoOk, luyenBao, TTUU, tuu, nhanTuu, tuuHot, beQuan, xuatQuan, SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, chiTiet, team, petOf, bestTeam, cPow, pPow, thuDon, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
   if (typeof module !== 'undefined') module.exports = api; else root.Luat = api;
 })(this);

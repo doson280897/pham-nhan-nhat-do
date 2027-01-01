@@ -177,7 +177,6 @@ function denCho(x) { // mở từng bước rồi làm sáng nút cần bấm
   const d = x.den, nut = d.at(-1); chuongMo = 0; closeSheet(); for (const b of d.slice(0, -1)) { const [a, v] = b.split(':'); act[a](v); }
   if (nut) setTimeout(() => { const e = [...document.querySelectorAll(`[data-a="${nut}"],[data-a^="${nut}:"]`)].find(e => (e.offsetWidth || e.firstElementChild?.offsetWidth) && !e.disabled); if (!e) return; e.classList.add('chi9'); setTimeout(() => e.classList.remove('chi9'), 3600); }, 420);
 }
-const statBox = (t, a) => `<h3>${t}</h3><div class="stats n${a.length}">${a.map(([k, n, v]) => `<button data-a="stat:${k}">${n}<b>${v}</b></button>`).join('')}</div>`;
 const SN = { cm: 'Lực chí mạng', bs: 'Đánh trùm', dh: 'Sức đồng hành', atk: 'Công', crit: 'Chí mạng', spd: 'Tốc đánh', cdr: 'Hồi chiêu', hp: 'Máu', def: 'Thủ', ls: 'Hút máu', mv: 'Tốc chạy', mag: 'Tầm hút' }, PCT = ['cm', 'bs', 'dh', 'crit', 'spd', 'cdr', 'ls', 'mv', 'mag'];
 const bookReady = () => Object.keys(st.book).some(k => st.book[k].lv < L.ALV && st.book[k].n >= L.bookNeed(st.book[k].lv));
 /* Mọi việc có thể làm ngay để mạnh hơn. Lợi nhất đứng đầu: việc miễn phí trước, rồi tới chỗ một linh thạch đem lại nhiều lực chiến nhất. */
@@ -265,15 +264,15 @@ function luyenSheet(k) { // vòng ba mươi hạt là ba mươi tầng
     max ? '<p class="hns">Đã luyện tới tầng cao nhất.</p>' : tran ? `<p class="hns">${st.lv < 14 ? 'Tới Trúc Cơ' : 'Lên tiểu cảnh giới kế'} là luyện tiếp được.</p>` : `<p class="hns">${thieuNl(nk, L.nlArt(v)) || `${L.NL[nk].name} rơi từ ${L.NL[nk].at}`}</p><p class="gia7">${du9(nlI(nk), st.nl[nk], L.nlArt(v))}${du9(mx(0), st.stone, q)}</p><div class="hnb"><span></span><button class="go ${n ? '' : 'off'}" data-a="train:${k}" ${n ? '' : 'disabled'}>${n ? 'Luyện' : st.nl[nk] < L.nlArt(v) ? 'Thiếu nguyên liệu' : 'Thiếu linh thạch'}</button>${n > 1 ? vongN('trainmax:' + k, 1, true, ic('len'), 'Luyện hết', `${n} tầng`) : '<span></span>'}</div>`, k === 'the' ? '#ff9a6a' : '#8fb8ff');
 }
 const again = () => { save(); draw(); upk && !$('#veil').hidden && upSheet(upk); };
-function statSheet(k) {
-  const s = L.heroStats(st), u = PCT.includes(k) ? '%' : '', a = L.sources(st).filter(x => x.d[k] > 0).sort((x, y) => y.d[k] - x.d[k]);
-  openSheet(`<h2>${SN[k]}: ${u ? dec(s[k]) + u : num(s[k])}</h2><p class="sub">Phần sẽ mất đi nếu bỏ từng nguồn. Các nguồn nhân với nhau nên cộng lại có thể nhiều hơn tổng.</p><ul class="srcs">${a.map(x => `<li>${x.name}<b>+${u ? dec(x.d[k]) + u : num(x.d[k])}</b></li>`).join('') || '<li>Chưa có nguồn nào, chỉ có chỉ số gốc của nhân vật.</li>'}</ul><button class="big alt" data-a="allstat">Quay lại</button>`);
-}
+/* bảng chỉ số: chạm con số nào thì số đó sáng và bên dưới kể nó được cộng từ đâu */
+let csK = 'atk';
+const csDi = g => ({ canh: 'up:canh', the: 'up:the', than: 'up:than', ky: 'ky', phap: 'baggo:phap', nguoi: 'mategoto:nguoi', thu: 'mategoto:thu' })[g] || (/^do/.test(g) ? 'slot:' + g[2] : '');
 function allStat() {
-  const s = L.heroStats(st);
-  openSheet(`<h2>Chỉ số</h2>${fBar()}${statBox('Tấn công', [['atk', 'Công', num(s.atk)], ['crit', 'Chí mạng', dec(s.crit) + '%'], ['spd', 'Tốc đánh', (s.spd > 0 ? '+' : '') + dec(s.spd) + '%'], ['cdr', 'Hồi chiêu', dec(s.cdr) + '%']])}
-  ${statBox('Sinh tồn', [['hp', 'Máu', num(s.hp)], ['def', 'Thủ', num(s.def)], ['ls', 'Hút máu', dec(s.ls) + '%']])}${statBox('Trên map', [['mv', 'Tốc chạy', '+' + dec(s.mv) + '%'], ['mag', 'Tầm hút', '+' + dec(s.mag) + '%']])}
-  <p class="sub">Bấm vào một chỉ số để xem nó đến từ đâu.</p><div class="pair" style="margin-top:12px"><button class="big alt" data-a="close">Đóng</button></div>`);
+  const s = L.heroStats(st), o = k => `<button data-a="stat:${k}" class="${k === csK ? 'on' : ''}" aria-pressed="${k === csK}">${SN[k]}<b>${val(k, s[k])}</b></button>`;
+  const { a } = L.chiTiet(st, csK), N = innerHeight < 620 ? 5 : 7, co = a.filter(x => x.id !== 'qua'), qua = a.find(x => x.id === 'qua'), hien = co.length > N ? co.slice(0, N - 1) : co, du = co.slice(hien.length), so = v => (v < 0 ? '−' : '+') + val(csK, Math.abs(v));
+  const dong = (n, v, p, di) => `<li${di ? ` data-a="${di}"` : ''}><span>${n}${p ? `<small>+${num(p)}%</small>` : ''}</span><b>${so(v)}</b></li>`;
+  openSheet(`<h2>Chỉ số</h2>${fBar()}<div class="stats cs7 n4">${['atk', 'crit', 'spd', 'cdr'].map(o).join('')}</div><div class="stats cs7 n5">${['hp', 'def', 'ls', 'mv', 'mag'].map(o).join('')}</div>
+  <h3>${SN[csK]} ${val(csK, s[csK])} cộng từ</h3><ul class="srcs cs8" style="min-height:${N * 31}px">${hien.map(x => dong(x.name, x.v, x.phan, csDi(x.id))).join('')}${du.length ? dong(`${du.length} nguồn nhỏ khác`, du.reduce((n, x) => n + x.v, 0)) : ''}${qua ? dong('Vượt mức, bị giảm', qua.v) : ''}${a.length ? '' : '<li><span>Chưa có gì cộng vào đây.</span></li>'}</ul>`);
 }
 const cIc = i => `<var class="ch8" style="--i:${i};--h:${st.hero}"></var>`; // hình chiêu của nhân vật chính (ve/that/chieu.py)
 /* nửa trên của túi: trang bị bên trái, nhân vật đứng giữa (vẽ trên canvas), ngoại trang bên phải */
@@ -923,7 +922,7 @@ const act = {
   auto() { st.auto = !st.auto; save(); $('#au').className = st.auto ? 'auto' : ''; $('#au').setAttribute('aria-pressed', st.auto); }, take(k) { B.take(k); closeSheet(); if (k[0] === '*') { drawFight(); chime([523, 784, 1047]); } else drawStats(); }, rs() { ui.rs = ui.rs ? 0 : 1; saveUi(); drawStats(); },
   hide() { st.hide = !st.hide; beep(500, 700, .1); save(); draw(); },
   skin(k) { if (k && !st.skins.includes(k)) { if (tryK === k) return skinSheet(k); tryK = k; V.am.play('nhat'); return draw(); } tryK = ''; st.skin = k || ''; st.hide = false; beep(500, 900, .15); save(); draw(); },
-  stat(k) { statSheet(k); }, up(k) { upSheet(k); }, allstat() { upk = ''; allStat(); }, slot(i) { slotSheet(+i); },
+  stat(k) { csK = k; allStat(); }, up(k) { upSheet(k); }, allstat() { upk = ''; allStat(); }, slot(i) { slotSheet(+i); },
   odds() { openSheet(`<h2>Tỉ lệ chiêu mộ</h2><ul class="srcs">${L.QUAL.map((q, i) => `<li>${q}<b>${L.ROLL[i]}%</b></li>`).join('')}</ul><p class="sub">Càng nhiều linh căn càng mạnh. Còn ${L.PITY - st.pity} lượt nữa chắc chắn ra ngũ linh căn. Đã gặp ${st.comp.length}/${L.COMPS} người, mở map mới thì gặp thêm người mới. Gặp lại người cũ thì người đó mạnh thêm 5%.</p><button class="big alt" style="margin-top:12px" data-a="close">Đóng</button>`); },
   nang() { const x = todo()[0]; closeSheet(); if (x) denCho(x); }, chuong() { chuongMo ^= 1; chuongVe(); beep(chuongMo ? 700 : 500, chuongMo ? 900 : 400, .1); }, den(i) { const x = chuongL[i]; if (x) denCho(x); },
   respec() {
