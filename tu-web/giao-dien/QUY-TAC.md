@@ -4,8 +4,10 @@ Người chơi dặn: "nên đồng bộ giữa tất cả các giao diện tron
 
 **Dịu mắt** (người chơi dặn 13:17, 01/01/2027: "giao diện đừng rối mắt quá nha, không phải cứ màu sắc lòe loẹt là đẹp")
 - Mỗi màn chỉ một thứ nổi nhất. Quầng sáng, tia sáng nằm sau, mờ hơn nhân vật, không lấn chữ.
-- Không dùng màu bão hòa cao cho mảng lớn hay hào quang. Muốn mạnh hơn thì thêm nét, không thêm chói.
+- Không dùng màu bão hòa cao cho mảng lớn. Muốn mạnh hơn thì thêm nét, không thêm chói.
 - Chữ nằm trên cảnh sáng thì có vệt mực phía sau.
+
+- **Cảnh giới giữ nguyên** (người chơi dặn 13:50: "giao diện của cảnh giới oke mà, k cần thay đổi đâu"): hào quang quanh nhân vật ở mọi cảnh giới và màn Cảnh giới để y như bản 72. Không đổi màu, độ sáng, bố cục.
 
 **Trên máy tính** (cùng lúc: "phải canh giới hạn chiều cao từ đó suy ra bề ngang, chứ đừng có chà bá")
 - Chiều cao cửa sổ quyết định, bề ngang khung bằng nửa chiều cao, từ 360 tới 500. Khung đứng giữa, cao nhất 1000.

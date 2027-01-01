@@ -39,11 +39,12 @@ Dòng cuối phải ra "Sạch hết". `va-muc-31.py` không khớp chỗ nào t
 **Trong đó có gì**
 - Máy tính: khung rộng bằng nửa chiều cao cửa sổ, đứng giữa. Trước đây luôn rộng 560, và nền Bốc bảo tràn ra cả cửa sổ. `vw`, `vh` trong `style.css`, `giao-dien.css` đổi thành `cqw`, `cqh`; từ giờ cũng dùng vậy.
 - Máy tính: chọn map có mũi tên, chấm bấm được, lăn chuột, phím trái phải. Trước đây dùng chuột gần như không đổi được map.
-- Hào quang Trúc Cơ tới Hóa Thần và tia sáng sau đồng hành: cùng tông, bớt gắt.
+- **Cảnh giới giữ nguyên.** Người chơi dặn 13:50: "giao diện của cảnh giới oke mà, k cần thay đổi đâu". Hào quang và màn Cảnh giới không còn nằm trong mục này. Nếu đã lắp bản script trước 14 giờ thì chạy lại bốn lệnh, nó tự trả về như cũ.
+- Tia sáng sau đồng hành phẩm cao: bớt gắt.
 - Lời thoại dừng khi sang màn khác, không đè lên tên món, nút, giá nữa.
-- Chữ khó đọc: hàng cảnh giới, tỉ lệ bốc, dòng phụ dưới tên màn, giá ở thương nhân trong trận, ghế khóa của đội.
+- Chữ khó đọc: tỉ lệ bốc, dòng phụ dưới tên màn, giá ở thương nhân trong trận, ghế khóa của đội.
 - Tin "Lên 2 sao" xuống dưới chân, không che mặt. "Thiếu linh thạch" ở sạp hiện giữa sạp, không chìm dưới thanh dưới. Tên ở màn hết trận không bị cắt.
-- Câu sai: đủ dược lực mà thiếu vật liệu thì Sảnh từng ghi "Tìm một công pháp để nhập đạo" dù đã nhập đạo. Lên đỉnh rồi nút vẫn mời "Uống hết". Bấm Chí bảo khi thiếu mảnh thì im.
+- Câu sai: đủ dược lực mà thiếu vật liệu thì Sảnh từng ghi "Tìm một công pháp để nhập đạo" dù đã nhập đạo. Bấm Chí bảo khi thiếu mảnh thì im.
 
 ## 32. Tải toàn bộ tài nguyên (người chơi yêu cầu, 13:35 ngày 01/01/2027)
 
