@@ -12,7 +12,7 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 34 cùng mục 31: màn Đội vẽ lại, giao diện dịu mắt, khung máy tính.** Người chơi đang chờ. Lắp cả hai một lần, năm lệnh ở mục 34, rồi lên bản.
+1. **Mục 34, 31 và 35: màn Đội vẽ lại, giao diện dịu mắt, khung máy tính, đồng hành trong trận.** Người chơi đang chờ. Lắp một lần: năm lệnh ở mục 34, rồi một lệnh ở mục 35, rồi lên bản.
 2. **Mục 32:** nút tải toàn bộ tài nguyên. Người chơi yêu cầu.
 3. **Mục 33:** chí bảo, linh thú, đòn vũ khí mạnh hơn. Có sẵn script, một lệnh.
 4. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
@@ -41,6 +41,17 @@ Dòng cuối phải ra "Sạch hết". Ảnh trước và sau: `tu-web/giao-dien
 - Ô trống là bóng người bằng sương có dấu cộng, ô khóa là bóng tối có ổ khóa và tên cảnh giới.
 - Bảng chọn người và bảng chọn chỗ: ảnh nửa người thay mặt nhỏ viền tia chói.
 - File mới `game/doi-hinh.js` (script tự chép, tự thêm vào `index.html` và `.gitignore`). Không thêm ảnh mới.
+
+## 35. Đồng hành trong trận nhìn như trẻ con (14:00, 01/01/2027)
+
+Đi cùng mục 34, người chơi muốn đồng hành ra trận đẹp hơn. Làm: `python -X utf8 tu-web/giao-dien/va-muc-35.py`. Ảnh: `tu-web/giao-dien/xem/tran-truoc-sau.jpg`.
+
+- Cao thêm một phần ba, nhân vật chính vẫn to nhất. Đội hình giãn ra, ít chen nhau.
+- Kiếm dưới chân và quầng sáng nhạt lại, vẫn còn đủ.
+- Vòng lửa vẽ hết trên mặt đất, không phủ lên người.
+- Quái đứng ngay sau lưng ai thì người đó mờ đi một nửa cho thấy quái. Rương vẫn vẽ trên cùng.
+- Tốc độ khung đo trên máy thử: trước 27,6, sau 27,9 khung mỗi giây, coi như không đổi.
+- Muốn về như cũ: đổi `.56` thành `.42` trong `manSp(...)`.
 
 ## 31. Giao diện dịu mắt, khung máy tính, lời thoại đè chữ (13:35, 01/01/2027)
 
