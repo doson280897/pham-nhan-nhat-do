@@ -1,9 +1,0 @@
-ĐƯA TRANG PHỤC VÀO GAME (cho phiên sửa game trên laptop)
-1. Chép mọi file .webp trong thư mục này và trong ../vu-khi/ vào img/ của game.
-2. Chạy: python va-ghep.py <đường dẫn tới dan.js>   (để bang.js và ghep.js cạnh va-ghep.py). Chạy lại nhiều lần được; có trang phục mới thì chép ảnh rồi chạy lại.
-3. Kiểm tra: node --check dan.js, mở sảnh, mặc thử.
-Tên: nv<0 Hàn Lập|1 Nam Cung Uyển>s<mã trang phục>.webp là người tay không; nvk<người>w<0 kiếm|1 cung|2 thương|3 quạt>.webp là vũ khí. Game tự ghép vũ khí vào tay.
-Thiếu vũ khí thì nhân vật để tay không. Phần dưới cùng của ảnh nv?s* là miếng ngón tay, không phải lỗi (kích thước người ở bảng B trong bang.js).
-Ảnh theo hệ vũ khí khi không mặc trang phục: ../vu-khi/. va-ghep.py tự thêm hàng còn thiếu từ ../vu-khi/hang-C.txt vào bảng C, nên giữ hai thư mục cạnh nhau.
-Đã xong: lien (cả hai), da (Hàn Lập), loan (Nam Cung Uyển).
-Vũ khí: đủ 4 hệ cho cả hai người (Hàn Lập có thêm cung nvk0w1, quạt nvk0w3, ảnh sảnh nv0w1, nv0w3).

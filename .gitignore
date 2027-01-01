@@ -1,19 +1,18 @@
-# Chặn hết, chỉ mở đúng những gì game cần để chạy. Ghi chú, ảnh gốc, công cụ, file thử ở lại laptop.
+# Chặn hết, chỉ mở đúng những gì game cần để chạy. Ghi chú, ảnh gốc, bản nháp để ngoài kho.
 # File mới mà game nạp thì thêm một dòng ở đây.
 /*
 !/.gitignore
 !/.gitattributes
 !/.nojekyll
 !/index.html
-!/HUONG-DAN-CHUNG.md
-!/tu-web/
+!/README.md
+!/cong-cu/
 !/game/
 /game/*
 !/game/img/
 !/game/am/
 !/game/index.html
 !/game/ban.js
-!/game/DA-SUA.md
 !/game/style.css
 !/game/giao-dien.css
 !/game/san.js

@@ -1,5 +1,5 @@
 // Máy tự chơi để đo nhịp game. Chạy: node choi.js <hạt> <hệ 0-3> <khéo 0-1> <giây chạy> 0 1. Chạy lại cùng tham số thì chơi tiếp từ chỗ cũ.
-const L=require(process.env.LOGIC||require('path').join(__dirname,'../../game/logic.js'));
+const L=require(process.env.LOGIC||require('path').join(__dirname,'../game/logic.js'));
 const [,,seed0='1',path='2',skill='0.8',wall='45',start='0']=process.argv;
 let s0=+seed0*7919+1;Math.random=()=>{s0|=0;s0=s0+0x6D2B79F5|0;let t=Math.imul(s0^s0>>>15,1|s0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // TRAN=0: không bày trận. TUYEN=0: không bao giờ mua lượt chiêu mộ bằng linh thạch (người chơi không biết mẹo). LOGIC=<đường dẫn>: đo bản logic.js khác

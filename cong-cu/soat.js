@@ -1,5 +1,5 @@
 // Dò chồng chéo ở mọi màn, nhiều cỡ máy. Chạy từ thư mục gốc trước mỗi lần đẩy:
-//   node tu-web/giao-dien/cong-cu/soat.js [thư mục game] [--anh thư-mục] [--man dp,nv] [--co 440x956]
+//   node cong-cu/soat.js [thư mục game] [--anh thư-mục] [--man dp,nv] [--co 440x956]
 // Cần playwright (npm i -D playwright) hoặc Chrome cài sẵn. Có lỗi thì in ra từng chỗ và thoát với mã 1.
 let pw; try { pw = require('playwright'); } catch { try { pw = require('playwright-core'); } catch { console.error('Cần playwright: npm i -D playwright'); process.exit(2); } }
 const fs = require('fs'), path = require('path'), http = require('http'), A = process.argv.slice(2), lay = (k, d) => { const i = A.indexOf(k); return i < 0 ? d : A[i + 1]; };

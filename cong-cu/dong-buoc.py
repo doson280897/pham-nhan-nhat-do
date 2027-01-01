@@ -1,4 +1,4 @@
-# Đóng khung bước đi của quái và đồng hành vào game: python3 tu-web/cong-cu/dong-buoc.py <thư mục ảnh> [<thư mục ảnh> ...]
+# Đóng khung bước đi của quái và đồng hành vào game: python3 cong-cu/dong-buoc.py <thư mục ảnh> [<thư mục ảnh> ...]
 # Nhận <vùng>-quai-<tên>[-2]-chay-1..2.png, <vùng>-trum-<tên>-chay-1..2.png, dh-<tên>-chay-1..4.png. Thiếu file nào thì con đó giữ hình đứng.
 # Mỗi con một tấm img/buoc_<khóa>.webp, ghi thêm vào game/buoc.js. Phần thân trên được dò cho trùng với hình đứng đang có trong game nên không nhảy chỗ.
 import glob,json,os,re,sys
@@ -52,4 +52,4 @@ for k,fs in sorted(ds.items()):
     S=Image.new('RGBA',(x,max(j.height for j,_ in ims)))
     for j,xx in ims:S.paste(j,(xx,0))
     S.save(G+f'img/buoc_{ten}.webp',quality=86,method=6);B[ten]=[net]+kh;print(ten,'lệch',round(d0,1),'cỡ',round(s*goc[0].height/512,3),kh[0][4:],os.path.getsize(G+f'img/buoc_{ten}.webp')//1024,'KB')
-open(p,'w',encoding='utf-8',newline='').write('// khung bước đi, tạo bằng tu-web/cong-cu/dong-buoc.py: [độ nét, [x, y, rộng, cao trong tấm, chỗ đặt so với góc hình đứng] x số khung]\nwindow.BUOC = '+json.dumps(B,separators=(',',':'))+';\n')
+open(p,'w',encoding='utf-8',newline='').write('// khung bước đi, tạo bằng cong-cu/dong-buoc.py: [độ nét, [x, y, rộng, cao trong tấm, chỗ đặt so với góc hình đứng] x số khung]\nwindow.BUOC = '+json.dumps(B,separators=(',',':'))+';\n')
