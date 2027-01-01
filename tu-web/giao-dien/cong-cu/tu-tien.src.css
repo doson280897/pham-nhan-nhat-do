@@ -103,7 +103,7 @@
 .node.can i,.ng9 .ok i{will-change:transform}
 
 /* nhận thưởng: chính phần thưởng là chỗ bấm */
-.q7 button{width:84px;min-height:44px;background:radial-gradient(closest-side,#ffc45a42,#0000)!important;box-shadow:none!important;color:#ffe2a4!important;font:700 21px/1 var(--td)!important;text-shadow:0 0 12px #ffb43c,0 1px 3px #000}.tt7>.ok{background:radial-gradient(closest-side,#ffcf7026,#0000)!important}.v7 b{font:600 15.5px/1.25 'Be Vietnam Pro',sans-serif}.v7 s{background:linear-gradient(90deg,#eebf62 var(--p),#060c0e 0);box-shadow:0 0 0 1px #b8924e59}
+.nhan9 em{font:700 18px/1.05 var(--td);color:#ffe2a4;text-shadow:0 0 10px #ffb43c,0 1px 3px #000}.bo4 b{font:700 16px/1.25 var(--td);color:var(--giay)}.bo4 .on b{color:var(--vang)}.tt7>.ok{background:radial-gradient(closest-side,#ffcf7026,#0000)!important}.v7 b{font:600 15.5px/1.25 'Be Vietnam Pro',sans-serif}.v7 s{background:linear-gradient(90deg,#eebf62 var(--p),#060c0e 0);box-shadow:0 0 0 1px #b8924e59}
 
 /* trong trận */
 .bat header{background:linear-gradient(#070d10,#0a1215);box-shadow:0 1px 0 #b8924e80}.bat .mini{position:relative;width:46px;min-width:46px;height:46px;padding:0!important;background:none!important;display:grid;place-items:center}.bat .mini::before{content:"";position:absolute;inset:1px;border-radius:50%}.bat .mini svg{position:relative;width:19px;height:19px}

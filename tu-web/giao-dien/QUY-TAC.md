@@ -22,8 +22,8 @@ Người chơi dặn: "nên đồng bộ giữa tất cả các giao diện tron
 - Dùng huy hiệu trong `img/tt-huy.webp` (5 cột, 4 hàng). Đặt `--x`, `--y` là cột và hàng:
   - Hàng 0: sen, mắt, cuộn thư, thiền, kiếm
   - Hàng 1: thiền 2, đỉnh, tháp, sổ chỉ khâu, núi và mặt trời
-  - Hàng 2: trăng và tuần trăng, khóa, giọt ngọc, phượng trong mây, lông vũ
-  - Hàng 3: mây, rương, hai người, trống (lồng hình nét `ic()` vào giữa), áo
+  - Hàng 2: trăng và tuần trăng, khóa, giọt ngọc, lệnh bài, hồ lô
+  - Hàng 3: tranh cuộn, rương, hai người, trống (lồng hình nét `ic()` vào giữa), áo
 - Vành ngoài là tiến độ. Làm được ngay thì sáng lên và có quầng vàng (`can`).
 
 **Mục đang chọn**: chữ vàng, dưới có vệt sáng với một hạt ngọc. Không tô nền. Dùng `sw`, `tiers`, `cats`.

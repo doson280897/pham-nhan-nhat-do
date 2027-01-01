@@ -12,9 +12,9 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 Người chơi viết: "bạn có thể cải thiện giao diện nhé, thiệt là đẹp, thiệt là tu tiên" và "nên đồng bộ giữa tất cả các giao diện trong game cho giống chủ đề đừng lạc quẻ nha".
 
 - Lắp: `python -X utf8 tu-web/giao-dien/lap.py`. Chi tiết: `tu-web/giao-dien/LAP.md`, ảnh trước và sau: `tu-web/giao-dien/xem/`.
-- Cập nhật 09:20: đã thay bằng bộ hoa văn vẽ riêng (huy hiệu đồng khảm ngọc trắng, ngọc bài viền mây, góc bảng chạm đồng). Ai lắp trước giờ này thì chạy lại đúng lệnh trên. Mỗi lần thư mục `tu-web/giao-dien/` có bản mới cũng chỉ cần chạy lại.
+- Cập nhật 09:30: đủ bộ hoa văn vẽ riêng (huy hiệu đồng khảm ngọc trắng, ngọc bài viền mây, góc bảng chạm đồng), đã thử khớp với bản 50, gồm cả màn vẽ phù và phù trong trận. Ai lắp trước giờ này thì chạy lại đúng lệnh trên.
 - Từ nay màn hình mới nào cũng theo `tu-web/giao-dien/QUY-TAC.md`.
-- Đã gồm phần hình của mục 16 (chữ "Nhận" vàng, quầng sáng, không nút bầu dục) và viền đỏ của mục 1. Mục 16 còn lại: chạm thì linh thạch bay lên, chạm được cả vào phần thưởng, và dùng chung kiểu cho Nhiệm vụ ngày, Điểm danh.
+- Đã gồm viền đỏ của mục 1, và giữ nguyên cách chạm nhận thưởng mới của mục 16 (bản 50), chỉ đổi chữ "Nhận" sang thư pháp.
 
 ## 1. Nút gây mất đồ trông như nút quay lại (08:00, 01/01/2027)
 

@@ -4,6 +4,13 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
+## 2027-01-01, 09:30: ảnh cho màn Bốc bảo, trên Drive (thư mục pham_nhan)
+
+- `nen-boc-bao`: bàn thờ trong động báu tối, làm nền. `nen-boc-bao-2`: bản sáng hơn, chọn một trong hai
+- `boc-bao-tran`: đĩa bát quái đồng, nền trong suốt, cho xoay chậm sau món đồ
+- `nl-thach-cuc`: linh thạch cực phẩm. `nl-thach-don`: một viên linh thạch thường
+- `nen-boc-bao-2` và `nl-thach-don` lên Drive sau mấy tấm kia vài phút, chưa thấy thì xem lại sau
+
 ## 2027-01-01, 08:33: ảnh sắp có và vừa có trên Drive (thư mục pham_nhan)
 
 - **Tranh truyện, đừng đặt vẽ lại**: máy thuê đang tự vẽ đủ 77 cảnh còn thiếu (35 của Hàn Lập, 42 của Nam Cung Uyển), dự kiến từ 10:40 tới 13:15. Tên là `tranh-<mã cảnh>.png`, ví dụ `tranh-101c.png`. Có tranh nào thì lắp tranh đó; cảnh chưa có thì giữ nền đang dùng. Liên quan mục 4 trong `LOI-CAN-SUA.md`
