@@ -64,7 +64,6 @@ const chime = a => a.forEach((x, i) => setTimeout(() => beep(x, x, .35, 'sine', 
 
 /* ---------- biểu tượng ---------- */
 const I = {
-  chuong: 'M12 3.500q-5 .5-5 6.500v4l-2 3h14l-2-3v-4q0-6-5-6.500zM12 3.500V2M10 19.500q2 2.500 4 0',
   nghi: 'M8 5v14M16 5v14', cho: 'M3 9l2-5h14l2 5M3 9q0 3 3 3t3-3q0 3 3 3t3-3q0 3 3 3t3-3M5 12v8h14v-8M10 20v-5h4v5', can: 'M12 3v17M7 20h10M5 7h14M5 7l-3 6q3 3 6 0zM19 7l-3 6q3 3 6 0z', boc: 'M12 3a9 9 0 1 0 .01 0M12 7l4 5-4 5-4-5z',
   mu: 'M4 16q0-10 8-10t8 10zM2 16h20M12 6V3M8 16v3M16 16v3', giay: 'M8 3v10l-4 3v4h15q1-5-4-6V3zM8 7h7M4 18h15', bvat: 'M12 3l7 6-7 12L5 9zM5 9h14M12 3l-3 6 3 12 3-12z', cung: 'M6 3q13 2 13 9T6 21M6 3v18M3 12h17M17 9l3 3-3 3', giao: 'M4 20L15 9M14 10q0-5 6-6-1 6-6 6zM9 11l4 4',
   quat: 'M12 20L3 9q9-9 18 0zM12 20V5M12 20L7 6M12 20l5-14',
@@ -171,7 +170,7 @@ function chuongVe() {
   let e = $('#chuong'); if (B || tab !== 'ai' || !st.chosen || st.path < 0) { chuongMo = 0; e?.remove(); return; }
   if (!e) { e = document.createElement('div'); e.id = 'chuong'; $('#app').insertBefore(e, $('#gain')); }
   chuongL = dexuat(); const n = chuongL.length;
-  e.innerHTML = `${chuongMo ? '<button class="cgn" data-a="chuong" aria-label="Đóng đề xuất"></button>' : ''}<button class="cgb" data-a="chuong" aria-expanded="${!!chuongMo}" aria-label="Đề xuất, ${n} việc">${ic('chuong')}${n ? `<b>${n}</b>` : ''}</button>${chuongMo ? `<div class="cgl" role="menu">${chuongL.map((x, i) => { const [X, Y] = HUY9[x.den.at(-1)] || HUY9[x.id] || [3, 3]; return `<button data-a="den:${i}" role="menuitem"><i style="--x:${X};--y:${Y}"></i><span>${x.name}</span></button>`; }).join('') || '<p>Chưa có gì để nâng. Xuất trận thôi!</p>'}</div>` : ''}`;
+  e.innerHTML = `${chuongMo ? '<button class="cgn" data-a="chuong" aria-label="Đóng đề xuất"></button>' : ''}<button class="cgb" data-a="chuong" aria-expanded="${!!chuongMo}" aria-label="Đề xuất, ${n} việc"><i class="cgi"></i>${n ? `<b>${n}</b>` : ''}</button>${chuongMo ? `<div class="cgl" role="menu">${chuongL.map((x, i) => { const [X, Y] = HUY9[x.den.at(-1)] || HUY9[x.id] || [3, 3]; return `<button data-a="den:${i}" role="menuitem"><i style="--x:${X};--y:${Y}"></i><span>${x.name}</span></button>`; }).join('') || '<p>Chưa có gì để nâng. Xuất trận thôi!</p>'}</div>` : ''}`;
 }
 function denCho(x) { // mở từng bước rồi làm sáng nút cần bấm
   const d = x.den, nut = d.at(-1); chuongMo = 0; closeSheet(); for (const b of d.slice(0, -1)) { const [a, v] = b.split(':'); act[a](v); }

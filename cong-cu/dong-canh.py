@@ -44,3 +44,10 @@ if os.path.exists(f'{D}/goc-kim.png'):
     S=Image.new('RGBA',(144*5,144))
     for i,k in enumerate(('kim','moc','thuy','hoa','tho')):S.paste(Image.open(f'{D}/goc-{k}.png').convert('RGBA').resize((144,144),3),(i*144,0))
     luu(S,'goc',88)
+# hình nhỏ trong trận: trăng, cánh hoa, băng, đá, mỗi ô 192 (fx.js gọi theo thứ tự này); kèm đan, chuông, nền avatar
+if os.path.exists(f'{D}/hx-trang.png'):
+    S=Image.new('RGBA',(192*4,192))
+    for i,k in enumerate(('trang','canh-hoa','bang','da')):S.paste(Image.open(f'{D}/hx-{k}.png').convert('RGBA').resize((192,192),3),(i*192,0))
+    luu(S,'fx_hx',90)
+    for a,b in(('dan-tu-linh','ph_dkhi'),('dan-pha-canh','ph_ddot'),('chuong','chuong')):luu(Image.open(f'{D}/{a}.png').convert('RGBA').resize((160,160),3),b,90)
+    luu(Image.open(f'{D}/canh-avatar.png').convert('RGB').resize((810,1440),3),'n_av',82)
