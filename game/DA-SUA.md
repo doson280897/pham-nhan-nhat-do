@@ -2,6 +2,13 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Điểm danh mở lại được, bản 73
+Người chơi hỏi: đóng bảng điểm danh rồi mở lại ở đâu. Trước đây không có chỗ nào.
+- Hành trình có thêm huy hiệu **Điểm danh** trên cùng: chưa nhận thì sáng và ghi "Nhận quà", nhận rồi ghi "Ngày n/7" và vẫn mở xem được. Chấm ở mục Hành trình cũng tính nó.
+- Sảnh: hôm nay chưa nhận thì dòng gợi ý dưới nút Xuất trận là "Điểm danh nhận quà", chạm là mở; nhận xong tự mất.
+- Người mới chưa xong trận nào thì chưa hiện, như luật cũ.
+- Đã thử 440x796, 390x844, 375x664, cấp 3 và 20: đóng, mở lại từ cả hai chỗ, nhận, xem lại; các huy hiệu không chạm nhau, không chạm thanh dưới.
+
 ## Mục 25: người chơi bảo bỏ, 01/01/2027. Thay bằng: nhận gì vào túi luôn (bản 72)
 Không lưu trận dở, không hỏi "đánh tiếp". Đừng làm lại và đừng nhắc lại.
 

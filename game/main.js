@@ -114,7 +114,7 @@ function draw() {
   if (B) { prevS = null; return drawFight(); }
   V.lead.path = st.path; mac9(); if (tab !== 'tui' || bagTab !== 'phuc') tryK = ''; V.lead.skin = tryK || (st.skin && !st.hide ? st.skin : ''); const s = L.heroStats(st), s0 = tab === 'tui' ? 'nv' : tab, has = opened();
   // chấm sáng: chỉ khi có thứ mới kể từ lần cuối mở mục đó
-  const sum = a => a.reduce((x, y) => x + y, 0), sig = { nv: (L.canBreak(st) ? 'b' + st.lv : sum(st.khi) ? 'k' + sum(st.khi) : '') + (st.bag.filter(x => L.better(st, x)).map(x => 'i' + x.id).sort().pop() || ''), dh: st.lenh || sum(st.egg) ? `l${st.lenh}e${sum(st.egg)}` : '', dp: (L.gardenOpen(st) && gardenHot() ? 'g' : '') + (kyHot() ? 'k' + Object.values(st.ky).reduce((a, b) => a + b, 0) : ''), tr: (dayHot() ? 'd' + dstr() : '') + (L.tuuHot(st) ? 't' : ''), pt: L.marketOpen(st) ? dstr() : '' }, dot = {};
+  const sum = a => a.reduce((x, y) => x + y, 0), sig = { nv: (L.canBreak(st) ? 'b' + st.lv : sum(st.khi) ? 'k' + sum(st.khi) : '') + (st.bag.filter(x => L.better(st, x)).map(x => 'i' + x.id).sort().pop() || ''), dh: st.lenh || sum(st.egg) ? `l${st.lenh}e${sum(st.egg)}` : '', dp: (L.gardenOpen(st) && gardenHot() ? 'g' : '') + (kyHot() ? 'k' + Object.values(st.ky).reduce((a, b) => a + b, 0) : ''), tr: (dayHot() ? 'd' + dstr() : '') + (ddHot() ? 'n' + dstr() : '') + (L.tuuHot(st) ? 't' : ''), pt: L.marketOpen(st) ? dstr() : '' }, dot = {};
   if (s0 in sig && ui.seen[s0] !== sig[s0]) { ui.seen[s0] = sig[s0]; saveUi(); }
   for (const k in sig) dot[k] = sig[k] && sig[k] !== ui.seen[k];
   $('#nav').innerHTML = [['nv', 'Nhân vật', 'nv'], ['dh', 'Đội', 'dh'], ['pt', 'Phường thị', 'cho'], ['ai', 'Sảnh', 'sanh'], ['dp', 'Động phủ', 'dong'], ['tr', 'Hành trình', 'duong']].map(([k, n, i]) => has[k] ? `<button data-a="tab:${k}" class="${s0 === k ? 'on' : ''}" ${s0 === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${n}</span>${dot[k] ? '<b></b>' : ''}</button>` : '<span></span>').join('') + `<button data-a="setting">${$('#mute').innerHTML}<span>Cài đặt</span></button>`; // sảnh ở giữa, mỗi bên ba mục
@@ -156,6 +156,7 @@ function vAi(s, part) {
   <p class="sub">Trang phục hoàn toàn hên xui, không có lượt chắc chắn.</p><button class="big" style="margin-top:10px" data-a="close">Đóng</button>`;
 }
 function hint() { // một dòng việc nên làm tiếp, bấm là làm luôn
+  if (ddHot()) return `<button class="hint hot" data-a="dd">${ic('lich')}<span>Điểm danh nhận quà</span></button>`;
   const n = todo()[0], v = Math.min(1, st.xp / L.xpNeed(st.lv)); if (n) return `<button class="hint hot" data-a="do1">${ic('len')}<span>${n.name}</span></button>`;
   return `<button class="hint" data-a="tab:nv"><span>${noBook() ? 'Tìm một công pháp để nhập đạo' : st.lv >= L.MAXLV ? 'Hạ giới viên mãn' : `Còn ${Math.ceil((1 - v) * 100)}% tới ${L.lvName(st.lv + 1)}`}</span></button>`;
 }
@@ -484,7 +485,8 @@ function vDp() {
 }
 // tim dòng sông trong tranh bgh, theo phần của tranh, từ dưới lên trên; tranh phủ kín màn nên phải đổi ra tọa độ màn
 const SONG = [[.44, .98], [.5, .92], [.47, .855], [.56, .79], [.5, .73], [.41, .685], [.5, .63], [.61, .57], [.52, .51], [.58, .455], [.47, .405], [.58, .35], [.51, .32], [.55, .28], [.52, .22], [.54, .13]], songXY = (x, y, W, H) => { const s = Math.max(W / 390, H / 760), oy = Math.min(0, Math.max(H - 760 * s, H * .77 - 585 * s)); return [(W - 390 * s) / 2 + x * 390 * s, oy + y * 760 * s]; };
-const TRAIL = [['daily', 'Nhiệm vụ ngày', 'lich', .3, .79], ['tuu', 'Thành tựu', 'huy', .7, .655], ['album', 'Sổ sưu tập', 'so', .3, .5], ['tales', 'Cốt truyện', 'cuon', .69, .345], ['thap', 'Trấn Yêu Tháp', 'thap', .3, .2]];
+const ddHot = () => !!(st.chosen && st.wins && L.ddOk(st, dstr()));
+const TRAIL = [['dd', 'Điểm danh', 'lich', .7, .06], ['daily', 'Nhiệm vụ ngày', 'lich', .3, .79], ['tuu', 'Thành tựu', 'huy', .7, .655], ['album', 'Sổ sưu tập', 'so', .3, .5], ['tales', 'Cốt truyện', 'cuon', .69, .345], ['thap', 'Trấn Yêu Tháp', 'thap', .3, .2]];
 /* cảnh chiêu mộ: tính kết quả và lưu xong mới diễn, thoát giữa chừng cũng không mất */
 const canRoll = () => st.lenh + Math.floor(st.stone / L.rollCost(st));
 const rollTag = n => { const a = Math.min(n, st.lenh), b = n - a; return [a && `${ic('lenh')}${a}`, b && `${mx(0)}${num(b * L.rollCost(st))}`].filter(Boolean).join(' '); };
@@ -580,8 +582,8 @@ function chooseSheet() { // hai người đứng cạnh nhau, đúng ảnh ngoà
   $('#sheet').querySelectorAll('.ch9 canvas').forEach((cv, i) => V.lead.full(cv, i, rlm()));
 }
 function vTr() {
-  const D = tday(), A = Object.keys(L.ALBUM).map(k => L.page(st, k)), n = A.reduce((a, p) => a + p.n, 0), all = A.reduce((a, p) => a + p.all, 0), v = { daily: D.t.filter(t => t.got).length + '/3', album: Math.floor(n / all * 100) + '%', tales: st.seen.length, tuu: Object.keys(L.TTUU).reduce((a, k) => a + (st.tt[k] || 0), 0) + '/40', thap: st.thap ? 'Tầng ' + st.thap : 'Mới mở' };
-  return TRAIL.map(([a, t, i, x, y]) => `<button class="node lg ${a === 'daily' && dayHot() || a === 'tuu' && L.tuuHot(st) ? 'can' : ''}" style="left:${x * 100}%;top:${y * 100}%;--v:${(a === 'daily' ? D.t.filter(t => t.got).length / 3 : a === 'album' ? n / all : a === 'tuu' ? parseInt(v.tuu) / 40 : a === 'thap' ? st.thap % 40 / 40 : 1) * 360}deg" data-a="${a}" aria-label="${t}, ${v[a]}"><i>${ic(i)}</i><b>${t}</b><small>${v[a]}</small></button>`).join('') + duyenV();
+  const D = tday(), A = Object.keys(L.ALBUM).map(k => L.page(st, k)), n = A.reduce((a, p) => a + p.n, 0), all = A.reduce((a, p) => a + p.all, 0), v = { daily: D.t.filter(t => t.got).length + '/3', album: Math.floor(n / all * 100) + '%', tales: st.seen.length, tuu: Object.keys(L.TTUU).reduce((a, k) => a + (st.tt[k] || 0), 0) + '/40', thap: st.thap ? 'Tầng ' + st.thap : 'Mới mở', dd: ddHot() ? 'Nhận quà' : `Ngày ${st.dd.n ? (st.dd.n - 1) % 7 + 1 : 0}/7` };
+  return TRAIL.filter(x => x[0] !== 'dd' || st.wins).map(([a, t, i, x, y]) => `<button class="node lg ${a === 'daily' && dayHot() || a === 'tuu' && L.tuuHot(st) || a === 'dd' && ddHot() ? 'can' : ''}" style="left:${x * 100}%;top:${y * 100}%;--v:${(a === 'daily' ? D.t.filter(t => t.got).length / 3 : a === 'album' ? n / all : a === 'tuu' ? parseInt(v.tuu) / 40 : a === 'thap' ? st.thap % 40 / 40 : a === 'dd' ? (st.dd.n ? (st.dd.n - 1) % 7 + 1 : 0) / 7 : 1) * 360}deg" data-a="${a}" aria-label="${t}, ${v[a]}"><i>${ic(i)}</i><b>${t}</b><small>${v[a]}</small></button>`).join('') + duyenV();
 }
 const DUYEN = [['stone', 'Linh thạch'], ['herb', 'Linh thảo'], ['khi', 'Tụ Linh Đan']], duyenP = k => Math.min(1, st.hn[k] / L.hanMuc(st, k));
 // mức nhặt trong ngày: một vạch mảnh, lấy món gần đầy nhất; chạm thì thấy đủ ba
