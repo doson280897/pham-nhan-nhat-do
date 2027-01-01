@@ -14,7 +14,7 @@
 
 Áp dụng cho `hs`, `lt`, `ml`, `tm`, `dt`, `cn`, `tc`. Chi tiết trong `DOI-NEN-DAT.txt` ở thư mục Drive.
 
-- Vật trên map `<vùng>-tren-*`: đã vẽ lại, giữ nguyên tên. Bản nào lấy từ Drive trước 05:25 sáng (giờ Việt Nam) thì tải lại rồi đóng gói lại `v_<vùng>.webp`. Cả 7 file trong `game/img/` hiện đều được commit trước giờ đó
+- Vật trên map `<vùng>-tren-*`: đã vẽ lại, giữ nguyên tên. Bản nào lấy từ Drive trước 05:25 sáng (giờ Việt Nam) thì tải lại rồi đóng gói lại `v_<vùng>.webp`. Cả 7 file đã được đóng gói lại từ 07:29 tới 07:51, nên phần này có vẻ đã xong, chỉ cần xem lại
 - Ảnh mới nền trong suốt và đã có sẵn bóng đổ trên đất, nên game đừng vẽ thêm bóng
 - Nền đất `<vùng>-dat`: đã thay lúc 03:38. Nếu `d_<vùng>.webp` làm từ bản tải trước giờ đó thì làm lại
 
