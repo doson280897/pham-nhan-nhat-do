@@ -110,7 +110,7 @@ function draw() {
   $('#mute').innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path style="stroke-linejoin:round" d="M10.1 5.3L10.1 2.0L13.9 2.0L13.9 5.3L15.5 5.9L17.7 3.6L20.4 6.3L18.1 8.5L18.7 10.1L22.0 10.1L22.0 13.9L18.7 13.9L18.1 15.5L20.4 17.7L17.7 20.4L15.5 18.1L13.9 18.7L13.9 22.0L10.1 22.0L10.1 18.7L8.5 18.1L6.3 20.4L3.6 17.7L5.9 15.5L5.3 13.9L2.0 13.9L2.0 10.1L5.3 10.1L5.9 8.5L3.6 6.3L6.3 3.6L8.5 5.9ZM15.3 12a3.3 3.3 0 1 1-6.6 0a3.3 3.3 0 1 1 6.6 0Z"/></svg>';
   const p = $('#panel'); $('#app').className = B ? 'bat' : 'home t-' + tab; p.className = B ? 'gone' : ''; if (tab !== 'tui' || B) $('#gear').innerHTML = ''; $('#hud').hidden = !B;
   $('#nav').hidden = !!B; $('#nav').style.display = B ? 'none' : '';
-  if (B) { prevS = null; return drawFight(); }
+  if (B) { prevS = null; chuongVe(); return drawFight(); }
   V.lead.path = st.path; mac9(); if (tab !== 'tui' || bagTab !== 'phuc') tryK = ''; V.lead.skin = tryK || (st.skin && !st.hide ? st.skin : ''); const s = L.heroStats(st), s0 = tab === 'tui' ? 'nv' : tab, has = opened();
   // chấm sáng: chỉ khi có thứ mới kể từ lần cuối mở mục đó
   const sum = a => a.reduce((x, y) => x + y, 0), sig = { nv: (L.canBreak(st) ? 'b' + st.lv : sum(st.khi) ? 'k' + sum(st.khi) : '') + (st.bag.filter(x => L.better(st, x)).map(x => 'i' + x.id).sort().pop() || ''), dh: st.lenh || sum(st.egg) ? `l${st.lenh}e${sum(st.egg)}` : '', dp: (L.gardenOpen(st) && gardenHot() ? 'g' : '') + (kyHot() ? 'k' + Object.values(st.ky).reduce((a, b) => a + b, 0) : ''), tr: (dayHot() ? 'd' + dstr() : '') + (ddHot() ? 'n' + dstr() : '') + (L.tuanCo(st, nay()) ? 'y' + L.tuanSo(nay()) : '') + (L.tuuHot(st) ? 't' : ''), pt: L.marketOpen(st) ? dstr() : '' }, dot = {};

@@ -220,3 +220,5 @@ button:not(:disabled),[data-a]{cursor:pointer}button:focus:not(:focus-visible){o
 @media(max-height:600px){.cgb{top:calc(72px + env(safe-area-inset-top,0px))}.cgl{top:calc(122px + env(safe-area-inset-top,0px))}.cgl button{min-height:40px;padding-block:2px}.cgl i{width:34px;height:34px}}
 /* nút được chuông chỉ tới: viền vàng thở ba nhịp */
 .chi9{animation:chi9 1.2s ease-in-out 3!important}@keyframes chi9{50%{filter:brightness(1.35) drop-shadow(0 0 10px #ffd98a)}}
+/* chuông chỉ thuộc về Sảnh: vào trận, mở bảng, bản đồ, truyện, độ kiếp, chiêu mộ thì không hiện */
+#app:not(.t-ai) #chuong,#app.bat #chuong,#app:has(#veil:not([hidden])) #chuong,#app:has(#trieu,#kiep) #chuong{display:none}
