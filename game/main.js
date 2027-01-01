@@ -1201,6 +1201,7 @@ const petSp = (p, sw) => sprite('p' + p.k + p.mut + sw, 110, 90, 55, 80, .82, g 
 // khung thật trong images/generated/linh-thu-trong-tran.webp (cong-cu/dong-thu.py): 0 đứng, 1 và 2 là hai sải chân hoặc cánh lên, cánh xuống
   THUH = [0, 2, -1, -1, 4, 6], thuSp = (p, i) => { const r = THUH[p.k], im = r >= 0 && V.get('thu'); return im ? sprite('pb' + p.k + p.mut + i, 110, 90, 55, 80, .82, g => { g.imageSmoothingQuality = 'high'; g.drawImage(im, i * 300, (r + (p.mut ? 1 : 0)) * 260, 300, 260, -53.8, -88.2, 108, 93.6); mood(g, .94, 1.05, .1); }) : null; }, THUN = [1, 0, 2, 0], petK = p => [ 'f', 'f', 's', 6, 4, 4][p.k];
 function blit(s, x, y, face, rot, white, al = 1) { // x, y tính bằng điểm ảnh thật
+  const xa = s.xa ||= Math.hypot(Math.max(s.ox, s.a.width - s.ox), Math.max(s.oy, s.a.height - s.oy)) + 2; if (x < -xa || y < -xa || x > W * D + xa || y > H * D + xa) return; // nằm hẳn ngoài màn thì khỏi vẽ
   const a = Math.cos(rot), b = Math.sin(rot); c.setTransform(a * face, b * face, -b, a, x, y);
   if (al < 1) c.globalAlpha = al;
   c.drawImage(s.a, -s.ox, -s.oy); if (white) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .45 * al; c.drawImage(s.a, -s.ox, -s.oy); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; } // trúng đòn thì lóe sáng
