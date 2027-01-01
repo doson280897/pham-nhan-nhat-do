@@ -15,6 +15,7 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
 1. **Mục 36, LÀM TRƯỚC HẾT:** bảng chọn kỹ năng đè lên nút chiêu. Một dòng CSS, lên bản ngay.
+   - **Kèm luôn mục 38** (chữ ở màn Chí bảo đè nhau): chép một file, lên cùng bản với mục 36.
 2. **Mục 26 bước 2:** màn Đại yêu. Chỉnh lại máu trùm trước, xem dòng kiểm ở mục 26.
 3. **Mục 32, một chỗ nhỏ:** mất mạng mà không hiện chữ báo. Xem dòng kiểm ở mục 32.
 4. **Tranh truyện trên Drive:** bên web so bản 79 với 70 tấm mới nhất, khớp hết, kể cả 606d, 702c, 703c, 705c, 805c vẽ lại hôm nay. Không cần tải lại. Còn 27 tấm cũ nửa dưới đen đang vẽ lại và giữ nguyên tên: sau 15:40 thì tải và đóng gói lại những tấm đó. Trên Drive còn 21 vật nhìn từ trên cho bảy vùng (`<vùng>-tren-cay-3`, `-da-2`, `-co-3`), chưa lắp thì lắp.
@@ -93,6 +94,14 @@ Lúc chọn thì trận đứng, các nút đó không dùng được. Cho chún
 Đã thử trên bản 78 ở 375x553, 393x852, 440x796, cấp thấp và cấp 28: trước có 5 tới 8 chỗ đè, sau thì sạch, chọn xong nút hiện lại. Đừng đẩy ba hình lên giữa màn và đừng đổi thành bảng che kín.
 
 **Đạt khi:** ba lựa chọn không chạm nút nào ở mười cỡ máy của `soat.js`, kể cả lúc đủ năm chiêu và bốn phù.
+
+## 38. Màn Chí bảo: chữ đè lên hình món dưới (bản 80)
+
+Dòng "Mỗi đòn" mới thêm làm mỗi món cao hơn, nên ở máy thấp chữ món trên đè lên hình món dưới, và dòng "Luyện bậc" cuối đè lên số linh thạch. Bị ở sáu trên mười hai cỡ màn hình.
+
+Bên web đã sửa trong `tu-tien.css`, không đụng code. Chạy `python tu-web/giao-dien/lap.py` rồi `node tu-web/giao-dien/cong-cu/soat.js`. Máy thấp thì hình nằm trái, chữ nằm phải; máy cao vẫn như cũ. Màn Đại yêu đã có trong `soat.js`, xem ở năm cỡ máy thấy ổn, không cần sửa.
+
+**Đạt khi:** `soat.js` báo "Sạch hết".
 
 ## 37. Quái bị chém đôi trông như hình bị cắt khung
 
