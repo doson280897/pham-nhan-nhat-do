@@ -409,3 +409,4 @@ header button{color:#c4cfd4}
 .gia7{margin:-6px 0 12px;display:flex;justify-content:center;gap:22px;font-size:14.5px;color:#cfd9dc;text-shadow:0 1px 4px #000}.gia7 .mx{width:24px;margin-right:5px;vertical-align:-7px}.gia7 .thieu b{color:#ff9a8a}.n-cuong .hns,.n-cuong .hns.up{margin:0 auto 12px}.n-cuong .hns.up{font-size:15px}
 @media(max-height:700px){.cu7{top:13%;width:min(52vw,27vh)}.ten7{top:calc(13% + min(52vw,27vh) + 28px);font-size:13.5px}.o7{bottom:calc(188px + env(safe-area-inset-bottom,0px))}.o7 button{width:46px;height:46px}.o7 .ix{width:39px}}
 .col .it .cu9{left:0;right:0;bottom:1px;text-align:center;font-size:12.5px}#app:has(.n-cuong) #gain{visibility:hidden}
+#sheet .pair.ba9{display:flex;gap:7px}#sheet .pair.ba9 .big{flex:1 1 auto;width:auto;padding:0 8px;margin:0;font-size:15px;white-space:nowrap;min-width:0}
