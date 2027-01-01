@@ -1,5 +1,7 @@
 # Danh sách file bên web gửi
 
+**Lỗi người chơi báo nằm ở `LOI-CAN-SUA.md`. Mỗi lần pull thì đọc file đó trước.**
+
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
 ## 2027-01-01, việc cần làm: chép lại vật và nền đất của 7 vùng
