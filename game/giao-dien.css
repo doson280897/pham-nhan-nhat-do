@@ -500,7 +500,7 @@ header button{color:#c4cfd4}
 [data-a=tuan].node{--x:2;--y:2}
 .n-tuan{background:radial-gradient(75% 42% at 50% 36%,#7a2a2040,#0000 72%),linear-gradient(#05080ec0,#05080e30 24%,#05080e60 56%,#05080ef2 84%),url(img/n_thap.webp) center/cover,#070b12}
 .ty9{position:absolute;inset:calc(84px + env(safe-area-inset-top,0px)) 0 calc(158px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center}
-.ty9>img{flex:0 1 46cqh;min-height:0;max-width:78cqw;object-fit:contain;filter:drop-shadow(0 14px 18px #000b) brightness(.95);-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}
+.ty9>img{flex:0 1 46cqh;min-height:0;max-width:78cqw;object-fit:contain;filter:drop-shadow(0 14px 18px #000b) brightness(.95)}
 #app .ty9 h3{margin:0;font-size:25px;color:#f3dcc0;text-shadow:0 2px 8px #000}.ty9 p{margin:0;font-size:14px;color:#d8d6cc;text-shadow:0 1px 5px #000;max-width:92cqw}.ty9 p b{color:#ffb79a;margin-right:8px}
 .da9{display:flex;gap:min(9px,2cqw)}.da9 i{position:relative;width:min(34px,8.6cqw);aspect-ratio:1;border-radius:50%;background:#0b1118a0;display:grid;place-items:center}.da9 canvas{width:88%;height:88%;opacity:.26;filter:grayscale(1)}.da9 .co canvas{opacity:1;filter:none}.da9 .co{box-shadow:0 0 0 1.5px #c9553f,0 0 8px #c9553f70}.da9 .nay:not(.co){box-shadow:0 0 0 1px #ffb79a80}
 .n-tuan .hnf .go{margin-inline:auto;min-width:190px}.n-tuan .go+.hns{margin-top:8px}.n-tuan .tq9 svg{width:20px;height:20px}
@@ -509,3 +509,5 @@ header button{color:#c4cfd4}
 .it.tu8{border-color:#d8694c!important;box-shadow:0 0 0 1px #0a0f14,0 0 0 2.5px #e0b070,0 0 9px #d8694c80!important}
 /* đang chọn chiêu: nút chiêu và phù ẩn đi, chọn xong hiện lại */
 #app:has(>#veil.rutv:not([hidden])) #hud :is(.sk,.phu4){opacity:0;pointer-events:none}
+/* lời nói trong trận nằm trên hai hàng nút chiêu, bên phải cột phù: không đè nút nào */
+#app.bat #sub{left:calc(50% + 30px);bottom:calc(152px + env(safe-area-inset-bottom,0px));max-width:min(calc(100% - 76px),24em);padding:10px 16px}

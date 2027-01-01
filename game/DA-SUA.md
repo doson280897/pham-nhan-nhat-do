@@ -4,10 +4,15 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 15:47, 01/01/2027. Mới nhất: bản 88.
-- Vừa xong: khung 70 mili giây (mục 24, bản 88), mục 39 (bản 87).
-- **Đang làm, mỗi món một bản:** tám trùm vẽ lại, chơi thử, rồi viết bàn giao và nghỉ.
+- 15:58, 01/01/2027. Mới nhất: bản 89.
+- Vừa xong: tám trùm vẽ lại, lời thoại hết đè nút (bản 89), khung 70 mili giây (bản 88).
+- **Đang làm, mỗi món một bản:** tám tranh truyện, chơi thử, rồi viết bàn giao và nghỉ.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Tám trùm vẽ lại, lời thoại trong trận, bản 89
+- Lắp tám trùm mới trên Drive vào trận, hình nhỏ và màn Đại yêu: không còn mảng đất dưới chân. Bỏ luôn lớp làm mờ phần chân ở màn Đại yêu (trước đây để che mảng đất đó).
+- Gặp thêm khi soi: câu nói của trùm đè lên nút tự tung. Nay lời thoại nằm trên hai hàng nút chiêu, bên phải cột phù.
+- Thử (`thu/tam-trum.py`, `thu/chon-chieu.py`): chụp đủ tám trùm ở cả hai chỗ, không lỗi mã; lúc chọn chiêu không đè nhau ở mười cỡ máy.
 
 ## Mục 24, phần sót: khung 70 mili giây, bản 88
 - Tìm ra: món đồ đầu tiên rơi trong trận làm máy giải nén cả tấm `mon.webp` ngay trong khung đó. Linh thảo đầu tiên cũng vậy với `vuon.webp`. Nay ba tấm `mon`, `mats`, `vuon` được giải nén sẵn ngoài luồng vẽ. Không bớt hiệu ứng nào.
