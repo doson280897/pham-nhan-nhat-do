@@ -843,20 +843,22 @@ function milestone() { // qua đợt lần đầu thì kể tiếp truyện, r�
 const CARD = { cong: [0, 'kim', '+18%'], toc: [1, 'kim', '+15%'], tam: [2, 'hoa', '+15%'], chay: [3, 'phong', '+10%'], hut: [4, 'phong', '+60%'], mau: [5, 'moc', '+10%'], hoa: [6, 'hoa', '+1'], bang: [7, 'bang', ''], kiem: [8, 'kim', '+1'], set: [9, 'loi', '+1'], chieu: [10, 'loi', '-12%'] };
 const CEVO = { kiem: 11, set: 12, hoa: 13, bang: 14 }, HE = { kim: ['Kim', '#f0c24a', '#8a5a12'], hoa: ['Hỏa', '#ff8a4a', '#8a2416'], loi: ['Lôi', '#b496ff', '#44308f'], bang: ['Băng', '#7fdcff', '#1d5a8c'], moc: ['Mộc', '#86dc7a', '#22663a'], phong: ['Phong', '#7fe6cc', '#1c6a66'] };
 const cpic = (n, s = '') => `<i class="cp ${s}" style="--x:${n % 4};--y:${n >> 2}"></i>`;
-function pickSheet(gift) {
-  if (Math.random() < .33) say1('len_cap');
-  V.am.play('lencap', .5);
+let lop9 = null, sau9 = null; // đang chọn chiêu hay mua đồ mà bấm tạm dừng: nhớ lại để 'Đánh tiếp' mở đúng bảng cũ, ba chiêu không đổi
+const tiep9 = () => { const f = sau9; sau9 = null; closeSheet(); if (B && !B.over) f?.(); };
+function pickSheet(gift, lai) {
+  if (!lai && Math.random() < .33) say1('len_cap');
+  if (!lai) V.am.play('lencap', .5);
   openSheet(`<h2>${gift ? 'Thủ lĩnh tặng' : 'Lên cấp'}</h2><div class="rut">${B.choice.map(k => {
     if (k[0] === '*') { const i = +k[1], x = B.K.skills[i]; return `<button class="chi" style="--a:#7fe8c8" data-a="take:${k}" aria-label="Chiêu mới ${x.name}: ${x.note}. Hồi ${dec(x.cd)} giây"><span class="h9"><span class="cs">${cIc(i)}</span></span><b>${x.name}</b><strong>Chiêu mới</strong></button>`; }
     const ev = k[0] === '+', id = ev ? k.slice(1) : k, X = CARD[id], h = HE[X[1]], n = B.b(id), e = L.EVO[id], nm = ev ? e.name : L.BOONS[id].name;
     const w = ev ? '' : e ? e.with : Object.keys(L.EVO).find(x => L.EVO[x].with === id) || '';
     return `<button class="${ev ? 'evo' : ''}" style="--a:${h[1]}" data-a="take:${k}" aria-label="${nm}, hệ ${h[0]}. ${ev ? e.note : `${L.BOONS[id].note}. Cấp ${n + 1}`}${w ? '. Hợp với ' + L.BOONS[w].name : ''}"><span class="h9">${cpic(ev ? CEVO[id] : X[0])}${!ev && w && B.b(w) ? cpic(CARD[w][0], 's') : ''}</span><b>${nm}</b>${ev ? '<strong>Hợp thể</strong>' : `<strong>${X[2] || L.BOONS[id].name && '+1'}</strong><span class="pip">${Array.from({ length: L.BMAX }, (_, i) => `<i class="${i < n ? 'f' : i === n ? 'n' : ''}"></i>`).join('')}</span>`}</button>`; }).join('')}</div>`, 'hold');
-  $('#veil').classList.add('pickv', 'rutv');
+  $('#veil').classList.add('pickv', 'rutv'); lop9 = () => pickSheet(gift, 1);
 }
 /* thương nhân lạ gặp giữa trận */
 function shopSheet() {
   const id = L.MAPS[B.map].id, X = { bo: ['Một món ' + L.SETS[id].name, pcOf(id, 0)], khi: ['Tụ Linh Đan', '<i class="pill" style="--c:#5fc9a4"></i>'], lenh: ['Chiêu Hiền Lệnh', mx(3)], dew: ['3 giọt lục dịch', vu(15)], seed: L.PLANT[id] ? [L.PLANT[id].seed, vu(seedI(id))] : [] };
-  openSheet(`<h2>Thương nhân lạ</h2><p class="sub">"Gặp nhau là duyên. Xem hàng đi, ta không đứng đây lâu đâu." Bạn có ${num(st.stone)} linh thạch.</p><div class="picks shop">${B.meet.shop.map((x, i) => `<button data-a="buy:${i}" ${x.sold || st.stone < x.c ? 'disabled' : ''}>${X[x.k][1]}<b>${X[x.k][0]}</b><em>${x.sold ? 'Đã mua' : num(x.c) + ' thạch'}</em></button>`).join('')}</div><button class="big alt" style="margin-top:12px" data-a="bye">Đi tiếp</button>`, 'hold'); $('#veil').classList.add('pickv');
+  openSheet(`<h2>Thương nhân lạ</h2><p class="sub">"Gặp nhau là duyên. Xem hàng đi, ta không đứng đây lâu đâu." Bạn có ${num(st.stone)} linh thạch.</p><div class="picks shop">${B.meet.shop.map((x, i) => `<button data-a="buy:${i}" ${x.sold || st.stone < x.c ? 'disabled' : ''}>${X[x.k][1]}<b>${X[x.k][0]}</b><em>${x.sold ? 'Đã mua' : num(x.c) + ' thạch'}</em></button>`).join('')}</div><button class="big alt" style="margin-top:12px" data-a="bye">Đi tiếp</button>`, 'hold'); $('#veil').classList.add('pickv'); lop9 = shopSheet;
 }
 /* bảng chỉ số trong trận: giá trị đang có, phần tăng nhờ kĩ năng nhặt trong lượt */
 function runStats() {
@@ -1040,8 +1042,8 @@ const act = {
   story(k) { story(k, draw); },
   fps(i) { ui.fps = +i; saveUi(); showFps(); act.flee(); },
   dmg(i) { ui.dmg = +i; saveUi(); act.flee(); },
-  flee() { if (!B) return; const t = (a, on, img, n) => `<button data-a="${a}" class="${on ? 'on' : ''}" role="switch" aria-checked="${!!on}"><i>${img}</i>${n}</button>`; openSheet(`<h2 class="mid">Tạm dừng</h2><p class="nghi9">${B.tuan ? `<span><b>${mauY(B)}%</b>máu trùm</span>` : `<span><b>${B.thap ? B.thap + B.z - 1 : B.z}</b>${B.thap ? 'tầng' : 'đợt'}</span>`}<span><b>${clock(B.time)}</b>thời gian</span><span><b>${num(B.kills)}</b>quái</span></p><div class="tat9">${t('mute', !st.mute, ic(st.mute ? 'tat' : 'loa'), 'Tiếng')}${t('dmg:' + (ui.dmg ? 0 : 1), ui.dmg, '<b>99</b>', 'Sát thương')}${t('fps:' + (ui.fps ? 0 : 1), ui.fps, '<b>60</b>', 'Fps')}</div><button class="big" data-a="closeb">Đánh tiếp</button><button class="roi9" data-a="fleeok">Rời trận, giữ đồ đã nhặt</button>`); },
-  closeb() { closeSheet(); }, fleeok() { closeSheet(); finish(); },
+  flee() { if (!B || B.over) return; if ($('#veil').hidden) sau9 = null; else if ($('#veil').matches('.pickv')) sau9 = lop9; const t = (a, on, img, n) => `<button data-a="${a}" class="${on ? 'on' : ''}" role="switch" aria-checked="${!!on}"><i>${img}</i>${n}</button>`; openSheet(`<h2 class="mid">Tạm dừng</h2><p class="nghi9">${B.tuan ? `<span><b>${mauY(B)}%</b>máu trùm</span>` : `<span><b>${B.thap ? B.thap + B.z - 1 : B.z}</b>${B.thap ? 'tầng' : 'đợt'}</span>`}<span><b>${clock(B.time)}</b>thời gian</span><span><b>${num(B.kills)}</b>quái</span></p><div class="tat9">${t('mute', !st.mute, ic(st.mute ? 'tat' : 'loa'), 'Tiếng')}${t('dmg:' + (ui.dmg ? 0 : 1), ui.dmg, '<b>99</b>', 'Sát thương')}${t('fps:' + (ui.fps ? 0 : 1), ui.fps, '<b>60</b>', 'Fps')}</div><button class="big" data-a="closeb">Đánh tiếp</button><button class="roi9" data-a="fleeok">Rời trận, giữ đồ đã nhặt</button>`); },
+  closeb() { tiep9(); }, fleeok() { sau9 = null; closeSheet(); finish(); },
   reset() { openSheet('<h2>Xóa toàn bộ tiến trình?</h2><p>Cảnh giới, trang bị, công pháp, ngoại trang, nhân vật phụ và linh thú sẽ mất hết, và bạn bắt đầu lại từ phàm nhân.</p><div class="pair" style="margin-top:14px"><button class="big alt" data-a="close">Giữ lại</button><button class="big nguy" data-a="resetok">Xóa</button></div>'); },
   thu() { thuSheet(); }, async kiep(r) { if (V.kiep.on) return; closeSheet(); await V.kiep.play({ hero: st.hero, from: +r - 1, r: +r, name: 'Lôi kiếp ' + L.REALMS[r], shield: 1, slow: 1.1 }); draw(); }, thugo() { enterTest(); closeSheet(); tab = 'ai'; draw(); toast('Đã bật chế độ thử', 'Bạn đang ở Hóa Thần đại viên mãn, mở hết map. Bấm chữ "Chế độ thử" ở trên để đổi cảnh giới hoặc về bản chơi thật.'); }, thuat(v) { enterTest(+v); closeSheet(); draw(); }, thuve() { leaveTest(); closeSheet(); tab = 'ai'; draw(); if (!st.chosen) chooseSheet(); },
   undo() { try { const o = JSON.parse(localStorage.getItem(KEY + 'old')); if (o) { closeSheet(); st = L.clean(o); localStorage.removeItem(KEY + 'old'); save(); prevS = null; tab = 'ai'; draw(); } } catch {} },
@@ -1051,12 +1053,12 @@ document.addEventListener('pointerdown', e => { dat9 = e.target.id; }, true); //
 $('#app').addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (b) { const [a, x] = b.dataset.a.split(':'); act[a](x); }
-  else if (e.target.id === 'veil' && (dat9 === 'veil' || !e.detail) && sheetDo !== 'hold') { if (B) closeSheet(); else act.close(); }
+  else if (e.target.id === 'veil' && (dat9 === 'veil' || !e.detail) && sheetDo !== 'hold') { if (B) tiep9(); else act.close(); }
 });
 const cast = i => { if (B && $('#veil').hidden) B.cast(i); };
 $('#hud').addEventListener('pointerdown', e => { if (e.target.closest('[data-tran]')) { B?.bay() ? save() : beep(160, 120, .12); return; } const u = e.target.closest('[data-phu]'); if (u) { B?.phu(u.dataset.phu) ? save() : beep(160, 120, .12); return; } const b = e.target.closest('[data-k]'); if (b) cast(+b.dataset.k); });
 $('#hud').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b && e.detail === 0) cast(+b.dataset.k); });
-addEventListener('keydown', e => { if ('1234567'.includes(e.key)) cast(e.key - 1); if (e.key === 'Escape' && !$('#veil').hidden && sheetDo !== 'hold') { if (B) closeSheet(); else act.close(); } });
+addEventListener('keydown', e => { if ('1234567'.includes(e.key)) cast(e.key - 1); if (e.key !== 'Escape') return; if (B && !B.hold && ($('#veil').hidden || $('#veil').matches('.pickv'))) act.flee(); else if (!$('#veil').hidden && sheetDo !== 'hold') { if (B) tiep9(); else act.close(); } });
 
 /* ---------- sân khấu ---------- */
 const cv = $('#cv'), c = cv.getContext('2d', { alpha: false }), fx = [];

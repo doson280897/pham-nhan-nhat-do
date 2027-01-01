@@ -260,3 +260,5 @@ button:not(:disabled),[data-a]{cursor:pointer}button:focus:not(:focus-visible){o
 @media(max-height:830px){#app .bb9 strong{justify-content:flex-start}}
 #sheet .n-av{background:linear-gradient(#05090ec0,#05090e40 24%,#05090e70 48%,#05090ed0 62%,#05090ef2),url(img/n_av.webp) center/cover,#070d13}
 #app.bat:has(#hud .sk [data-k]:nth-child(6)) #sub{bottom:calc(210px + env(safe-area-inset-bottom,0px))}
+/* đang chọn chiêu hay mua đồ giữa trận: nút tạm dừng nằm trên lớp phủ, vẫn bấm được */
+#app.bat:has(>#veil.pickv:not([hidden]))>header{z-index:6;pointer-events:none}#app.bat:has(>#veil.pickv:not([hidden]))>header .mini{pointer-events:auto}
