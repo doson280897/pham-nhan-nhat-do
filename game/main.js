@@ -450,7 +450,7 @@ const card = (c, on) => `<button class="mate q${c.roots.length - 1}" data-a="com
 const pcard = p => `<button class="mate" data-a="pet:${p.id}" style="--c:${p.mut ? '#ffc53d' : 'var(--line)'}"><canvas data-pet="${p.k},${+p.mut}"></canvas><b>${L.petName(p)}</b><small>Cấp ${p.lv}${p.mut ? ', dị bản' : ''}</small>${p.id === st.pet ? '<em>Ra trận</em>' : ''}</button>`;
 /* đội đứng thành hàng trên sân đài: hai hàng, hàng trước lớn hơn */
 /* sáu chỗ đứng trên sân đá, hai hàng: hàng trước lớn, hàng sau nhỏ hơn và lùi vào. Tính theo chiều cao màn để không đè nút */
-const seat6 = () => { const h = $('#app').clientHeight || 672, f = Math.min(.67, 1 - 222 / h), k = Math.min(1, h / 640), s = f - Math.max(.245, 150 / h); return [[.5, f, 1.08 * k], [.175, f - .022, 1.02 * k], [.825, f - .022, 1.02 * k], [.5, s, .9 * k], [.21, s - .016, .86 * k], [.79, s - .016, .86 * k]]; };
+const seat6 = () => V.san.doi6().p; // xem san.js
 const slots = () => [0, 1, 2, 3, 4, 5].map((_, i) => i < L.seats(st) ? st.comp.find(c => c.id === st.team[i]) || null : undefined);
 const crewAt = n => n < 2 ? [[.5, .56, 1.5]] : n < 3 ? [[.29, .56, 1.3], [.71, .56, 1.3]] : n < 4 ? [[.5, .56, 1.15], [.18, .53, 1.05], [.82, .53, 1.05]] : [[.18, .565, 1], [.5, .58, 1], [.82, .565, 1], ...(n < 5 ? [[.5, .34, .82]] : n < 6 ? [[.3, .34, .82], [.7, .34, .82]] : [[.18, .35, .82], [.82, .35, .82], [.5, .33, .8]])];
 const crewN = () => Math.min(L.seats(st), L.team(st).length + 1);
@@ -460,7 +460,7 @@ function vDh() {
   if (mate === 'thu' && !eggs && !st.pets.length) mate = 'nguoi';
   if (mate === 'thu') {
     const P = L.petOf(st), ps = st.pets.filter(p => p !== P).sort((a, b) => L.pPow(b) - L.pPow(a));
-    return head + (P ? `<button class="spot" style="left:50%;top:30%;height:27%;width:60%" data-a="pet:${P.id}" aria-label="${L.petName(P)}"></button><p class="nm" style="left:50%;top:58%"><b style="color:${P.mut ? '#ffd35c' : '#fff'}">${L.petName(P)}</b><small>Cấp ${P.lv} · ${L.PETS[P.k].label} +${dec(L.PETS[P.k].v * L.pPow(P))}%</small></p>` : '') + `<div class="low"><div class="strip">${ps.map(p => `<button data-a="pet:${p.id}" style="--c:${p.mut ? '#ffc53d' : '#8fa6b8'}" aria-label="${L.petName(p)}, cấp ${p.lv}"><canvas data-pet="${p.k},${+p.mut}"></canvas><small>${p.lv}</small></button>`).join('') || '<p class="empty">Trùm mỗi map rớt trứng</p>'}</div>
+    return head + (P ? `<button class="spot" style="left:50%;top:${V.san.o.T}px;height:${V.san.thu().y - V.san.o.T}px;width:60%" data-a="pet:${P.id}" aria-label="${L.petName(P)}"></button><p class="nm" style="left:50%;top:${V.san.thu().y + 12}px"><b style="color:${P.mut ? '#ffd35c' : '#fff'}">${L.petName(P)}</b><small>Cấp ${P.lv} · ${L.PETS[P.k].label} +${dec(L.PETS[P.k].v * L.pPow(P))}%</small></p>` : '') + `<div class="low"><div class="strip">${ps.map(p => `<button data-a="pet:${p.id}" style="--c:${p.mut ? '#ffc53d' : '#8fa6b8'}" aria-label="${L.petName(p)}, cấp ${p.lv}"><canvas data-pet="${p.k},${+p.mut}"></canvas><small>${p.lv}</small></button>`).join('') || '<p class="empty">Trùm mỗi map rớt trứng</p>'}</div>
     <div class="act1"><span class="ib">${mx(2)}${num(st.meat)}</span><button class="go ${eggs ? '' : 'off'}" data-a="hatch" ${eggs && st.pets.length < L.PETCAP ? '' : 'disabled'}>Ấp trứng<small>${eggs}</small></button><button class="ib" data-a="petinfo">${ic('ngoc')}Dị bản</button></div></div>`;
   }
   const S6 = slots(), wait = st.comp.length - S6.filter(Boolean).length;
@@ -472,10 +472,10 @@ function vDh() {
 /* động phủ: bấm thẳng vào lò, vườn, đe, đài sen trong hang */
 const CAVE = [['up:dan', 'Luyện đan', 78, 481, 116, 128, () => 1], ['garden', 'Dược viên', 203, 610, 164, 94, () => L.gardenOpen(st)], ['forge', 'Luyện khí', 312, 482, 136, 126, () => L.gardenOpen(st)], ['soul', 'Đệ Nhị Nguyên Anh', 195, 314, 150, 180, () => 1], ['phu', 'Vẽ phù', 68, 628, 100, 72, () => L.gardenOpen(st)], ['ky', 'Trận kỳ', 327, 630, 76, 78, () => L.kyMo(st)]];
 const kyHot = () => Object.keys(L.KY).some(k => L.kyOk(st, k));
-const caveT = () => { const a = $('#app'), w = a.clientWidth, h = a.clientHeight, k = Math.max(w / 390, h / 760); return { s: k, x: (w - 390 * k) / 2, y: Math.min(0, Math.max(h - 760 * k, h * .72 - 585 * k)) }; };
+const caveT = () => V.san.dp(!!L.kyMo?.(st)); // chỗ đứng từng vật tính từ khoảng trống thật, xem san.js
 function vDp() {
   const t = caveT(), hot = { ky: kyHot(), garden: L.gardenOpen(st) && gardenHot(), 'up:dan': st.herb >= L.brewCost(st, 'khi').herb, soul: L.realm(st.lv) >= 3 && L.soulReady(st) && st.na < L.SOULMAX && st.van >= L.soulCost(st).van };
-  return CAVE.filter(c => c[6]()).map(([a, n, x, y, w, h]) => `<button class="spot cave" style="left:${t.x + x * t.s}px;top:${t.y + (y - h / 2) * t.s}px;width:${w * t.s}px;height:${(h + 26) * t.s}px" data-a="${a}"><span class="${hot[a] ? 'hot' : ''}">${n}</span></button>`).join('');
+  return CAVE.filter(c => c[6]()).map(([a, n]) => { const [x, y, w] = t.v[a].r; return `<button class="spot cave" style="left:${x + w / 2}px;top:${y}px;width:${w}px;height:${t.v[a].chu + t.cl - y}px;--f:${t.f}px" data-a="${a}"><span class="${hot[a] ? 'hot' : ''}">${n}</span></button>`; }).join('');
 }
 // tim dòng sông trong tranh bgh, theo phần của tranh, từ dưới lên trên; tranh phủ kín màn nên phải đổi ra tọa độ màn
 const SONG = [[.44, .98], [.5, .92], [.47, .855], [.56, .79], [.5, .73], [.41, .685], [.5, .63], [.61, .57], [.52, .51], [.58, .455], [.47, .405], [.58, .35], [.51, .32], [.55, .28], [.52, .22], [.54, .13]], songXY = (x, y, W, H) => { const s = Math.max(W / 390, H / 760), oy = Math.min(0, Math.max(H - 760 * s, H * .77 - 585 * s)); return [(W - 390 * s) / 2 + x * 390 * s, oy + y * 760 * s]; };
@@ -983,7 +983,7 @@ const net = () => Math.min([3, 2.5, 2, 1.4][slow] || 1.4, devicePixelRatio || 1)
 const dpi = () => { const d = slow === 9 ? truoc : net(); return B || !['ai', 'nv', 'tui', 'pt', 'tr'].includes(tab) ? d : Math.min(2, d); };
 const ro = new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; D = dpi(); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; bgn = -1; if (B && !B.hold && Math.abs(Z() * D / (A.z0 || 1) - 1) < .1) return; sprites.clear(); });
 const sprites = new Map();
-ro.observe(cv);
+ro.observe(cv); V.san.doi = () => { bgn = -1; if (!B) draw(); };
 const K = () => Math.min(H / 215, W / 330) * 1.12;
 const SZ = .7, Z = () => Math.sqrt(W * H) / 570 * SZ; // độ phóng của map
 const CX = { kiem: '#fff4c4', van: '#ffb3d6' };
@@ -1121,7 +1121,7 @@ let cam = null;
 /* vẽ sẵn mọi hình của map ngay lúc vào trận, để đang chạy không bị khựng khi gặp thứ mới */
 let gen = 0;
 // đang ở Sảnh và rảnh tay thì tải dần ảnh của các trang khác, mỗi lần một tấm
-const idle = () => { const a = [...V.lead.files(V.lead.now(st.hero, rlm())), ...(window.THAN[TK() + 'x1']?.[9] ? [window.THAN[TK() + 'x1'][9]] : []), 'gs', 'gw', 'gh', 'gf', 'gb' + V.lookOf(st).b, 'bgt', 'bgb', 'bgd', 'bgs', 'bgh', ...L.MAPS.filter((_, i) => L.mapOpen(st, i)).flatMap(m => ['bg' + m.bg, 'g' + m.bg]), ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : [])].filter(n => !V.has(n)); const go = () => { if (B) return setTimeout(go, 4000); const n = a.shift(); if (n) V.load([n]).then(() => setTimeout(go, 160)); }; go(); };
+const idle = () => { const a = [...V.lead.files(V.lead.now(st.hero, rlm())), ...(window.THAN[TK() + 'x1']?.[9] ? [window.THAN[TK() + 'x1'][9]] : []), 'gs', 'gw', 'gh', 'gf', 'gb' + V.lookOf(st).b, 'bgt', 'bgb', 'bgd', 'dpv', 'co', 'bgs', 'bgh', ...L.MAPS.filter((_, i) => L.mapOpen(st, i)).flatMap(m => ['bg' + m.bg, 'g' + m.bg]), ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : [])].filter(n => !V.has(n)); const go = () => { if (B) return setTimeout(go, 4000); const n = a.shift(); if (n) V.load([n]).then(() => setTimeout(go, 160)); }; go(); };
 addEventListener('load', () => setTimeout(idle, 1800));
 async function enter(map, thap = 0) {
   const m = L.MAPS[map], id = ++gen, box = $('#tai'), bar = box.querySelector('i'); box.style.setProperty('--b', `url(img/${CANH.includes(m.id) ? 'm_' + m.id : 'bgh'}.webp)`); box.querySelector('b').textContent = thap ? 'Trấn Yêu Tháp' : m.name; bar.style.transform = 'scaleX(.02)'; box.hidden = false; const go = v => { bar.style.transform = `scaleX(${v})`; }, wait = ms => new Promise(r => setTimeout(r, ms));
@@ -1307,7 +1307,15 @@ const scrim = [['tr', [[0, '#070c14b8'], [.14, '#0a121c38'], [.6, '#070c1430'], 
 /* sức sống trong động phủ: tia trời, lửa, khói đan, linh thạch, mặt nước, đom đóm và nguyên anh thứ hai trên đài sen. Tọa độ theo tranh 390 x 760 */
 let naS = {};
 const naSp = g => { if (naS[g]) return naS[g]; const im = V.get('na' + g); if (!im) return null; const a = document.createElement('canvas'); a.width = im.width; a.height = im.height; const x = a.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop'; const G = x.createLinearGradient(0, 0, 0, a.height); G.addColorStop(0, '#34406a38'); G.addColorStop(1, '#2c3566a8'); x.fillStyle = G; x.fillRect(0, 0, a.width, a.height); return naS[g] = a; };
-function hang(b, t) {
+const DPV = { soul: [0, 0, 276, 273, 142, 297.5, 106], 'up:dan': [278, 0, 281, 342, 24, 413, 108], garden: [0, 344, 432, 257, 120, 557, 166], forge: [561, 0, 338, 318, 247, 421, 130], phu: [434, 344, 265, 213, 17, 592, 102] };
+function dongVe(g) { // hang trống trước, rồi từng vật một
+  const n = V.get('bgd'), a = V.get('dpv'); if (!n || !a) return null; const d = V.san.dp(), q = d.n; g.fillStyle = '#04070a'; g.fillRect(0, 0, W, H); g.drawImage(n, q.x, q.y, 390 * q.s, 390 * q.s * n.height / n.width);
+  const co = V.get('co'); if (d.v.ky && co) for (const [i, x, y] of [[1, 0, 0], [0, 28, 0], [3, 56, 0], [2, 14, 16], [4, 42, 16]]) { const b = d.v.ky, w1 = 40 * b.s, h1 = 88 * b.s, X = b.x + x * b.s, Y = b.y + y * b.s; g.save(); g.translate(X + w1 * .18, Y + h1 * .985); g.scale(w1 * .34, h1 * .035); g.fillStyle = '#000a'; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); g.drawImage(co, i * 200, 0, 200, 440, X, Y, w1, h1); } // Trận kỳ
+  for (const k in DPV) { const [sx, sy, sw, sh, x, y, w] = DPV[k], b = d.v[k], X = b.x + x * b.s, Y = b.y + y * b.s, w1 = w * b.s, h1 = w1 * sh / sw, G = g.createRadialGradient(0, 0, 0, 0, 0, 1); G.addColorStop(0, '#000c'); G.addColorStop(.6, '#0007'); G.addColorStop(1, '#0000'); g.save(); g.translate(X + w1 / 2, Y + h1 * .93); g.scale(w1 * .62, h1 * .14); g.fillStyle = G; g.fillRect(-1, -1, 2, 2); g.restore(); g.drawImage(a, sx, sy, sw, sh, X, Y, w1, h1); }
+  return d;
+}
+function hang(d, t) {
+  let b = d.n;
   const P = (im, x, y, w, h, al) => { if (al > .004) { c.globalAlpha = Math.min(1, al); c.drawImage(im, b.x + (x - w / 2) * b.s, b.y + (y - h / 2) * b.s, w * b.s, h * b.s); } }, lua = i => .72 + .16 * Math.sin(t * 7.3 + i * 2.1) + .12 * Math.sin(t * 12.7 + i * 4.7), mo = V.aura.mote, op = L.gardenOpen(st);
   c.globalCompositeOperation = 'lighter';
   P(halo('#a9cfe6').a, 206, 170, 210, 520, .15 + .05 * Math.sin(t * .5)); P(halo('#d6ecf6').a, 212, 60, 190, 170, .16 + .05 * Math.sin(t * .37 + 1));
@@ -1315,17 +1323,18 @@ function hang(b, t) {
   [[32, 309, 1], [358, 312, 1], [114, 319, .55], [266, 319, .55]].forEach(([x, y, k], i) => { P(halo('#ff9c40').a, x, y, 92 * k, 92 * k, .5 * lua(i)); P(halo('#ffd890').a, x, y - 2, 20 * k, 26 * k, .7 * lua(i + 3)); });
   [[93, 361, 1], [73, 388, 1.2], [294, 361, 1.3], [243, 323, .7]].forEach(([x, y, k], i) => P(halo('#3fd9e6').a, x, y, 60 * k, 60 * k, .34 + .16 * Math.sin(t * 1.1 + i * 1.9)));
   for (let i = 0; i < 9; i++) P(halo('#bfeaf0').a, 118 + i * 71 % 160, 404 + i * 5 % 17, 26 + i % 3 * 10, 2.4, .32 * Math.max(0, Math.sin(t * 1.3 + i * 2.2))); // mặt nước lấp lánh
-  const l = lua(9); P(halo('#ff7a30').a, 78, 482, 66, 40, .75 * l); P(halo('#ffc070').a, 78, 483, 26, 14, .7 * l); P(halo('#ff7a30').a, 78, 551, 200, 60, .22 * l);
+  b = d.v['up:dan']; const l = lua(9); P(halo('#ff7a30').a, 78, 482, 66, 40, .75 * l); P(halo('#ffc070').a, 78, 483, 26, 14, .7 * l); P(halo('#ff7a30').a, 78, 551, 200, 60, .22 * l);
   for (let i = 0; i < 6; i++) { const f = (t * (.4 + i % 3 * .13) + i * .31) % 1; P(mo(2), 78 + Math.sin(i * 3.1 + t) * 9 + f * 5 * (i % 2 ? 1 : -1), 479 - f * 31, 3, 3, (1 - f) * .8); }
   if (op) {
-    const m = lua(5); P(halo('#ff4a28').a, 322, 432, 86, 25, .6 * m); P(halo('#ff7a30').a, 315, 485, 124, 58, .13 * m);
+    b = d.v.forge; const m = lua(5); P(halo('#ff4a28').a, 322, 432, 86, 25, .6 * m); P(halo('#ff7a30').a, 315, 485, 124, 58, .13 * m);
     for (let i = 0; i < 8; i++) { const f = (t * (.55 + i % 3 * .2) + i * .29) % 1; P(mo(4), 322 + (i * 13 % 44 - 22) + f * (i % 2 ? 14 : -12), 430 - f * 42 + f * f * 26, 2.6, 2.6, (1 - f) * .85); }
-    for (let i = 0; i < 9; i++) { const f = (t * (.05 + i % 3 * .02) + i * .37) % 1; P(mo(1), 195 + Math.sin(i * 2.4 + t * .5) * 72, 635 - f * 84, 4 + i % 3, 4 + i % 3, Math.sin(f * Math.PI) * (.5 + .4 * Math.sin(t * 3 + i * 2))); }
+    b = d.v.garden; for (let i = 0; i < 9; i++) { const f = (t * (.05 + i % 3 * .02) + i * .37) % 1; P(mo(1), 195 + Math.sin(i * 2.4 + t * .5) * 72, 635 - f * 84, 4 + i % 3, 4 + i % 3, Math.sin(f * Math.PI) * (.5 + .4 * Math.sin(t * 3 + i * 2))); }
   }
   // khói đan
+  b = d.v['up:dan'];
   c.globalCompositeOperation = 'source-over'; for (let i = 0; i < 7; i++) { const f = (t * .085 + i / 7) % 1; P(halo('#b9cfc6').a, 78 + Math.sin(f * 5 + i * 1.7 + t * .3) * (4 + f * 20), 431 - f * 116, 22 + f * 62, 22 + f * 62, Math.sin(f * Math.PI) * .1); }
   // nguyên anh thứ hai: chưa luyện thì chỉ thấy bóng mờ
-  const im = naSp(st.hero), n = st.na, co = L.realm(st.lv) >= 3 && st.lv, y = 320 - (n ? 7 : 3) - Math.sin(t * 1.1) * 3.2, w = 104;
+  b = d.v.soul; const im = naSp(st.hero), n = st.na, co = L.realm(st.lv) >= 3 && st.lv, y = 320 - (n ? 7 : 3) - Math.sin(t * 1.1) * 3.2, w = 104;
   c.globalCompositeOperation = 'lighter'; P(halo('#9c86ff').a, 195, 318, 128, 34, .28 + n * .05); P(halo('#a994ff').a, 195, y - 44, 170 + n * 6, 170 + n * 6, (n ? .3 + n * .05 : co ? .2 : .1) + .05 * Math.sin(t * 1.6));
   if (im) { const h = w * im.height / im.width, k = 1 + Math.sin(t * 1.4) * .007; c.globalCompositeOperation = 'source-over'; P(im, 195, y - h * k / 2, w, h * k, n ? .93 : co ? .42 : .24); c.globalCompositeOperation = 'lighter'; P(im, 195, y - h * k / 2, w, h * k, n ? .1 + .06 * Math.sin(t * 1.6) : .1); }
   for (let i = 0; i < 5 + n * 2; i++) { const a = t * .6 + i * 6.283 / (5 + n * 2), z = 4 + i % 2 * 2; P(mo(3), 195 + Math.cos(a) * 62, y - 34 + Math.sin(a) * 13 - Math.sin(t + i) * 8, z, z, n ? .85 : .35); }
@@ -1336,26 +1345,26 @@ function home(dt) {
   if (D !== dpi()) { D = dpi(); cv.width = W * D; cv.height = H * D; }
   if (!$('#veil').hidden && $('#veil').classList.contains('hnv')) return; // màn thông tin che kín thì khỏi vẽ phía sau
   if (burst > 0) burst = Math.max(0, burst - dt / 2.3);
-  const cave = tab === 'dp', san = tab === 'dh' && mate !== 'thu', key = tab + (san ? 6 : '') + W + 'x' + H + st.lv + (cave ? CAVE.map(c => !!c[6]()).join() : ''), hy = tab === 'ai' ? H - Math.max(206, H * .285) : tab === 'nv' ? H - Math.max(222, H * .3) : tab === 'tui' ? H * .4 - 16 : H * .57;
+  const cave = tab === 'dp', san = tab === 'dh' && mate !== 'thu', key = tab + (san ? 6 : '') + W + 'x' + H + st.lv + (cave ? CAVE.map(c => !!c[6]()).join() : ''), hy = tab === 'ai' ? V.san.o.B - 14 : tab === 'nv' ? V.san.o.B - 22 : tab === 'tui' ? H * .4 - 16 : H * .57;
   if (bgn !== key) {
     bgc = document.createElement('canvas'); bgc.width = cv.width; bgc.height = cv.height; const g = bgc.getContext('2d'); g.scale(D, D); g.imageSmoothingQuality = 'high';
-    const im6 = san && V.get('bgs'), ok = im6 ? (y6 => { const s = Math.max(W / 390, H * (1 - y6) / 265), y = H - 760 * s; g.fillStyle = '#141a22'; g.fillRect(0, 0, W, H); g.drawImage(im6, (W - 390 * s) / 2, y, 390 * s, 760 * s); return { s, x: 0, y }; })(seat6()[3][1] - .06) : V.scene(g, cave ? 'd' : tab === 'pt' ? 'c' : tab === 'tui' ? 'b' : tab === 'tr' ? 'h' : 's', W, H, cave ? .72 : tab === 'pt' ? .74 : tab === 'tui' ? .7 : tab === 'tr' ? .77 : hy / H); bgn = ok ? key : -1;
-    if (cave && ok) for (const [, , x, y, w, , open] of CAVE) if (!open()) { const X = ok.x + x * ok.s, Y = ok.y + y * ok.s, G = g.createRadialGradient(X, Y, 8, X, Y, w * ok.s * .95); G.addColorStop(0, '#060a10e8'); G.addColorStop(.6, '#060a10b0'); G.addColorStop(1, '#060a1000'); g.fillStyle = G; g.fillRect(0, 0, W, H); }
+    const im6 = san && V.get('bgs'), ok = im6 ? (y6 => { const s = Math.max(W / 390, H * (1 - y6) / 265), y = H - 760 * s; g.fillStyle = '#141a22'; g.fillRect(0, 0, W, H); g.drawImage(im6, (W - 390 * s) / 2, y, 390 * s, 760 * s); return { s, x: 0, y }; })(seat6()[3][1] - .06) : cave ? dongVe(g) : V.scene(g, tab === 'pt' ? 'c' : tab === 'tui' ? 'b' : tab === 'tr' ? 'h' : 's', W, H, tab === 'pt' ? .74 : tab === 'tui' ? .7 : tab === 'tr' ? .77 : hy / H); bgn = ok ? key : -1;
+    if (cave && ok) for (const [a9, , , , , , open] of CAVE) if (!open() && ok.v[a9]) { const [x9, y9, w9, h9] = ok.v[a9].r, X = x9 + w9 / 2, Y = y9 + h9 / 2, G = g.createRadialGradient(X, Y, 8, X, Y, Math.max(w9, h9) * .95); G.addColorStop(0, '#060a10e8'); G.addColorStop(.6, '#060a10b0'); G.addColorStop(1, '#060a1000'); g.fillStyle = G; g.fillRect(0, 0, W, H); }
     const G = g.createLinearGradient(0, 0, 0, H); for (const [a, b] of (scrim.find(x => x[0] === tab) || scrim[3])[1]) G.addColorStop(a, b); g.fillStyle = G; g.fillRect(0, 0, W, H);
   }
   c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bgc, 0, 0); c.scale(D, D); c.imageSmoothingQuality = 'high';
   const t = calm ? 2 : time, r = rlm(), q = subq(), dust = V.aura.mote(cave ? 2 : 0);
   c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 16; i++) { const a = i * 137.5, z = 3 + i % 4 * 2; c.globalAlpha = .25 + .25 * Math.sin(t * .8 + i); if (c.globalAlpha > 0) c.drawImage(dust, (a * 3 + t * (3 + i % 5 * 2)) % W, H - (a * 5 + t * (4 + i % 3 * 4)) % H, z, z); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-  const TOP = { ai: 82, nv: H < 620 ? 92 : 104, tui: 98 }[tab]; if (!TOP) V.lead.hide();
+  const TOP = { ai: V.san.o.tren + 8, nv: V.san.o.T + 2, tui: V.san.o.T }[tab]; if (!TOP) V.lead.hide();
   if (TOP) { // cùng một nhân vật động ở Sảnh, Tu luyện và Túi đồ
     const k = (hy - TOP) / 104, x = W / 2;
     if (tab === 'nv') { // dây linh khí nối người với từng điểm
-      c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; const n = todoIds(); for (const id in NODE) { if (!document.querySelector(`[data-a="up:${id}"]`)) continue; const X = W * NODE[id][0], Y = H * NODE[id][1], y0 = hy - k * ({ than: 96, bao: 26, canh: 50, phap: 66, chieu: 60, the: 34, do: 44 }[id]), hot = n.has(id); c.strokeStyle = hot ? '#ffd98a' : auC(); for (const [w, a] of [[5, .07], [1.3, hot ? .75 : .3]]) { c.globalAlpha = a; c.lineWidth = w; c.beginPath(); c.moveTo(x, y0); c.quadraticCurveTo((x + X) / 2, y0 + (Y - y0) * .1, X, Y); c.stroke(); } const f = (t * .45 + X * .01) % 1, u = 1 - f, px = u * u * X + 2 * u * f * (x + X) / 2 + f * f * x, py = u * u * Y + 2 * u * f * (y0 + (Y - y0) * .1) + f * f * y0; c.globalAlpha = hot ? 1 : .5; c.drawImage(V.aura.mote(hot ? 2 : Math.max(0, r)), px - 5, py - 5, 10, 10); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; const n = todoIds(); for (const id in NODE) { if (!document.querySelector(`[data-a="up:${id}"]`)) continue; const [X, Y] = V.san.node[id] || [W * NODE[id][0], H * NODE[id][1]], y0 = hy - k * ({ than: 96, bao: 26, canh: 50, phap: 66, chieu: 60, the: 34, do: 44 }[id]), hot = n.has(id); c.strokeStyle = hot ? '#ffd98a' : auC(); for (const [w, a] of [[5, .07], [1.3, hot ? .75 : .3]]) { c.globalAlpha = a; c.lineWidth = w; c.beginPath(); c.moveTo(x, y0); c.quadraticCurveTo((x + X) / 2, y0 + (Y - y0) * .1, X, Y); c.stroke(); } const f = (t * .45 + X * .01) % 1, u = 1 - f, px = u * u * X + 2 * u * f * (x + X) / 2 + f * f * x, py = u * u * Y + 2 * u * f * (y0 + (Y - y0) * .1) + f * f * y0; c.globalAlpha = hot ? 1 : .5; c.drawImage(V.aura.mote(hot ? 2 : Math.max(0, r)), px - 5, py - 5, 10, 10); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     }
-    V.lead.show(c, { hero: st.hero, r, q, t: calm ? 0 : time, dt, calm, burst, W, H, D: slow === 9 ? truoc : net(), foot: hy, top: TOP + (tab === 'ai' ? H * .045 : tab === 'nv' ? H * .03 : 0), shade: shade() }) || V.lead.hide(); if (burst > 0) V.canh.rise(c, x, hy, hy, 1 - burst, auC(), time); if (tab === 'tui') relic(x - 34 * k, hy - 66 * k, Math.max(26, 11 * k), t);
+    V.lead.show(c, { hero: st.hero, r, q, t: calm ? 0 : time, dt, calm, burst, W, H, D: slow === 9 ? truoc : net(), foot: hy, top: TOP + (tab === 'ai' ? H * .02 : 0), shade: shade() }) || V.lead.hide(); if (burst > 0) V.canh.rise(c, x, hy, hy, 1 - burst, auC(), time); if (tab === 'tui') relic(x - 34 * k, hy - 66 * k, Math.max(26, 11 * k), t);
   } else if (tab === 'dh') {
-    if (mate === 'thu') { const p = L.petOf(st); if (p) { const k = Math.min(W * .0062, H * .0034); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .7; c.drawImage(halo(p.mut ? '#ffc53d' : '#7fc8ff').a, W / 2 - 110 * k, H * .555 - 40 * k, 220 * k, 70 * k); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.drawImage(shade(), W / 2 - 40 * k, H * .555 - 9 * k, 80 * k, 18 * k); c.save(); c.translate(W / 2, H * .555); c.scale(k, k * (1 + Math.sin(t * 2) * .01)); V.pet(c, L.PETS[p.k].id, p.mut); c.restore(); } }
-    else { const T0 = slots(), P = seat6(), k0 = Math.min(W * .31, H * .19) / 100, bx = P[0][1] - P[3][1]; V.hinh.tranDo(c, W / 2, H * (P[3][1] + bx * .56), W * 1.02, H * bx * 1.55, t, '#8fd8c4'); T0.map((m, i) => [m, i]).filter(x => x[0]).sort((a, b) => P[a[1]][1] - P[b[1]][1]).forEach(([m, i]) => { const [x, y, z] = P[i], k = k0 * z; V.hinh.nen(c, W * x, H * y, 112 * k, { sao: L.sao(m), n: m.roots.length, col: QC[m.roots.length - 1], cols: m.roots.map(i => RC5[i]) }, t); c.globalAlpha = 1; put2(m.look, W * x, H * y, k, x > .5 ? -1 : 1, { off: i, wet: y > .5 ? 1 : 0 }); }); }
+    if (mate === 'thu') { const p = L.petOf(st); if (p) { const { y: y8, k: k8 } = V.san.thu(), k = Math.min(W * .0062, k8); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .7; c.drawImage(halo(p.mut ? '#ffc53d' : '#7fc8ff').a, W / 2 - 110 * k, y8 - 40 * k, 220 * k, 70 * k); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.drawImage(shade(), W / 2 - 40 * k, y8 - 9 * k, 80 * k, 18 * k); c.save(); c.translate(W / 2, y8); c.scale(k, k * (1 + Math.sin(t * 2) * .01)); V.pet(c, L.PETS[p.k].id, p.mut); c.restore(); } }
+    else { const T0 = slots(), P = seat6(), k0 = V.san.doi6().k, bx = P[0][1] - P[3][1]; V.hinh.tranDo(c, W / 2, H * (P[3][1] + bx * .56), W * 1.02, H * bx * 1.55, t, '#8fd8c4'); T0.map((m, i) => [m, i]).filter(x => x[0]).sort((a, b) => P[a[1]][1] - P[b[1]][1]).forEach(([m, i]) => { const [x, y, z] = P[i], k = k0 * z; V.hinh.nen(c, W * x, H * y, 112 * k, { sao: L.sao(m), n: m.roots.length, col: QC[m.roots.length - 1], cols: m.roots.map(i => RC5[i]) }, t); c.globalAlpha = 1; put2(m.look, W * x, H * y, k, x > .5 ? -1 : 1, { off: i, wet: y > .5 ? 1 : 0 }); }); }
   } else if (tab === 'tr') {
     // ánh linh khí trôi ngược dòng sông trong tranh
     c.globalCompositeOperation = 'lighter'; const z = V.aura.mote(2); for (let i = 0; i < 26; i++) { const f = (t * .035 + i / 26) % 1, k = f * (SONG.length - 1), a = Math.min(SONG.length - 2, k | 0), u = k - a, X = SONG[a][0] + (SONG[a + 1][0] - SONG[a][0]) * u, Y = SONG[a][1] + (SONG[a + 1][1] - SONG[a][1]) * u, [px, py] = songXY(X, Y, W, H), r9 = (1 - f * .75) * (9 + i % 3 * 4); c.globalAlpha = Math.sin(f * Math.PI) * (.45 + .3 * Math.sin(t * 2 + i * 2)); c.drawImage(z, px - r9 / 2 + Math.sin(i * 9) * r9 * .5, py - r9 / 2, r9, r9); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';

@@ -2,6 +2,12 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Mục 27: xong, bản 67
+- Đã chạy `va-san.py`, `lap.py`. `soat.js`: 34 màn ở mười cỡ máy, in "Sạch hết".
+- Lưu ý cho bên web: khi máy chạy nặng, `soat.js` chờ 260 mili giây là hơi ngắn, màn Đội báo chồng nhầm vài chỗ (đo lúc chưa vẽ lại theo số mới). Chạy với `--anh` thì nó chờ 900 mili giây và sạch.
+- Mở lại xem bằng mắt: Động phủ ở 375x553 và ở 440x894 mở từ màn hình chính, Trận kỳ, Nhân vật, Đội, Linh thú, Hành trình, Chọn map, Sảnh. Chưa thử trên iPhone thật.
+- Người chơi thử: mở từ biểu tượng ngoài màn hình chính, vào Động phủ xem chữ "Vẽ phù", "Dược viên" có còn chui dưới thanh không.
+
 ## Đồ mặc chạy bốn khung vẽ thật, nền Động phủ mới: bản 66
 - Tám bộ theo vùng (Thiên Nam tới Tiểu Cực Cung) của cả hai người nay chạy bằng bốn khung vẽ thật như trang phục. Giày từng khung đã nhuộm đúng màu giày của bộ.
 - Áo thường chưa lắp: Hàn Lập mới có hai khung thật, Nam Cung Uyển chưa có khung nào. Tạm thời vẫn dùng bước chân tự tính.
