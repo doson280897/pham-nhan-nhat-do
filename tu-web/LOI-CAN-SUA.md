@@ -17,8 +17,8 @@ Người chơi không vào được máy laptop để dán lệnh, nên việc n
 1. **Mục 39, LÀM TRƯỚC HẾT:** túi đầy thì mất món thưởng Đại yêu. Kèm số máu trùm mới. Laptop không kịp thì cứ bàn giao, bên web làm.
 2. **Hình mới trên Drive** (thư mục `anh`, lấy lại theo tên, chỉ dùng khung chạy khi có file, không có thì giữ hình đứng):
    - **Bên web kiểm ở bản 85: cây, đá, cỏ bảy vùng và ba quái (rắn biển, cóc lửa, sư tử đá) đạt.** Vào đủ bảy vùng, không lỗi, quái không còn mảng đất dưới chân.
-   - Vẽ lại, bỏ mảng đất dưới chân, TÊN CŨ: `hs-trum-vkl`, `ml-trum-dtt`, `tm-trum-mth`, `dt-trum-su`, `cn-trum-tst`. Mới: `tn-trum-loi`. Còn đang vẽ: `lt-trum-chu`, `tc-trum-bp`. Ở bản 84, màn Đại yêu đang lộ mảng đất dưới chân Ngân Sí Dạ Xoa.
-   - Quái bước đi: `<quái>-chay-1.png`, `-chay-2.png`, cùng khung và chân với `<quái>.png`. Lúc đi thì đổi lần lượt `<quái>`, `-chay-1`, `<quái>`, `-chay-2`, mỗi khung khoảng 130 mili giây. Có rồi: `tn-quai-tac`, `tn-quai-soi`. Tối nay thêm 24 loại và 6 trùm. Hồn, rắn, cóc không có.
+   - Vẽ lại, bỏ mảng đất dưới chân, TÊN CŨ: `hs-trum-vkl`, `ml-trum-dtt`, `tm-trum-mth`, `dt-trum-su`, `cn-trum-tst`. Mới: `tn-trum-loi`. Xong thêm: `lt-trum-chu`, `tc-trum-bp`. Ở bản 84, màn Đại yêu đang lộ mảng đất dưới chân Ngân Sí Dạ Xoa.
+   - Quái bước đi: `<quái>-chay-1.png`, `-chay-2.png`, cùng khung và chân với `<quái>.png`. Lúc đi thì đổi lần lượt `<quái>`, `-chay-1`, `<quái>`, `-chay-2`, mỗi khung khoảng 130 mili giây. Có rồi: `tn-quai-tac`, `tn-quai-soi`. Tối nay thêm 24 loại và 6 trùm. Hồn, rắn, cóc, cua, nhện (`lt-quai-cua`, `hs-quai-trung` và loại 2) không có, giữ hình đứng.
    - Đồng hành chạy: `dh-<x>-chay-1..4.png`, cùng khung với `dh-<x>-tran.png`. Có rồi: `dh-mong`, `dh-ngan`. 26 người còn lại khoảng 16:20 tới 17:40.
    - 27 tranh truyện cũ nửa dưới đen vẽ lại, giữ tên, sau 15:40. 21 vật nhìn từ trên cho bảy vùng.
 3. **Mục 23 và 24, phần còn sót.** Xem dòng kiểm ở hai mục đó.
