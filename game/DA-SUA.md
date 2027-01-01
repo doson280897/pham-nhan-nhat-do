@@ -2,6 +2,15 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Mục 17 và 18: đứng lâu bị phạt, năm lá trận kỳ: bản 64
+Luật lắp bằng lệnh `va-muc-17-18.py`, không sửa số nào. Phần hình và chữ:
+- **Đứng lâu:** thanh máu ngả xám khi khí huyết ngưng trệ, hiện câu "Đứng lâu, khí huyết ngưng trệ" nhiều nhất hai lần mỗi lượt, vòng đỏ giáng dưới chân như mọi đòn báo trước. Bước ra thì thanh máu xanh lại.
+- **Trận kỳ:** chỗ mới trong Động phủ, góc dưới bên phải, hiện từ Nguyên Anh. Một màn, không cuộn: năm lá cờ cắm quanh vòng trận, dưới mỗi lá là bậc, chỉ số và giá; thiếu món nào thì số đó đỏ. Chạm lá nào nâng lá đó. Nâng được thì lá sáng viền, tên ở Động phủ có chấm. Nút "Nâng nhanh hết" nâng luôn trận kỳ, lá thấp trước.
+- **Vòng trận trong trận:** cả năm lá cùng bậc 3, 6, 9, 12 thì thêm một vành sáng và dày hơn.
+- Đo ở laptop, sức lúc vừa mở vùng, mỗi bên sáu lượt, đứng yên so với né: Huyết Sắc 1,3 so với 9,3; Loạn Tinh Hải 1 so với 13; Mộ Lan 3 so với 15; Truy Ma 1 so với 15. Cần nhiều nhất một nửa: đạt ở bốn vùng này. Đại Tấn, Côn Ngô, Tiểu Cực Cung laptop chưa đo.
+- Mục 18 chưa kết luận: máy đo của laptop tiêu hết linh thạch vào chiêu mộ trước nên không mua được lá nào, Hóa Thần vẫn 118 lượt trống trên 209. Đang đo lại với máy mua trận kỳ trước.
+- Bên web nên thử: bản lưu Nguyên Anh có đủ nguyên liệu, nâng từng lá rồi "Nâng nhanh hết"; vào trận bày trận ở bậc 0, 3 và 12; đứng yên 4 giây xem thanh máu. Laptop chưa thử trên iPhone thật.
+
 ## Chọn map: lướt qua ảnh mà chữ chưa đổi: bản 63
 Trước đây chữ đợi cuộn dừng hẳn rồi thêm 90 mili giây mới đổi. Nay ảnh qua nửa màn là tên, lời và đồ rớt đổi ngay trong khung hình đó. Bảng của các map được dựng sẵn lúc tay không vuốt. Khung giữ chiều cao, tên và nút đứng yên khi đổi map, kể cả map khóa. Chạm để nhảy xa thì chữ không nháy qua các map giữa đường.
 - Đo bằng vuốt cảm ứng thật trong Chrome: từ lúc ảnh qua nửa màn tới lúc chữ đổi 0 tới 1 khung hình (cần dưới 50 mili giây), vuốt nhanh năm map liền cũng vậy, không khung nào quá 17 mili giây.
