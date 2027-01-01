@@ -4,11 +4,16 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 15:16, 01/01/2027. Mới nhất: bản 84.
-- Vừa xong: mục 37.
-- **Đang làm, mỗi món một bản:** cây đá mới, phần sót 23 và 24, mục 30 phần B, khôi lỗi.
+- 15:21, 01/01/2027. Mới nhất: bản 85.
+- Vừa xong: cây đá, cỏ, ba quái mới.
+- **Đang làm, mỗi món một bản:** phần sót 23 (vào trận nhanh khi mạng chậm) và 24 (khung 70 mili giây), rồi chơi thử và viết bàn giao.
 - Sau danh sách này laptop nghỉ và giao mã cho bên web. Việc mới xin để bên web làm, trừ lỗi người chơi gặp.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Cây đá, cỏ và quái mới, bản 85
+- Bảy vùng (trừ Thiên Nam) thêm một kiểu cỏ và một kiểu đá nhìn từ trên, nên mặt đất bớt lặp. Đã soi từng món trên nền của vùng.
+- Thay hình ba quái: sư tử đá Côn Ngô Sơn, rắn biển Loạn Tinh Hải, cóc lửa Trụy Ma Cốc. Bản mới không còn mảng đất dính dưới chân.
+- Xem ở: vào trận từng vùng, và Sổ sưu tập.
 
 ## Mục 37 (quái bị chém đôi), bản 84
 - Vết cắt trong `bodies()` của `canh.js` nay chéo 17 độ, gợn không đều, mép mờ dần, có vệt sáng mảnh lúc đầu. Hai nửa dựng một lần cho mỗi hình (khoảng 1 tới 3 mili giây trên laptop) rồi dùng lại.
