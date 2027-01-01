@@ -36,6 +36,11 @@ let van = null, giay = null; const nhap = (w, h) => { giay ||= document.createEl
 const tro = (j, m) => mk('tro' + m + j, 96, 128, g => {
   if (!van) { van = new Float32Array(96 * 128); for (const [n, k] of [[5, .5], [11, .3], [23, .2]]) { const R = Array.from({ length: (n + 2) * (n + 3) }, Math.random); for (let y = 0; y < 128; y++) for (let x = 0; x < 96; x++) { const u = x / 96 * n, v = y / 128 * n, i = u | 0, l = v | 0, f = (u - i) ** 2 * (3 - 2 * (u - i)), h = (v - l) ** 2 * (3 - 2 * (v - l)), a = l * (n + 2) + i; van[y * 96 + x] += k * ((R[a] * (1 - f) + R[a + 1] * f) * (1 - h) + (R[a + n + 2] * (1 - f) + R[a + n + 3] * f) * h); } } }
   const I = g.createImageData(96, 128), z = j / 23 * 1.24 - .06; for (let y = 0; y < 128; y++) for (let x = 0; x < 96; x++) { const i = y * 96 + x, d = y / 128 * .66 + van[i] * .5 - z; I.data[i * 4] = I.data[i * 4 + 1] = I.data[i * 4 + 2] = 255; I.data[i * 4 + 3] = 255 * (m ? d < 0 ? 0 : Math.max(0, 1 - d / .13) ** 1.4 : cl(d / .035)); } g.putImageData(I, 0, 0); });
+/* hai nửa của hình bị chém: vết chéo 17 độ, gợn không đều, mép mờ dần, kèm vệt sáng mảnh theo vết. Mặt nạ tính ở cỡ một phần tư, mỗi hình dựng một lần */
+const CHEO = .3, nua = new WeakMap(); const doi = (s, cy) => { let r = nua.get(s.a); if (r) return r; const W = s.a.width, H = s.a.height, w = Math.ceil(W / 4), h = Math.ceil(H / 4), m = Math.max(4, H * .05), A = H * .045;
+  const lam = (al, mau) => { const k = document.createElement('canvas'); k.width = w; k.height = h; const q = k.getContext('2d'), I = q.createImageData(w, h), o = I.data; for (let x = 0; x < w; x++) { const X = x * 4 - s.ox, u = X / H * 9, e = cy - X * Math.tan(CHEO) + A * (Math.sin(u * 1.7 + 1) + .7 * Math.sin(u * 3.9 + 2) + .45 * Math.sin(u * 8.3)); for (let y = 0; y < h; y++) o[(y * w + x) * 4 + 3] = 255 * al((y * 4 - e) / m); } q.putImageData(I, 0, 0);
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(s.a, 0, 0); g.globalCompositeOperation = 'destination-in'; g.imageSmoothingQuality = 'high'; g.drawImage(k, 0, 0, w * 4, h * 4); if (mau) { g.globalCompositeOperation = 'source-in'; g.fillStyle = mau; g.fillRect(0, 0, W, H); } return c; };
+  const em = v => { v = cl(v); return v * v * (3 - 2 * v); }; nua.set(s.a, r = [lam(d => em(.5 - d * .5)), lam(d => em(.5 + d * .5)), lam(d => .8 * em(1 - Math.abs(d) * 1.6), '#ffe2a6')]); return r; };
 function bodies(c, dt, X, Y, q) {
   for (let i = dead.length; i--;) { const o = dead[i], p = (o.t += dt) / o.d; if (p >= 1) { dead.splice(i, 1); continue; } o.x += o.vx * dt; o.y += o.vy * dt; o.vx *= 1 - 3 * dt; o.vy *= 1 - 3 * dt; const s = o.s, K = o.kind, W = s.a.width, H = s.a.height, foot = Math.min(H, s.oy), x = X(o.x), y = Y(o.y);
     if (o.old) {
@@ -46,10 +51,11 @@ function bodies(c, dt, X, Y, q) {
     // đặt gốc ở chân, xoay r, co sx sy
     const put = (r, sx, sy, dx = 0, dy = 0) => { const a = Math.cos(r), b = Math.sin(r); c.setTransform(a * o.face * sx, b * o.face * sx, -b * sy, a * sy, x + dx, y + dy); };
     c.globalAlpha = cl(2.6 - 2.6 * p);
-    if (K === 'chem') { // nửa trên trượt khỏi nửa dưới theo vết chém
-      const cy = Math.round(foot * .56), u = ease(cl(p * 1.7)); put(u * .5 * o.r, 1, 1); c.drawImage(s.a, 0, cy, W, H - cy, -s.ox, cy - s.oy, W, H - cy);
-      put(u * 1.5 * o.r, 1, 1, u * 26 * q * o.r, (u * foot * .42 - Math.sin(cl(p * 1.7) * 3.14) * 14 * q)); c.drawImage(s.a, 0, 0, W, cy, -s.ox, -s.oy, W, cy);
-      if (p < .22) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - p / .22; put(-.22 * o.r, 1, 1); c.fillStyle = '#fff6d8'; const w = W * (.5 + p * 2.4); c.fillRect(-w / 2, cy - s.oy - 1.5 * q, w, 3 * q); c.globalCompositeOperation = 'source-over'; }
+    if (K === 'chem') { // nửa trên trượt khỏi nửa dưới theo vết chém chéo, mép mờ dần
+      const cy = Math.round(foot * .56), u = ease(cl(p * 1.7)), [tren, duoi, vet] = doi(s, cy); put(u * .9 * o.r, 1, 1, 0, u * 6 * q); c.drawImage(duoi, -s.ox, -s.oy);
+      const sang = () => { if (p >= .2) return; const g = c.globalAlpha; c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - p * 5; c.drawImage(vet, -s.ox, -s.oy); c.globalCompositeOperation = 'source-over'; c.globalAlpha = g; }; sang();
+      put(u * 1.5 * o.r, 1, 1, u * 26 * q * o.r, (u * foot * .42 - Math.sin(cl(p * 1.7) * 3.14) * 14 * q)); c.drawImage(tren, -s.ox, -s.oy); sang();
+      if (p < .22) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - p / .22; put(0, 1, 1); c.translate(0, cy - s.oy); c.rotate(-CHEO); c.fillStyle = '#fff6d8'; const w = W * (.5 + p * 2.4); c.fillRect(-w / 2, -1.5 * q, w, 3 * q); c.globalCompositeOperation = 'source-over'; }
     } else if (K === 'xa') { const u = ease(cl(p * 1.5)); put(u * 1.5 * o.r, 1, 1, 0, -Math.sin(cl(p * 1.5) * 3.14) * 34 * q); c.drawImage(s.a, -s.ox, -s.oy); if (!o.b && p > .62) { o.b = 1; V.fx.dust(o.x, o.y); } }
     else if (K === 'gio') { const u = p * p, k = 1 - u * .55; put(p * 8 * o.r, k, k, Math.sin(p * 9 + o.sd) * 16 * q, -ease(p) * 62 * q); c.drawImage(s.a, -s.ox, -s.oy + foot * .4); }
     else if (K === 'hoa') { // cháy đen, viền than đỏ ăn từ đầu xuống chân, tro bay lên

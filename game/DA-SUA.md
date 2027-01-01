@@ -4,11 +4,15 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 15:12, 01/01/2027. Mới nhất: bản 83.
-- Vừa xong: độ khó trùm tuần.
-- **Đang làm, mỗi món một bản:** cây đá mới, mục 37, phần sót 23 và 24, mục 30 phần B, khôi lỗi.
+- 15:16, 01/01/2027. Mới nhất: bản 84.
+- Vừa xong: mục 37.
+- **Đang làm, mỗi món một bản:** cây đá mới, phần sót 23 và 24, mục 30 phần B, khôi lỗi.
 - Sau danh sách này laptop nghỉ và giao mã cho bên web. Việc mới xin để bên web làm, trừ lỗi người chơi gặp.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Mục 37 (quái bị chém đôi), bản 84
+- Vết cắt trong `bodies()` của `canh.js` nay chéo 17 độ, gợn không đều, mép mờ dần, có vệt sáng mảnh lúc đầu. Hai nửa dựng một lần cho mỗi hình (khoảng 1 tới 3 mili giây trên laptop) rồi dùng lại.
+- Dừng hình ở năm thời điểm với tên cướp, sói và rắn: không còn cạnh thẳng nào. Chưa thử trên iPhone thật.
 
 ## Mục 26, chỉnh độ khó sau số đo của bên web, bản 83
 - Máu trùm: Kết Đan `6,6e7` (gấp 2,4 lần bản 78), Nguyên Anh `2,7e8` (gấp 1,9), Hóa Thần giữ nguyên. Máy chơi chỉ số sau mục 33 mạnh hơn số laptop dùng lúc đầu, bên web nói đúng.
