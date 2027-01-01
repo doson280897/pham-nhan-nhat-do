@@ -687,7 +687,7 @@
     const t = D.t[i]; if (!t || t.got || t.n < TASKS[t.k].n) return false; t.got = 1; st.stone += dayPay(st); return true;
   }
   // Độ khó tự chọn cho từng map. Mở bậc sau bằng cách qua đợt 9 ở bậc trước.
-  const HARD = [{ name: 'Thường', H: 1, A: 1, gain: 1, drop: 1 }, { name: 'Hiểm địa', H: 1.7, A: 1.35, gain: 1.35, drop: 1.6, lv: 1 }, { name: 'Tuyệt địa', H: 2.9, A: 1.8, gain: 1.8, drop: 2.4, lv: 2 }], HARDAT = 9;
+  const HARD = [{ name: 'Thường', H: 1, A: 1, gain: 1, drop: 1 }, { name: 'Hiểm địa', H: 1.7, A: 1.35, gain: 1.6, drop: 1.6, lv: 1 }, { name: 'Tuyệt địa', H: 2.9, A: 1.8, gain: 2.4, drop: 2.4, lv: 2 }], HARDAT = 9;
   const hardOpen = (st, i, d) => mapOpen(st, i) && (!d || (st.rec[MAPS[i].id]?.[d === 1 ? 'k' : 'h'] || 0) >= HARDAT);
   // Kỳ ngộ: tới giữa đợt có thể gặp một trong bốn chuyện lạ
   const MEET = { dong: 'Động phủ ẩn', thuong: 'Thương nhân lạ', hiem: 'Dị chủng', kiep: 'Lôi kiếp' }, MEETP = 0.32;
@@ -894,8 +894,8 @@
       f.dead = true; f.hp = 0; this.breakOff(f); this.kills++; this.got++; bump(this.st, 'kill'); this.ltT = 2.6; if (++this.lt > this.ltM) this.ltM = this.lt; if (this.lt === 25 || this.lt % 50 === 0) { const n = Math.max(1, Math.round(this.def.st * Math.min(12, 2 + this.lt / 25))); this.stone += n; this.emit('lien', { n: this.lt, st: n }); } // liên trảm: giết liền tay không ngắt quá 2,6 giây
       const big = f.chief ? 14 : f.elite ? 7 : 1, u = 0.24 * big, D = this.def;
       this.xp += D.xp * u; this.stone += D.st * u;
-      if (rnd() < (D.kind === 0 ? 0.6 : 0.25) * u) this.herb += Math.ceil(big / 6);
-      if (f.f.boss) this.herb += 6;
+      if (rnd() < (D.kind === 0 ? 0.6 : 0.25) * u) this.herb += Math.ceil(big / 6) * this.boi();
+      if (f.f.boss) this.herb += Math.round(6 * this.hd.gain);
       this.meat += (D.kind === 2 ? 1.5 + Math.floor(D.tier / 2) : 0.3) * u;
       this.emit('die', { f });
       if (!f.chief && rnd() < (f.elite ? DROP.elite : DROP.mob) * this.hd.drop) this.drop(rarityAt(D.tier), f);
@@ -1325,6 +1325,7 @@
     leo() { // qua một tầng tháp: nhận quà lần đầu, hết khu thì ra ngoài
       const st = this.st, F = this.thap + this.z - 1, Q = thapQua(st, F), R = rarityAt(this.def.tier, this.def.boss); st.thap = Math.max(st.thap, F); bump(st, 'zone'); if (this.def.boss) bump(st, 'boss');
       this.stone += Q.stone; if (Q.khi) this.pill('khi'); if (Q.lenh) this.lenh += Q.lenh; if (Q.ct) { st.ct += Q.ct; this.sum.ct = (this.sum.ct || 0) + Q.ct; }
+    boi() { const g = this.hd.gain; return Math.floor(g) + (rnd() < g % 1 ? 1 : 0); } // phần thưởng nhân theo độ khó
       const a = Object.keys(BAO).filter(k => st.bao[k][0] < BAOMAX); if (Q.manh && a.length) { const k = pick(a); st.bao[k][1] += Q.manh; (this.sum.manh ||= {})[k] = (this.sum.manh[k] || 0) + Q.manh; this.emit('manh', { f: this.chief, k, n: Q.manh }); }
       this.drop(R, this.chief, undefined, this.def.boss ? 1 : undefined); this.heal(this.hero.max * 0.35); this.bank(); this.emit('clear', { z: this.z, first: true, thap: F });
       if (F % 5 === 0) { this.over = 'win'; return; }
@@ -1334,8 +1335,8 @@
       if (this.thap) return this.leo();
       const st = this.st, D = this.def, O = dropAt(D.tier), R = rarityAt(D.tier, D.boss), p = x => rnd() * 100 < x, Q = rec(st, MAPS[this.map].id), first = this.z > Q.k;
       bump(st, 'zone'); if (D.boss) { Q.b++; bump(st, 'boss'); } if (first) Q.k = this.z; if (this.hard) { const k = this.hard > 1 ? 't' : 'h'; Q[k] = Math.max(Q[k] || 0, this.z); }
-      this.drop(R, this.chief); if (D.kind === 1) { this.drop(R, this.chief); if (p(O.bao)) this.drop(R, this.chief, 4); }
-      if (p((D.kind ? O.khi / 3 : O.khi) * this.hd.gain)) this.pill('khi');
+      this.drop(R, this.chief, undefined, this.hard > 1 && D.boss ? 1 : undefined); if (D.kind === 1) { this.drop(R, this.chief); if (p(O.bao)) this.drop(R, this.chief, 4); }
+      if (p(D.kind ? O.khi / 3 : O.khi)) this.pill('khi', this.boi()); else if (this.hard && p((D.kind ? O.khi / 3 : O.khi) * (this.hd.gain - 1))) this.pill('khi');
       if (D.boss) { if (p(O.dot)) this.pill('dot'); if (p(O.egg)) this.pill('egg'); }
       { const n = (D.boss ? 5 : 2) + D.tier; this.thiet(n); this.emit('thiet', { f: this.chief, n }); }
         if (gardenOpen(this.st) && rnd() < (D.boss ? 0.3 : 0.12)) { const k = pick(Object.keys(PHU)); if (this.st.phu[k] < PHUMAX) { this.st.phu[k]++; this.emit('nhatphu', { k }); } }
