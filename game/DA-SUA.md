@@ -2,6 +2,14 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Mục 30 phần A và mục 29, bản 71
+**30A, điều khiển bị trễ: đạt.** Đo bằng `do-tay.js` trên máy này (Chrome, giữa 5 lần, chạy hai lượt): bắt đầu đi 33 đến 34 ms (trước 50), đủ tốc độ 50 (trước 150), bắt đầu quay đầu 50 đến 51 (trước 117), quay đầu đủ tốc độ 66 đến 67 (trước 216), thả tay trôi 2,3 đến 2,4 điểm (trước 2,8). Chưa đo trên iPhone thật.
+- `va-muc-30.py` trên Windows ghi lại file bằng kiểu xuống dòng khác, mình đã trả về như cũ. Script sau nên mở file với `newline=''`.
+
+**29, số hồi ở Cốt truyện: xong.** Ghi thứ tự 1, 2, 3... trong từng vùng, cho cả hai nhân vật. Khóa đợt và bản lưu giữ nguyên.
+
+**30B (đưa sương và hạt nhiễu ra lớp riêng): chưa làm.**
+
 ## Mục 23 và 24, bản 70
 **23, tải sẵn phần trận: đạt.** Đo trên máy chủ cục bộ không nén, bộ nhớ đệm trống:
 - Người mới, tới lúc bấm được: 5,68 MB xuống 2,04 MB (cần dưới 4). Ảnh dùng chung (đồ, linh thú, đồng hành) tải sau đó, trong lúc người chơi đang chọn.
