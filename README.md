@@ -1,16 +1,20 @@
 # Phàm Nhân Nhặt Đồ
 
-Game chạy thẳng trong trình duyệt, không cần đóng gói. Chơi ở https://doson280897.github.io/pham-nhan-nhat-do/
+Chơi ở https://doson280897.github.io/pham-nhan-nhat-do/
 
-- `game/`: toàn bộ game. `logic.js` là luật chơi, `main.js` là màn hình và trận đánh, `img/` hình, `am/` nhạc và lời nói.
-- `cong-cu/`: công cụ đóng hình và kiểm thử, game không dùng tới.
+## Đổi ảnh
 
-Chạy thử: `python3 -m http.server 8123` ở thư mục này, mở `http://localhost:8123/game/`.
+**[Mở thư mục ảnh và cách đổi](game/images/README.md)**. Tải ảnh mới trùng tên lên là game tự nhận, không cần sửa gì khác.
 
-Trước khi đẩy:
-1. `node cong-cu/soat.js`: dò chữ và nút đè nhau ở mọi màn, mười hai cỡ máy.
-2. `python3 cong-cu/len-ban.py`: tăng số bản, ghi lại dấu hình và danh sách tải.
+## Trong kho có gì
 
-Khung bước đi mới: `python3 cong-cu/dong-buoc.py <thư mục ảnh>`. Đo độ khó: `node cong-cu/choi.js 7 2 0.8` cho máy tự chơi.
+| Thư mục | Là gì |
+|---|---|
+| [`game/images`](game/images/README.md) | Ảnh: nhân vật, đồng hành, quái, trùm, trang bị, tranh truyện, nền |
+| `game/audio` | Nhạc và giọng nói |
+| `game` | Mã của game |
+| `tools` | Công cụ kiểm thử và lên bản |
+| `.claude` | Agents và skills cho Claude Code |
+| `docs` | Tài liệu đi kèm skills |
 
-Mặc định git chặn mọi file. Game nạp thêm file nào thì mở file đó trong `.gitignore`.
+Chạy thử trên máy: `python3 -m http.server 8123` ở thư mục này, mở `http://localhost:8123/game/`. Cách lên bản nằm trong [CLAUDE.md](CLAUDE.md).

@@ -1,7 +1,7 @@
 /* ba phòng trong động phủ: vườn thuốc (sáu luống đất thật), lò rèn, phòng luyện đan. Chỉ vẽ; luật ở logic.js, nút ở main.js */
 (() => {
 const V = window.Ve, T = Math.PI * 2, im = {}, bag = {};
-const pic = n => { const s = im[n]; if (s) return s.ok ? s.i : null; const i = new Image(), o = im[n] = { i, ok: 0 }; i.onload = () => { o.ok = 1; }; i.onerror = () => { setTimeout(() => { delete im[n]; }, 5000); }; i.src = `img/${n}.webp`; return null; };
+const pic = n => { const s = im[n]; if (s) return s.ok ? s.i : null; const i = new Image(), o = im[n] = { i, ok: 0 }; i.onload = () => { o.ok = 1; }; i.onerror = () => { setTimeout(() => { delete im[n]; }, 5000); }; i.src = `${D9(n)}`; return null; };
 const mk = (k, w, h, f) => { if (bag[k]) return bag[k]; const a = document.createElement('canvas'); a.width = w; a.height = h; f(a.getContext('2d')); return bag[k] = a; };
 const glow = col => mk('g' + col, 128, 128, g => { const G = g.createRadialGradient(64, 64, 0, 64, 64, 64); G.addColorStop(0, col); G.addColorStop(.35, col + '88'); G.addColorStop(1, col + '00'); g.fillStyle = G; g.fillRect(0, 0, 128, 128); });
 const spark = col => mk('s' + col, 32, 32, g => { const G = g.createRadialGradient(16, 16, 0, 16, 16, 16); G.addColorStop(0, '#fff'); G.addColorStop(.22, col); G.addColorStop(1, col + '00'); g.fillStyle = G; g.fillRect(0, 0, 32, 32); });

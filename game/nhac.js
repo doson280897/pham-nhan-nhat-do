@@ -1,6 +1,6 @@
 /* Âm thanh game: Am.mo() trong lần chạm đầu, Am.tieng('danh'), Am.nhac('boss'), Am.nhac(''), Am.im(true) */
 const Am = (() => {
-  const DIR = 'am/', PAD = .25;
+  const DIR = 'audio/', PAD = .25;
   // tên: [số bản, âm lượng, cách nhau ít nhất (giây)]
   const T = { danh: [4, .42, .09], trung: [3, .5, .07], phi: [2, .5, .12], kiemi: [3, .5, .08], van: [1, .85, .8], setc: [1, .6, .2], seti: [3, .9, .1], sam: [1, 1, .8],
     hoac: [1, .6, .12], hoai: [2, .8, .12], bang: [1, .65, .15], chet: [3, .48, .1], lencap: [1, .6, .5], hiem: [1, .75, .5], dau: [2, .8, .15], dotpha: [1, .9, 2],

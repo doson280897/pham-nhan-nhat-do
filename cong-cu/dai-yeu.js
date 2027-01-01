@@ -1,8 +1,0 @@
-// Đo đại yêu của tuần: node dai-yeu.js. Cần bản lưu đầu mỗi cảnh giới do choi.js ghi trong /tmp, tên _0.8KD_<cảnh giới>.json
-const fs=require('fs');const R=require('path').join(__dirname,'../');process.env.LOGIC=R+'game/logic.js';process.argv=[0,0,'5','2','.9'];let src=fs.readFileSync(R+'cong-cu/choi.js','utf8').replace("new L.Arena(st,map,hard)","new L.Arena(st,map,hard,0,globalThis.T9)").replace('require.main===module','false');const M={};for(const y of [0,1]){const m={exports:{}};new Function('module','require','__dirname','process',y?src.replace('[mx,my]=bot(B)','[mx,my]=[0,0]'):src)(m,require,R+'cong-cu',process);M[y]=m.exports}
-const L=M[0].L,t0=Date.now();
-// cuoi moi canh gioi: dung ban luu dau canh gioi sau, lui 1 bac; dau canh gioi: ban luu dau
-const S=(r,p)=>{const s=L.clean(JSON.parse(fs.readFileSync(`/tmp/do-kho-snap_s_7_${p}_0.8KD_${r}.json`)));return s};
-const C=[];for(const r of [2,3,4]){C.push(['đầu '+L.REALMS[r],p=>S(r,p)]);C.push(['cuối '+L.REALMS[r],p=>{const s=S(r+1,p);if(r<4)s.lv--;return s}])}
-for(const [n,f] of C)for(const y of [0,1]){let w=0,N=0,t=0;const by={};for(let i=0;i<(y?10:20);i++){const d=Date.UTC(2027,0,5)+i*7*864e5;globalThis.T9=L.tuanNay(d);const s=f([0,3][i%2]);const g=[s.stone,s.bag.length,s.ct];const r=M[y].run(s,globalThis.T9.map,0,200);N++;w+=r.win;const k=globalThis.T9.k;by[k]=by[k]||[0,0];by[k][1]++;by[k][0]+=r.win?1:0;if(r.win&&!globalThis.q){globalThis.q=1;console.log('thưởng: thạch',s.stone-g[0],'túi',s.bag.length-g[1],'canh tinh',s.ct-g[2],'dấu',s.dau,'tuần',s.tw)}}console.log(n,y?'đứng yên':'né',w+'/'+N,y?'':JSON.stringify(by))}
-console.log((Date.now()-t0)/1000|0,'s')

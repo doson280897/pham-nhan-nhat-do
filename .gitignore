@@ -1,27 +1,30 @@
 # Chặn hết, chỉ mở đúng những gì game cần để chạy. Ghi chú, ảnh gốc, bản nháp để ngoài kho.
-# File .js, .css mới trong game/ tự được đẩy. Đẩy xong chạy cong-cu/kiem-mang.js để chắc trang trên mạng mở được.
+# File .js, .css mới trong game/ tự được đẩy. Đẩy xong chạy tools/kiem-mang.js để chắc trang trên mạng mở được.
 /*
 !/.gitignore
 !/.gitattributes
 !/.nojekyll
 !/index.html
 !/README.md
-!/cong-cu/
+!/tools/
+!/CLAUDE.md
+!/.claude/
+/.claude/settings.local.json
+!/project.yaml
+!/docs/
 !/game/
 /game/*
-!/game/img/
-!/game/am/
+!/game/images/
+!/game/audio/
 !/game/*.js
 !/game/*.css
 !/game/index.html
 !/game/app.webmanifest
 !/game/anh.json
 !/game/tai.json
-# ảnh chưa dùng trong game
-/game/img/t_*.webp
-/game/img/*.png
+!/game/khuon.json
+!/game/cu.json
 # không bao giờ đẩy
-CLAUDE.md
 MEMORY.md
 *.zip
 *.7z

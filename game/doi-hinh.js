@@ -42,6 +42,6 @@ let hien = {}; const ve = (c, t, o, W, D) => {
   }
   const f = P[0]; for (let i = 0; i < 3; i++) dat(suong(), W * 1.1, f.F * .26, W * (.2 + i * .3 + .06 * Math.sin(t * .13 + i * 2)), f.top + f.F * .58, .07); c.globalAlpha = 1;
 };
-const mat = (c, col) => `<span class="mat10" style="--c:${col};background-image:url(img/${ten(c.look)}.webp)"></span>`;
+const mat = (c, col) => `<span class="mat10" style="--c:${col};background-image:url(${D9(ten(c.look))})"></span>`;
 V.doi = { cho, nen, ve, mat };
 }

@@ -1,0 +1,16 @@
+# Cấu hình cho bộ agents và skills trong .claude/ (Claude Code Game Studios 1.3.0)
+schema_version: 1
+
+framework:
+  version: 1.3.0
+
+engine:
+  name: Web
+  language: JavaScript
+  code_root: game
+
+modes:
+  automation: autonomous
+
+commands:
+  test: node tools/soat.js

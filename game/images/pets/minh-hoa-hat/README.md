@@ -1,0 +1,9 @@
+# minh hoa hat
+
+**[Tải ảnh lên đây](https://github.com/doson280897/pham-nhan-nhat-do/upload/main/game/images/pets/minh-hoa-hat)** · [Cách đổi ảnh](../../README.md)
+
+<table>
+<tr><td align="center"><img src="full-body.webp" height="110"><br><code>full-body.webp</code></td><td align="center"><img src="portrait.webp" height="110"><br><code>portrait.webp</code></td></tr>
+</table>
+
+`full-body` hình lớn, `portrait` hình đứng nhỏ, `face` khuôn mặt, `icon` hình nhỏ trong bảng, `battle-stand` đứng trong trận, `battle-attack` lúc đánh, `walk-1`, `walk-2`... bước đi, `defeated` lúc ngã, `scene` tranh vùng đất, `ground` mặt đất.

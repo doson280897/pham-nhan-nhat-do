@@ -6,7 +6,7 @@ function f(c, d, fill, w = 2.2, st = INK) { const p = P(d); if (fill) { c.fillSt
 /* nạp ảnh: chưa có thì trả về null, tải xong thì báo để vẽ lại */
 const store = {}, api = { ready: null };
 const bags = {}; // trang phục: bốn vũ khí của một bộ gói chung một file
-const from = (n, i, q) => { if (n[0] !== 'h' || n[1] !== '_') { i.src = `img/${n}.webp${q}`; return; } const b = n.replace(/_w\d$/, ''); (bags[b] ||= fetch(`img/${b}.json${q}`).then(r => r.json())).then(o => { i.src = 'data:image/webp;base64,' + o[n]; }).catch(() => { delete bags[b]; i.onerror(); }); };
+const from = (n, i, q) => { if (n[0] !== 'h' || n[1] !== '_') { i.src = `${D9(n)}${q}`; return; } const b = n.replace(/_w\d$/, ''); (bags[b] ||= fetch(`img/${b}.json${q}`).then(r => r.json())).then(o => { i.src = 'data:image/webp;base64,' + o[n]; }).catch(() => { delete bags[b]; i.onerror(); }); };
 function get(n) {
   const s = store[n] || (store[n] = { img: new Image(), ok: false, wait: [], tries: 0 });
   if (!s.go) { s.go = true; const i = s.img; i.onload = () => { const go = () => { if (s.ok) return; s.ok = true; s.wait.splice(0).forEach(k => k(i)); api.ready?.(n); }; i.decode ? i.decode().then(go, go) : go(); }; i.onerror = () => { if (++s.tries > 3) s.hong = true; else setTimeout(() => from(n, i, `?r=${s.tries}`), 900 * s.tries); }; from(n, i, ''); }
