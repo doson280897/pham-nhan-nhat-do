@@ -1,6 +1,6 @@
 /* fx.js: hiệu ứng kĩ năng. Ánh sáng, tia sét, lửa, băng, kiếm đều là ảnh kết xuất sẵn, lúc đánh chỉ việc chép ảnh nên đông vẫn nhẹ */
 (() => { const V = window.Ve;
-const S = { set: [200, 460, 8, 8], dien: [220, 220, 8, 4], lua: [200, 200, 16, 4], khoi: [150, 150, 8, 4], kiem: [100, 340, 1, 1], chem: [300, 300, 8, 4], tia: [480, 130, 8, 2], vong: [256, 256, 8, 4], ngon: [110, 170, 16, 8], vet: [180, 180, 3, 3], bang: [180, 180, 3, 3], nut: [180, 180, 3, 3], hx: [192, 192, 4, 4] };
+const S = { set: [200, 460, 8, 8], dien: [220, 220, 8, 4], lua: [200, 200, 16, 4], khoi: [150, 150, 8, 4], kiem: [100, 340, 1, 1], chem: [300, 300, 8, 4], tia: [480, 130, 8, 2], vong: [256, 256, 8, 4], ngon: [110, 170, 16, 8], vet: [180, 180, 3, 3], bang: [180, 180, 3, 3], nut: [180, 180, 3, 3], hx: [192, 192, 4, 4], leo: [150, 170, 1, 1] };
 const im = {}, tint = new Map(), TAU = 6.2832; let up = [], low = [], bits = [], calm = false, light = 0, lcol = '';
 for (const k in S) { const i = im[k] = new Image(); i.src = `img/fx_${k}.webp`; i.decode?.().catch(() => {}); }
 const cnv = (w, h) => { const a = document.createElement('canvas'); a.width = w; a.height = h; return a; };
@@ -35,8 +35,8 @@ const add = (L, o) => { if (L.length < 110) L.push({ t: 0, v: Math.random() * 3 
 const burst = (x, y, n, c, v = 120, o = {}) => { for (let i = 0; i < n && bits.length < 170; i++) { const a = Math.random() * TAU, q = v * (.35 + Math.random() * .8); bits.push({ t: 0, d: .35 + Math.random() * .45, x, y, z: o.z || 8, vx: Math.cos(a) * q, vy: Math.sin(a) * q * .6, vz: (o.up || 90) * (.4 + Math.random()), g: o.g ?? 320, s: (o.s || 7) * (.6 + Math.random() * .8), c }); } };
 const L7 = () => rk - 1; let rk = 0; // cảnh giới của người chơi, 0 phàm nhân .. 5 Hóa Thần: chiêu càng về sau càng lớn chuyện
 const lit = (n, c) => { if (n > light) { light = n; lcol = c; } };
-// cụm dây leo: thân sần thuôn ngọn, sáng một bên, vài chiếc lá
-const leo = () => memo('leo', () => { const a = cnv(150, 170), g = a.getContext('2d'), L = []; let z = 7; const R = () => (z = (z * 9301 + 49297) % 233280) / 233280; g.lineCap = 'round'; for (let i = 0; i < 6; i++) { const s = i % 2 ? 1 : -1, x0 = 75 + (i - 2.5) * 19, H = 88 + R() * 70, w0 = 6 + R() * 4, f = R() * 6; let px = x0, py = 168; for (let j = 1; j <= 34; j++) { const u = j / 34, x = x0 + (75 - x0) * u * .5 + Math.sin(u * 5.2 + f) * 15 * u ** .5 * s, y = 168 - H * u, w = w0 * (1 - u) ** .8 + .7; for (const [d, q, k] of [[0, 1, ['#2a2718', '#31311c', '#262616'][j % 3]], [-w * .22, .5, ['#5c5a35', '#66683c', '#535230'][j % 3]]]) { g.lineWidth = w * q; g.strokeStyle = k; g.beginPath(); g.moveTo(px + d, py); g.lineTo(x + d, y); g.stroke(); } if (j % 8 === 5) L.push([x, y, R() * 6.28, 6 + R() * 5]); px = x; py = y; } } for (const [x, y, r, l] of L) { g.save(); g.translate(x, y); g.rotate(r); g.fillStyle = '#3f5228'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l, -l * .7, l * 2, 0); g.quadraticCurveTo(l, l * .7, 0, 0); g.fill(); g.fillStyle = '#6d7f45'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l, -l * .7, l * 2, 0); g.lineTo(0, 0); g.fill(); g.restore(); } return a; });
+// cụm dây leo gai
+const leo = () => im.leo.naturalWidth ? im.leo : TRONG;
 const shard = () => hx('manh', 2, 108, 42, (g, ve) => ve(0, -33, 108));
 const rock = () => hx('da', 3, 60, 60, (g, ve) => ve(0, -1, 60));
 const X = V.fx = {

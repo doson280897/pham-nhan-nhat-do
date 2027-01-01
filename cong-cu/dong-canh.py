@@ -1,6 +1,6 @@
 # Đóng hình lẻ từ thư mục ảnh gốc vào game/img: python3 cong-cu/dong-canh.py <thư mục>. Có hình nào thì đóng hình đó.
 # canh-*: nền một màn; ruong-1..4 và -mo: rương đóng, mở; mui-ten; *-trum-<mã>-nga: trùm lúc nằm xuống.
-import glob,os,re,sys
+import glob,json,os,re,sys
 from PIL import Image,ImageEnhance
 D=sys.argv[1];O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../game/img/')
 NEN={'dong-hanh':('n_doi',.72,.8),'thanh-tuu':('n_tuu',.9,1),'tuan':('n_tuan',.72,.9),'tang-kinh':('n_kinh',.9,.72)} # tên trong game, độ màu, độ sáng: nền phải dịu
@@ -51,3 +51,16 @@ if os.path.exists(f'{D}/hx-trang.png'):
     luu(S,'fx_hx',90)
     for a,b in(('dan-tu-linh','ph_dkhi'),('dan-pha-canh','ph_ddot'),('chuong','chuong')):luu(Image.open(f'{D}/{a}.png').convert('RGBA').resize((160,160),3),b,90)
     luu(Image.open(f'{D}/canh-avatar.png').convert('RGB').resize((810,1440),3),'n_av',82)
+# trùm vẽ lại: <vùng>-trum-<tên>.png thay hình đứng trong v_<vùng>, quai và b_<vùng>. Chạy trước dong-buoc.py
+THAT=json.loads(re.search(r'window\.THAT = (\{.*?\});',open('game/that.js',encoding='utf-8').read(),re.S)[1]);QUAI=json.loads(re.search(r'window\.QUAI=(\[.*?\])',open('game/that.js',encoding='utf-8').read())[1])
+for f in glob.glob(f'{D}/*-trum-*.png'):
+    m=re.match(r'(\w\w)-trum-([a-z]+)\.png$',os.path.basename(f))
+    if not m:continue
+    l,k=m.groups();i=hop(f)
+    def o(w,h):q=min(w/i.width,h/i.height);return i.resize((round(i.width*q),round(i.height*q)),3)
+    x,y,w,h,_=THAT[l][k];S=Image.open(O+f'v_{l}.webp').convert('RGBA');S.paste((0,0,0,0),(x,y,x+w,y+h));j=o(w,h);S.paste(j,(x+(w-j.width)//2,y+h-j.height));luu(S,f'v_{l}',92)
+    S=Image.open(O+'quai.webp').convert('RGBA');n=QUAI.index(k);x,y=n%6*180,n//6*180;S.paste((0,0,0,0),(x,y,x+180,y+180));j=o(168,172);S.paste(j,(x+(180-j.width)//2,y+176-j.height));luu(S,'quai',92)
+    luu(o(524,608),f'b_{l}',90)
+for n in('kiem','bang','ngon','nut','lua'):
+    if os.path.exists(f'{D}/fx_{n}.png'):luu(Image.open(f'{D}/fx_{n}.png').convert('RGBA'),f'fx_{n}',90)
+if os.path.exists(f'{D}/hx-day-leo.png'):luu(hop(f'{D}/hx-day-leo.png').resize((150,170),3),'fx_leo',90)
