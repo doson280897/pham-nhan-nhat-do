@@ -4,6 +4,12 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
+## 2027-01-01, khoảng 08:20: ảnh mới trên Drive (thư mục pham_nhan)
+
+- **5 quái dáng thứ hai cần chép lại**, đã vẽ lại cùng tên để bỏ mảng đất dưới chân: `lt-quai-xa-2`, `tc-quai-tuyet-2`, `tc-quai-yeu-2`, `tm-quai-ma-2`, `tm-quai-thiem-2`. Game đang dùng bản cũ: `v_lt.webp`, `v_tc.webp`, `v_tm.webp` đóng gói lúc 07:51, trước khi có ảnh mới. Cần đóng gói lại ba file này
+- **16 dáng trong trận mặc trang phục**: `tran-<hl|ncu>-of-<tên>-dung.png`, mỗi ảnh kèm một `.json` ghi điểm tay cầm vũ khí. Chưa có trong game: `than.webp` có đủ 16 bộ nhưng đóng gói từ trước, lần cuối lúc 04:54, lấy từ ảnh sảnh. Nên thay bằng ảnh mới
+- **10 tranh truyện cuối**: game đang có 21 tranh (`Truyen.pic` trong `story.js`). So tên trên Drive với danh sách đó, tranh nào chưa có thì thêm
+
 ## 2027-01-01, việc cần làm: chép lại vật và nền đất của 7 vùng
 
 Áp dụng cho `hs`, `lt`, `ml`, `tm`, `dt`, `cn`, `tc`. Chi tiết trong `DOI-NEN-DAT.txt` ở thư mục Drive.
