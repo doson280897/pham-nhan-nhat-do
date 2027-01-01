@@ -12,7 +12,7 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 29, LÀM TRƯỚC HẾT: điều khiển bị trễ.** Người chơi đang chờ. Có sẵn script, chạy một lệnh rồi lên bản.
+1. **Mục 30, LÀM TRƯỚC HẾT: điều khiển bị trễ.** Người chơi đang chờ. Có sẵn script, chạy một lệnh rồi lên bản.
 2. **Mục 28: `git pull` trước khi làm gì tiếp.** Bên web đã sửa `game/san.js` và lên bản 69. Đừng chép đè bằng `san.js` cũ trên máy.
 3. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
 4. **Mục 29: số hồi ở Cốt truyện bị nhảy.** Sửa một dòng, làm luôn.
@@ -38,7 +38,7 @@ Người chơi gửi ảnh Thiên Nam và Huyết Sắc Cấm Địa: "sao số 
 
 **Giữ nguyên:** khóa đợt trong `Truyen.at`, mã cảnh, bản lưu, và lúc nào mở hồi nào. Chỉ đổi số hiện ra.
 
-## 29. Trong trận nhân vật đi trễ sau ngón tay (LÀM TRƯỚC HẾT)
+## 30. Trong trận nhân vật đi trễ sau ngón tay (LÀM TRƯỚC HẾT)
 
 Người chơi báo 13:05 ngày 01/01/2027: "sao trong trận cảm giác di chuyển nhân vật bị delay, quá nhiều hiệu ứng hay sao?"
 
@@ -46,7 +46,7 @@ Người chơi báo 13:05 ngày 01/01/2027: "sao trong trận cảm giác di chu
 - `game/main.js`, sự kiện `pointermove` của `#stage`: `R = 46`. Phải kéo 46 điểm mới đủ tốc độ. Muốn quay đầu phải kéo ngược hết 46 điểm mới bắt đầu đổi hướng.
 - `game/logic.js`, đầu `step(dt, mx, my)`: `dt * (mx || my ? 20 : 26)` làm mềm tốc độ, thêm khoảng 0,1 giây.
 
-**Phần A, sửa tay điều khiển.** `git pull`, rồi ở gốc repo: `python3 tu-web/va-muc-29.py game`. Script sửa ba chỗ: tâm bám theo ngón ở 22 điểm, kéo 14 điểm là đủ tốc độ, dưới 2 điểm thì đứng; làm mềm còn 60 lúc chạy, 30 lúc dừng. Script báo lỗi nghĩa là dòng đó đã đổi, sửa tay theo ý trên. Vòng tròn vẽ trên màn giữ nguyên cỡ.
+**Phần A, sửa tay điều khiển.** `git pull`, rồi ở gốc repo: `python3 tu-web/va-muc-30.py game`. Script sửa ba chỗ: tâm bám theo ngón ở 22 điểm, kéo 14 điểm là đủ tốc độ, dưới 2 điểm thì đứng; làm mềm còn 60 lúc chạy, 30 lúc dừng. Script báo lỗi nghĩa là dòng đó đã đổi, sửa tay theo ý trên. Vòng tròn vẽ trên màn giữ nguyên cỡ.
 
 Đo trong game đang chạy, ngón kéo 60 điểm trong 100 ms, quay ngược 120 điểm trong 150 ms (giữa 5 lần, máy ảo 60 khung):
 

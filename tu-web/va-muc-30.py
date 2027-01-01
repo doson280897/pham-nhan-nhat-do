@@ -1,4 +1,4 @@
-# Mục 29: nhân vật đi theo ngón tay ngay. Chạy ở gốc repo: python3 tu-web/va-muc-29.py game
+# Mục 30: nhân vật đi theo ngón tay ngay. Chạy ở gốc repo: python3 tu-web/va-muc-30.py game
 import sys
 p=sys.argv[1]
 def r(f,a,b):
