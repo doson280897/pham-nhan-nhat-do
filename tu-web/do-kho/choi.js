@@ -1,8 +1,9 @@
 // Máy tự chơi để đo nhịp game. Chạy: node choi.js <hạt> <hệ 0-3> <khéo 0-1> <giây chạy> 0 1. Chạy lại cùng tham số thì chơi tiếp từ chỗ cũ.
-const L=require(require('path').join(__dirname,'../../game/logic.js'));
+const L=require(process.env.LOGIC||require('path').join(__dirname,'../../game/logic.js'));
 const [,,seed0='1',path='2',skill='0.8',wall='45',start='0']=process.argv;
 let s0=+seed0*7919+1;Math.random=()=>{s0|=0;s0=s0+0x6D2B79F5|0;let t=Math.imul(s0^s0>>>15,1|s0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const SK=+skill,DT=1/30;
+// TUYEN=0: không bao giờ mua lượt chiêu mộ bằng linh thạch (người chơi không biết mẹo). LOGIC=<đường dẫn>: đo bản logic.js khác
+const TUYEN=process.env.TUYEN!=='0',SK=+skill,DT=1/30;
 // kiem tra logic co dung Math.random luc nap hay khong: rnd = Math.random da bat truoc => goi setter khong co
 function bot(B){ // huong di
   const h=B.hero;let ax=0,ay=0;const add=(x,y,w)=>{const d=Math.hypot(x,y)||1;ax+=x/d*w;ay+=y/d*w};
@@ -26,7 +27,7 @@ function run(st,map,hard,maxT){const B=new L.Arena(st,map,hard);let mx=0,my=0,k=
  const o={z:B.z,t:B.time,win:B.over!=='lose',kills:B.kills};B.finish();return o}
 function up(st){ // lam moi viec nen lam
   for(let i=0;i<400;i++){let did=0;
-   while(st.lenh>0&&L.roll(st))did=1;st.team=L.bestTeam(st);
+   while((st.lenh>0||TUYEN&&st.stone>L.rollCost(st)*3)&&L.roll(st))did=1;st.team=L.bestTeam(st);
    while(st.egg.some(Boolean)&&st.pets.length<L.PETCAP&&L.hatch(st))did=1;
    if(st.pets.length){const b=st.pets.slice().sort((a,b)=>L.pPow(b)*(b.k===0?1.2:1)-L.pPow(a)*(a.k===0?1.2:1))[0];if(!L.petOf(st)||L.pPow(b)>1.3*L.pPow(L.petOf(st)))st.pet=b.id;const p=L.petOf(st);while(L.feed(st,p))did=1}
    if(L.equipBest(st))did=1;if(L.mergeAll(st).length)did=1;
@@ -37,17 +38,17 @@ function up(st){ // lam moi viec nen lam
    if(!L.ripe(st)){let t=12;while(t>=0&&!st.khi[t])t--;if(t>=0&&st.lv<L.MAXLV&&L.takePill(st,t))did=1}
    if(L.canBreak(st)){L.breakUp(st,1);did=1}
    if(L.gardenOpen(st)){/* duoc vien bo qua */}
-   while(st.herb>=(L.PILLS.khi.herb)&&st.lv<L.MAXLV&&L.brew(st,L.ripe(st)?'dot':'khi'))did=1;
+   while(st.herb>=(L.PILLS.khi.herb)&&st.lv<L.MAXLV&&!L.ripe(st)&&L.brew(st,'khi'))did=1;
    const c=[];for(const k of['the','than'])if(st[k]<30)c.push([L.artCost(st[k]),()=>L.train(st,k)]);for(const m of L.team(st))if(m.lv<L.CLV)c.push([L.compCost(m),()=>L.trainComp(st,m)]);
    c.sort((a,b)=>a[0]-b[0]);if(c[0]&&st.stone>=c[0][0]){c[0][1]();did=1}
    if(!did)break}}
 module.exports={L,run,up};
 if(require.main===module){
-const fs=require('fs'),id=`s_${seed0}_${path}_${skill}`,F=`${require("os").tmpdir()}/do-kho-${id}.json`;
+const fs=require('fs'),id=`s_${seed0}_${path}_${skill}${TUYEN?'':'_k'}${process.env.TEN||''}`,F=`${require("os").tmpdir()}/do-kho-${id}.json`;
 let S={T:0,runs:0,bad:{},log:[],ev:[]},st;if(fs.existsSync(F)){const o=JSON.parse(fs.readFileSync(F));S=o.S;st=o.st;s0=S.runs*104729+(+seed0)}else{st=L.newState();st.chosen=true;st.hero=0;L.setPath(st,+path)}
 const t0=Date.now(),P=()=>L.heroStats(st).power;let cur=0,last=st.lv;
 while(Date.now()-t0<+wall*1000&&st.lv<L.MAXLV){let m=0;for(let i=0;i<8;i++)if(L.mapOpen(st,i)&&!(S.bad[i]>S.runs))m=i;cur=m;const p0=P();
- const r=run(st,m,0,1500);S.runs++;S.T+=r.t+45;if(r.z<3&&m>0)S.bad[m]=S.runs+5;up(st);S.log.push([S.runs,m,r.z,Math.round(r.t),p0,P(),st.lv,r.win?1:0]);
+ const r=run(st,m,0,1500);S.runs++;S.T+=r.t+45;S.D=(S.D||0)+r.t;if(r.z<3&&m>0)S.bad[m]=S.runs+5;up(st);S.log.push([S.runs,m,r.z,Math.round(r.t),p0,P(),st.lv,r.win?1:0]);
  if(st.lv!==last){S.ev.push([+(S.T/3600).toFixed(2),S.runs,L.lvName(st.lv),P(),st.cl,m,st.eq.map(x=>x?x.lv+'r'+x.r+'s'+(x.sa||0):'-').join(' '),st.cu.join('/'),`the${st.the} than${st.than}`]);if(L.realm(st.lv)!==L.realm(last))fs.writeFileSync(`${require("os").tmpdir()}/do-kho-snap_${id}_${L.realm(st.lv)}.json`,JSON.stringify(st));last=st.lv}}
 fs.writeFileSync(F,JSON.stringify({S,st}));
-console.log(id,(S.T/3600).toFixed(1)+'h',S.runs,L.lvName(st.lv),P());if(process.argv[7]){for(const e of S.ev)console.log(e.join(' | '));const by={};for(const l of S.log){const k=l[6]+':'+l[1],b=by[k]||=[0,0,0,0,0];b[0]++;b[1]+=l[2];b[2]+=l[3];if(l[5]<=l[4]*1.002)b[3]++;b[4]+=l[7]}for(const k in by){const b=by[k];console.log(k,'tran',b[0],'dot',(b[1]/b[0]).toFixed(1),'phut',(b[2]/b[0]/60).toFixed(1),'khong manh them',b[3],'het gio',b[4])}}}
+console.log(id,`trong trận ${((S.D||0)/3600).toFixed(1)}h, tính cả nghỉ ${(S.T/3600).toFixed(1)}h,`,S.runs,'lượt',L.lvName(st.lv),P());if(process.argv[7]){for(const e of S.ev)console.log(e.join(' | '));const by={};for(const l of S.log){const k=l[6]+':'+l[1],b=by[k]||=[0,0,0,0,0];b[0]++;b[1]+=l[2];b[2]+=l[3];if(l[5]<=l[4]*1.002)b[3]++;b[4]+=l[7]}for(const k in by){const b=by[k];console.log(k,'tran',b[0],'dot',(b[1]/b[0]).toFixed(1),'phut',(b[2]/b[0]/60).toFixed(1),'khong manh them',b[3],'het gio',b[4])}}}

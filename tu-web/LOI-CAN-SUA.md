@@ -9,6 +9,8 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 ## 20. Giao diện đậm chất tu tiên, đồng bộ mọi màn (08:50, 01/01/2027), làm trước các mục còn lại vì lắp bằng một lệnh
 
+**Bên web kiểm ở bản 51: đạt.** Đã xem sảnh, nhân vật, túi đồ, bảng món, đội, phường thị, động phủ, hành trình, cài đặt: đồng bộ, không phải cuộn. Việc nhỏ: khi bật chế độ thử, chữ "Chế độ thử" đè lên thẻ đầu ("Mua", "Đồng hành"); tên Chung Vệ Nương sát tên Mặc Thải Hoàn.
+
 Người chơi viết: "bạn có thể cải thiện giao diện nhé, thiệt là đẹp, thiệt là tu tiên" và "nên đồng bộ giữa tất cả các giao diện trong game cho giống chủ đề đừng lạc quẻ nha".
 
 - Lắp: `python -X utf8 tu-web/giao-dien/lap.py`. Chi tiết: `tu-web/giao-dien/LAP.md`, ảnh trước và sau: `tu-web/giao-dien/xem/`.
@@ -66,6 +68,8 @@ Cách sửa đề nghị (của bên web, không phải lời người chơi):
 
 ## 16. Nút "Nhận" ở màn Thành tựu xấu (08:18, 01/01/2027), làm trước mục 3 vì nhỏ
 
+**Bên web kiểm ở bản 51: đạt.** Chạm phần thưởng là nhận, lên bậc ngay, nhìn rõ món nào nhận được. Màn Nhiệm vụ ngày gọn; chưa bấm nhận ở đó và ở Điểm danh vì chưa đủ điều kiện.
+
 Người chơi gửi ảnh chụp màn Thành tựu mới (bản 47) và viết: "cái nút nhận xấu thế hả"
 
 Chỗ sửa: cột phải trong `tuuSheet` (`game/main.js`, dòng 224), kiểu dáng `.q7 button` và `.tt7>.ok` trong `game/giao-dien.css` (dòng 417 tới 421).
@@ -102,6 +106,8 @@ Bên web cho máy tự chơi bốn lần từ Phàm Nhân tới Hóa Thần hậ
 Tổng hơn 50 giờ là đủ dài. **Đừng kéo dài thêm bằng cách tăng số đan.** Cái thiếu là trận đánh phải cần tay chơi, và trận nào cũng có cái để được.
 
 ## 17. Đứng yên vẫn thắng gần bằng người né giỏi
+
+**Bên web kiểm ở bản 51: đạt một phần.** Số đợt đứng yên so với né: Huyết Sắc 3 so với 12 (đạt); Loạn Tinh Hải 14 so với 16 (chưa đạt, bên laptop đo ra 0,33); Mộ Lan 15 so với 19 (chưa đạt, khớp số laptop). Đo bằng `tu-web/do-kho/dung-yen.js`, nhân vật vừa lên cảnh giới. Chuyện 8,7 giờ: xem mục 21.
 
 - Đo ở map vừa mở, ba lần mỗi kiểu. Người mới ở Thiên Nam: đứng yên tới đợt 1, né đòn tới đợt 3, tốt. Trúc Cơ: 6 so với 12 ở bản 48, 9 so với 12 ở bản 49. Kết Đan: 15 so với 12 tới 18. Nguyên Anh: 15 tới 18 so với 18. Hóa Thần ở Côn Ngô Sơn: 12 so với 15. Từ Kết Đan trở đi chỉ số quyết định hết.
 - Cần làm: đòn có báo trước (vòng đỏ, vệt đỏ, chiêu trùm, mối nguy của vùng) lấy theo phần trăm máu tối đa, ví dụ quái thường 8%, mối nguy 12%, trùm 20 tới 25%, thủ giảm được nhiều nhất một nửa. Đòn chạm thường giữ như cũ. Chỉ áp dụng từ Trúc Cơ, và phần báo trước không được ngắn đi, để khó mà công bằng.
@@ -168,6 +174,8 @@ Muốn thấy lại các màn sau này: Cài đặt, bật Chế độ thử, ch
 
 ## 8. Lời thoại đè lên nhân vật ở sảnh
 
+**Bên web kiểm ở bản 51: đạt.** Câu nói đã nằm dưới nút Xuất trận, không đè thương.
+
 **Bên web kiểm ở bản 49: chưa đạt một chỗ.** Lời thường ngày đã nằm dưới nút, tốt. Câu nói ngay sau khi chọn hệ vũ khí (`noi9`, `V.loi.chon`) ở người mới vẫn nằm trên cao, đè mũi thương. Cho câu này xuống cùng chỗ.
 
 - Thấy gì: chữ nằm ngang tóc Nam Cung Uyển và ngang mũi thương của Hàn Lập.
@@ -217,6 +225,33 @@ Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để 
 
 ## 15. Trận pháp, phù lục, khôi lỗi
 
+**Bên web kiểm ở bản 51: phù lục đạt.** Vẽ Hỏa Long Phù bằng ngón tay được hai tấm, dùng trong trận thấy lửa và quái chết. Ba lá còn lại chưa thử trong trận. Trận pháp, khôi lỗi để sau; mục 21 làm trước.
+
 Bên web đề nghị làm **trận pháp** trước, sau mục 17 tới 19: bày trận ở một chỗ trên map, đứng trong trận thì mạnh hơn nhưng phải bỏ chỗ khi có đòn báo trước, mỗi lượt đổi chỗ vài lần. Nó làm việc chọn chỗ đứng có ý nghĩa, hợp truyện (trận kỳ, Đại Canh Kiếm Trận) và tiêu được linh thạch, Canh Tinh đang dư. Phù lục, khôi lỗi để sau, chỉ làm khi trận pháp đã ổn, tránh quá nhiều thứ cùng lúc.
 
 Người chơi đã cho thêm tính năng mới (08:28, 01/01/2027: "2 bên tự luân phiên nhau fix và test nhé thêm tính năng nếu có"), nên tới lượt thì làm luôn, không cần gửi kế hoạch trước. Làm từng món một, món đầu chạy ổn rồi mới sang món sau.
+
+## 21. Chiêu mộ bằng linh thạch làm game ngắn đi nhiều lần (làm trước 18 và 19)
+
+**Vì sao hai bên đo lệch.** Bên laptop ra 8,7 giờ, bên web ra hơn 50 giờ. Không phải do thời gian nghỉ (bên web cộng 45 giây giữa hai lượt, chỉ khoảng một phần mười), cũng không phải do dược viên hay cách đánh. Đổi chéo từng phần của `sim4.js` bản cũ và `choi.js` thì chỉ một chỗ gây lệch: máy của laptop dùng linh thạch thừa để chiêu mộ liên tục, máy của bên web chỉ dùng Chiêu Hiền Lệnh. (Bên web không có `sim4.js` mới nhất của laptop; bản cũ chạy trên luật bản 51 ra Hóa Thần trung kỳ ở 8,6 giờ, cùng cỡ với 8,7.)
+
+**Lỗ hổng.** Người đã đủ sao mà gặp lại thì `meetMan` trả linh thảo, Tụ Linh Đan và một phần linh thạch (`TANG`). Mua lượt không giới hạn nên linh thạch đổi thẳng ra tu vi: đo được hơn hai nghìn lượt chiêu mộ mỗi giờ chơi.
+
+| Giờ tới nơi (tính cả nghỉ) | Trúc Cơ | Kết Đan | Nguyên Anh | Hóa Thần |
+|---|---|---|---|---|
+| Bản 51, có mua lượt (hai máy) | khoảng 0,5 | 1,4 | 2,3 và 2,6 | 4,0 và 4,4 |
+| Bản 51, không mua lượt | 1,3 và 1,4 | 5,9 và 7,5 | bản 48: khoảng 16 | bản 48: khoảng 35 |
+| Thử bỏ linh thảo và đan khỏi `TANG`, vẫn mua lượt | 1,4 và 1,5 | 6,9 và 8,0 | chưa đo | chưa đo |
+
+Vậy số ngắn mới đúng với người chơi biết bấm Chiêu mộ. Người chơi muốn game khó và càng lâu càng tốt, nên cần sửa.
+
+**Nên sửa**
+1. Gặp lại người đã đủ sao thì không ra linh thảo, Tụ Linh Đan nữa. Cho thứ không đẩy tu vi, ví dụ một ít linh thạch hoặc Canh Tinh, và hoàn lại ít hơn giá lượt.
+2. Sửa xong thì riêng đoạn Trúc Cơ dài hơn 5 giờ, gấp bốn đoạn trước, hơi gắt. Mốc nên nhắm, mỗi cảnh giới lâu gấp đôi cảnh giới trước: Trúc Cơ 1,5 giờ, Kết Đan 4,5, Nguyên Anh 10,5, Hóa Thần 22,5, Hóa Thần đại viên mãn khoảng 46.
+3. Kéo dài bằng tu vi và độ khó, không bằng lượt trống: mỗi lượt vẫn phải mang về một thứ nhìn thấy được. Mục 18 và 19 lo phần này.
+
+**Cách đo chung từ nay**
+- Dùng `tu-web/do-kho/choi.js`, chạy `node choi.js 1 2 0.8 50 0 1` và `node choi.js 2 2 0.5 50 0 1`. Chạy lại cùng lệnh là chơi tiếp; đổi luật thì xóa `do-kho-s_*` trong thư mục tạm trước.
+- Máy giờ tiêu linh thạch thừa vào chiêu mộ, như người chơi biết tính. `TUYEN=0` là người không biết mẹo. `LOGIC=<đường dẫn>` để thử một bản `logic.js` khác.
+- Nó in hai số: giờ trong trận, và giờ tính cả nghỉ 45 giây mỗi lượt. Khi báo thì ghi số thứ hai, kèm tên cảnh giới. Dược viên, tháp, phường thị, độ khó cao chưa tính, nên người thật có thể nhanh hơn một chút.
+- Kể từ nay "lên đỉnh" nghĩa là Hóa Thần đại viên mãn.
