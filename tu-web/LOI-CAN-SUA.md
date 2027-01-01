@@ -12,14 +12,15 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 28: `git pull` trước khi làm gì tiếp.** Bên web đã sửa `game/san.js` và lên bản 69. Đừng chép đè bằng `san.js` cũ trên máy.
-2. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
-3. **Mục 29: số hồi ở Cốt truyện bị nhảy.** Sửa một dòng, làm luôn.
-4. **Câu chữ trận pháp:** bày trận thì game nhắc "Đứng trong trận càng lâu càng mạnh", vài giây sau lại nhắc "Đứng lâu, khí huyết ngưng trệ". Hai câu ngược nhau. Đổi câu đầu thành "Di chuyển trong vòng trận, đòn mạnh dần".
-5. **Mục 23 và 24:** tải sẵn phần trận, hết khựng.
-6. **Mục 25:** lưu trận đang đánh dở.
-7. **Mục 26:** trùm tuần.
-8. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+1. **Mục 29, LÀM TRƯỚC HẾT: điều khiển bị trễ.** Người chơi đang chờ. Có sẵn script, chạy một lệnh rồi lên bản.
+2. **Mục 28: `git pull` trước khi làm gì tiếp.** Bên web đã sửa `game/san.js` và lên bản 69. Đừng chép đè bằng `san.js` cũ trên máy.
+3. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
+4. **Mục 29: số hồi ở Cốt truyện bị nhảy.** Sửa một dòng, làm luôn.
+5. **Câu chữ trận pháp:** bày trận thì game nhắc "Đứng trong trận càng lâu càng mạnh", vài giây sau lại nhắc "Đứng lâu, khí huyết ngưng trệ". Hai câu ngược nhau. Đổi câu đầu thành "Di chuyển trong vòng trận, đòn mạnh dần".
+6. **Mục 23 và 24:** tải sẵn phần trận, hết khựng.
+7. **Mục 25:** lưu trận đang đánh dở.
+8. **Mục 26:** trùm tuần.
+9. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
 
@@ -36,6 +37,37 @@ Người chơi gửi ảnh Thiên Nam và Huyết Sắc Cấm Địa: "sao số 
 Áp dụng cho cả tám vùng và cả hai nhân vật. Bên web tìm trong `main.js` không thấy chỗ nào khác ghi số hồi; nếu laptop gặp thì sửa cùng cách.
 
 **Giữ nguyên:** khóa đợt trong `Truyen.at`, mã cảnh, bản lưu, và lúc nào mở hồi nào. Chỉ đổi số hiện ra.
+
+## 29. Trong trận nhân vật đi trễ sau ngón tay (LÀM TRƯỚC HẾT)
+
+Người chơi báo 13:05 ngày 01/01/2027: "sao trong trận cảm giác di chuyển nhân vật bị delay, quá nhiều hiệu ứng hay sao?"
+
+**Nguyên nhân chính không phải hiệu ứng, mà là cách đọc ngón tay** (bản 50 cũng y vậy):
+- `game/main.js`, sự kiện `pointermove` của `#stage`: `R = 46`. Phải kéo 46 điểm mới đủ tốc độ. Muốn quay đầu phải kéo ngược hết 46 điểm mới bắt đầu đổi hướng.
+- `game/logic.js`, đầu `step(dt, mx, my)`: `dt * (mx || my ? 20 : 26)` làm mềm tốc độ, thêm khoảng 0,1 giây.
+
+**Phần A, sửa tay điều khiển.** `git pull`, rồi ở gốc repo: `python3 tu-web/va-muc-29.py game`. Script sửa ba chỗ: tâm bám theo ngón ở 22 điểm, kéo 14 điểm là đủ tốc độ, dưới 2 điểm thì đứng; làm mềm còn 60 lúc chạy, 30 lúc dừng. Script báo lỗi nghĩa là dòng đó đã đổi, sửa tay theo ý trên. Vòng tròn vẽ trên màn giữ nguyên cỡ.
+
+Đo trong game đang chạy, ngón kéo 60 điểm trong 100 ms, quay ngược 120 điểm trong 150 ms (giữa 5 lần, máy ảo 60 khung):
+
+| | Bản 69 | Sau khi chạy script | Mốc đạt |
+|---|---|---|---|
+| Bắt đầu đi | 50 ms | 35 ms | tối đa 50 |
+| Đủ tốc độ | 150 ms | 50 ms | tối đa 70 |
+| Bắt đầu quay đầu | 117 ms | 50 ms | tối đa 70 |
+| Quay đầu đủ tốc độ | 214 ms | 67 ms | tối đa 90 |
+| Thả tay còn trôi | 2,8 điểm | 2,3 điểm | tối đa 3 |
+
+Đo lại: mở server ở gốc repo, `node tu-web/do-kho/do-tay.js ban70 <cổng>`. Lên bản ngay khi phần A đạt, đừng đợi phần B.
+
+**Phần B, vẽ nhẹ hơn mà hình không đổi.** Đợt 12, khoảng 55 quái: mỗi khung tô khoảng 7 lần màn hình (bản 50 là 7,8, nên không nặng thêm). Gần 5 phần là ba lớp phủ kín màn, hiệu ứng chỉ khoảng 1 phần:
+- nền đất lát gạch trong `arena()` (`c.drawImage(T0, x, y)`): 2,3, gồm cả phần lòi ra ngoài màn;
+- hạt nhiễu, dòng cuối của `air()`: 1,7, cũng gồm phần lòi ra ngoài;
+- lớp sương và ánh sáng `khi9` trong `air()`: 1,0.
+
+Thử đưa sương và hạt nhiễu ra hai lớp riêng chồng trên `#cv` cho máy tự ghép, thay vì tô lại vào nền vẽ mỗi khung. Chụp trước và sau ở cùng một cảnh: màu, độ đậm, thứ tự trên dưới phải như cũ, chữ và cần điều khiển không bị mờ đi. Hình khác hoặc không nhanh hơn thì bỏ. Không cắt hiệu ứng nào.
+
+Chưa đo được trên iPhone thật: máy ảo không có chip đồ họa nên số khung hình ở độ nét 3x không dùng được. Nhờ số fps trong trận khi người chơi chơi.
 
 ## 28. Màn hình giật lên xuống trên iPhone (bên web đã sửa, bản 69)
 

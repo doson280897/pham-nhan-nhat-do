@@ -1,0 +1,12 @@
+// Đo trễ ngón tay -> nhân vật. Mở server ở gốc repo rồi: node do-tay.js <tên bất kỳ> <cổng>. Số là mili giây, "troi" là điểm.
+const {chromium}=require('playwright');const [,,v,port]=process.argv;(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:430,height:932},deviceScaleFactor:.34,hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>console.log(v,'ERR',e.message));
+await p.goto(`http://localhost:${port}/game/`);await p.waitForTimeout(1200);await p.evaluate(()=>{const s=Luat.testSave(27);s.seen=Object.keys(Truyen.scenes);s.t=Date.now();localStorage.daocun1ui=JSON.stringify({thu:1,keo:1});localStorage.daocun1thu=JSON.stringify(s)});await p.reload();await p.waitForTimeout(2500);
+const tk=a=>p.evaluate(a=>{const e=[...document.querySelectorAll('[data-a]')].find(e=>e.dataset.a===a);e&&e.click()},a);await tk('go');await p.waitForTimeout(500);await tk('map:3');await p.waitForTimeout(400);await tk('enter');await p.waitForTimeout(4500);
+console.log(v,await p.evaluate(async()=>{const B=__game.B,S=document.querySelector('#stage'),out={};const raf=()=>new Promise(r=>requestAnimationFrame(r)),ev=(t,x)=>S.dispatchEvent(new PointerEvent(t,{pointerId:7,clientX:x,clientY:600,bubbles:true,pointerType:'touch'}));
+const med=a=>a.sort((x,y)=>x-y)[a.length>>1];
+// ngon keo 60 diem trong 100ms roi giu; sau do quay nguoc 120 diem trong 150ms; roi tha
+const k={bat_dau:[],den90:[],quay_dau:[],quay90:[],dung:[],troi:[]};for(let n=0;n<5;n++){B.foes.length=0;B.spT=99;B.hero.hp=B.hero.max;await new Promise(r=>setTimeout(r,250));ev('pointerdown',200);await raf();
+const run=async(a,b,T,N)=>{const t0=performance.now(),sp=[];let x=B.hero.x,px=x;for(let i=0;i<N;i++){if(T)ev('pointermove',a+(b-a)*Math.min(1,(performance.now()-t0)/T));await raf();B.foes.length=0;sp.push([performance.now()-t0,B.hero.x-x]);x=B.hero.x}return sp};
+let s=await run(200,260,100,40),V=Math.max(...s.slice(-15).map(a=>a[1]));k.bat_dau.push(s.find(a=>a[1]>.05)[0]);k.den90.push(s.find(a=>a[1]>.9*V)[0]);
+s=await run(260,140,150,40);k.quay_dau.push(s.find(a=>a[1]<-.05)[0]);k.quay90.push(s.find(a=>a[1]<-.9*V)[0]);const x0=B.hero.x;ev('pointerup',140);s=await run(0,0,0,20);k.dung.push(s.filter(a=>Math.abs(a[1])>.05).pop()?.[0]||0);k.troi.push(Math.abs(B.hero.x-x0))}
+for(const i in k)out[i]=+med(k[i]).toFixed(i==='troi'?1:0);return JSON.stringify(out)}));await b.close()})().catch(e=>console.log(v,e.message))
