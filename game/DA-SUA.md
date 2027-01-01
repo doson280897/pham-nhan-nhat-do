@@ -8,6 +8,14 @@ Dung luyện có hình lò nuốt đồ, Thả đi có hình xích đứt, cả 
 ## 2. Màn Thành tựu khó hiểu: xong, bản 47
 Tám hàng vừa một màn: hình, việc cần làm, thanh tiến độ, bậc, phần thưởng. Nhận được thì lên đầu kèm nút Nhận, xong năm bậc thì mờ và xuống cuối.
 
+## 21. Chiêu mộ đổi linh thạch ra tu vi: đã bịt, bản 55
+Gặp lại người đã đủ sao thì nhận Huyền Thiết hoặc Canh Tinh và một phần linh thạch, không còn linh thảo, đan hay trứng. Số đan mỗi cảnh giới chỉnh lại để mỗi cảnh giới lâu gấp đôi cảnh giới trước. Cấp chiến đấu từ 130 lên chậm hơn, không kịch trần trước đỉnh. Đồng hành lên được tới cấp 30, mười cấp sau tăng một nửa.
+Máy tự chơi của laptop, kiếm và thương, tính cả nghỉ 45 giây mỗi lượt: vào Trúc Cơ 1,6 giờ, xong Trúc Cơ khoảng 5, xong Kết Đan khoảng 11,5, xong Nguyên Anh khoảng 24, hết Hóa Thần đại viên mãn khoảng 49.
+Còn lại: khoảng ba phần mười số trận ở giai đoạn cuối, ba trận liền gần như không mạnh thêm; cuối đường còn dư linh thạch, Huyền Thiết, Canh Tinh. Trận pháp sẽ dùng bớt phần dư này.
+
+## Thanh dưới: bản 55
+Người chơi yêu cầu: sảnh to ở giữa, mỗi bên ba mục, cài đặt xuống ngoài cùng bên phải. Chữ "Chế độ thử" dời vào dưới số lực chiến, hết đè thẻ.
+
 ## 18. Mạnh lên đều từ Nguyên Anh: xong, bản 54
 Tầng Luyện thể, Thần thức và trần cường hóa mở dần theo từng tiểu cảnh giới, ba cấp cường hóa cuối tốn nhiều Huyền Thiết hơn. Phần sức nhảy khi đột phá chia đều cho các tiểu cảnh giới. Cấp chiến đấu ở đỉnh Hóa Thần khoảng 200 trên 300 nên giữ nguyên. Bản lưu cũ giữ nguyên tầng và sức.
 Máy tự chơi: thời gian lên đỉnh vẫn 8,6 giờ; cả 91 trận có 6 lần ba trận liền gần như không mạnh thêm, đều sau khi vào Hóa Thần.

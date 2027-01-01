@@ -163,7 +163,7 @@
     { id: 'tho', name: 'Thổ', st: 'pd', v: 8, label: 'Thủ', sk: 'Thạch Thuẫn', fx: 'shield', p: 0.08, cd: 12, note: 'tạo khiên đỡ đòn' },
   ];
   const QUAL = ['Đơn linh căn', 'Nhị linh căn', 'Tam linh căn', 'Tứ linh căn', 'Ngũ linh căn'];
-  const ROLL = [45, 30, 16, 7, 2], PITY = 40, COMPS = 27, CLV = 20;
+  const ROLL = [45, 30, 16, 7, 2], PITY = 40, COMPS = 27, CLV = 30;
   // Đồng hành: nhân vật phụ trong Phàm Nhân Tu Tiên, mỗi người chỉ có một. at: map phải mở thì mới gặp. Càng nhiều linh căn càng hiếm.
   const MEN = {
     truong: { name: 'Trương Thiết', g: 0, roots: [4], at: 'tn', say: 'Bạn đồng môn ở Thần Thủ Cốc, luyện Tượng Giáp Công nên da thịt cứng như sắt.' },
@@ -299,7 +299,7 @@
   const SAOM = 5, SAOK = [1, 1.15, 1.35, 1.6, 2], saoOf = up => Math.min(SAOM, Math.floor(Math.log2((up || 0) + 1) + 1e-9) + 1), sao = c => c.sa || 1;
   const saoCan = c => sao(c) >= SAOM ? null : { n: (c.up || 0) + 1 - 2 ** (sao(c) - 1), q: 2 ** (sao(c) - 1) }, saoOk = c => { const x = saoCan(c); return !!x && x.n >= x.q; };
   function saoUp(c) { if (!saoOk(c)) return false; c.sa = sao(c) + 1; return true; }
-  const cPow = c => (1 + 0.12 * (c.lv - 1)) * SAOK[sao(c) - 1];
+  const cPow = c => (1 + 0.12 * (Math.min(20, c.lv) - 1) + 0.06 * Math.max(0, c.lv - 20)) * SAOK[sao(c) - 1];
   const pPow = p => (1 + 0.12 * (p.lv - 1)) * (p.mut ? MUT : 1);
   const SEATAT = ['Luyện Khí tầng 1', 'Luyện Khí tầng 7', 'Trúc Cơ', 'Kết Đan', 'Nguyên Anh', 'Hóa Thần']; // mốc mở từng chỗ đi theo
   const seats = st => st.lv < 7 ? 1 : Math.min(6, 2 + realm(st.lv));
@@ -417,7 +417,7 @@
   const sell0 = (st, w) => { st.stone += price(w); st.thiet += thietOf(w); };
   const xpNeed = lv => !lv ? 22 : Math.round(12 * Math.pow(lv, 1.3) * Math.pow(1.6, realm(lv)));
   // Kinh nghiệm chiến đấu (cl, cx) tăng công, máu, thủ. Dược lực (lv, xp) chỉ có từ đan, tăng cảnh giới.
-  const CMAX = 300, cNeed = n => Math.round(14 * Math.pow(n, 1.35));
+  const CMAX = 300, cNeed = n => Math.round(14 * Math.pow(n, 1.35) * Math.max(1, (n / 130) ** 2.2));
   function addFight(st, n) { let up = 0; st.cx += n; while (st.cl < CMAX && st.cx >= cNeed(st.cl)) { st.cx -= cNeed(st.cl); st.cl++; up++; } if (st.cl === CMAX) st.cx = 0; return up; }
   /* bế quan: rời game từ 15 phút trở lên thì có tu vi và linh thạch, dồn tối đa 8 giờ. Ít hơn hẳn so với đi đánh, đủ để ngày nào mở lại cũng có quà */
   const QUAN = 8;
@@ -464,7 +464,7 @@
   }
   // Đan mỗi phẩm có lượng tu vi cố định, nên đan cấp thấp gần như vô dụng ở cảnh giới cao.
   // Số viên cần cho một đại cảnh giới tăng dần, để cảnh giới sau luôn lâu hơn cảnh giới trước (đo bằng sim4.js).
-  const PILLN = [0, 800, 1700, 3000, 4600, 2300, 3800, 6300, 10500, 17500, 29000, 48000, 80000];
+  const PILLN = [0, 480, 1200, 2400, 4600, 2300, 3800, 6300, 10500, 17500, 29000, 48000, 80000];
   const pillXp = t => t ? Math.max(1, Math.round(xpNeed(QI + 4 * t - 2) * 4.3 / PILLN[t])) : 8;
   function takePill(st, t) {
     if (!st.khi[t] || ripe(st) || st.lv >= MAXLV) return false;
@@ -495,7 +495,7 @@
     const all = men(st).filter(k => MEN[k].roots.length === n + 1), con = all.filter(k => !(st.comp.find(c => c.look === k)?.up >= UPM)), who = pick(con.length ? con : all); return meetMan(st, who);
   }
   // gặp lại người đã có thì góp vào nâng sao; đủ 5 sao rồi thì nhận tài nguyên theo phẩm. Người đủ rồi chỉ ra lại khi cả phẩm đó đã đủ
-  const TANG = [['herb', 6], ['herb', 12], ['khi', 1], ['egg', 1], ['ct', 2]];
+  const TANG = [['thiet', 1], ['thiet', 2], ['thiet', 4], ['ct', 1], ['ct', 2]]; // không trả linh thảo hay đan: linh thạch thừa không được đổi ra tu vi
   function meetMan(st, look) {
     const c = st.comp.find(x => x.look === look); if (!c) { const n = { id: st.nextId++, name: MEN[look].name, look, roots: MEN[look].roots.slice(), lv: 1, up: 0, sa: 1 }; st.comp.push(n); fillTeam(st, n); return { c: n, neu: 1 }; }
     if (c.up < UPM) { c.up++; return { c }; } const pay = Math.round(leaveGain(st, c) * .6), [k, n] = TANG[c.roots.length - 1], r = realm(st.lv); st.stone += pay; if (k === 'khi') st.khi[r] += n; else if (k === 'egg') st.egg[Math.min(r, st.egg.length - 1)] += n; else st[k] += n; return { c, pay, k, n };
