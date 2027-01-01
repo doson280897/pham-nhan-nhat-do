@@ -1265,7 +1265,7 @@
     boss(f, dt) {
       const h = this.hero, B = BOSS[f.k] || BOSS.loi, ph = f.hp < f.max * 0.33 ? 2 : f.hp < f.max * 0.66 ? 1 : 0;
       if (f.roar > 0) { f.roar -= dt; return true; }
-      if (ph > (f.ph || 0)) { f.ph = ph; this.breakOff(f); f.mv = null; f.inv = f.roar = 0.9; f.act = 0.5; this.bolts = []; this.emit('phase', { f, ph }); if (this.tuan) { if (this.tuan.k === 'khien') f.kh = f.khM = Math.round(f.max * 0.08); this.offer('gift'); } if (!this.tuan || this.tuan.k === 'goi') for (let i = 0; i < 5; i++) this.add(pick(this.def.foes)); return true; }
+      if (ph > (f.ph || 0)) { f.ph = ph; this.breakOff(f); if (f.mv) { f.mv = null; f.air = 0; this.zones = this.zones.filter(z => z.by !== f); } f.inv = f.roar = 0.9; f.act = 0.5; this.bolts = []; this.emit('phase', { f, ph }); if (this.tuan) { if (this.tuan.k === 'khien') f.kh = f.khM = Math.round(f.max * 0.08); this.offer('gift'); } if (!this.tuan || this.tuan.k === 'goi') for (let i = 0; i < 5; i++) this.add(pick(this.def.foes)); return true; }
       if (f.mv) { const v = f.mv; v.t -= dt; f.air = Math.max(0, Math.sin(Math.min(1, v.t / v.T) * 3.14)); f.x += (v.x - f.x) * Math.min(1, dt / Math.max(dt, v.t + dt)); f.y += (v.y - f.y) * Math.min(1, dt / Math.max(dt, v.t + dt)); if (v.t <= 0) { f.mv = null; f.air = 0; } return true; }
       if (f.wind > 0) { if ((f.wind -= dt) <= 0) f.act = [2, 1.6, 1.2][ph]; return true; }
       const tk = this.tuan?.k; if ((f.act -= tk === 'nhanh' ? dt * 1.8 : dt) > 0 || d2(f, h) > 440 * 440) return false;
