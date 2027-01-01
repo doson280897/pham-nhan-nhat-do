@@ -584,7 +584,7 @@
     o.push({ k: 'do', c: Math.max(Math.round(g.r > 1 ? 14 * R : 4 * R), price(g) * 3), s: 0, it: g }); return st.cho = { d, o };
   }
   function buyMarket(st, i) {
-    const x = st.cho?.o[i]; if (!x || x.s || st.stone < x.c) return false; st.stone -= x.c; x.s = 1; const r = realm(st.lv);
+    const x = st.cho?.o[i]; if (!x || x.s || st.stone < x.c || x.k === 'dew' && st.dew >= DEWMAX) return false; st.stone -= x.c; x.s = 1; const r = realm(st.lv);
     if (x.k === 'ct') st.ct++; else if (x.k === 'khi') st.khi[r]++; else if (x.k === 'lenh') st.lenh++; else if (x.k === 'herb') st.herb += 12; else if (x.k === 'egg') st.egg[Math.min(r, st.egg.length - 1)]++; else if (x.k === 'dew') st.dew = Math.min(DEWMAX, st.dew + 3);
     else { const w = addItem(st, x.it); if (w) sell0(st, w); } return x;
   }
@@ -1395,7 +1395,7 @@
       const o = []; while (o.length < 3) { const [k, c] = a.splice(Math.floor(rnd() * a.length), 1)[0]; o.push({ k, c: Math.round(c), sold: 0 }); } return o;
     }
     buy(i) {
-      const st = this.st, x = this.meet?.shop?.[i], id = MAPS[this.map].id; if (!x || x.sold || st.stone < x.c) return false;
+      const st = this.st, x = this.meet?.shop?.[i], id = MAPS[this.map].id; if (!x || x.sold || st.stone < x.c || x.k === 'dew' && st.dew >= DEWMAX) return false;
       st.stone -= x.c; x.sold = 1; const f = { x: this.hero.x, y: this.hero.y, f: {} };
       if (x.k === 'bo') this.drop(rarityAt(this.def.tier), f, undefined, 1); else if (x.k === 'khi') this.pill('khi', 1, 1); else if (x.k === 'lenh') { st.lenh++; this.sum.lenh++; }
       else if (x.k === 'dew') { st.dew = Math.min(DEWMAX, st.dew + 3); this.sum.dew += 3; } else this.sow('seed', id, f);
