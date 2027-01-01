@@ -2,8 +2,8 @@
 const L=require(process.env.LOGIC||require('path').join(__dirname,'../../game/logic.js'));
 const [,,seed0='1',path='2',skill='0.8',wall='45',start='0']=process.argv;
 let s0=+seed0*7919+1;Math.random=()=>{s0|=0;s0=s0+0x6D2B79F5|0;let t=Math.imul(s0^s0>>>15,1|s0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-// TUYEN=0: không bao giờ mua lượt chiêu mộ bằng linh thạch (người chơi không biết mẹo). LOGIC=<đường dẫn>: đo bản logic.js khác
-const TUYEN=process.env.TUYEN!=='0',SK=+skill,DT=1/30;
+// TRAN=0: không bày trận. TUYEN=0: không bao giờ mua lượt chiêu mộ bằng linh thạch (người chơi không biết mẹo). LOGIC=<đường dẫn>: đo bản logic.js khác
+const TRAN=process.env.TRAN!=='0',TUYEN=process.env.TUYEN!=='0',SK=+skill,DT=1/30;
 // kiem tra logic co dung Math.random luc nap hay khong: rnd = Math.random da bat truoc => goi setter khong co
 function bot(B){ // huong di
   const h=B.hero;let ax=0,ay=0;const add=(x,y,w)=>{const d=Math.hypot(x,y)||1;ax+=x/d*w;ay+=y/d*w};
@@ -22,12 +22,13 @@ const HZ=Math.round(3+ (1-SK)*12); // phan xa cham
 function run(st,map,hard,maxT){const B=new L.Arena(st,map,hard);let mx=0,my=0,k=0;while(!B.over&&B.time<maxT){if(B.choice){const c=B.choice.slice().sort((a,b)=>{const r=x=>x[0]==='+'?0:x[0]==='*'?1:pri.indexOf(x);return r(a)-r(b)});B.take(c[0]);continue}
   if(k++%HZ===0){[mx,my]=bot(B);if(Math.random()>SK+.15){mx=my=0}}
   B.step(DT,mx,my);
+  if(TRAN&&k%15===0&&B.bay&&!B.tran&&B.near(B.hero.x,B.hero.y,220).length>3)B.bay();
   if(k%6===0){const h=B.hero,m=B.near(h.x,h.y,200).length,w=B.foes.some(f=>f.wind>0),big=B.foes.some(f=>(f.chief||f.elite)&&Math.hypot(f.x-h.x,f.y-h.y)<330);if(w||m>4)B.cast(0);if(m>6||big){B.cast(1);B.cast(3);B.cast(4)}if(h.hp<h.max*.6)B.cast(2)}
   B.ev.length=0}
  const o={z:B.z,t:B.time,win:B.over!=='lose',kills:B.kills};B.finish();return o}
 function up(st){ // lam moi viec nen lam
   for(let i=0;i<400;i++){let did=0;
-   while((st.lenh>0||TUYEN&&st.stone>L.rollCost(st)*3)&&L.roll(st))did=1;st.team=L.bestTeam(st);
+   while((st.lenh>0||TUYEN&&st.stone>L.rollCost(st)*3&&st.comp.some(c=>c.up<L.UPM))&&L.roll(st))did=1;const DANH=Object.keys(L.BAO).filter(k=>st.bao[k][0]<L.BAOMAX&&st.bao[k][1]>=L.baoCan(st.bao[k][0])).map(k=>L.baoGia(st,k)).sort((a,b)=>a-b)[0];st.team=L.bestTeam(st);
    while(st.egg.some(Boolean)&&st.pets.length<L.PETCAP&&L.hatch(st))did=1;
    if(st.pets.length){const b=st.pets.slice().sort((a,b)=>L.pPow(b)*(b.k===0?1.2:1)-L.pPow(a)*(a.k===0?1.2:1))[0];if(!L.petOf(st)||L.pPow(b)>1.3*L.pPow(L.petOf(st)))st.pet=b.id;const p=L.petOf(st);while(L.feed(st,p))did=1}
    if(L.equipBest(st))did=1;if(L.mergeAll(st).length)did=1;
@@ -39,8 +40,8 @@ function up(st){ // lam moi viec nen lam
    if(L.canBreak(st)){L.breakUp(st,1);did=1}
    if(L.gardenOpen(st)){/* duoc vien bo qua */}
    while(st.herb>=(L.PILLS.khi.herb)&&st.lv<L.MAXLV&&!L.ripe(st)&&L.brew(st,'khi'))did=1;
-   const c=[];for(const k of['the','than'])if(st[k]<30)c.push([L.artCost(st[k]),()=>L.train(st,k)]);for(const m of L.team(st))if(m.lv<L.CLV)c.push([L.compCost(m),()=>L.trainComp(st,m)]);
-   c.sort((a,b)=>a[0]-b[0]);if(c[0]&&st.stone>=c[0][0]){c[0][1]();did=1}
+   const c=[];for(const k of['the','than'])if(st[k]<(L.artMax?L.artMax(st):30))c.push([L.artCost(st[k]),()=>L.train(st,k)]);for(const m of L.team(st))if(m.lv<L.CLV)c.push([L.compCost(m),()=>L.trainComp(st,m)]);
+   c.sort((a,b)=>a[0]-b[0]);if(c[0]&&st.stone>=c[0][0]&&!(DANH&&c[0][0]>DANH*.25)){c[0][1]();did=1}
    if(!did)break}}
 module.exports={L,run,up};
 if(require.main===module){

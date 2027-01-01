@@ -28,6 +28,8 @@ Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20
 
 ## 17. Đứng yên vẫn thắng gần bằng người né giỏi
 
+**Bên web kiểm ở bản 60: chưa đạt ở cuối game.** Số đợt đứng yên so với né, mỗi bên bốn lượt: Huyết Sắc 3 so với 8; Loạn Tinh Hải 7,5 so với 12; Mộ Lan 10 so với 14; Đại Tấn 11,5 so với 15; Côn Ngô 7,5 so với 11. Trận pháp không làm đứng yên lợi hơn. Lý do còn lại: từ Nguyên Anh, hồi máu từ mọi nguồn cộng lại khoảng 8% mỗi giây, nhiều hơn số máu mất. Cách sửa đang chờ người chơi chọn, chưa làm vội.
+
 **Bên web kiểm ở bản 51: đạt một phần.** Số đợt đứng yên so với né: Huyết Sắc 3 so với 12 (đạt); Loạn Tinh Hải 14 so với 16 (chưa đạt, bên laptop đo ra 0,33); Mộ Lan 15 so với 19 (chưa đạt, khớp số laptop). Đo bằng `tu-web/do-kho/dung-yen.js`, nhân vật vừa lên cảnh giới. Chuyện 8,7 giờ: xem mục 21.
 
 - Đo ở map vừa mở, ba lần mỗi kiểu. Người mới ở Thiên Nam: đứng yên tới đợt 1, né đòn tới đợt 3, tốt. Trúc Cơ: 6 so với 12 ở bản 48, 9 so với 12 ở bản 49. Kết Đan: 15 so với 12 tới 18. Nguyên Anh: 15 tới 18 so với 18. Hóa Thần ở Côn Ngô Sơn: 12 so với 15. Từ Kết Đan trở đi chỉ số quyết định hết.
@@ -35,6 +37,8 @@ Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20
 - Đạt khi: từ Trúc Cơ tới Hóa Thần, đứng yên tới nhiều nhất nửa số đợt của người né đòn (`do-kho/dung-yen.js`).
 
 ## 18. Từ Nguyên Anh, đánh mãi không mạnh thêm
+
+**Bên web kiểm ở bản 60: Nguyên Anh đạt, Hóa Thần chưa.** Máy đo của bên web có lỗi tiêu tiền (bỏ sót chí bảo và cấp đồng hành), nay đã sửa nên số dưới đây thay cho các số cũ. Lượt không mạnh thêm: Nguyên Anh 5 trên 113, Hóa Thần 120 trên 204. Tới đỉnh vẫn 44 tới 45 giờ, nhưng dư 0,8 tới 2,2 triệu linh thạch, hơn 40 nghìn Huyền Thiết và 1.500 Canh Tinh không có chỗ dùng. Cách sửa đang chờ người chơi chọn, chưa làm vội.
 
 **Bên web kiểm ở bản 57: cấp chiến đấu đạt, lượt trống chưa.** Lượt không mạnh thêm: Luyện Khí tới Kết Đan không có lượt nào, Nguyên Anh 46 trên 197, Hóa Thần 222 trên 359. Cuối đường lại dư linh thạch, Huyền Thiết, Canh Tinh. Nên để trận pháp ở mục 15 lo luôn chỗ này, xem đề nghị ở đó.
 
@@ -51,6 +55,8 @@ Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20
 - Đạt khi: không có ba trận liền nào mà không mạnh thêm, và tổng thời gian không ngắn hơn bảng trên.
 
 ## 15. Trận pháp, phù lục, khôi lỗi
+
+**Bên web kiểm ở bản 60: trận pháp đạt.** Bày được, vòng trận rõ, trúng đòn nặng thì vỡ. Đề nghị trận kỳ bên dưới đang chờ người chơi chọn, chưa làm vội.
 
 **Đề nghị cho trận pháp (bản 57), làm tiếp theo.** Một trận duy nhất, không thêm màn rối: **Điên Đảo Ngũ Hành Trận**, mở ở Nguyên Anh, đặt trong Động phủ.
 - Năm lá trận kỳ Kim, Mộc, Thủy, Hỏa, Thổ, mỗi lá 12 bậc, tổng 60 bậc nhỏ. Nâng bằng linh thạch, Huyền Thiết, Canh Tinh đang dư. Giá đặt sao cho khoảng hai lượt ở Nguyên Anh, bốn lượt ở Hóa Thần thì được một bậc, mỗi bậc thêm chừng 0,5 tới 1% một chỉ số theo hệ.
