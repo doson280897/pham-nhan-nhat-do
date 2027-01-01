@@ -15,6 +15,11 @@ try { const o = JSON.parse(localStorage.getItem(slot())); if (o) { st = L.clean(
 let lech = 0; const nay = () => L.gio(st, Date.now() + lech);
 const gioMang = () => Promise.race([fetch('ban.js?' + Date.now(), { cache: 'no-store' }).then(r => { const t = r.ok && Date.parse(r.headers.get('date')); if (!t) return; const x = t - Date.now(); lech = Math.abs(x) > 6e5 ? x : 0; if (!ui.thu) L.gioThat(st, t, ngay(t)); }).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
 function save() { st.t = nay(); if (!ui.thu) { fresh = false; dirty = true; } try { localStorage.setItem(slot(), JSON.stringify(st)); } catch {} }
+/* trong trận nhận gì cất ngay: cứ hai giây ghi một lần, trang bị ẩn hay đóng thì ghi ngay. Bản ghi có cộng cả rương còn trên đất */
+let luuT = 0;
+function luuTran(dt) { if ((luuT += dt) < 2) return; luuT = 0; st.t = nay(); if (!ui.thu) fresh = false; try { localStorage.setItem(slot(), JSON.stringify(B.cat())); } catch {} }
+function luuAn() { if (!B || B.hold) return; let t = st.t; try { t = JSON.parse(localStorage.getItem(slot()))?.t ?? t; } catch {} if (t !== st.t) return; st.t = nay(); if (!ui.thu) { fresh = false; dirty = true; } luuT = 2; try { localStorage.setItem(slot(), JSON.stringify(B.cat())); } catch {} } // tab khác đã lưu bản mới hơn thì thôi
+addEventListener('pagehide', luuAn);
 function enterTest(lv) { if (!ui.thu) { save(); push(); real = JSON.stringify(st); ui.thu = 1; saveUi(); } const pt = st.path; st = L.testSave(lv, st.hero); if (pt > 0) { st.pf = 1; L.setPath(st, pt); st.pf = 0; } st.seen = Object.keys(T.scenes); save(); prevS = null; ui.seen = {}; }
 function leaveTest() { let o = null; try { o = JSON.parse(localStorage.getItem(KEY)); } catch {} o ||= real && JSON.parse(real); ui.thu = 0; ui.map = null; saveUi(); fresh = !o; st = o ? L.clean(o) : L.newState(); dirty = false; prevS = null; if (!cloud) sync(); }
 let pushing = false;
@@ -1533,7 +1538,7 @@ function frame(now) {
     if (B.choice) acc = 0;
     if (st.auto && !B.over) auto();
     events(); tick(); feedStep(dt);
-    pace(raw); dungDan();
+    pace(raw); dungDan(); luuTran(raw);
     B.hero.px === undefined ? arena(dt) : between2(Math.min(1, acc * 60), () => arena(dt * Math.max(.3, sp)));
     if (B.over && (endT += dt) > 1.2) finish(); else if (B.choice && !B.over && !V.canh.on) milestone();
     return;
@@ -1554,7 +1559,7 @@ function moQuan() {
   openSheet(`<h2 class="mid">Xuất quan</h2><p class="mid sub">Bế quan ${m >= 60 ? (m / 60 | 0) + ' giờ' : ''}${m % 60 ? ' ' + m % 60 + ' phút' : ''}${q.day ? ', đã đầy' : ''}</p><div class="hold vat9 quan9">${q.xp ? o('<i class="pill" style="--c:#5fc9a4"></i>', Math.max(1, q.p) + '%', 'Tu vi') : ''}${o(mx(0), num(q.stone), 'Linh thạch')}${q.herb ? o(mx(1), num(q.herb), 'Linh thảo') : ''}</div><button class="big" style="margin-top:12px" data-a="xuatquan">Nhận</button>`);
 }
 // chỉ ghi khi bản trong máy là của chính tab này, kẻo tab cũ đè lên bản mới hơn
-document.addEventListener('visibilitychange', () => { if (B) return; if (document.hidden) { xaT = nay(); let t = 0; try { t = JSON.parse(localStorage.getItem(slot()))?.t; } catch {} if (st.t && t === st.t) save(); } else if (xaT) { const t = xaT; xaT = 0; gioMang().then(() => { const q = L.beQuan({ ...st, t }, nay()); if (q) quan = q; moQuan(); }); } });
+document.addEventListener('visibilitychange', () => { if (B) { if (document.hidden) luuAn(); return; } if (document.hidden) { xaT = nay(); let t = 0; try { t = JSON.parse(localStorage.getItem(slot()))?.t; } catch {} if (st.t && t === st.t) save(); } else if (xaT) { const t = xaT; xaT = 0; gioMang().then(() => { const q = L.beQuan({ ...st, t }, nay()); if (q) quan = q; moQuan(); }); } });
 if (st.chosen && st.path >= 0) V.dau(); draw(); if (!st.chosen) chooseSheet(); else if (st.path < 0) pathSheet(); else { const t = st.t, s0 = st; gioMang().then(() => { quan = L.beQuan(s0 === st ? { ...st, t } : st, nay()); setTimeout(moQuan, 500); }); } requestAnimationFrame(frame);
 if ('serviceWorker' in navigator && location.protocol === 'https:' || /[?&]sw\b/.test(location.search)) addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 3000)); // sau khi vào game mới cất dần
 window.__game = { get st() { return st; }, set st(v) { st = v; draw(); }, get B() { return B; }, get D() { return D; }, arena };

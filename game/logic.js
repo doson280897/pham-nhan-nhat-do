@@ -1396,6 +1396,11 @@
       for (const k of ['xp', 'stone', 'herb', 'meat', 'lenh']) { let n = Math.floor(this[k]); this[k] -= n; if (k === 'stone' || k === 'herb') { const q = nhat(st, k, n); if (q < n) m.han = 1; n = q; } m[k] += n; if (k === 'xp') m.up += addFight(st, n); else st[k] += n; }
       m.join.push(...joinNpc(st));
     }
+    cat() { // bản lưu lúc trang bị ẩn hay đóng giữa trận: cộng cả rương còn trên đất như khi rút lui. Trận đang chơi không đổi, quay lại đánh tiếp thì lần lưu sau ghi đè nên không nhận trùng
+      this.bank(); const st = JSON.parse(JSON.stringify(this.st)); let n = this.stone;
+      for (const c of this.chests) if (c.it) { bump(st, 'gear'); const w = addItem(st, JSON.parse(JSON.stringify(c.it))); if (w) { n += price(w); st.thiet += thietOf(w); } }
+      st.stone += nhat(st, 'stone', Math.floor(n)); st.wins++; st.dem.lien = Math.max(st.dem.lien, this.ltM); if (st.skin && !st.skins.includes(st.skin)) st.skin = ''; return st;
+    }
     finish() { // gọi một lần khi thua hoặc rút lui
       while (this.chests.length) this.unbox(this.chests[0], true); // rương chưa kịp mở vẫn mang về
       this.bank(); this.st.wins++; this.st.dem.lien = Math.max(this.st.dem.lien, this.ltM); if (this.st.skin && !this.st.skins.includes(this.st.skin)) this.st.skin = '';

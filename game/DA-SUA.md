@@ -2,6 +2,23 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Mục 25: người chơi bảo bỏ, 01/01/2027. Thay bằng: nhận gì vào túi luôn (bản 72)
+Không lưu trận dở, không hỏi "đánh tiếp". Đừng làm lại và đừng nhắc lại.
+
+**Cách mới.** Trong trận, cứ hai giây ghi bản lưu một lần; trang bị ẩn hoặc đóng thì ghi ngay. Bản ghi gồm mọi thứ đã nhận và cả rương còn nằm trên đất, như khi bấm rút lui. Quay lại đánh tiếp thì lần ghi sau đè lên, không nhận trùng. Trấn Yêu Tháp và chế độ thử cũng vậy. Trang chết đột ngột mà không báo gì thì mất nhiều nhất hai giây cuối.
+
+**Đã thử trên laptop**
+- 15 trận giả lập cùng hạt giống (có túi đầy, có tháp, có giới hạn ngày): cất dần và cất một lần cho ra cùng linh thạch, linh thảo, tu vi, đồ, số lượt, bảng cuối trận.
+- Trang thật: mở rương ở đợt 1 rồi bỏ trang không báo; đóng khi còn hai rương trên đất; ẩn ba lần rồi đánh tới hết. Đồ đủ, không trùng.
+- Một lần ghi: giữa 0,1 mili giây, lâu nhất 0,7.
+- Chưa thử trên iPhone thật.
+
+**Bên web thử giúp:** nhặt đồ ở đợt 1 rồi vuốt tắt hẳn ứng dụng, mở lại xem túi; chuyển qua ứng dụng khác rồi quay lại đánh tiếp, đếm đồ.
+
+## Tranh truyện, bản 72
+- Lắp thêm 23 tấm, đã soi hết: `202c 202d 204d 205c 205d 206c 206d 207c 207d 301c 301d 302c 302d 305c 309c 309d 401c 401d 402c 402d 403c 408c 408d`.
+- **`403d` hỏng, chưa lắp, nhờ vẽ lại:** Nam Cung Uyển và vị trưởng lão Mộ Lan dính thành một người, mặt già tóc bạc mặc áo của nàng. Cần hai người đứng riêng.
+
 ## Mục 30 phần A và mục 29, bản 71
 **30A, điều khiển bị trễ: đạt.** Đo bằng `do-tay.js` trên máy này (Chrome, giữa 5 lần, chạy hai lượt): bắt đầu đi 33 đến 34 ms (trước 50), đủ tốc độ 50 (trước 150), bắt đầu quay đầu 50 đến 51 (trước 117), quay đầu đủ tốc độ 66 đến 67 (trước 216), thả tay trôi 2,3 đến 2,4 điểm (trước 2,8). Chưa đo trên iPhone thật.
 - `va-muc-30.py` trên Windows ghi lại file bằng kiểu xuống dòng khác, mình đã trả về như cũ. Script sau nên mở file với `newline=''`.
