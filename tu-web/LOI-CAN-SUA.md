@@ -14,17 +14,35 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 36, LÀM TRƯỚC HẾT:** bảng chọn kỹ năng đè lên nút chiêu. Một dòng CSS, lên bản ngay.
-   - **Kèm luôn mục 38** (chữ ở màn Chí bảo đè nhau): chép một file, lên cùng bản với mục 36.
-2. **Mục 26 bước 2:** màn Đại yêu. Chỉnh lại máu trùm trước, xem dòng kiểm ở mục 26.
-3. **Mục 32, một chỗ nhỏ:** mất mạng mà không hiện chữ báo. Xem dòng kiểm ở mục 32.
-4. **Tranh truyện trên Drive:** bên web so bản 79 với 70 tấm mới nhất, khớp hết, kể cả 606d, 702c, 703c, 705c, 805c vẽ lại hôm nay. Không cần tải lại. Còn 27 tấm cũ nửa dưới đen đang vẽ lại và giữ nguyên tên: sau 15:40 thì tải và đóng gói lại những tấm đó. Trên Drive còn 21 vật nhìn từ trên cho bảy vùng (`<vùng>-tren-cay-3`, `-da-2`, `-co-3`), chưa lắp thì lắp.
-5. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi.
-6. **Mục 23 và 24, phần còn sót.** Xem dòng kiểm ở hai mục đó.
-7. **Mục 37:** quái bị chém đôi trông như hình bị cắt khung.
-8. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+1. **Mục 39, LÀM TRƯỚC HẾT:** túi đầy thì mất món thưởng Đại yêu. Kèm số máu trùm mới.
+2. **Hình mới trên Drive** (thư mục `anh`, lấy lại theo tên, chỉ dùng khung chạy khi có file, không có thì giữ hình đứng):
+   - Vẽ lại, bỏ mảng đất dưới chân, TÊN CŨ: `lt-quai-xa`, `tm-quai-thiem`, `cn-quai-thach`, `hs-trum-vkl`, `ml-trum-dtt`, `tm-trum-mth`, `dt-trum-su`, `cn-trum-tst`. Mới: `tn-trum-loi`. Còn đang vẽ: `lt-trum-chu`, `tc-trum-bp`. Ở bản 84, màn Đại yêu đang lộ mảng đất dưới chân Ngân Sí Dạ Xoa.
+   - Quái bước đi: `<quái>-chay-1.png`, `-chay-2.png`, cùng khung và chân với `<quái>.png`. Lúc đi thì đổi lần lượt `<quái>`, `-chay-1`, `<quái>`, `-chay-2`, mỗi khung khoảng 130 mili giây. Có rồi: `tn-quai-tac`, `tn-quai-soi`. Tối nay thêm 24 loại và 6 trùm. Hồn, rắn, cóc không có.
+   - Đồng hành chạy: `dh-<x>-chay-1..4.png`, cùng khung với `dh-<x>-tran.png`. Có rồi: `dh-mong`, `dh-ngan`. 26 người còn lại khoảng 16:20 tới 17:40.
+   - 27 tranh truyện cũ nửa dưới đen vẽ lại, giữ tên, sau 15:40. 21 vật nhìn từ trên cho bảy vùng.
+3. **Mục 23 và 24, phần còn sót.** Xem dòng kiểm ở hai mục đó.
+4. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi.
+5. **Hết việc thì ghi bàn giao** ở đầu `game/DA-SUA.md`, bên web làm tiếp.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
+
+## 39. Túi đầy thì mất món thưởng Đại yêu (LÀM TRƯỚC HẾT)
+
+Kiểm ở bản 84: bản lưu cuối Nguyên Anh, túi 60/60, hạ Đại yêu lần đầu trong tuần. Bốn lần thắng thì ba lần món Pháp bảo dấu tuần biến mất, chỉ còn mấy trăm linh thạch. `addItem()` khi túi đầy bỏ món yếu nhất, mà món thưởng không có bộ nên bị coi là yếu nhất. Người chơi lâu thì túi gần như luôn đầy, lại đã tính là nhận thưởng tuần này rồi.
+
+Trong `addItem()`: `const v = x => x.x || x.tu ? 99 : ...`. Xem luôn các chỗ tự bán, "Nâng nhanh hết", ghép và dung luyện có ăn mất món `tu` không.
+
+**Đạt khi:** túi đầy, thắng mười lần ở mười tuần khác nhau, lần nào món dấu tuần cũng còn trong túi hoặc trên người.
+
+**Máu trùm hơi quá tay.** Đo 32 trận né và 8 trận đứng yên, bản lưu cả bốn hệ:
+
+| | né thắng | đứng yên thắng |
+|---|---|---|
+| Kết Đan 42 / 50 / 58 / 66 triệu (bản 84 là 66) | 22 / 9 / 5 / 1 | 0 |
+| Nguyên Anh 200 / 230 / 270 triệu (bản 84 là 270) | 20 / 8 / 4 | 0 |
+| Hóa Thần 830 triệu, 20 trận | 9 trên 20 | 0 trên 10 |
+
+Laptop đo ra dễ hơn vì bản lưu khác. Lấy khoảng giữa: **Kết Đan `4,6e7`, Nguyên Anh `2,15e8`**, Hóa Thần giữ nguyên. Luật đứng yên đau gấp 1,8 lần có tác dụng, giữ lại.
 
 ## 34. Màn đồng hành ra trận nhìn lỏ (13:53, 01/01/2027)
 
@@ -85,6 +103,8 @@ Dòng cuối phải ra "Sạch hết". `va-muc-31.py` không khớp chỗ nào t
 
 ## 36. Bảng chọn kỹ năng đè lên nút chiêu (LÀM TRƯỚC HẾT, 14:45 ngày 01/01/2027)
 
+**Bên web kiểm ở bản 84: đạt.** Ba cỡ máy, cấp thấp và cấp 28, không chỗ nào đè, chọn xong nút hiện lại.
+
 Người chơi gửi ảnh chụp iPhone: "cái skill với bảng chọn skill bị đè lên nhau kìa". Năm chấm bậc của "Thông mạch" nằm trên nút "Tự tung". Ở cảnh giới cao còn đè cả "Hộ Thể", "Phá Phong", "Vạn Kiếm" và hàng phù bên trái.
 
 Lúc chọn thì trận đứng, các nút đó không dùng được. Cho chúng ẩn đi, chọn xong hiện lại. Thêm vào cuối `game/giao-dien.css`:
@@ -104,6 +124,8 @@ Bên web đã sửa trong `tu-tien.css`, không đụng code. Chạy `python tu-
 **Đạt khi:** `soat.js` báo "Sạch hết".
 
 ## 37. Quái bị chém đôi trông như hình bị cắt khung
+
+**Bên web kiểm ở bản 84: đạt.** Dừng hình lúc chín con đang ngã, không thấy cạnh thẳng nào.
 
 Cũng trong ảnh đó, tên cướp ngã bên trái nhân vật có một cạnh thẳng đứng như bị khung cắt. Đây là kiểu chết `chem` trong `bodies()` ở `game/canh.js`: nửa trên trượt khỏi nửa dưới, cắt ngang thắt lưng bằng một đường thẳng tuyệt đối, xoay nằm ra thì thành cạnh dọc. Lúc trận đứng để chọn kỹ năng thì nhìn rất rõ.
 
@@ -289,6 +311,8 @@ iPhone tắt trang khi có cuộc gọi hoặc mở app khác lâu thì mất l�
 - Đạt khi: tắt hẳn trang ở giữa đợt 5 rồi mở lại thì vào đúng đợt 5, kỹ năng đủ, linh thạch và túi đồ không nhiều hơn.
 
 ## 26. Trùm tuần
+
+**Bên web kiểm ở bản 84: màn hình đạt, thưởng và độ khó xem mục 39.** Hành trình, màn chờ, đếm ngược, thanh khiên rõ ràng, không đè nhau ở 393x852.
 
 **Bên web kiểm luật ở bản 78: chưa đạt, trùm quá dễ từ khi có mục 33.** Đo bằng `do-kho/dai-yeu.js`, 20 trận né và 10 trận đứng yên mỗi mốc, bản lưu chơi theo số của mục 33:
 - Cuối Kết Đan: né thắng 20/20, đứng yên 1/10. Cuối Nguyên Anh: né 20/20, đứng yên 4/10. Cuối Hóa Thần: né 9/20, đứng yên 0/10, đạt. Mới vào mỗi cảnh giới: 0/20, đạt.
