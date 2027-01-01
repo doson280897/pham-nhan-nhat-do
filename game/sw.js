@@ -48,6 +48,18 @@ const lay1 = async f => { const r = await fetch(A + f.split('/').map(encodeURICo
 let cuKho = null; const khoCu = () => cuKho ||= (async () => { const c = await caches.open(KHO), L = (await c.keys()).map(r => r.url).filter(u => u.startsWith(GOC + 'img/') || u.startsWith(GOC + 'am/')); if (!L.length) return null; const t = await doc(GOC + 'cu.json', 5000); return t && { co: new Set(L), t }; })();
 const doi1 = async (c, p, k) => { const o = await khoCu(); if (!o) return null; const t = /^audio\//.test(p) ? GOC + 'am/' + p.slice(6) + '?' + k.split('?')[1] : o.t[p] && GOC + 'img/' + o.t[p][0] + '?' + o.t[p][1]; if (!t || !o.co.has(t)) return null; const r = await c.match(t); if (!r) return null; await c.put(k, r.clone()); o.co.delete(t); c.delete(t); return r; };
 async function chuyen() { const o = await khoCu(); if (!o) return; const c = await caches.open(KHO), S = await soMo(); for (const p in o.t) { const b = p.slice(7).replace(/\.\w+$/, ''), d = dauAnh(S, b); if (d ? !d.doi && !d.man.length : S.am[p]) await doi1(c, p, GOC + p + '?' + (d ? d.d : S.am[p])); } for (const p in S.am) if (/^audio\//.test(p)) await doi1(c, p, GOC + p + '?' + S.am[p]); for (const u of o.co) await c.delete(u); cuKho = Promise.resolve(null); }
+/* dọn bản cũ: file đã đổi tên, đổi thư mục hay bỏ hẳn thì xóa khỏi máy. Chỉ dọn khi hỏi được mạng tai.json, và giữ mọi thứ còn tên trong bất kỳ sổ nào.
+   Chỉ đụng kho ảnh, nhạc, code; bản lưu nằm ở localStorage nên không dính tới */
+async function don() {
+  const r = await fetch(GOC + 'tai.json', { cache: 'no-cache' }); if (!r.ok) return; const T = await r.json(), S = await soMo(); if (!T['index.html'] || !T['main.js'] || Object.keys(S.K).length < 50) return; // sổ lạ thì thôi
+  const c = await caches.open(KHO), L = await c.keys(), co = new Set(L.map(q => q.url)), anhCua = p => p.startsWith('images/') && p.endsWith('.webp') ? p.slice(7, -5) : '', giu = p => !p || p in T || p in S.am || p === 'anh.json' || p === 'khuon.json' || !!S.K[anhCua(p)];
+  for (const q of L) {
+    const u = q.url; if (u === CAY || u.startsWith(GOC + 'img/') || u.startsWith(GOC + 'am/')) continue; // hai thư mục đời đầu: chuyen() dời sang tên mới rồi tự xóa
+    let p = null; if (u.startsWith(GOC)) try { p = decodeURIComponent(u.slice(GOC.length).split(/[?#]/)[0]); } catch {}
+    const d = p && (dauAnh(S, anhCua(p))?.d || S.am[p]), m = d && new URL(p.split('/').map(encodeURIComponent).join('/'), GOC).href + '?' + d;
+    if (p === null || !giu(p) || m && m !== u && co.has(m)) await c.delete(q); // m: bản đúng dấu đã có thì bản dấu cũ là thừa
+  }
+}
 const cat = async (c, u, k, r) => { const l = await c.keys(u, { ignoreSearch: true }); await c.put(k, r); for (const x of l) if (x.url !== k) c.delete(x); };
 async function anh(u) {
   const c = await caches.open(KHO), p = decodeURIComponent(u.pathname.slice(new URL(GOC).pathname.length)), S = await soMo(), b = p.startsWith('images/') ? p.slice(7).replace(/\.webp$/, '') : '', D = b && dauAnh(S, b), d = D ? D.d : S.am[p], k = u.href + '?' + (d || 0);
@@ -73,7 +85,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Pro
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || !u.href.startsWith(GOC) || u.search && q.mode !== 'navigate' || q.headers.has('range') || u.pathname.endsWith('/tai.json')) return;
   if (q.mode === 'navigate') so = docSo(); // mỗi lần mở game hỏi lại có ảnh nào mới
-  if (u.href === A + 'so.json') { e.respondWith(soAnh()); return; }
+  if (u.href === A + 'so.json') { const a = soAnh(); e.respondWith(a); e.waitUntil(a.then(don).catch(() => {})); return; }
   if (/\.(webp|jpg|png|woff2)$/.test(u.pathname) || /\/(audio|images)\//.test(u.pathname)) { e.respondWith(anh(u)); return; }
   const cat1 = r => { if (r && r.status === 200 && r.type === 'basic') { const b = r.clone(); caches.open(KHO).then(c => c.put(q.mode === 'navigate' ? GOC : q.url, b)).catch(() => {}); } return r; }; // trang chính cất một chỗ, dù địa chỉ có thêm đuôi
   // hỏi lại máy chủ từng file code: bộ nhớ tạm của trình duyệt giữ bản cũ 10 phút, trộn file cũ với file mới là hỏng
