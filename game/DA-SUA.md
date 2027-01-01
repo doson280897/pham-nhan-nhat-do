@@ -5,13 +5,13 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
 - 14:42, 01/01/2027. Mới nhất: bản 79.
-- Vừa xong: 10 tranh truyện.
+- Vừa xong: 11 tranh truyện.
 - **Đang làm: mục 26, trùm tuần** (sửa `logic.js`, `main.js`, `giao-dien.css`). Còn bước 2: màn chờ, đồng hồ, khiên, dấu ấn, rồi mới hiện nút.
 - Kế tiếp: phần sót mục 23 và 24. Khôi lỗi chưa làm.
-- Kẹt: tranh `803d` hỏng, nhờ đặt vẽ lại. Cần hỏi người chơi: không.
+- Kẹt: không. Cần hỏi người chơi: không.
 
 ## Tranh truyện, bản 79
-Đã soi và lắp: `106d 203d 209d 303d 306d 307d 404d 406d 608d 610d`, thay `805c` bằng bản vẽ lại. **Không lắp `803d`**: sau lưng nữ chính lòi hai mảnh đầu người, cần vẽ lại. Xem lại ở Hành trình, Cốt truyện.
+Đã soi và lắp: `106d 203d 209d 303d 306d 307d 404d 406d 608d 610d`, thay `805c` bằng bản vẽ lại. `803d` bản đầu hỏng, đã lắp bản vẽ lại lúc 14:45. Xem lại ở Hành trình, Cốt truyện.
 
 ## Mục 26 (trùm tuần), bước 1 trên 2: luật, bản 78
 - Chỉ có luật trong `logic.js`, **chưa hiện nút cho người chơi**. Mỗi thứ hai đổi một trong tám trùm và một trong năm luật, 40 tuần mới lặp. Ba phút, máu và công theo cảnh giới.
