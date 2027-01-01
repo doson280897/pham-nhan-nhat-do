@@ -109,7 +109,7 @@ function draw() {
   const sum = a => a.reduce((x, y) => x + y, 0), sig = { nv: (L.canBreak(st) ? 'b' + st.lv : sum(st.khi) ? 'k' + sum(st.khi) : '') + (st.bag.filter(x => L.better(st, x)).map(x => 'i' + x.id).sort().pop() || ''), dh: st.lenh || sum(st.egg) ? `l${st.lenh}e${sum(st.egg)}` : '', dp: L.gardenOpen(st) && gardenHot() ? 'g' : '', tr: (dayHot() ? 'd' + dstr() : '') + (L.tuuHot(st) ? 't' : ''), pt: L.marketOpen(st) ? dstr() : '' }, dot = {};
   if (s0 in sig && ui.seen[s0] !== sig[s0]) { ui.seen[s0] = sig[s0]; saveUi(); }
   for (const k in sig) dot[k] = sig[k] && sig[k] !== ui.seen[k];
-  $('#nav').innerHTML = [['nv', 'Nhân vật', 'nv'], ['dh', 'Đội', 'dh'], ['ai', 'Sảnh', 'sanh'], ['pt', 'Phường thị', 'cho'], ['dp', 'Động phủ', 'dong'], ['tr', 'Hành trình', 'duong']].map(([k, n, i]) => has[k] ? `<button data-a="tab:${k}" class="${s0 === k ? 'on' : ''}" ${s0 === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${n}</span>${dot[k] ? '<b></b>' : ''}</button>` : '<span></span>').join('');
+  $('#nav').innerHTML = [['nv', 'Nhân vật', 'nv'], ['dh', 'Đội', 'dh'], ['pt', 'Phường thị', 'cho'], ['ai', 'Sảnh', 'sanh'], ['dp', 'Động phủ', 'dong'], ['tr', 'Hành trình', 'duong']].map(([k, n, i]) => has[k] ? `<button data-a="tab:${k}" class="${s0 === k ? 'on' : ''}" ${s0 === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${n}</span>${dot[k] ? '<b></b>' : ''}</button>` : '<span></span>').join('') + `<button data-a="setting">${$('#mute').innerHTML}<span>Cài đặt</span></button>`; // sảnh ở giữa, mỗi bên ba mục
   const full = L.canBreak(st);
   $('#who').innerHTML = `<canvas data-lead="${st.hero}" style="--c:${auC()}"></canvas><span class="g"><b>${L.HEROES[st.hero].name}</b><small>${L.lvName(st.lv)}</small><i class="xp ${full ? 'full' : ''}"><i style="width:${Math.min(1, st.xp / L.xpNeed(st.lv)) * 100}%"></i></i></span><span class="pw"><b>${lc(s.power)}</b><small>lực chiến</small></span>`; V.lead.face($('#who canvas'), st.hero, rlm());
   if (ui.thu) $('#who').insertAdjacentHTML('beforeend', '<button class="thu" data-a="thu">Chế độ thử</button>');
@@ -490,7 +490,7 @@ const tsnd = (k, i = 0) => ({ len: () => { beep(160, 480, .6, 'sine', .1); noise
 /* sao của đồng hành, và lời báo khi gặp lại người đã có */
 const SV = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9L6 11.7l-4.4-4 5.9-.7z"/></svg>';
 const saoV = c => `<span class="sao9" role="img" aria-label="${L.sao(c)} sao">${Array.from({ length: L.SAOM }, (_, i) => i < L.sao(c) ? SV : SV.replace('<svg', '<svg class="o"')).join('')}</span>`, saoN = c => `<span class="sao9 n" role="img" aria-label="${L.sao(c)} sao">${SV.repeat(L.sao(c))}</span>`;
-const PAYN = { herb: 'linh thảo', khi: 'Tụ Linh Đan', egg: 'trứng', ct: 'Canh Tinh' };
+const PAYN = { thiet: 'Huyền Thiết', herb: 'linh thảo', khi: 'Tụ Linh Đan', egg: 'trứng', ct: 'Canh Tinh' };
 const lapV = (c, r) => { if (r.neu) return 'Người mới'; if (r.pay) return `Đã đủ sao, đổi ra ${num(r.pay)} linh thạch, ${r.n} ${PAYN[r.k]}`; const x = L.saoCan(c); return !x ? 'Đã đủ sao' : x.n >= x.q ? `Đủ người để lên ${L.sao(c) + 1} sao` : `Góp nâng sao ${x.n}/${x.q}`; };
 /* chọn người: ô i đang mở, hoặc -1 là xem cả đội */
 let doiI = -1;
