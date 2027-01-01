@@ -207,3 +207,6 @@ Nền mới là bãi cát ướt với lạch nước nông có viền bọt.
 ## 14. Mối nguy từng vùng: xong, bản 49
 Từ đợt hai, khoảng hai mươi giây một lần, luôn báo trước, không ra lúc đánh trùm, không có trong tháp (`tai` trong logic.js). Huyết Sắc: huyết vụ độc. Loạn Tinh Hải: sóng quét, cuốn cả quái. Mộ Lan: lốc đuổi, hút quái. Trụy Ma Cốc: dung nham. Đại Tấn: oan hồn đuổi theo. Côn Ngô Sơn: đá rơi, trúng cả quái. Tiểu Cực Cung: bão tuyết làm chậm. Thiên Nam để yên cho người mới.
 Xem nhanh: trong console `__game.B.enter(2); __game.B.troT = 0`.
+
+## 31. Trả cảnh giới về như cũ: xong, bản 74 (bên web sửa)
+Người chơi dặn 13:50: "giao diện của cảnh giới oke mà, k cần thay đổi đâu". Bản 73 lỡ lắp script mục 31 đời đầu. Đã trả hào quang trong `aura.js` và màn Cảnh giới (`tu-tien.css`, một nút trong `main.js`) về y như bản 72, phần còn lại của mục 31 giữ nguyên. Laptop `git pull` trước khi làm tiếp, đừng chép đè bằng bản cũ trên máy. `va-muc-31.py` và `lap.py` mới trong `tu-web/` đã đúng.

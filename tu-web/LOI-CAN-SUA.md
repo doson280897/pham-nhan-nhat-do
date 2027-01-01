@@ -10,6 +10,8 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 ## VIỆC CỦA LAPTOP, LÀM NGAY
 
+**`git pull` trước đã:** bên web vừa lên bản 74, trả hào quang và màn Cảnh giới về như bản 72 theo lời người chơi. Đừng chép đè `aura.js`, `tu-tien.css`, `main.js` bằng bản cũ trên máy.
+
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
 1. **Mục 34, 31 và 35: màn Đội vẽ lại, giao diện dịu mắt, khung máy tính, đồng hành trong trận.** Người chơi đang chờ. Lắp một lần: năm lệnh ở mục 34, rồi một lệnh ở mục 35, rồi lên bản.
