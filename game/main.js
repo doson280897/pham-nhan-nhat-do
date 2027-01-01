@@ -384,7 +384,7 @@ function danSheet() {
     `<div class="bac8">${Object.keys(L.PILLS).map(x => `<button data-a="dansel:${x}" class="${x === k ? 'on' : ''}" style="--c:${x === 'khi' ? '#7fe0b8' : '#ff9a6a'}">${L.PILLS[x].name}</button>`).join('')}</div><p class="hns">${khi ? `Mỗi viên thêm ${num(L.pillXp(rl))} tu vi.` : cao ? 'Mỗi viên thêm một lớp khiên lúc độ kiếp.' : 'Đã tới cảnh giới cao nhất.'}</p><div class="hnb"><span></span><button class="go ${ok ? '' : 'off'}" data-a="${ok || !cao ? 'brew:1' : thieu9(['herb', q.herb], ['stone', q.stone])}" ${cao ? '' : 'disabled'}>Luyện 1 viên</button>${n > 1 && cao ? vongN('brew:' + n, 1, 1, ic('len'), 'Luyện hết', n + ' viên') : '<span></span>'}</div>`,
     { st: () => ({ dan: 'ph_d' + danSel, mau: danSel === 'khi' ? '#6fe0b4' : '#ff8a5a', mieng: MIENG, bung: BUNG }) });
 }
-const MIENG = [.505, .345], BUNG = [.505, .625]; // miệng và bụng lò trên tranh ph_dan
+const MIENG = [.5, .45], BUNG = [.5, .715]; // miệng và bụng lò trên tranh ph_dan
 /* Đệ Nhị Nguyên Anh */
 /* bàn phù */
 let phuSel = 'hoa', phuN9 = ''; const phuI = k => `<i class="ph4" style="--i:${Object.keys(L.PHU).indexOf(k)}"></i>`;
@@ -1148,10 +1148,10 @@ const manSp = (id, sw, o, z, key) => sprite('m' + id + sw + key + z, 180, 170, 9
 /* nhân vật chính trong trận dựng từ đúng tấm ảnh ở Sảnh, thu nhỏ thật mịn và viền sáng nhẹ cho nổi khỏi nền */
 /* dáng thật của nhân vật chính: 0 đứng, 1-3 chạy, 4-5 đánh, 6 cưỡi kiếm. Vũ khí vẽ vào đúng bàn tay */
 // đồ đang mặc -> ảnh: ao = bộ của áo (không có bộ thì áo thường), vk = kiểu vũ khí (cột trong mon.webp)
-function mac9() { const [v, a, m, g] = st.eq, bo = x => x ? x.b && L.SETS[x.b] ? x.b : 'thuong' : ''; const ngheo = L.realm(st.lv) < 1; V.lead.ao = a ? 'bo' + bo(a) : ngheo ? 'bothuong' : ''; V.lead.mu = bo(m) || (ngheo ? 'thuong' : ''); V.lead.giay = bo(g); V.lead.vk = v || ngheo ? V.mon(v || { s: 0, w: st.path, r: 0 })[0] : -1; } // tay trắng ở Phàm nhân, Luyện Khí thì mặc vải thô, cầm vũ khí thường
+function mac9() { const [v, a, m, g] = st.eq, bo = x => x ? x.b && L.SETS[x.b] ? x.b : 'thuong' : ''; const ngheo = L.realm(st.lv) < 1; V.lead.ao = a ? 'bo' + bo(a) : st.lv < 1 ? 'bothuong' : ['cgb', 'cgc', '', 'cge', 'cgf'][Math.min(4, L.realm(st.lv))]; V.lead.mu = bo(m) || (st.lv < 1 ? 'thuong' : ''); V.lead.giay = bo(g); V.lead.vk = v || ngheo ? V.mon(v || { s: 0, w: st.path, r: 0 })[0] : -1; } // không mặc áo thì dáng theo cảnh giới (cg*): Phàm nhân vải thô, Kết Đan giữ áo sẵn của hệ vũ khí; tay trắng tới hết Luyện Khí thì cầm vũ khí thường
 // một chỗ quyết định diện mạo cho cả Sảnh, túi đồ lẫn trận: V.lead.now. Ảnh nào chưa gỡ được vũ khí thì tạm lấy thân áo kiếm của người đó
 const chayThat = () => { const r = window.THAN[TK() + 'x1']; return !!r && (!r[9] || !!V.get(r[9])); };
-const TK = () => { const n = V.lead.now(st.hero, rlm()).split('_')[0]; const o = n.replace(/w\d(k\d+)?$/, ''); return window.THAN[n] ? n : window.THAN[o] ? o : st.hero ? 'nv1w0' : 'nv0'; }, posed = () => !!V.get('than') && !!V.get(window.THAN[TK()][9] || 'than');
+const TK = () => { const n = V.lead.now(st.hero, rlm()).split('_')[0]; const o = n.replace(/w\d(k\d+)?$/, '').replace('scgb', 'sbothuong'); return window.THAN[n] ? n : window.THAN[o] ? o : st.hero ? 'nv1w0' : 'nv0'; }, posed = () => !!V.get('than') && !!V.get(window.THAN[TK()][9] || 'than');
 function arm(g, w, k) { // vũ khí nằm ngang, tay cầm ở gốc tọa độ
   g.save(); g.scale(k, k); const gold = g.createLinearGradient(0, -20, 0, 20); gold.addColorStop(0, '#fff0b8'); gold.addColorStop(.5, '#d79a3a'); gold.addColorStop(1, '#6b3c10');
   const wood = g.createLinearGradient(0, -5, 0, 5); wood.addColorStop(0, '#b06a3c'); wood.addColorStop(1, '#3a1a10'); const steel = g.createLinearGradient(0, -12, 0, 12); steel.addColorStop(0, '#ffffff'); steel.addColorStop(.5, '#bfe6ee'); steel.addColorStop(1, '#4f7f94');

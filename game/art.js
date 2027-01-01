@@ -37,13 +37,19 @@ function pet(c, id, mut) { const g = get('pets'), i = PS.indexOf(id) * 2 + (mut 
 function deco(c, n, i) { const g = get('deco'), k = n * 3 + i; if (g) c.drawImage(g, k % 9 * 256, (k / 9 | 0) * 296, 256, 296, -56, -117, 112, 129.5); }
 function ground(c, n, S) { const g = get('g' + n); if (g) c.drawImage(g, 0, 0, S, S); else { c.fillStyle = ['#5d7a6a', '#6a3a42', '#56649a', '#b4c4d8', '#6f8c68', '#c0a672', '#9a724c', '#54729a', '#d3c093', '#8a9c55'][n]; c.fillRect(0, 0, S, S); } }
 // màn rộng hơn tranh: nối tiếp bằng chính tranh lật gương hai bên, tối dần ra mép
-function trai(c, g, x, y, w, h, W, H) {
-  c.drawImage(g, x, y, w, h); if (x <= 1 && x + w >= W - 1) return;
+function trai(c, g, x, y, w, h, W, H, tr, ph) {
+  c.drawImage(g, x, y, w, h); if (tr !== undefined) { if (x <= tr + 1 && x + w >= ph - 1) return; c.save(); c.translate(tr, 0); trai(c, g, x - tr, y, w, h, ph - tr, H); return c.restore(); } if (x <= 1 && x + w >= W - 1) return;
   for (let i = 1; x - w * (i - 1) > 0 || x + w * i < W; i++) for (const q of [-i, i]) { const X = x + w * q; if (X > W || X + w < 0) continue; if (i % 2) { c.save(); c.translate(X + w, y); c.scale(-1, 1); c.drawImage(g, 0, 0, w, h); c.restore(); } else c.drawImage(g, X, y, w, h); }
   for (const d of [-1, 1]) { const a = d < 0 ? x : x + w, b = d < 0 ? 0 : W, G = c.createLinearGradient(a, 0, b, 0); G.addColorStop(0, '#05090c00'); G.addColorStop(1, '#05090cc8'); c.fillStyle = G; c.fillRect(Math.min(a, b), 0, Math.abs(a - b), H); }
 }
 // đường chân của nhân vật trong tranh nằm ở 77% chiều cao, đặt trùng với foot * H
+// màn rộng có tranh Sảnh riêng: chân người đặt vào giữa vòng trận trên sân, phần sân dưới cùng kéo dài tới mép màn
+function rong(c, W, H, foot) {
+  const g = get('bgrong'); if (!g) return false; const h = Math.max(H * 1.1, W * .5625), w = h * 16 / 9, x = (W - w) / 2, y = Math.min(0, H * foot - h * .86), n = y + h * .8;
+  c.drawImage(g, 0, 0, 1920, 864, x, y, w, h * .8); c.drawImage(g, 0, 864, 1920, 216, x, n - 1, w, Math.max(h * .2, H - n) + 2); return { s: h / 1080, x, y };
+}
 function scene(c, n, W, H, foot) {
+  if (n === 's' && W > H * .9) { const r = rong(c, W, H, foot); if (r) return r; if (!store.bgrong?.hong) return false; }
   const g = get('bg' + n); if (!g) { c.fillStyle = '#1b1830'; c.fillRect(0, 0, W, H); return false; }
   const s = Math.max(Math.min(W / 390, H / 507), H / 760), y = Math.min(0, Math.max(H - 760 * s, H * foot - 585 * s)), x = (W - 390 * s) / 2; trai(c, g, x, y, 390 * s, 760 * s, W, H); return { s, x, y };
 }

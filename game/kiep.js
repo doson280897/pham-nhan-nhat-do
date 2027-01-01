@@ -1,6 +1,6 @@
 /* kiep.js: độ kiếp. Một ngón tay kéo để tránh lôi kiếp trên đài đá đỉnh núi. Ba mạng, khiên từ Phá Cảnh Đan. Không có may rủi: né được là qua */
 {
-const V = window.Ve, CX = 260, CY = 543, RX = 200, RY = 145, SW = 520, SH = 1013.3, cl = v => Math.max(0, Math.min(1, v)), TAU = 6.2832, R = Math.random;
+const V = window.Ve, CX = 260, CY = 543, RX = 200, RY = 112, SW = 520, SH = 1013.3, cl = v => Math.max(0, Math.min(1, v)), TAU = 6.2832, R = Math.random;
 let on = null;
 const X = u => CX + u * RX, Y = v => CY + v * RY;
 const rnd = r => { const a = R() * TAU, q = Math.sqrt(R()) * r; return [Math.cos(a) * q, Math.sin(a) * q]; };
@@ -23,7 +23,7 @@ function play(o) {
     const cv = el.querySelector('canvas'), c = cv.getContext('2d'), P = PLAN[o.r], who = o.hero ? 'uyen' : 'han', big = el.querySelector('.kb');
     const g = on = { p: [0, .25], v: [0, 0], L: [], r: o.r, life: 3, sh: o.shield || 0, slow: o.slow || 1, t: -2.6, wave: -1, q: [], inv: 0, shake: 0, over: 0, end: 0, face: 1, hit: 0 };
     V.fx.clear(); V.fx.rank = 0; let W = 0, H = 0, D = 1, k = 1, ox = 0, oy = 0, last = 0, raf = 0, man = null, said = 0;
-    const size = () => { W = el.clientWidth; H = el.clientHeight; D = Math.min(3, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D; k = Math.max(W / SW, H / SH); if (SW * k > W * 1.25) k = W * 1.25 / SW; ox = (W - SW * k) / 2; oy = Math.min(0, H * .56 - CY * k); if (oy + SH * k < H) oy = H - SH * k; man = null; };
+    const size = () => { W = el.clientWidth; H = el.clientHeight; D = Math.min(3, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D; k = Math.max(Math.min(W / SW, Math.max(H / 760, Math.min(W / 761, H / 430))), H / SH); if (SW * k > W * 1.25) k = W * 1.25 / SW; ox = (W - SW * k) / 2; oy = Math.min(0, H * .56 - CY * k); if (oy + SH * k < H) oy = H - SH * k; man = null; };
     const body = () => { if (man) return man; const s = V.lead.small(o.hero, o.from); if (!s) return null; const { im, q } = s, h = 118 * k * D, z = h / (q.bh || q.h); let a = im, w = im.width, y = im.height; while (w * .5 > q.w * z * 1.3) { const b = document.createElement('canvas'); b.width = w = w >> 1; b.height = y = y >> 1; b.getContext('2d').drawImage(a, 0, 0, w, y); a = b; } const b = document.createElement('canvas'); b.width = q.w * z; b.height = q.h * z; const x = b.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(a, 0, 0, b.width, b.height); return man = { a: b, ox: q.cx * z, oy: b.height - 3 }; };
     const pips = () => { el.querySelector('.kh').innerHTML = '<i></i>'.repeat(g.life) + '<i class="no"></i>'.repeat(Math.max(0, 3 - g.life)) + '<i class="sh"></i>'.repeat(g.sh); el.querySelector('.kd').innerHTML = P.map((_, i) => `<i class="${i < g.wave ? 'x' : i === g.wave ? 'on' : ''}"></i>`).join(''); };
     const say = (s, d = 1300) => { big.textContent = s; big.classList.remove('on'); void big.offsetWidth; big.style.animationDuration = d + 'ms'; big.classList.add('on'); };
@@ -58,7 +58,7 @@ function play(o) {
         if (e.k === 'quet') { if (e.t > e.w) { e.a += e.s * dt * (.72 + g.r * .06); const m = Math.hypot(...g.p); if (m > .1) for (let j = 0; j < e.n; j++) { const d = ang(Math.atan2(g.p[1], g.p[0]), e.a + j * TAU / e.n); if (d < 1.5 && Math.sin(d) * m < .085) struck(); } } if (e.t > e.w + e.d || g.over) g.L.splice(i, 1); continue; }
         if (e.t >= e.w) { if (!g.over) { boom(e); if (inside(e, g.p)) struck(); } g.L.splice(i, 1); } }
       c.setTransform(D, 0, 0, D, 0, 0); c.fillStyle = '#0b0d18'; c.fillRect(0, 0, W, H); const im = V.get('kiep'); g.shake = Math.max(0, g.shake - dt * 3); const sx = V.fx.still ? 0 : Math.sin(T * 91) * 5 * g.shake, sy = V.fx.still ? 0 : Math.cos(T * 77) * 4 * g.shake;
-      c.setTransform(D * k, 0, 0, D * k, (ox + sx) * D, (oy + sy) * D); if (im) c.drawImage(im, 0, 0, SW, SH); under(dt); V.fx.under(c, dt); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      c.setTransform(D * k, 0, 0, D * k, (ox + sx) * D, (oy + sy) * D); if (im) V.trai(c, im, -120, -135, 761, 1223, 0, SH, -ox / k, (W - ox) / k); // mặt đài trong tranh nằm đúng ở CX, CY, RX, RY under(dt); V.fx.under(c, dt); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
       const b = body(), x = X(g.p[0]), y = Y(g.p[1]); V.fx.glow(c, x, y, 130, o.hero ? '#9ad8ff' : '#8affc8', .35 + .1 * Math.sin(T * 3)); c.fillStyle = '#05080c66'; c.beginPath(); c.ellipse(x, y, 26, 9, 0, 0, TAU); c.fill();
       if (b) { c.save(); c.setTransform(g.face, 0, 0, 1, (x * k + ox + sx) * D, (y * k + oy + sy) * D); if (g.over === 2) c.rotate(-1.35 * cl(g.end * 2.4)); if (g.inv > 0 && !g.over && (T * 14 & 1)) c.globalAlpha = .45; c.drawImage(b.a, -b.ox, -b.oy); if (g.hit > 0) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = g.hit * .6; c.drawImage(b.a, -b.ox, -b.oy); } c.restore(); }
       if (g.sh) V.fx.shield(c, x, y - 52, '#7fc4ff', T, g.hit); V.fx.over(c, dt); V.canh.light(c, dt); c.setTransform(D, 0, 0, D, 0, 0); V.fx.screen(c, W, H, dt);

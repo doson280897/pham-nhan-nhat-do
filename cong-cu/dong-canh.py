@@ -61,6 +61,13 @@ for f in glob.glob(f'{D}/*-trum-*.png'):
     x,y,w,h,_=THAT[l][k];S=Image.open(O+f'v_{l}.webp').convert('RGBA');S.paste((0,0,0,0),(x,y,x+w,y+h));j=o(w,h);S.paste(j,(x+(w-j.width)//2,y+h-j.height));luu(S,f'v_{l}',92)
     S=Image.open(O+'quai.webp').convert('RGBA');n=QUAI.index(k);x,y=n%6*180,n//6*180;S.paste((0,0,0,0),(x,y,x+180,y+180));j=o(168,172);S.paste(j,(x+(180-j.width)//2,y+176-j.height));luu(S,'quai',92)
     luu(o(524,608),f'b_{l}',90)
+# nền phòng luyện khí, luyện đan, bệ bốc bảo: hạ sáng, tối dần lên trần và xuống chân cho chữ nổi. Chỗ miệng lò, mặt đe ghi trong phong.js và MIENG, BUNG của main.js
+import numpy as np
+for a,b,s in(('ren','ph_ren',.62),('dan','ph_dan',.66),('boc','n_boc',.42)):
+    if os.path.exists(f'{D}/vl-nen-{a}.png'):
+        x=np.asarray(Image.open(f'{D}/vl-nen-{a}.png').convert('RGB').resize((864,1525),3)).astype(float);y=np.linspace(0,1,1525)[:,None,None]
+        x*=s*np.clip(.45+y/.22*.55,0,1)*np.clip(1-(y-.66)/.3*.85,.15,1);luu(Image.fromarray(x.clip(0,255).astype('uint8')),b,82)
+if os.path.exists(f'{D}/canh-sanh-rong.png'):luu(Image.open(f'{D}/canh-sanh-rong.png').convert('RGB').crop((0,0,1920,1080)),'bgrong',84)
 for n in('kiem','bang','ngon','nut','lua'):
     if os.path.exists(f'{D}/fx_{n}.png'):luu(Image.open(f'{D}/fx_{n}.png').convert('RGBA'),f'fx_{n}',90)
 if os.path.exists(f'{D}/hx-day-leo.png'):luu(hop(f'{D}/hx-day-leo.png').resize((150,170),3),'fx_leo',90)

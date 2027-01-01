@@ -18,5 +18,5 @@ if bo:print('không đẩy:',sorted(bo))
 ds=[p for p in ds if p not in bo]
 ghi=lambda p,o:open(f'{G}/{p}','w',encoding='utf-8',newline='').write(json.dumps(o,separators=(',',':'),ensure_ascii=False)+'\n')
 ghi('anh.json',{p:dau(p) for p in ds if re.match(r'(img|am)/',p) and not re.match(r'img/.*\.json$',p)})
-ghi('tai.json',{p:[dau(p),os.path.getsize(f'{G}/{p}')] for p in ds})
+ghi('tai.json',{p:[dau(p),os.path.getsize(f'{G}/{p}')] for p in ds if p!='img/bgrong.webp'}) # tranh Sảnh màn rộng: điện thoại khỏi tải
 print('bản',n,len(ds),'file')
