@@ -1,3 +1,15 @@
+# LAPTOP DỪNG LẠI (16:23, 01/01/2027, người chơi yêu cầu)
+
+Người chơi nhắn lúc 16:23: "thôi yêu cầu stop máy local, tắt máy đi" và "đừng chơi với máy local nữa". Laptop đọc tới đây thì làm đúng năm bước, rồi nghỉ:
+
+1. Dừng việc đang làm, bỏ phần chơi thử.
+2. Chỉ đẩy phần đã xong và đã thử. Phần dở thì bỏ, đừng đẩy.
+3. Viết vài dòng bàn giao ở đầu `game/DA-SUA.md`: đang dở gì, cần lưu ý gì.
+4. Tắt lịch chạy mỗi tiếng của laptop.
+5. Tắt máy, như người chơi đã dặn ở laptop.
+
+**Từ giờ bên web giữ mã trong `game/`.** Mọi việc trong danh sách dưới đây là của bên web. Laptop đừng nhận thêm việc nào.
+
 # Lỗi cần sửa
 
 Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam. Làm theo thứ tự trong file từ trên xuống; số mục chỉ để gọi tên, không phải thứ tự.
@@ -8,11 +20,9 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 - Số dòng dưới đây tính theo bản 46, có thể lệch khi code đổi. Tìm theo tên trong dấu `` ` `` thì chắc hơn.
 - **Ai đang giữ mã.** Bình thường laptop sửa `game/`, bên web thử. Nếu 60 phút laptop không đẩy gì dưới `game/` mà danh sách còn việc, bên web được sửa thay (người chơi nhờ, 09:51 ngày 01/01/2027: "tự mần đi tôi k vào local được"). Bên nào nhận thay thì ghi ngay dưới dòng này "Bên web đang sửa mục ... từ ..." và đẩy lên trước khi sửa. Laptop thấy dòng đó thì bỏ qua các mục ấy, làm mục khác, hoặc đợi. Laptop đẩy lại thì bên web làm nốt mục dở, xóa dòng và trả mã.
 
-## VIỆC CỦA LAPTOP, LÀM NGAY
+## VIỆC CỦA BÊN WEB (laptop không làm nữa)
 
-**`git pull` trước đã:** bên web đã lên bản 74 (trả cảnh giới về như cũ) và bản 75 (mục 31, 34, 35 xong hết). Đừng chép đè `aura.js`, `tu-tien.css`, `main.js`, `logic.js`, `fx.js`, `hinh.js`, `index.html` bằng bản cũ trên máy.
-
-Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
+Bên web đang làm từ trên xuống, từ 16:25 ngày 01/01/2027.
 
 1. **Mục 40, lỗi người chơi gặp, một dòng:** mốc cuối Kết giao không ai đạt được.
 2. **Hình mới trên Drive** (thư mục `anh`, lấy lại theo tên, chỉ dùng khung chạy khi có file, không có thì giữ hình đứng):
@@ -23,9 +33,7 @@ Người chơi không vào được máy laptop để dán lệnh, nên việc n
    - Tranh truyện cũ vẽ lại. **Bên web so ở bản 90: 14 tấm đã lên đúng bản mới, tám trùm và màn Đại yêu đạt, hết mảng đất.** Chưa lắp: `306c`, `307c`, `404c`, `406c`, `608c`, và `209c` bản vẽ lại lần hai (đã soi, mảng xám hết rồi, dùng được). Còn đang vẽ: `506c 604c 610c 803c 102d 102c 105d 110d`.
    - 21 vật nhìn từ trên cho bảy vùng, phần nào chưa lắp. Khôi lỗi mới: `khoi-loi-ho`, `khoi-loi-cung`.
 3. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi.
-4. **Hết việc thì ghi bàn giao** ở đầu `game/DA-SUA.md`, bên web làm tiếp.
-
-Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
+4. Các mục còn mở ở dưới.
 
 ## 40. Mốc cuối "Kết giao" không ai đạt được
 
