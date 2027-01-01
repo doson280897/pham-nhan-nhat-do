@@ -59,5 +59,5 @@ function nen(c, x, y, h, o, t) {
 }
 // trận đồ lớn nối sáu chỗ đứng
 const tranDo = (c, x, y, w, h, t, col) => { c.save(); c.globalCompositeOperation = 'lighter'; c.translate(x, y); c.scale(1, h / w); c.rotate(t * .035); c.globalAlpha = .3 + .06 * Math.sin(t); c.drawImage(tran(col), -w / 2, -w / 2, w, w); c.restore(); };
-V.hinh = { play, nen, tranDo, pic };
+V.hinh = { play, nen, tranDo, pic, glow };
 })();

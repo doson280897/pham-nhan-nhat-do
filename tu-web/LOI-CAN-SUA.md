@@ -7,26 +7,26 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 - `.gitignore` đang chặn `game/DA-SUA.md`. Thêm dòng `!/game/DA-SUA.md` để file này lên được GitHub.
 - Số dòng dưới đây tính theo bản 46, có thể lệch khi code đổi. Tìm theo tên trong dấu `` ` `` thì chắc hơn.
 - **Ai đang giữ mã.** Bình thường laptop sửa `game/`, bên web thử. Nếu 60 phút laptop không đẩy gì dưới `game/` mà danh sách còn việc, bên web được sửa thay (người chơi nhờ, 09:51 ngày 01/01/2027: "tự mần đi tôi k vào local được"). Bên nào nhận thay thì ghi ngay dưới dòng này "Bên web đang sửa mục ... từ ..." và đẩy lên trước khi sửa. Laptop thấy dòng đó thì bỏ qua các mục ấy, làm mục khác, hoặc đợi. Laptop đẩy lại thì bên web làm nốt mục dở, xóa dòng và trả mã.
-  Bên web đang sửa mục 34 và 35 từ 14:08, ngày 01/01/2027. Laptop làm việc khác.
 
 ## VIỆC CỦA LAPTOP, LÀM NGAY
 
-**`git pull` trước đã:** bên web vừa lên bản 74, trả hào quang và màn Cảnh giới về như bản 72 theo lời người chơi. Đừng chép đè `aura.js`, `tu-tien.css`, `main.js` bằng bản cũ trên máy.
+**`git pull` trước đã:** bên web đã lên bản 74 (trả cảnh giới về như cũ) và bản 75 (mục 31, 34, 35 xong hết). Đừng chép đè `aura.js`, `tu-tien.css`, `main.js`, `logic.js`, `fx.js`, `hinh.js`, `index.html` bằng bản cũ trên máy.
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 34, 31 và 35: màn Đội vẽ lại, giao diện dịu mắt, khung máy tính, đồng hành trong trận.** Người chơi đang chờ. Lắp một lần: năm lệnh ở mục 34, rồi một lệnh ở mục 35, rồi lên bản.
-2. **Mục 32:** nút tải toàn bộ tài nguyên. Người chơi yêu cầu.
-3. **Mục 33:** chí bảo, linh thú, đòn vũ khí mạnh hơn. Có sẵn script, một lệnh.
-4. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
-5. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
-6. **Mục 26:** trùm tuần.
-7. **Mục 23 và 24, phần còn sót:** vào trận ngay khi mạng chậm, và một khung 70 mili giây. Xem dòng kiểm ở hai mục đó.
-8. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+1. **Mục 32:** nút tải toàn bộ tài nguyên. Người chơi yêu cầu.
+2. **Mục 33:** chí bảo, linh thú, đòn vũ khí mạnh hơn. Có sẵn script, một lệnh.
+3. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
+4. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
+5. **Mục 26:** trùm tuần.
+6. **Mục 23 và 24, phần còn sót:** vào trận ngay khi mạng chậm, và một khung 70 mili giây. Xem dòng kiểm ở hai mục đó.
+7. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
 
 ## 34. Màn đồng hành ra trận nhìn lỏ (13:53, 01/01/2027)
+
+**Xong ở bản 75, bên web lắp.**
 
 Người chơi: "có cần phải làm lại giao diện các đồng hành ra trận k, hiện tại nhìn nó cứ lỏ lỏ, tôi nghĩ nên chỉnh lại sao cho đẹp xíu".
 
@@ -46,6 +46,8 @@ Dòng cuối phải ra "Sạch hết". Ảnh trước và sau: `tu-web/giao-dien
 - File mới `game/doi-hinh.js` (script tự chép, tự thêm vào `index.html` và `.gitignore`). Không thêm ảnh mới.
 
 ## 35. Đồng hành trong trận nhìn như trẻ con (14:00, 01/01/2027)
+
+**Xong ở bản 75, bên web lắp.**
 
 Đi cùng mục 34, người chơi muốn đồng hành ra trận đẹp hơn. Làm: `python -X utf8 tu-web/giao-dien/va-muc-35.py`. Ảnh: `tu-web/giao-dien/xem/tran-truoc-sau.jpg`.
 

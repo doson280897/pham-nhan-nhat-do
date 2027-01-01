@@ -1007,7 +1007,7 @@
       return true;
     }
     escort(dt) { // đồng hành và linh thú: có quái trong vòng quanh nhân vật thì tự chạy tới đánh, mỗi người một con; hết quái hoặc đi quá xa thì về đội hình
-      const h = this.hero, T = this.trail, RA = 330, XA = 380, OFF = [[-74, 6], [74, 6], [-48, 52], [48, 52], [-62, -44], [62, -44], [0, 70]];
+      const h = this.hero, T = this.trail, RA = 330, XA = 380, OFF = [[-96, 6], [96, 6], [-60, 68], [60, 68], [-78, -62], [78, -62], [0, 92]];
       if (!T.length || (T[0].x - h.x) ** 2 + (T[0].y - h.y) ** 2 > 80) { T.unshift({ x: h.x, y: h.y }); if (T.length > 30) T.pop(); }
       for (const m of this.mates) {
         if (m.pet) { this.fetch(m, dt, T, OFF); continue; }
@@ -1025,7 +1025,7 @@
           const k = m.go ? (l - want) / l : 0; dx = (f.x - m.x) * k; dy = (f.y - m.y) * k; cap = m.pet ? 250 : 215;
         } else { const p = T[Math.min(T.length - 1, 3)]; dx = p.x + OFF[m.i][0] - m.x; dy = p.y + OFF[m.i][1] - m.y; cap = far > 420 * 420 ? 1e4 : 330; }
         const l = Math.hypot(dx, dy), sp = l > 1.5 ? Math.min(cap, l * 5) : 0, q = Math.min(1, dt * 12), ux = l ? dx / l : 0, uy = l ? dy / l : 0;
-        let ax = 0, ay = 0; for (const o of this.mates) if (o !== m) { const u = m.x - o.x, v = m.y - o.y, g = Math.hypot(u, v); if (g < 46 && (sp > 20 || g < 30)) { ax += (g ? u / g : m.i - o.i) * (46 - g) * 4; ay += (g ? v / g : 1) * (46 - g) * 4; } }
+        let ax = 0, ay = 0; for (const o of this.mates) if (o !== m) { const u = m.x - o.x, v = m.y - o.y, g = Math.hypot(u, v); if (g < 58 && (sp > 20 || g < 38)) { ax += (g ? u / g : m.i - o.i) * (58 - g) * 4; ay += (g ? v / g : 1) * (58 - g) * 4; } }
         m.vx += (ux * sp + ax - m.vx) * q; m.vy += (uy * sp + ay - m.vy) * q; m.x += m.vx * dt; m.y += m.vy * dt;
         if (!m.pet) { const n = this.world.push(m, 7); if (n && sp > 20) { m.side ||= ux * -n.y + uy * n.x < 0 ? -1 : 1; m.x += -n.y * m.side * sp * 0.7 * dt; m.y += n.x * m.side * sp * 0.7 * dt; } else if (!n) m.side = 0; }
         if ((m.cd -= dt) > 0) continue;

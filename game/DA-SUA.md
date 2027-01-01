@@ -210,3 +210,6 @@ Xem nhanh: trong console `__game.B.enter(2); __game.B.troT = 0`.
 
 ## 31. Trả cảnh giới về như cũ: xong, bản 74 (bên web sửa)
 Người chơi dặn 13:50: "giao diện của cảnh giới oke mà, k cần thay đổi đâu". Bản 73 lỡ lắp script mục 31 đời đầu. Đã trả hào quang trong `aura.js` và màn Cảnh giới (`tu-tien.css`, một nút trong `main.js`) về y như bản 72, phần còn lại của mục 31 giữ nguyên. Laptop `git pull` trước khi làm tiếp, đừng chép đè bằng bản cũ trên máy. `va-muc-31.py` và `lap.py` mới trong `tu-web/` đã đúng.
+
+## 34, 35. Đồng hành: màn Đội, bảng chọn người, và trong trận: xong, bản 75 (bên web sửa)
+Người chơi duyệt ("hợp lý apply đi"). Chạy va-san, va-muc-31, va-muc-34, va-muc-35, lap. File mới `game/doi-hinh.js`. soat.js sạch ở mười hai cỡ. Trả mã lại cho laptop, `git pull` trước khi sửa tiếp.
