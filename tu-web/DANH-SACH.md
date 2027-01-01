@@ -4,6 +4,12 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
+## 2027-01-01, 12:18: đủ khung chạy đồ mặc, tranh truyện đang lên, trên Drive (thư mục pham_nhan)
+
+- **Khung chạy của đồ mặc, lắp được ngay**: đủ bốn bước vẽ thật cho cả 18 bộ, kèm điểm tay cầm: `tran-<hl|ncu>-bo-<tn|hs|lt|ml|tm|dt|cn|tc|thuong>-chay-1` tới `-4.png`. Vậy mọi dáng trong trận đều đã có khung chạy vẽ thật
+- **Tranh truyện `tranh-<mã cảnh>.png`**: đang vẽ, còn 73 tấm, xong khoảng 14:15. Có tấm nào thì lắp tấm đó
+- **Chữ trên tranh truyện**: từ `tranh-104c` trở đi, một phần ba dưới tối nhưng vẫn thấy mặt đất, không còn là mảng đen kín. Màn truyện cần tự phủ một dải tối mờ dần sau chữ, cao theo độ dài của chữ, đừng đặt số pixel cố định
+
 ## 2027-01-01, cập nhật 11:36: khung chạy và đồ đang mặc, trên Drive (thư mục pham_nhan)
 
 - **Lấy lại mọi khung chạy đã tải trước 11:36**: tất cả `tran-<hl|ncu>-<dáng>-chay-1` tới `-4.png` và `tran-<hl|ncu>-<dáng>.json` vừa làm lại, vì có ảnh bị mép vuông cạnh tay trái hoặc áo choàng bị cắt. Lấy ảnh và `.json` cùng một lần, vì vạch chân đứng ở vài dáng có xê dịch. Tên file và cỡ khung giữ nguyên
@@ -11,9 +17,7 @@
   - hệ kiếm, quạt, cung
   - tám bộ trang phục: `da`, `truc`, `loan`, `dien`, `lien`, `nguyet`, `long`, `ho`
   - Chép lại cả bốn bước, kể cả bước 1 và 3 đã lấy trước đó: hai bước này vẽ lại sáng nay, bước 3 giờ đưa chân kia lên trước
-- **Khung chạy của đồ mặc, có dần từng bộ**: `bo-tn` đã đủ, kế tiếp là `bo-hs`, xong cả 18 khoảng 12:05
 - **Ảnh sảnh của đồ mặc, lắp được ngay**: đủ 18 ảnh `bo-<hl|ncu>-<bộ>`, dùng cho mục 3 trong `LOI-CAN-SUA.md`
-- Sau đó máy vẽ 74 tranh truyện còn lại, dự kiến xong khoảng 14:05, thay cho giờ ghi ở mục 08:33 bên dưới
 - File nào còn là bản chép của dáng đứng thì `DANH-SACH.txt` trên Drive có ghi, đừng lắp file đó
 
 ## 2027-01-01, 09:30: ảnh cho màn Bốc bảo, trên Drive (thư mục pham_nhan)
@@ -25,7 +29,7 @@
 
 ## 2027-01-01, 08:33: ảnh sắp có và vừa có trên Drive (thư mục pham_nhan)
 
-- **Tranh truyện, đừng đặt vẽ lại**: máy thuê đang tự vẽ đủ 77 cảnh còn thiếu (35 của Hàn Lập, 42 của Nam Cung Uyển), dự kiến từ 10:40 tới 13:15. Tên là `tranh-<mã cảnh>.png`, ví dụ `tranh-101c.png`. Có tranh nào thì lắp tranh đó; cảnh chưa có thì giữ nền đang dùng. Liên quan mục 4 trong `LOI-CAN-SUA.md`
+- **Tranh truyện, đừng đặt vẽ lại**: máy thuê đang tự vẽ đủ 77 cảnh còn thiếu (35 của Hàn Lập, 42 của Nam Cung Uyển), giờ dự kiến mới ở mục 12:18. Tên là `tranh-<mã cảnh>.png`, ví dụ `tranh-101c.png`. Có tranh nào thì lắp tranh đó; cảnh chưa có thì giữ nền đang dùng. Liên quan mục 4 trong `LOI-CAN-SUA.md`
 - **Loạn Tinh Hải, đã có**: nền bờ biển `lt-dat`, `lt-nuoc`, `lt-song`. Dùng cho mục 6
 - **Bốc bảo**: linh thạch thật ba phẩm đã có, `nl-thach`, `nl-thach-trung`, `nl-thach-thuong`. Máy thuê cũng sẽ vẽ nền `nen-boc-bao`, trừ khi laptop đã đặt rồi. Dùng cho mục 11
 
