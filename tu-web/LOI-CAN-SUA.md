@@ -76,6 +76,45 @@ Cách sửa đề nghị (của bên web, không phải lời người chơi):
 
 Các nút nhận khác (đã rà trong code): chỉ màn Thành tựu có nút bầu dục này. Nhiệm vụ ngày (`dailySheet`) chạm thẳng vào vòng tròn, Điểm danh (`ddSheet`) dùng nút chữ `go`, Sổ sưu tập không có nút nhận. Nên dùng chung quầng vàng và chữ "Nhận" nhỏ cho Nhiệm vụ ngày và Điểm danh để ba màn cùng một kiểu.
 
+# Độ khó và độ dài, làm sau mục 16 và 8, trước mục 3 và 15 (08:55, 01/01/2027)
+
+Người chơi viết: "thêm tính năng tìm bug, tìm tính năng mới, nhưng đừng quá tạp nham, game phải hấp dẫn, chơi khó càng lâu càng tốt".
+
+Bên web cho máy tự chơi bốn lần từ Phàm Nhân tới Hóa Thần hậu kỳ bằng `game/logic.js` bản 48 (kiếm, cung, thương; khéo và vụng), cộng 45 giây nghỉ giữa hai trận. Máy không dùng dược viên, tháp, phường thị, độ khó cao, nên số giờ là ước lượng. Công cụ ở `tu-web/do-kho/`, sửa xong chạy lại để so.
+
+| Cảnh giới | Mất bao lâu | Nhận xét |
+|---|---|---|
+| Luyện Khí | khoảng 1,5 giờ | tốt, trận nào cũng mạnh lên |
+| Trúc Cơ | khoảng 5,5 giờ | tốt |
+| Kết Đan | khoảng 9 giờ | sức gần như đứng yên giữa hai lần đột phá |
+| Nguyên Anh | khoảng 19 giờ | nửa sau trống, không còn gì để nâng |
+| Hóa Thần tới hậu kỳ | khoảng 14 giờ | khoảng 9 trên 10 trận không mạnh thêm |
+
+Tổng hơn 50 giờ là đủ dài. **Đừng kéo dài thêm bằng cách tăng số đan.** Cái thiếu là trận đánh phải cần tay chơi, và trận nào cũng có cái để được.
+
+## 17. Đứng yên vẫn thắng gần bằng người né giỏi
+
+- Đo ở map vừa mở, ba lần mỗi kiểu. Người mới ở Thiên Nam: đứng yên tới đợt 1, né đòn tới đợt 3, tốt. Trúc Cơ: 6 so với 12 ở bản 48, 9 so với 12 ở bản 49. Kết Đan: 15 so với 12 tới 18. Nguyên Anh: 15 tới 18 so với 18. Hóa Thần ở Côn Ngô Sơn: 12 so với 15. Từ Kết Đan trở đi chỉ số quyết định hết.
+- Cần làm: đòn có báo trước (vòng đỏ, vệt đỏ, chiêu trùm, mối nguy của vùng) lấy theo phần trăm máu tối đa, ví dụ quái thường 8%, mối nguy 12%, trùm 20 tới 25%, thủ giảm được nhiều nhất một nửa. Đòn chạm thường giữ như cũ. Chỉ áp dụng từ Trúc Cơ, và phần báo trước không được ngắn đi, để khó mà công bằng.
+- Đạt khi: từ Trúc Cơ tới Hóa Thần, đứng yên tới nhiều nhất nửa số đợt của người né đòn (`do-kho/dung-yen.js`).
+
+## 18. Từ Nguyên Anh, đánh mãi không mạnh thêm
+
+- Luyện thể và Thần thức đầy 30 tầng từ Trúc Cơ hậu kỳ, khoảng giờ thứ 4. Cấp chiến đấu kịch 300 khoảng giờ thứ 24. Cường hóa chạm trần ngay khi vừa lên cảnh giới. Cuối đường còn dư khoảng 34 triệu linh thạch, 36 nghìn Huyền Thiết, 250 nghìn linh nhục, 1.600 Canh Tinh.
+- Vì thế sức nhảy gấp 2,5 tới 3,5 lần lúc đột phá đại cảnh giới rồi gần như đứng im nhiều giờ.
+- Cần làm, chỉ chỉnh cái đang có, không thêm hệ mới:
+  1. Trần Luyện thể, Thần thức theo cảnh giới (ví dụ 10, 15, 20, 25, 30), giá tăng theo cảnh giới.
+  2. Cấp chiến đấu không kịch trần trước Hóa Thần đại viên mãn.
+  3. Trần cường hóa mở dần theo tiểu cảnh giới, giá những cấp cuối đắt hẳn lên để hút Huyền Thiết và linh thạch.
+  4. Giảm bước nhảy khi đột phá còn khoảng gấp 1,6, phần còn lại chia đều cho các tiểu cảnh giới.
+- Giữ nguyên sức của bản lưu đang chơi, không ai bị yếu đi sau khi cập nhật.
+- Đạt khi: không có ba trận liền nào mà không mạnh thêm, và tổng thời gian không ngắn hơn bảng trên.
+
+## 19. Hiểm địa, Tuyệt địa chưa đáng đánh
+
+- Cho máy luôn chọn độ khó cao nhất có thể thì tới Nguyên Anh vẫn mất gần 18 giờ, không nhanh hơn đánh Thường (khoảng 16 giờ). Linh thảo không được nhân theo độ khó (`kill`, dòng `this.herb +=`), còn đan từ thủ lĩnh chỉ tăng tỉ lệ nên dễ chạm trần.
+- Cần làm: linh thảo và số đan cũng nhân theo `gain` của độ khó. Trùm Tuyệt địa chắc chắn rơi một món đồ bộ. Người đánh giỏi phải lên nhanh hơn người đánh Thường khoảng một phần tư thời gian.
+
 # Việc cải thiện, mục 3 tới 15 (08:13, 01/01/2027)
 
 Bên web chơi thử bản 46 trên máy giả lập cỡ iPhone rồi liệt kê. Người chơi xem danh sách và viết: "thêm vào task cho local đi". Xếp từ đáng làm nhất, làm lần lượt từ trên xuống. Cách sửa là đề nghị của bên web.
@@ -91,46 +130,64 @@ Muốn thấy lại các màn sau này: Cài đặt, bật Chế độ thử, ch
 
 ## 4. Truyện thiếu tranh
 
+**Bên web kiểm ở bản 48: đạt phần nền.** Cảnh đầu hiện đúng làng quê.
+
 - Thấy gì: 11 trong 98 cảnh có tranh riêng (`Truyen.pic` trong `game/story.js`), 45 cảnh của Nam Cung Uyển chưa có cảnh nào. Cảnh đầu kể về thôn nghèo mà nền là sảnh.
 - Bản 47: đã có 21 cảnh có tranh, 3 cảnh của Nam Cung Uyển. Nền tạm cho các cảnh còn lại thì chưa đổi.
 - Cần làm trước: trong `story()` (`game/main.js`), cảnh không có tranh đang dùng ảnh `bgs`. Đổi sang tranh vùng đất của cảnh đó, chính là tranh ở màn chọn map. Tranh riêng vẽ dần sau.
 
 ## 5. Người mới không được chỉ cách chạy
 
+**Bên web kiểm ở bản 48: đạt.** Bàn tay và chữ "Kéo để chạy" hiện ở trận đầu.
+
 - Thấy gì: vào trận đầu không có gì báo phải kéo ngón tay để chạy. Đứng yên thì chết sau 27 giây.
 - Cần làm: trận đầu hiện hình ngón tay kéo, chữ thật ngắn, tắt ngay khi người chơi kéo lần đầu, không hiện lại.
 
 ## 6. Loạn Tinh Hải không giống biển
+
+**Bên web kiểm ở bản 49: đạt.** Nhìn là biết bãi biển.
 
 - Thấy gì: nền trận là đất và cỏ, gần như Thiên Nam, trong khi tranh chọn map là biển đảo.
 - Cần làm: nền cát ướt, san hô, vũng nước (`game/img/d_lt.webp`). Vẫn phẳng, nhìn từ trên, ít tương phản. Xem trước bản `lt-dat` mới trên Drive (phần "chép lại vật và nền đất của 7 vùng" trong `DANH-SACH.md`), có thể đã đủ.
 
 ## 7. Nhân vật chính bị chìm khi đã mạnh
 
+**Bên web kiểm ở bản 48: đạt.** Vòng lửa mờ hơn, đồng hành đứng tách ra.
+
 - Thấy gì: vòng lửa luôn bao quanh người, kiếm khổng lồ phủ màn hình, sáu đồng hành nhỏ và hay dồn một cục.
 - Cần làm: vòng lửa mỏng và mờ hơn, đồng hành đứng tách nhau. Không cắt bớt hiệu ứng để lấy độ mượt.
 
 ## 8. Lời thoại đè lên nhân vật ở sảnh
+
+**Bên web kiểm ở bản 49: chưa đạt một chỗ.** Lời thường ngày đã nằm dưới nút, tốt. Câu nói ngay sau khi chọn hệ vũ khí (`noi9`, `V.loi.chon`) ở người mới vẫn nằm trên cao, đè mũi thương. Cho câu này xuống cùng chỗ.
 
 - Thấy gì: chữ nằm ngang tóc Nam Cung Uyển và ngang mũi thương của Hàn Lập.
 - Cần làm: dời xuống dưới chân, trên nút Xuất trận. Không che góc trên bên trái.
 
 ## 9. Màn Chí bảo chật
 
+**Bên web kiểm ở bản 48: đạt.**
+
 - Thấy gì: lửa của Hư Thiên Đỉnh che dòng giá "Luyện bậc 6" của Phong Lôi Sí.
 - Cần làm: giãn ba món ra, rút ngắn chữ, vẫn vừa một màn. Chỗ sửa: `baoSheet` trong `game/main.js`.
 
 ## 10. Mười cuốn công pháp nhìn như nhau
+
+**Bên web kiểm ở bản 48: đạt.**
 
 - Thấy gì: cùng một quyển sổ đổi màu, không đoán được cuốn nào làm gì.
 - Cần làm: mỗi cuốn một bìa theo công dụng. Trong lúc chờ ảnh, đặt một biểu tượng công dụng lên bìa.
 
 ## 11. Bốc bảo sơ sài
 
+**Bên web kiểm ở bản 48: đạt.**
+
 - Thấy gì: linh thạch ba phẩm là hình năm cạnh phẳng, nửa dưới màn trống.
 - Cần làm: dùng ảnh đá thật, bày vài món có thể trúng ở phần trống. Giữ tỉ lệ đang hiện. Chỗ sửa: `vPt` trong `game/main.js`.
 
 ## 12. Túi đồ quá nhiều nút
+
+**Bên web kiểm ở bản 48: đạt.**
 
 - Thấy gì: ba hàng nút và bộ lọc nằm trên mười món đồ, phần dưới danh sách lại trống.
 - Cần làm: gom bộ lọc vào một nút, lấy chỗ đó hiện thêm đồ. Chỗ sửa: `vTui` trong `game/main.js`.
@@ -139,12 +196,18 @@ Muốn thấy lại các màn sau này: Cài đặt, bật Chế độ thử, ch
 
 ## 13. Màn thua chỉ đường đi tiếp
 
+**Bên web kiểm ở bản 48: đạt.** Hiện đúng con đã hạ và nút gợi ý.
+
 Nói bị con gì hạ và nên nâng gì trước, có nút bấm tới luôn. Chỗ sửa: `result` trong `game/main.js`.
 
 ## 14. Mỗi vùng một mối nguy riêng
+
+**Bên web kiểm ở bản 49: hình đạt, sức còn quá nhẹ.** Đã gọi thử sóng, lốc, dung nham, bão tuyết, đều báo trước rõ. Nhưng ở bản lưu thử Hóa Thần, một lần trúng chỉ mất 100 tới 246 máu trên 76 tới 86 nghìn, nên không cần né. Sửa chung ở mục 17.
 
 Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để tám map chơi khác nhau.
 
 ## 15. Trận pháp, phù lục, khôi lỗi
 
-Thêm lối đánh mới. Người chơi đã cho thêm tính năng mới (08:28, 01/01/2027: "2 bên tự luân phiên nhau fix và test nhé thêm tính năng nếu có"), nên tới lượt thì làm luôn, không cần gửi kế hoạch trước. Làm từng món một, món đầu chạy ổn rồi mới sang món sau.
+Bên web đề nghị làm **trận pháp** trước, sau mục 17 tới 19: bày trận ở một chỗ trên map, đứng trong trận thì mạnh hơn nhưng phải bỏ chỗ khi có đòn báo trước, mỗi lượt đổi chỗ vài lần. Nó làm việc chọn chỗ đứng có ý nghĩa, hợp truyện (trận kỳ, Đại Canh Kiếm Trận) và tiêu được linh thạch, Canh Tinh đang dư. Phù lục, khôi lỗi để sau, chỉ làm khi trận pháp đã ổn, tránh quá nhiều thứ cùng lúc.
+
+Người chơi đã cho thêm tính năng mới (08:28, 01/01/2027: "2 bên tự luân phiên nhau fix và test nhé thêm tính năng nếu có"), nên tới lượt thì làm luôn, không cần gửi kế hoạch trước. Làm từng món một, món đầu chạy ổn rồi mới sang món sau.
