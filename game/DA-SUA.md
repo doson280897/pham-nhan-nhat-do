@@ -8,7 +8,8 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 - Thêm một chỗ: trên khung máy tính, chữ "Động phủ" và "Hành trình" ở thanh dưới dính nhau, đã cho cỡ chữ theo bề ngang khung.
 
 ## Tranh truyện, bản 73
-Lắp thêm 13 tấm: `403d` (bản vẽ lại, hai người đã đứng riêng) `501c 501d 502c 503c 504c 504d 508c 508d 601c 601d 602c` và `408d` ghi lại.
+Lắp thêm 10 tấm: `403d` (bản vẽ lại, hai người đã đứng riêng) `504d 508c 508d 601c 601d 602c 603c 603d 606c`. Năm tấm `501c 501d 502c 503c 504c` đã vào cùng bản 72 khi chưa soi, nay soi lại thì tốt.
+- **`606d` chưa lắp, nhờ vẽ lại:** trong tranh có hai Hàn Lập áo xanh đứng hai bên, chỉ cần một.
 
 ## Điểm danh mở lại được, bản 73
 Người chơi hỏi: đóng bảng điểm danh rồi mở lại ở đâu. Trước đây không có chỗ nào.
