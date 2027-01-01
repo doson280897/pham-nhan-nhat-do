@@ -10,7 +10,8 @@ const Am = (() => {
     'nen-gio': 24, 'nen-rung': 24, 'nen-bien': 24, 'nen-luanen': 24, 'nen-mua': 24, 'nen-tuyet': 24 };   // độ dài đúng một vòng, giây
   let C, sfx, mus, amb, voi, all, G; const lv = { m: 1, s: 1, v: 1 }; const cur = { mus: null, amb: null }, want = { mus: '', amb: '' }; let live = 0, muted = false; const buf = {}, last = {}, turn = {};
   const names = k => T[k][0] > 1 ? Array.from({ length: T[k][0] }, (_, i) => k + (i + 1)) : [k];
-  let pack; const slice = async f => { const [j, b] = await (pack ||= Promise.all([fetch(DIR + 'tran.json').then(r => r.json()), fetch(DIR + 'tran.mp3').then(r => r.arrayBuffer())])); return j[f] && b.slice(j[f][0], j[f][0] + j[f][1]); }; // mọi tiếng ngắn gộp trong một file
+  let khoanM = null, xong = null; const khoan = v => { if (v && !khoanM) khoanM = new Promise(y => { xong = y; setTimeout(y, 12000); }); else if (!v && khoanM) { xong(); khoanM = null; } }; // đang nạp trận thì tiếng nhường mạng cho hình
+  let pack; const slice = async f => { const [j, b] = await (pack ||= Promise.resolve(performance.now() < 4000 ? new Promise(y => setTimeout(y, 1200)) : 0).then(() => khoanM).then(() => Promise.all([fetch(DIR + 'tran.json').then(r => r.json()), fetch(DIR + 'tran.mp3').then(r => r.arrayBuffer())]))); return j[f] && b.slice(j[f][0], j[f][0] + j[f][1]); }; // mọi tiếng ngắn gộp trong một file
   const load = f => buf[f] ||= (f in N ? fetch(DIR + f + '.mp3').then(r => { if (!r.ok) throw Error(f); return r.arrayBuffer(); }) : slice(f)).then(b => new Promise((y, n) => C.decodeAudioData(b, y, n))).then(b => (buf[f].b = b)).catch(e => { delete buf[f]; throw e; });
   function mo() {
     if (C) { if (C.state !== 'running') C.resume().catch(() => {}); return; }
@@ -36,6 +37,6 @@ const Am = (() => {
   }
   const nhac = k => lap('mus', k), nen = k => lap('amb', k && 'nen-' + k).catch(() => {});
   document.addEventListener('visibilitychange', () => { if (C) document.hidden ? C.suspend() : C.resume(); });
-  return { mo, tieng, nhac, nen, get C() { return C; }, get out() { return sfx; }, get voi() { return voi; }, to(k, x) { lv[k] = x; if (G) G[k].gain.setTargetAtTime(x, C.currentTime, .03); }, // to: âm lượng m nhạc, s hiệu ứng, v giọng nói
+  return { mo, tieng, nhac, nen, khoan, get C() { return C; }, get out() { return sfx; }, get voi() { return voi; }, to(k, x) { lv[k] = x; if (G) G[k].gain.setTargetAtTime(x, C.currentTime, .03); }, // to: âm lượng m nhạc, s hiệu ứng, v giọng nói
     nho(x) { if (mus) mus.gain.setTargetAtTime(x ? .22 : .62, C.currentTime, .12); }, im(x) { muted = x; if (all) all.gain.setTargetAtTime(x ? 0 : 1, C.currentTime, .05); }, get dang() { return cur.mus?.k || ''; }, T, N };
 })();

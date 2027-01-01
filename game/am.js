@@ -10,6 +10,6 @@ const M = {
   vo: () => { hiss(.2, 5000, 1500, .3, 'highpass'); tone(900, 300, .2, 'triangle', .12); }, gam: () => { tone(110, 45, .9, 'sawtooth', .16); hiss(.9, 320, 90, .25, 'lowpass', 1); },
 };
 const t = Am.tieng, F = { chem: () => t('danh'), ban: () => { t('danhcung'); t('trung', { sau: .2, g: .6 }); }, dam: () => t('danhthuong'), quat: () => t('danhquat'), trumra: () => t('trumra'), trumha: () => t('trumha'), nhat: () => t('nhat'), dotphat: () => { t('cotsang'); t('dotpha', { sau: 1.1 }); }, trung: () => t('trung'), chi: () => t('chimang'), chet: () => t('chet'), set: () => t('seti'), sam: () => t('sam'), lua: () => t('hoai'), bang: () => t('bang'), phong: () => { t('phi'); t('kiemi', { sau: .12 }); }, giang: () => { t('phi'); t('kiemi', { sau: .15, g: 1.4 }); t('hoai', { sau: .16, g: .5 }); }, mua: () => t('van'), no: () => t('hoai', { g: .8 }), dau: () => t('dau'), lencap: () => t('lencap'), hiem: () => t('cothiem'), dotpha: () => t('dotpha') };
-V.am = { get C() { return C; }, get out() { return out; }, get voi() { return Am.voi; }, to: Am.to, wake, set mute(f) { mute = f; }, tone, nhac: Am.nhac, nen: Am.nen, im: Am.im, nho: Am.nho,
+V.am = { get C() { return C; }, get out() { return out; }, get voi() { return Am.voi; }, to: Am.to, wake, set mute(f) { mute = f; }, tone, nhac: Am.nhac, khoan: Am.khoan, nen: Am.nen, im: Am.im, nho: Am.nho,
   play(k, gap = .05) { if (!C || C.state !== 'running' || mute()) return; const n = C.currentTime; if (n - (last[k] ?? -9) < gap) return; last[k] = n; (F[k] || M[k])?.(); } };
 })();
