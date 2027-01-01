@@ -667,11 +667,11 @@
     kill: { name: 'Sát phạt', note: n => `Diệt ${n} quái`, at: [100, 1000, 5000, 20000, 100000], v: st => st.dem.kill },
     boss: { name: 'Đồ ma', note: n => `Hạ ${n} trùm`, at: [1, 10, 50, 200, 1000], v: st => st.dem.boss },
     lien: { name: 'Liên trảm', note: n => `Giết liền tay ${n} quái`, at: [50, 100, 200, 400, 800], v: st => st.dem.lien },
-    xa: { name: 'Viễn chinh', note: n => `Tổng đợt xa nhất ở các map đạt ${n}`, at: [5, 15, 35, 70, 120], v: st => MAPS.reduce((a, m) => a + (st.rec[m.id]?.k || 0), 0) },
+    xa: { name: 'Viễn chinh', note: n => `Kỷ lục các map cộng lại ${n} đợt`, at: [5, 15, 35, 70, 120], v: st => MAPS.reduce((a, m) => a + (st.rec[m.id]?.k || 0), 0) },
     canh: { name: 'Vấn đạo', note: (n, i) => `Đạt ${['Luyện Khí', 'Trúc Cơ', 'Kết Đan', 'Nguyên Anh', 'Hóa Thần'][i]}`, at: [1, 14, 18, 22, 26], v: st => st.lv },
     ban: { name: 'Kết giao', note: n => `Có ${n} đồng hành`, at: [1, 5, 12, 20, 28], v: st => st.comp.length },
     bo: { name: 'Tàng bảo', note: n => `Tìm thấy ${n} món đồ bộ`, at: [3, 10, 20, 30, 40], v: st => page(st, 'bo').n },
-    cay: { name: 'Dược nông', note: n => `Thu hoạch ${n} lần`, at: [1, 10, 40, 120, 300], v: st => st.dem.cay },
+    cay: { name: 'Dược nông', note: n => `Thu hoạch dược viên ${n} lần`, at: [1, 10, 40, 120, 300], v: st => st.dem.cay },
   };
   function tuu(st, k) { const T = TTUU[k], b = st.tt[k] || 0, n = T.v(st), at = T.at[Math.min(4, b)]; return { b, n, at, xong: b > 4, ok: b < 5 && n >= at, thach: Math.round(rollCost(st) * (1.5 + b * 1.5)), lenh: b > 1 ? b - 1 : 0, note: T.note(at, Math.min(4, b)) }; }
   function nhanTuu(st, k) { const t = tuu(st, k); if (!t.ok) return null; st.tt[k] = t.b + 1; st.stone += t.thach; st.lenh += t.lenh; return t; }
