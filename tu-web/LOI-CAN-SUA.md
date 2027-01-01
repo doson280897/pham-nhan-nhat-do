@@ -8,6 +8,70 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 - Số dòng dưới đây tính theo bản 46, có thể lệch khi code đổi. Tìm theo tên trong dấu `` ` `` thì chắc hơn.
 - **Ai đang giữ mã.** Bình thường laptop sửa `game/`, bên web thử. Nếu 60 phút laptop không đẩy gì dưới `game/` mà danh sách còn việc, bên web được sửa thay (người chơi nhờ, 09:51 ngày 01/01/2027: "tự mần đi tôi k vào local được"). Bên nào nhận thay thì ghi ngay dưới dòng này "Bên web đang sửa mục ... từ ..." và đẩy lên trước khi sửa. Laptop thấy dòng đó thì bỏ qua các mục ấy, làm mục khác, hoặc đợi. Laptop đẩy lại thì bên web làm nốt mục dở, xóa dòng và trả mã.
 
+## VIỆC CỦA LAPTOP, LÀM NGAY
+
+Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
+
+1. **Mục 3:** lắp 18 bộ đồ mặc (`bo-hl-*`, `bo-ncu-*`) và dáng trận của chúng từ thư mục `pham_nhan` trên Drive, để sảnh và trận đều hiện đúng đồ đang mặc.
+2. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
+3. **Mục ghi "chưa đạt"**, trước hết là 17 và 18.
+4. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+
+Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
+
+## 3. Mặc đồ mà hình nhân vật không đổi
+
+- Thấy gì: mặc đủ 5/5 bộ Mặc Giao (đỏ) hay Băng Phách (trắng), Hàn Lập vẫn áo xanh, kiếm ngọc ở sảnh, túi đồ và trong trận.
+- Cần làm: có trang phục thì hiện trang phục, không thì hiện đồ đang mặc, ô trống giữ áo của hệ. Sảnh và trận dùng cùng một hình. Ít nhất vũ khí và áo phải đúng.
+- Ảnh: máy thuê đang vẽ 18 bộ theo đồ mặc, kèm hình trong trận, dự kiến khoảng 10:30 sáng 01/01 giờ Việt Nam có trong thư mục Drive `pham_nhan`. Chưa có thì làm mục khác trước.
+- Chỗ chọn hình: `V.lead.now` trong `game/dan.js`.
+
+## 17. Đứng yên vẫn thắng gần bằng người né giỏi
+
+**Bên web kiểm ở bản 51: đạt một phần.** Số đợt đứng yên so với né: Huyết Sắc 3 so với 12 (đạt); Loạn Tinh Hải 14 so với 16 (chưa đạt, bên laptop đo ra 0,33); Mộ Lan 15 so với 19 (chưa đạt, khớp số laptop). Đo bằng `tu-web/do-kho/dung-yen.js`, nhân vật vừa lên cảnh giới. Chuyện 8,7 giờ: xem mục 21.
+
+- Đo ở map vừa mở, ba lần mỗi kiểu. Người mới ở Thiên Nam: đứng yên tới đợt 1, né đòn tới đợt 3, tốt. Trúc Cơ: 6 so với 12 ở bản 48, 9 so với 12 ở bản 49. Kết Đan: 15 so với 12 tới 18. Nguyên Anh: 15 tới 18 so với 18. Hóa Thần ở Côn Ngô Sơn: 12 so với 15. Từ Kết Đan trở đi chỉ số quyết định hết.
+- Cần làm: đòn có báo trước (vòng đỏ, vệt đỏ, chiêu trùm, mối nguy của vùng) lấy theo phần trăm máu tối đa, ví dụ quái thường 8%, mối nguy 12%, trùm 20 tới 25%, thủ giảm được nhiều nhất một nửa. Đòn chạm thường giữ như cũ. Chỉ áp dụng từ Trúc Cơ, và phần báo trước không được ngắn đi, để khó mà công bằng.
+- Đạt khi: từ Trúc Cơ tới Hóa Thần, đứng yên tới nhiều nhất nửa số đợt của người né đòn (`do-kho/dung-yen.js`).
+
+## 18. Từ Nguyên Anh, đánh mãi không mạnh thêm
+
+**Bên web kiểm ở bản 57: cấp chiến đấu đạt, lượt trống chưa.** Lượt không mạnh thêm: Luyện Khí tới Kết Đan không có lượt nào, Nguyên Anh 46 trên 197, Hóa Thần 222 trên 359. Cuối đường lại dư linh thạch, Huyền Thiết, Canh Tinh. Nên để trận pháp ở mục 15 lo luôn chỗ này, xem đề nghị ở đó.
+
+**Bên web kiểm ở bản 54: khá hơn, chưa đạt.** Lượt về tay không ở Nguyên Anh còn 22 trên 190 (trước khoảng chín phần mười ở cuối game), nhưng ở Hóa Thần vẫn 215 trên 344. Một lý do: cấp chiến đấu chạm trần 300 ngay khi vào Hóa Thần (giờ thứ 23 trên 46), không phải khoảng 200 như ghi trong `DA-SUA.md`. Nên cho `cNeed` dốc hơn từ cấp 180 để 300 rơi vào cuối Hóa Thần. Làm sau mục 21.
+
+- Luyện thể và Thần thức đầy 30 tầng từ Trúc Cơ hậu kỳ, khoảng giờ thứ 4. Cấp chiến đấu kịch 300 khoảng giờ thứ 24. Cường hóa chạm trần ngay khi vừa lên cảnh giới. Cuối đường còn dư khoảng 34 triệu linh thạch, 36 nghìn Huyền Thiết, 250 nghìn linh nhục, 1.600 Canh Tinh.
+- Vì thế sức nhảy gấp 2,5 tới 3,5 lần lúc đột phá đại cảnh giới rồi gần như đứng im nhiều giờ.
+- Cần làm, chỉ chỉnh cái đang có, không thêm hệ mới:
+  1. Trần Luyện thể, Thần thức theo cảnh giới (ví dụ 10, 15, 20, 25, 30), giá tăng theo cảnh giới.
+  2. Cấp chiến đấu không kịch trần trước Hóa Thần đại viên mãn.
+  3. Trần cường hóa mở dần theo tiểu cảnh giới, giá những cấp cuối đắt hẳn lên để hút Huyền Thiết và linh thạch.
+  4. Giảm bước nhảy khi đột phá còn khoảng gấp 1,6, phần còn lại chia đều cho các tiểu cảnh giới.
+- Giữ nguyên sức của bản lưu đang chơi, không ai bị yếu đi sau khi cập nhật.
+- Đạt khi: không có ba trận liền nào mà không mạnh thêm, và tổng thời gian không ngắn hơn bảng trên.
+
+## 15. Trận pháp, phù lục, khôi lỗi
+
+**Đề nghị cho trận pháp (bản 57), làm tiếp theo.** Một trận duy nhất, không thêm màn rối: **Điên Đảo Ngũ Hành Trận**, mở ở Nguyên Anh, đặt trong Động phủ.
+- Năm lá trận kỳ Kim, Mộc, Thủy, Hỏa, Thổ, mỗi lá 12 bậc, tổng 60 bậc nhỏ. Nâng bằng linh thạch, Huyền Thiết, Canh Tinh đang dư. Giá đặt sao cho khoảng hai lượt ở Nguyên Anh, bốn lượt ở Hóa Thần thì được một bậc, mỗi bậc thêm chừng 0,5 tới 1% một chỉ số theo hệ.
+- Trong trận: vòng trận hiện ở một chỗ trên đất, đứng trong thì đánh mạnh hơn, cứ khoảng 40 giây dời chỗ. Đòn báo trước của tinh anh và trùm vẫn rơi vào đó, nên phải chọn lúc đứng lúc bỏ. Như vậy đứng yên một chỗ không còn lợi (mục 17).
+- Đủ ba bậc đều cả năm lá thì vòng trận đổi dáng một lần, để nhìn là biết đã mạnh.
+- Cần giữ: tổng giờ tới đỉnh không ngắn hơn 44, lượt trống ở Hóa Thần xuống dưới một phần ba.
+
+**Bên web kiểm ở bản 51: phù lục đạt.** Vẽ Hỏa Long Phù bằng ngón tay được hai tấm, dùng trong trận thấy lửa và quái chết. Ba lá còn lại chưa thử trong trận. Trận pháp, khôi lỗi để sau; mục 21 làm trước.
+
+Bên web đề nghị làm **trận pháp** trước, sau mục 17 tới 19: bày trận ở một chỗ trên map, đứng trong trận thì mạnh hơn nhưng phải bỏ chỗ khi có đòn báo trước, mỗi lượt đổi chỗ vài lần. Nó làm việc chọn chỗ đứng có ý nghĩa, hợp truyện (trận kỳ, Đại Canh Kiếm Trận) và tiêu được linh thạch, Canh Tinh đang dư. Phù lục, khôi lỗi để sau, chỉ làm khi trận pháp đã ổn, tránh quá nhiều thứ cùng lúc.
+
+Người chơi đã cho thêm tính năng mới (08:28, 01/01/2027: "2 bên tự luân phiên nhau fix và test nhé thêm tính năng nếu có"), nên tới lượt thì làm luôn, không cần gửi kế hoạch trước. Làm từng món một, món đầu chạy ổn rồi mới sang món sau.
+
+## 14. Mỗi vùng một mối nguy riêng
+
+**Bên web kiểm ở bản 49: hình đạt, sức còn quá nhẹ.** Đã gọi thử sóng, lốc, dung nham, bão tuyết, đều báo trước rõ. Nhưng ở bản lưu thử Hóa Thần, một lần trúng chỉ mất 100 tới 246 máu trên 76 tới 86 nghìn, nên không cần né. Sửa chung ở mục 17.
+
+Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để tám map chơi khác nhau.
+
+# Đã xong, giữ để tra
+
 ## 21. Game ngắn quá: linh thạch khó kiếm hơn, và giới hạn mỗi ngày (LÀM TRƯỚC HẾT)
 
 **Bên web kiểm ở bản 57: đạt cả ba phần.** Ba máy chơi từ Phàm Nhân tới Hóa Thần đại viên mãn hết 44, 45 và 49 giờ (Trúc Cơ 1,4; Kết Đan 4,3; Nguyên Anh 10,5; Hóa Thần 23), cấp chiến đấu tới đỉnh mới 280. Đặt cơ duyên gần đầy rồi đánh: nhận đúng phần còn lại, cuối lượt có dòng báo, vạch ở Hành trình đầy. Chỉnh giờ tới lui nhiều lần chỉ ăn được một lần.
@@ -168,30 +232,6 @@ Bên web cho máy tự chơi bốn lần từ Phàm Nhân tới Hóa Thần hậ
 
 Tổng hơn 50 giờ là đủ dài. **Đừng kéo dài thêm bằng cách tăng số đan.** Cái thiếu là trận đánh phải cần tay chơi, và trận nào cũng có cái để được.
 
-## 17. Đứng yên vẫn thắng gần bằng người né giỏi
-
-**Bên web kiểm ở bản 51: đạt một phần.** Số đợt đứng yên so với né: Huyết Sắc 3 so với 12 (đạt); Loạn Tinh Hải 14 so với 16 (chưa đạt, bên laptop đo ra 0,33); Mộ Lan 15 so với 19 (chưa đạt, khớp số laptop). Đo bằng `tu-web/do-kho/dung-yen.js`, nhân vật vừa lên cảnh giới. Chuyện 8,7 giờ: xem mục 21.
-
-- Đo ở map vừa mở, ba lần mỗi kiểu. Người mới ở Thiên Nam: đứng yên tới đợt 1, né đòn tới đợt 3, tốt. Trúc Cơ: 6 so với 12 ở bản 48, 9 so với 12 ở bản 49. Kết Đan: 15 so với 12 tới 18. Nguyên Anh: 15 tới 18 so với 18. Hóa Thần ở Côn Ngô Sơn: 12 so với 15. Từ Kết Đan trở đi chỉ số quyết định hết.
-- Cần làm: đòn có báo trước (vòng đỏ, vệt đỏ, chiêu trùm, mối nguy của vùng) lấy theo phần trăm máu tối đa, ví dụ quái thường 8%, mối nguy 12%, trùm 20 tới 25%, thủ giảm được nhiều nhất một nửa. Đòn chạm thường giữ như cũ. Chỉ áp dụng từ Trúc Cơ, và phần báo trước không được ngắn đi, để khó mà công bằng.
-- Đạt khi: từ Trúc Cơ tới Hóa Thần, đứng yên tới nhiều nhất nửa số đợt của người né đòn (`do-kho/dung-yen.js`).
-
-## 18. Từ Nguyên Anh, đánh mãi không mạnh thêm
-
-**Bên web kiểm ở bản 57: cấp chiến đấu đạt, lượt trống chưa.** Lượt không mạnh thêm: Luyện Khí tới Kết Đan không có lượt nào, Nguyên Anh 46 trên 197, Hóa Thần 222 trên 359. Cuối đường lại dư linh thạch, Huyền Thiết, Canh Tinh. Nên để trận pháp ở mục 15 lo luôn chỗ này, xem đề nghị ở đó.
-
-**Bên web kiểm ở bản 54: khá hơn, chưa đạt.** Lượt về tay không ở Nguyên Anh còn 22 trên 190 (trước khoảng chín phần mười ở cuối game), nhưng ở Hóa Thần vẫn 215 trên 344. Một lý do: cấp chiến đấu chạm trần 300 ngay khi vào Hóa Thần (giờ thứ 23 trên 46), không phải khoảng 200 như ghi trong `DA-SUA.md`. Nên cho `cNeed` dốc hơn từ cấp 180 để 300 rơi vào cuối Hóa Thần. Làm sau mục 21.
-
-- Luyện thể và Thần thức đầy 30 tầng từ Trúc Cơ hậu kỳ, khoảng giờ thứ 4. Cấp chiến đấu kịch 300 khoảng giờ thứ 24. Cường hóa chạm trần ngay khi vừa lên cảnh giới. Cuối đường còn dư khoảng 34 triệu linh thạch, 36 nghìn Huyền Thiết, 250 nghìn linh nhục, 1.600 Canh Tinh.
-- Vì thế sức nhảy gấp 2,5 tới 3,5 lần lúc đột phá đại cảnh giới rồi gần như đứng im nhiều giờ.
-- Cần làm, chỉ chỉnh cái đang có, không thêm hệ mới:
-  1. Trần Luyện thể, Thần thức theo cảnh giới (ví dụ 10, 15, 20, 25, 30), giá tăng theo cảnh giới.
-  2. Cấp chiến đấu không kịch trần trước Hóa Thần đại viên mãn.
-  3. Trần cường hóa mở dần theo tiểu cảnh giới, giá những cấp cuối đắt hẳn lên để hút Huyền Thiết và linh thạch.
-  4. Giảm bước nhảy khi đột phá còn khoảng gấp 1,6, phần còn lại chia đều cho các tiểu cảnh giới.
-- Giữ nguyên sức của bản lưu đang chơi, không ai bị yếu đi sau khi cập nhật.
-- Đạt khi: không có ba trận liền nào mà không mạnh thêm, và tổng thời gian không ngắn hơn bảng trên.
-
 ## 19. Hiểm địa, Tuyệt địa chưa đáng đánh
 
 **Bên web kiểm ở bản 57: đạt.** Cùng nhân vật, tu vi mỗi giờ so với Thường: Hiểm địa hơn khoảng 30%, Tuyệt địa hơn 80 tới 90% (đo ở Huyết Sắc và Loạn Tinh Hải, người vừa lên cảnh giới, map thấp hơn một bậc). Giới hạn ngày vẫn chặn phần này, nên không làm game ngắn đi.
@@ -204,13 +244,6 @@ Tổng hơn 50 giờ là đủ dài. **Đừng kéo dài thêm bằng cách tăn
 Bên web chơi thử bản 46 trên máy giả lập cỡ iPhone rồi liệt kê. Người chơi xem danh sách và viết: "thêm vào task cho local đi". Xếp từ đáng làm nhất, làm lần lượt từ trên xuống. Cách sửa là đề nghị của bên web.
 
 Muốn thấy lại các màn sau này: Cài đặt, bật Chế độ thử, chọn Cảnh giới.
-
-## 3. Mặc đồ mà hình nhân vật không đổi
-
-- Thấy gì: mặc đủ 5/5 bộ Mặc Giao (đỏ) hay Băng Phách (trắng), Hàn Lập vẫn áo xanh, kiếm ngọc ở sảnh, túi đồ và trong trận.
-- Cần làm: có trang phục thì hiện trang phục, không thì hiện đồ đang mặc, ô trống giữ áo của hệ. Sảnh và trận dùng cùng một hình. Ít nhất vũ khí và áo phải đúng.
-- Ảnh: máy thuê đang vẽ 18 bộ theo đồ mặc, kèm hình trong trận, dự kiến khoảng 10:30 sáng 01/01 giờ Việt Nam có trong thư mục Drive `pham_nhan`. Chưa có thì làm mục khác trước.
-- Chỗ chọn hình: `V.lead.now` trong `game/dan.js`.
 
 ## 4. Truyện thiếu tranh
 
@@ -285,23 +318,3 @@ Muốn thấy lại các màn sau này: Cài đặt, bật Chế độ thử, ch
 **Bên web kiểm ở bản 48: đạt.** Hiện đúng con đã hạ và nút gợi ý.
 
 Nói bị con gì hạ và nên nâng gì trước, có nút bấm tới luôn. Chỗ sửa: `result` trong `game/main.js`.
-
-## 14. Mỗi vùng một mối nguy riêng
-
-**Bên web kiểm ở bản 49: hình đạt, sức còn quá nhẹ.** Đã gọi thử sóng, lốc, dung nham, bão tuyết, đều báo trước rõ. Nhưng ở bản lưu thử Hóa Thần, một lần trúng chỉ mất 100 tới 246 máu trên 76 tới 86 nghìn, nên không cần né. Sửa chung ở mục 17.
-
-Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để tám map chơi khác nhau.
-
-## 15. Trận pháp, phù lục, khôi lỗi
-
-**Đề nghị cho trận pháp (bản 57), làm tiếp theo.** Một trận duy nhất, không thêm màn rối: **Điên Đảo Ngũ Hành Trận**, mở ở Nguyên Anh, đặt trong Động phủ.
-- Năm lá trận kỳ Kim, Mộc, Thủy, Hỏa, Thổ, mỗi lá 12 bậc, tổng 60 bậc nhỏ. Nâng bằng linh thạch, Huyền Thiết, Canh Tinh đang dư. Giá đặt sao cho khoảng hai lượt ở Nguyên Anh, bốn lượt ở Hóa Thần thì được một bậc, mỗi bậc thêm chừng 0,5 tới 1% một chỉ số theo hệ.
-- Trong trận: vòng trận hiện ở một chỗ trên đất, đứng trong thì đánh mạnh hơn, cứ khoảng 40 giây dời chỗ. Đòn báo trước của tinh anh và trùm vẫn rơi vào đó, nên phải chọn lúc đứng lúc bỏ. Như vậy đứng yên một chỗ không còn lợi (mục 17).
-- Đủ ba bậc đều cả năm lá thì vòng trận đổi dáng một lần, để nhìn là biết đã mạnh.
-- Cần giữ: tổng giờ tới đỉnh không ngắn hơn 44, lượt trống ở Hóa Thần xuống dưới một phần ba.
-
-**Bên web kiểm ở bản 51: phù lục đạt.** Vẽ Hỏa Long Phù bằng ngón tay được hai tấm, dùng trong trận thấy lửa và quái chết. Ba lá còn lại chưa thử trong trận. Trận pháp, khôi lỗi để sau; mục 21 làm trước.
-
-Bên web đề nghị làm **trận pháp** trước, sau mục 17 tới 19: bày trận ở một chỗ trên map, đứng trong trận thì mạnh hơn nhưng phải bỏ chỗ khi có đòn báo trước, mỗi lượt đổi chỗ vài lần. Nó làm việc chọn chỗ đứng có ý nghĩa, hợp truyện (trận kỳ, Đại Canh Kiếm Trận) và tiêu được linh thạch, Canh Tinh đang dư. Phù lục, khôi lỗi để sau, chỉ làm khi trận pháp đã ổn, tránh quá nhiều thứ cùng lúc.
-
-Người chơi đã cho thêm tính năng mới (08:28, 01/01/2027: "2 bên tự luân phiên nhau fix và test nhé thêm tính năng nếu có"), nên tới lượt thì làm luôn, không cần gửi kế hoạch trước. Làm từng món một, món đầu chạy ổn rồi mới sang món sau.
