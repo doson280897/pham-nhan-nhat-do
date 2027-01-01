@@ -22,6 +22,7 @@ const DO = () => { // chạy trong trang
   for (const a of I) { if (a.r[0] < app.left - 2 || a.r[2] > app.right + 2 || a.r[1] < -2 || a.r[3] > sh + 2) L.add(`ra ngoài màn: ${a.n}`); }
   for (let i = 0; i < I.length; i++) for (let j = i + 1; j < I.length; j++) { const a = I[i], b = I[j]; if (a.e && b.e && (a.e === b.e || a.e.contains(b.e) || b.e.contains(a.e) || a.nut && a.nut === b.nut)) continue; const x = Math.min(a.r[2], b.r[2]) - Math.max(a.r[0], b.r[0]), y = Math.min(a.r[3], b.r[3]) - Math.max(a.r[1], b.r[1]); if (x > 2.5 && y > 2.5) L.add(`${a.nav !== b.nav ? 'nằm dưới thanh' : 'chồng'}: ${a.n} × ${b.n} (${x | 0}x${y | 0})`); }
   const nut = document.querySelector('#nav').getBoundingClientRect(); if (!mo && sh - nut.bottom > 3) L.add(`hở dưới thanh ${sh - nut.bottom | 0}`);
+  for (const x of goc.innerText.match(/[^\s]*\d[.,]\d{4,}[^\s]*|\bNaN\b|\bundefined\b/g) || []) L.add(`số xấu: ${x}`);
   return [...L];
 };
 (async () => {

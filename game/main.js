@@ -250,8 +250,8 @@ function statSheet(k) {
 }
 function allStat() {
   const s = L.heroStats(st);
-  openSheet(`<h2>Chỉ số</h2>${fBar()}${statBox('Tấn công', [['atk', 'Công', num(s.atk)], ['crit', 'Chí mạng', s.crit + '%'], ['spd', 'Tốc đánh', (s.spd > 0 ? '+' : '') + s.spd + '%'], ['cdr', 'Hồi chiêu', s.cdr + '%']])}
-  ${statBox('Sinh tồn', [['hp', 'Máu', num(s.hp)], ['def', 'Thủ', num(s.def)], ['ls', 'Hút máu', dec(s.ls) + '%']])}${statBox('Trên map', [['mv', 'Tốc chạy', '+' + s.mv + '%'], ['mag', 'Tầm hút', '+' + s.mag + '%']])}
+  openSheet(`<h2>Chỉ số</h2>${fBar()}${statBox('Tấn công', [['atk', 'Công', num(s.atk)], ['crit', 'Chí mạng', dec(s.crit) + '%'], ['spd', 'Tốc đánh', (s.spd > 0 ? '+' : '') + dec(s.spd) + '%'], ['cdr', 'Hồi chiêu', dec(s.cdr) + '%']])}
+  ${statBox('Sinh tồn', [['hp', 'Máu', num(s.hp)], ['def', 'Thủ', num(s.def)], ['ls', 'Hút máu', dec(s.ls) + '%']])}${statBox('Trên map', [['mv', 'Tốc chạy', '+' + dec(s.mv) + '%'], ['mag', 'Tầm hút', '+' + dec(s.mag) + '%']])}
   <p class="sub">Bấm vào một chỉ số để xem nó đến từ đâu.</p><div class="pair" style="margin-top:12px"><button class="big alt" data-a="close">Đóng</button></div>`);
 }
 const cIc = i => `<var class="ch8" style="--i:${i};--h:${st.hero}"></var>`; // hình chiêu của nhân vật chính (ve/that/chieu.py)
@@ -809,7 +809,7 @@ function shopSheet() {
 /* bảng chỉ số trong trận: giá trị đang có, phần tăng nhờ kĩ năng nhặt trong lượt */
 function runStats() {
   const s = B.s, b = k => B.b(k), pc = v => dec(Math.round(v * 10) / 10) + '%', R = B.w < 0 ? 29 : L.WEAPS[B.w].R / 10, cd = (1 - Math.min(40, s.cdr) / 100), sp = (1 + s.spd / 100) / (B.w < 0 ? .72 : L.WEAPS[B.w].cd), mv = 100 + s.mv, mg = 100 + s.mag, atk = 1 + .18 * b('cong');
-  return [['Công', num(s.atk * atk), b('cong') && num(s.atk * (atk - 1))], ['Tầm đánh', dec(Math.round(R * B.area * 10) / 10) + 'm', b('tam') && dec(Math.round(R * (B.area - 1) * 10) / 10) + 'm'], ['Tốc đánh', dec(sp * (1 + .15 * b('toc'))) + '/s', b('toc') && dec(sp * .15 * b('toc'))], ['Chí mạng', s.crit + '%'],
+  return [['Công', num(s.atk * atk), b('cong') && num(s.atk * (atk - 1))], ['Tầm đánh', dec(Math.round(R * B.area * 10) / 10) + 'm', b('tam') && dec(Math.round(R * (B.area - 1) * 10) / 10) + 'm'], ['Tốc đánh', dec(sp * (1 + .15 * b('toc'))) + '/s', b('toc') && dec(sp * .15 * b('toc'))], ['Chí mạng', dec(s.crit) + '%'],
     ['Tầm chiêu', pc(100 * B.area), b('tam') && pc(100 * (B.area - 1))], ['Giảm hồi', pc(100 - 100 * cd * .88 ** b('chieu')), b('chieu') && pc(100 * cd * (1 - .88 ** b('chieu')))],
     ['Máu', num(B.hero.max), B.hero.max > s.hp && num(B.hero.max - s.hp)], ['Thủ', num(s.def)], ['Hút máu', pc(s.ls)], ['Tốc chạy', pc(mv * (1 + .1 * b('chay'))), b('chay') && pc(mv * .1 * b('chay'))], ['Tầm hút', pc(mg * (1 + .6 * b('hut'))), b('hut') && pc(mg * .6 * b('hut'))]].filter(x => x[2] || !['0%', '100%'].includes(x[1])); // dòng chưa có gì thì ẩn cho gọn
 }
