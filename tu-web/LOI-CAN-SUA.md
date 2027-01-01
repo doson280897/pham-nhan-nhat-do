@@ -10,6 +10,10 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 ## 21. Game ngắn quá: linh thạch khó kiếm hơn, và giới hạn mỗi ngày (LÀM TRƯỚC HẾT)
 
+**Bên web kiểm ở bản 57: đạt cả ba phần.** Ba máy chơi từ Phàm Nhân tới Hóa Thần đại viên mãn hết 44, 45 và 49 giờ (Trúc Cơ 1,4; Kết Đan 4,3; Nguyên Anh 10,5; Hóa Thần 23), cấp chiến đấu tới đỉnh mới 280. Đặt cơ duyên gần đầy rồi đánh: nhận đúng phần còn lại, cuối lượt có dòng báo, vạch ở Hành trình đầy. Chỉnh giờ tới lui nhiều lần chỉ ăn được một lần.
+
+Việc nhỏ: câu của chủ tiệm ("Mời khách quan vào...") còn treo khi đã sang màn Nhân vật, đè lên hàng chỉ số và cả bảng Cài đặt. Đổi màn thì nên tắt câu đang hiện.
+
 Người chơi, 09:47 ngày 01/01/2027: "nếu vậy thì lỏ quá, chơi game gì nhanh òm chán v, vậy giờ làm linh thạch khó kiếm hơn đi chứ", rồi "thêm kiểu, giới hạn 1 ngày kiếm đc bao nhiêu tài nguyên hay gì thôi".
 
 **Vì sao ngắn.** Ở bản 54, máy tự chơi biết mua lượt Chiêu mộ bằng linh thạch tới Hóa Thần sau khoảng 4 giờ. Người đã đủ sao mà gặp lại thì `meetMan` trả linh thảo và Tụ Linh Đan (`TANG`), số lượt không giới hạn, mà đánh một giờ đủ tiền mua năm trăm tới hơn một nghìn lượt. Hai bên từng đo lệch (8,7 và hơn 50 giờ) chỉ vì máy của laptop có mua lượt, máy của bên web thì không. Số ngắn mới đúng.
@@ -174,6 +178,8 @@ Tổng hơn 50 giờ là đủ dài. **Đừng kéo dài thêm bằng cách tăn
 
 ## 18. Từ Nguyên Anh, đánh mãi không mạnh thêm
 
+**Bên web kiểm ở bản 57: cấp chiến đấu đạt, lượt trống chưa.** Lượt không mạnh thêm: Luyện Khí tới Kết Đan không có lượt nào, Nguyên Anh 46 trên 197, Hóa Thần 222 trên 359. Cuối đường lại dư linh thạch, Huyền Thiết, Canh Tinh. Nên để trận pháp ở mục 15 lo luôn chỗ này, xem đề nghị ở đó.
+
 **Bên web kiểm ở bản 54: khá hơn, chưa đạt.** Lượt về tay không ở Nguyên Anh còn 22 trên 190 (trước khoảng chín phần mười ở cuối game), nhưng ở Hóa Thần vẫn 215 trên 344. Một lý do: cấp chiến đấu chạm trần 300 ngay khi vào Hóa Thần (giờ thứ 23 trên 46), không phải khoảng 200 như ghi trong `DA-SUA.md`. Nên cho `cNeed` dốc hơn từ cấp 180 để 300 rơi vào cuối Hóa Thần. Làm sau mục 21.
 
 - Luyện thể và Thần thức đầy 30 tầng từ Trúc Cơ hậu kỳ, khoảng giờ thứ 4. Cấp chiến đấu kịch 300 khoảng giờ thứ 24. Cường hóa chạm trần ngay khi vừa lên cảnh giới. Cuối đường còn dư khoảng 34 triệu linh thạch, 36 nghìn Huyền Thiết, 250 nghìn linh nhục, 1.600 Canh Tinh.
@@ -187,6 +193,8 @@ Tổng hơn 50 giờ là đủ dài. **Đừng kéo dài thêm bằng cách tăn
 - Đạt khi: không có ba trận liền nào mà không mạnh thêm, và tổng thời gian không ngắn hơn bảng trên.
 
 ## 19. Hiểm địa, Tuyệt địa chưa đáng đánh
+
+**Bên web kiểm ở bản 57: đạt.** Cùng nhân vật, tu vi mỗi giờ so với Thường: Hiểm địa hơn khoảng 30%, Tuyệt địa hơn 80 tới 90% (đo ở Huyết Sắc và Loạn Tinh Hải, người vừa lên cảnh giới, map thấp hơn một bậc). Giới hạn ngày vẫn chặn phần này, nên không làm game ngắn đi.
 
 - Cho máy luôn chọn độ khó cao nhất có thể thì tới Nguyên Anh vẫn mất gần 18 giờ, không nhanh hơn đánh Thường (khoảng 16 giờ). Linh thảo không được nhân theo độ khó (`kill`, dòng `this.herb +=`), còn đan từ thủ lĩnh chỉ tăng tỉ lệ nên dễ chạm trần.
 - Cần làm: linh thảo và số đan cũng nhân theo `gain` của độ khó. Trùm Tuyệt địa chắc chắn rơi một món đồ bộ. Người đánh giỏi phải lên nhanh hơn người đánh Thường khoảng một phần tư thời gian.
@@ -285,6 +293,12 @@ Nói bị con gì hạ và nên nâng gì trước, có nút bấm tới luôn. 
 Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để tám map chơi khác nhau.
 
 ## 15. Trận pháp, phù lục, khôi lỗi
+
+**Đề nghị cho trận pháp (bản 57), làm tiếp theo.** Một trận duy nhất, không thêm màn rối: **Điên Đảo Ngũ Hành Trận**, mở ở Nguyên Anh, đặt trong Động phủ.
+- Năm lá trận kỳ Kim, Mộc, Thủy, Hỏa, Thổ, mỗi lá 12 bậc, tổng 60 bậc nhỏ. Nâng bằng linh thạch, Huyền Thiết, Canh Tinh đang dư. Giá đặt sao cho khoảng hai lượt ở Nguyên Anh, bốn lượt ở Hóa Thần thì được một bậc, mỗi bậc thêm chừng 0,5 tới 1% một chỉ số theo hệ.
+- Trong trận: vòng trận hiện ở một chỗ trên đất, đứng trong thì đánh mạnh hơn, cứ khoảng 40 giây dời chỗ. Đòn báo trước của tinh anh và trùm vẫn rơi vào đó, nên phải chọn lúc đứng lúc bỏ. Như vậy đứng yên một chỗ không còn lợi (mục 17).
+- Đủ ba bậc đều cả năm lá thì vòng trận đổi dáng một lần, để nhìn là biết đã mạnh.
+- Cần giữ: tổng giờ tới đỉnh không ngắn hơn 44, lượt trống ở Hóa Thần xuống dưới một phần ba.
 
 **Bên web kiểm ở bản 51: phù lục đạt.** Vẽ Hỏa Long Phù bằng ngón tay được hai tấm, dùng trong trận thấy lửa và quái chết. Ba lá còn lại chưa thử trong trận. Trận pháp, khôi lỗi để sau; mục 21 làm trước.
 
