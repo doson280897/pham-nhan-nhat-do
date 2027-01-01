@@ -12,7 +12,7 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 30, LÀM TRƯỚC HẾT: điều khiển bị trễ.** Người chơi đang chờ. Có sẵn script, chạy một lệnh rồi lên bản.
+1. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
 2. **Mục 28: `git pull` trước khi làm gì tiếp.** Bên web đã sửa `game/san.js` và lên bản 69. Đừng chép đè bằng `san.js` cũ trên máy.
 3. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
 4. **Mục 29: số hồi ở Cốt truyện bị nhảy.** Sửa một dòng, làm luôn.
@@ -38,7 +38,9 @@ Người chơi gửi ảnh Thiên Nam và Huyết Sắc Cấm Địa: "sao số 
 
 **Giữ nguyên:** khóa đợt trong `Truyen.at`, mã cảnh, bản lưu, và lúc nào mở hồi nào. Chỉ đổi số hiện ra.
 
-## 30. Trong trận nhân vật đi trễ sau ngón tay (LÀM TRƯỚC HẾT)
+## 30. Trong trận nhân vật đi trễ sau ngón tay (phần A xong, còn phần B)
+
+**Bên web kiểm ở bản 71: phần A đạt.** Bắt đầu đi 33 ms, đủ tốc độ 50, quay đầu 50, quay đầu đủ tốc độ 67, trôi 2,3 điểm. Đang đợi người chơi nói cảm giác trên iPhone. Còn phần B.
 
 Người chơi báo 13:05 ngày 01/01/2027: "sao trong trận cảm giác di chuyển nhân vật bị delay, quá nhiều hiệu ứng hay sao?"
 
