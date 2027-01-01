@@ -13,7 +13,7 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
 - 16:19, 01/01/2027. Mới nhất: bản 91.
 - Vừa xong: chơi thử một vòng (bản 91), 13 tranh truyện (bản 90), tám trùm (bản 89), hết khựng (bản 88).
-- **Đang làm: khôi lỗi bản đầu (mục 15)**, hai ảnh đã có. Xong thì viết bàn giao và nghỉ. Xin đừng sửa `game/` tới lúc đó.
+- Việc laptop đang làm dở đã được người chơi bỏ.
 - Kẹt: không. Cần hỏi người chơi: không.
 
 ## Chơi thử một vòng, bản 91
@@ -246,7 +246,7 @@ Người chơi thấy màn đầy, ngộp. Đã thu nhỏ nút và huy hiệu, d
 
 ## 15. Trận pháp: bản 58
 Từ Trúc Cơ, trong trận có nút Ngũ Hành Trận phía trên hàng phù. Bấm là bày ngay dưới chân, giữ 12 giây, 18 giây bày lại được, tốn nửa giá một lượt chiêu mộ. Đứng trong trận đòn mạnh thêm 15%, lên dần tới 45% sau 6 giây; rời trận thì nguội dần. Trúng đòn nặng khi đang trong trận thì trận vỡ.
-Đo bằng máy, mỗi map bốn lượt: đứng yên so với né trung bình 0,42 khi có trận, 0,45 khi không; nhịp lên cảnh giới 20 giờ đầu không đổi. Chưa dùng Canh Tinh, vì Canh Tinh ít lúc mới vào Trúc Cơ. Còn khôi lỗi.
+Đo bằng máy, mỗi map bốn lượt: đứng yên so với né trung bình 0,42 khi có trận, 0,45 khi không; nhịp lên cảnh giới 20 giờ đầu không đổi. Chưa dùng Canh Tinh, vì Canh Tinh ít lúc mới vào Trúc Cơ.
 
 ## Thanh dưới, lần hai: bản 58
 Người chơi yêu cầu: không khung, không vạch ngang, các mục nổi thẳng trên cảnh, Sảnh to nhất, mục đang mở phóng to và sáng lên, lời nói không che Sảnh. Kiểu này nằm ở cuối `game/giao-dien.css`, đè lên phần `#nav` của `tu-tien.css`; lần cập nhật lớp sau xin đừng thêm lại nền và vạch.
@@ -286,7 +286,7 @@ Về sảnh là câu nói nằm dưới nút như mọi câu khác.
 ## 20. Giao diện tu tiên: xong, bản 51
 Đã lắp bộ của bên web bằng `lap.py`, soi lại các màn chính và màn vẽ phù.
 
-## 15. Phù lục: xong phần đầu, bản 50 (trận pháp, khôi lỗi làm sau)
+## 15. Phù lục: xong phần đầu, bản 50 (trận pháp làm sau)
 Động phủ có bàn vẽ phù (mở cùng lúc với dược viên). Chọn một trong bốn lá, tô theo nét mờ trên giấy vàng bằng một ngón tay; lệch hay nhấc tay chỉ tô lại nét đó, xong mới trừ linh thảo và linh thạch, đều tay được hai tấm. Trong trận phù nằm mép trái, chạm là dùng, mỗi loại hai tấm một trận: Hỏa Long (lửa quanh người), Kim Cang (khiên), Định Thân (quái đứng yên 3 giây), Tụ Linh (hút linh khí, hồi máu). Thủ lĩnh và trùm đôi khi rơi phù. Save cũ được tặng mỗi loại hai tấm.
 
 ## 16. Nút Nhận xấu: xong, bản 50

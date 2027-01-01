@@ -283,8 +283,6 @@ Rồi xem mắt, ghi số bản, đẩy, ghi "Mục 27: xong, bản ..." vào `g
 
 ## 15. Trận pháp, phù lục
 
-**Khôi lỗi bỏ hẳn, người chơi quyết lúc 16:24 ngày 01/01/2027.** Không làm, không lắp hai hình khôi lỗi. Các dòng dưới nhắc tới nó là chuyện cũ.
-
 **Bên web kiểm ở bản 60: trận pháp đạt.** Bày được, vòng trận rõ, trúng đòn nặng thì vỡ. Trận kỳ làm theo mục 18, không theo bản đề nghị cũ bên dưới.
 
 **Đề nghị cho trận pháp (bản 57), làm tiếp theo.** Một trận duy nhất, không thêm màn rối: **Điên Đảo Ngũ Hành Trận**, mở ở Nguyên Anh, đặt trong Động phủ.
@@ -293,9 +291,9 @@ Rồi xem mắt, ghi số bản, đẩy, ghi "Mục 27: xong, bản ..." vào `g
 - Đủ ba bậc đều cả năm lá thì vòng trận đổi dáng một lần, để nhìn là biết đã mạnh.
 - Cần giữ: tổng giờ tới đỉnh không ngắn hơn 44, lượt trống ở Hóa Thần xuống dưới một phần ba.
 
-**Bên web kiểm ở bản 51: phù lục đạt.** Vẽ Hỏa Long Phù bằng ngón tay được hai tấm, dùng trong trận thấy lửa và quái chết. Ba lá còn lại chưa thử trong trận. Trận pháp, khôi lỗi để sau; mục 21 làm trước.
+**Bên web kiểm ở bản 51: phù lục đạt.** Vẽ Hỏa Long Phù bằng ngón tay được hai tấm, dùng trong trận thấy lửa và quái chết. Ba lá còn lại chưa thử trong trận. Trận pháp để sau; mục 21 làm trước.
 
-Bên web đề nghị làm **trận pháp** trước, sau mục 17 tới 19: bày trận ở một chỗ trên map, đứng trong trận thì mạnh hơn nhưng phải bỏ chỗ khi có đòn báo trước, mỗi lượt đổi chỗ vài lần. Nó làm việc chọn chỗ đứng có ý nghĩa, hợp truyện (trận kỳ, Đại Canh Kiếm Trận) và tiêu được linh thạch, Canh Tinh đang dư. Phù lục, khôi lỗi để sau, chỉ làm khi trận pháp đã ổn, tránh quá nhiều thứ cùng lúc.
+Bên web đề nghị làm **trận pháp** trước, sau mục 17 tới 19: bày trận ở một chỗ trên map, đứng trong trận thì mạnh hơn nhưng phải bỏ chỗ khi có đòn báo trước, mỗi lượt đổi chỗ vài lần. Nó làm việc chọn chỗ đứng có ý nghĩa, hợp truyện (trận kỳ, Đại Canh Kiếm Trận) và tiêu được linh thạch, Canh Tinh đang dư. Phù lục để sau, chỉ làm khi trận pháp đã ổn, tránh quá nhiều thứ cùng lúc.
 
 Người chơi đã cho thêm tính năng mới (08:28, 01/01/2027: "2 bên tự luân phiên nhau fix và test nhé thêm tính năng nếu có"), nên tới lượt thì làm luôn, không cần gửi kế hoạch trước. Làm từng món một, món đầu chạy ổn rồi mới sang món sau.
 
