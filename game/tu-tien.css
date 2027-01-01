@@ -126,3 +126,18 @@
 @media(max-height:730px){.node i{width:46px;height:46px}.node{margin-top:-25px}.node b{font-size:15px;margin-top:5px}.node small{margin-top:2px;font-size:11.5px}.node.lg{margin-top:-36px}.node.lg i{width:60px;height:60px}.node.lg b{font-size:18px}}
 .tat9 i{background:url(img/tt-huy.webp) 75% 100%/500% 400% no-repeat!important;color:var(--vang)!important;box-shadow:0 3px 8px #000a!important;filter:brightness(.6)}.tat9 .on i{filter:brightness(1.25)}
 @media(max-height:730px){.xem7{margin-top:4px}.xem7 h3{font-size:19px;line-height:1.1}.xem7 p{margin:1px 0;font-size:13.5px}.xem7 .pair{margin-top:5px}.xem7 .btn{min-height:40px}}
+
+/* độ kiếp: cùng chữ và hạt ngọc với các màn khác */
+.kt b{font:700 24px/1.15 var(--td);color:var(--vang);text-shadow:0 1px 0 #3a2608,0 2px 10px #000}.kd{gap:12px;margin-top:10px}.kd i{width:7px;height:7px;border-radius:0;transform:rotate(45deg);background:#8d8a78}.kd .x{background:var(--dong)}.kd .on{background:var(--ngoc);box-shadow:0 0 9px var(--ngoc)}
+.kh{left:0;right:0;justify-content:center;top:calc(82px + env(safe-area-inset-top,0px));gap:11px}.kh i,.kh .sh{width:11px;height:11px;border-radius:1px;transform:rotate(45deg);background:linear-gradient(135deg,#f08a6a,#a82a20 60%,#6a1410);box-shadow:0 0 0 1.5px #c79a4e,0 0 9px #ff5a3c70}.kh .sh{background:linear-gradient(135deg,#dffff2,#5fc4a0 55%,#1f6e5a);box-shadow:0 0 0 1.5px #c79a4e,0 0 9px #7fd8b880}.kh .no{background:#0b1318;box-shadow:0 0 0 1.5px #c79a4e70}
+#kiep .qua{font:700 20px/1 var(--td);color:var(--giay);min-height:44px;min-width:52px;text-shadow:0 1px 5px #000}.kb{font-family:var(--td)!important;color:var(--vang)!important}
+/* hai loại đan, hai bậc khí: như mọi mục đang chọn */
+.bac8 button{font:700 18px/1.1 var(--td);color:#a3aba3}.bac8 .on{color:var(--vang);box-shadow:none;border:0;background:radial-gradient(3px 3px at 50% calc(100% - 4px),#eafff6 30%,var(--ngoc) 60%,#0000),var(--vach) 50% calc(100% - 3.5px)/100% 1px no-repeat}.bac8 .on::after{content:none}
+/* món vừa nhặt: vệt mực, không viên thuốc */
+#feed p{border-radius:0;padding-right:12px;background:linear-gradient(90deg,#060b1200,#060b12b8 30%,#060b12b8 82%,#060b1200)}
+#rs button i{background-color:#0000;box-shadow:none;border:0}
+#sheet .pair .go,#sheet .pair .big{white-space:nowrap}#sheet .pair .big[data-a=thuve],#sheet .pair .go[data-a=thuve]{font-size:17px;padding:0 6px}
+/* nhịp thở chỉ dùng transform và opacity, để máy khỏi tô lại từng khung */
+@media(prefers-reduced-motion:no-preference){.node.can i,.ng9 .ok i,.hh9 .ok i,.dd9 .nay .o9{animation:tt-tho 1.8s ease-in-out infinite alternate}.q7.nhan9{animation:tt-sang 1.6s ease-in-out infinite alternate;background-size:100% 100%}@keyframes tt-tho{to{transform:scale(1.045)}}@keyframes tt-sang{from{opacity:.78}}}
+/* Safari trên iPhone chỉ còn cao chừng 664: Bốc bảo thu lại cho nút không chui xuống thanh dưới */
+@media(max-height:730px){.pt8.boc .ban9{margin-top:26px;width:min(64vw,32vh)}.ban9 span{transform:rotate(var(--a)) translateX(calc(min(64vw,32vh)*.42)) rotate(calc(var(--a)*-1)) scale(.72)}.pt8.boc .boc9 i{width:42px;height:42px}.pt8.boc .tl9{padding:4px 34px}}
