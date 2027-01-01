@@ -50,7 +50,7 @@ S.doi6 = () => { const { W, H, T, B } = S.o, chu = 40, le = Math.min(16, H * .02
 /* chân linh thú đang xem và chỗ tên: giữa khoảng trống */
 S.thu = () => { const { H, T, B } = S.o, y = T + (B - T - 50) * .8; return { y, k: Math.min(H * .0034, (y - T) / 92), f: y / H }; };
 let cho = 0; const lai = () => { cho = 0; const k = S.do(); S.xep(); if (k && S.doi) S.doi(); }, hen = () => { cho ||= requestAnimationFrame(lai); };
-const hen2 = () => requestAnimationFrame(() => S.doi?.()); addEventListener('resize', hen); addEventListener('orientationchange', () => setTimeout(hen, 250)); window.visualViewport?.addEventListener('resize', hen); addEventListener('pageshow', hen);
-new ResizeObserver(hen).observe(app); new MutationObserver(() => { if (S.do()) hen2(); S.vat = app.classList.contains('t-dp') ? S.vat : []; S.xep(); }).observe($('#panel'), { childList: true }); document.fonts?.ready.then(hen);
+/* mục vừa mở có chỗ trống khác thì dựng lại ngay trong MutationObserver, trước khi màn vẽ ra; chờ khung sau thì máy đuối sẽ thấy chữ đè nhau */ addEventListener('resize', hen); addEventListener('orientationchange', () => setTimeout(hen, 250)); window.visualViewport?.addEventListener('resize', hen); addEventListener('pageshow', hen);
+new ResizeObserver(hen).observe(app); new MutationObserver(() => { if (S.do()) S.doi?.(); S.vat = app.classList.contains('t-dp') ? S.vat : []; S.xep(); }).observe($('#panel'), { childList: true }); document.fonts?.ready.then(hen);
 S.do();
 }

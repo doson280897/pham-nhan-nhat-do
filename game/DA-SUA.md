@@ -4,10 +4,15 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 16:03, 01/01/2027. Mới nhất: bản 90.
-- Vừa xong: 13 tranh truyện (bản 90), tám trùm và lời thoại (bản 89).
-- **Đang làm, mỗi món một bản:** chơi thử, rồi viết bàn giao và nghỉ.
+- 16:19, 01/01/2027. Mới nhất: bản 91.
+- Vừa xong: chơi thử một vòng (bản 91), 13 tranh truyện (bản 90), tám trùm (bản 89), hết khựng (bản 88).
+- **Đang làm: khôi lỗi bản đầu (mục 15)**, hai ảnh đã có. Xong thì viết bàn giao và nghỉ. Xin đừng sửa `game/` tới lúc đó.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Chơi thử một vòng, bản 91
+- Gặp và sửa: mở mục Đội, lúc máy đang bận, tên và cấp người đứng trước nằm đè lên nút Chiêu mộ một lúc rồi mới về đúng chỗ. Nay xếp chỗ xong mới vẽ ra. Sửa một dòng trong `san.js` (file của mục 28): trong `MutationObserver` gọi dựng lại ngay, không đợi khung sau; cách đo chiều cao và cầu chì giữ nguyên.
+- `soat.js` mọi màn, mười cỡ máy, gồm hai cỡ mở từ màn hình chính (kiểu iOS báo thiếu chiều cao): từ 30 chỗ chồng nhau còn 0, không giật.
+- Chơi cấp 3 và cấp 24 tới lúc thua, xem bảng cuối, đồ vào túi: không lỗi. Cấp 28 cả bốn hệ, 30 giây mỗi hệ: khung dài nhất 20, 19, 29, 27 mili giây, không khung nào quá 35.
 
 ## Tranh truyện, bản 90
 - Thay 13 tranh bản vẽ lại, hết nửa dưới đen: 101c 101d 103c 104c 104d 105c 106c 110c 203c 204c 303c 304c 304d.
