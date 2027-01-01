@@ -4,11 +4,16 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 15:10, 01/01/2027. Mới nhất: bản 77.
-- Vừa xong: mục 32 (tải toàn bộ tài nguyên), phần thêm của mục 33, sửa Trấn Yêu Tháp tầng 41 yếu hơn tầng 40, 15 tranh truyện.
-- **Đang làm: mục 26, trùm tuần** (sửa `logic.js`, `main.js`, `giao-dien.css`). Sẽ lên ba bản nhỏ: luật, màn hình, thưởng và dấu ấn. Chưa dùng được thì chưa hiện nút.
+- 14:35, 01/01/2027. Mới nhất: bản 78.
+- Vừa xong: luật trùm tuần (chưa có nút).
+- **Đang làm: mục 26, trùm tuần** (sửa `logic.js`, `main.js`, `giao-dien.css`). Còn bước 2: màn chờ, đồng hồ, khiên, dấu ấn, rồi mới hiện nút. Xen giữa là một bản tranh truyện.
 - Kế tiếp: phần sót mục 23 và 24. Khôi lỗi chưa làm.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Mục 26 (trùm tuần), bước 1 trên 2: luật, bản 78
+- Chỉ có luật trong `logic.js`, **chưa hiện nút cho người chơi**. Mỗi thứ hai đổi một trong tám trùm và một trong năm luật, 40 tuần mới lặp. Ba phút, máu và công theo cảnh giới.
+- Thắng lần đầu trong tuần: một Pháp bảo có dấu tuần, 5 Canh Tinh, một dấu ấn. Không có linh thạch, đan, linh thảo. Thua không mất gì.
+- Đo bằng bản lưu của máy chơi, 80 trận mỗi cảnh giới: cuối Kết Đan né thắng 73%, cuối Nguyên Anh 61%, cuối Hóa Thần 48%; mới vào mỗi cảnh giới 0%; đứng yên 0 trên 120. Cuối Kết Đan còn dễ hơn mốc 2/3 một chút.
 
 ## Mục 33: chí bảo, linh thú, đòn vũ khí mạnh hơn, bản 76 (bên web sửa)
 - `logic.js`: lắp `va-muc-33.py`. Câu mô tả chí bảo ghi thêm phần trăm công mỗi đòn.
