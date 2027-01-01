@@ -384,7 +384,7 @@ header button{color:#c4cfd4}
 @media(max-height:620px){.dd9 .o9,.dd9 .to .o9{width:44px;height:44px}.dd9 b{font-size:12px}}
 .n-dd .hnf .go{margin-inline:auto}.dd9 .o9 .mx,.dd9 .o9 .pill{width:44px;height:44px;margin:0}.dd9 .o9 .pill{width:36px;height:36px}.dd9 .to .o9 i{transform:scale(1.3)}.tr9.dd9 u svg{position:static;width:20px;height:20px}@media(max-height:620px){.dd9 .o9 i,.dd9 .to .o9 i{transform:scale(.75)}}
 /* hình chiêu của nhân vật chính */
-.ch8{display:block;width:100%;height:100%;border-radius:50%;background:url(img/chieu.webp) calc(var(--i)*25%) calc(var(--h)*100%)/500% 200%}.sk span .ch8{position:absolute;inset:0}.sk [data-k] span{position:relative;overflow:hidden}.sk [data-k] span>i{z-index:1}.cu9 i .ch8{width:88%;height:88%}
+.ch8{display:block;width:100%;height:100%;border-radius:50%;background:url(img/chieu.webp) calc(var(--i)*100%/6) calc(var(--h)*100%)/700% 200%}.sk span .ch8{position:absolute;inset:0}.sk [data-k] span{position:relative;overflow:hidden}.sk [data-k] span>i{z-index:1}.cu9 i .ch8{width:88%;height:88%}
 /* tủ trang phục: năm cột cho đủ một trang */
 #panel .box .skins{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px 0}#panel .box .skins button{font-size:12.5px;line-height:1.2;padding:0 1px 4px!important}#panel .box .skins canvas{width:100%;height:auto}
 /* viên đan: ảnh thật, xanh là Tụ Linh Đan, cam là Phá Cảnh Đan */

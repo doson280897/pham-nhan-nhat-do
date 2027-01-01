@@ -125,18 +125,22 @@
       { name: 'Vạn Kiếm', cd: 9, all: 1, mul: 1.7, note: 'Kiếm rơi quanh người' },
       { name: 'Hộ Thể', cd: 15, self: 1, heal: 0.25, buff: ['thu', 5], note: 'Hồi máu, giảm nửa đòn' },
       { name: 'Kiếm Vực', cd: 14, all: 1, mul: 1.3, stun: 1.6, note: 'Choáng quái quanh người' },
-      { name: 'Khai Thiên', cd: 22, one: 1, mul: 6, note: 'Bổ thẳng con mạnh nhất' }] },
+      { name: 'Khai Thiên', cd: 22, one: 1, mul: 6, note: 'Bổ thẳng con mạnh nhất' },
+      { name: 'Tích Tà Thần Lôi', cd: 12, kn: 'loi', mul: 3.2, stun: 0.7, n: 10, note: 'Sét vàng nhảy qua 10 con' },
+      { name: 'Đại Canh Kiếm Trận', cd: 24, kn: 'tran', mul: 0.9, t: 6, note: 'Vòng kiếm theo người chém 6 giây' }] },
     { id: 'van', name: 'Nam Cung Uyển', job: 'Châm tu', need: 1, atk: 0.92, hp: 0.86, spd: 25, crit: 12, say: 'Đánh nhanh, máu mỏng', skills: [
       { name: 'Phi Châm', cd: 3.6, mul: 2, brk: 3.2, stun: 1.6, note: 'Phóng xuyên một đường, phá gồng' },
       { name: 'Mưa Hoa', cd: 9, all: 1, mul: 0.9, psn: 1.5, note: 'Quái quanh người trúng độc' },
       { name: 'Ảnh Bộ', cd: 14, self: 1, heal: 0.12, buff: ['ne', 3.5], note: 'Né mọi đòn 3,5 giây' },
       { name: 'Thiên La', cd: 13, all: 1, mul: 0.9, stun: 1.3, psn: 1, note: 'Choáng và độc quanh người' },
-      { name: 'Đoạt Mệnh', cd: 19, one: 1, mul: 5, note: 'Nhắm con mạnh nhất' }] },
+      { name: 'Đoạt Mệnh', cd: 19, one: 1, mul: 5, note: 'Nhắm con mạnh nhất' },
+      { name: 'Nguyệt Luân', cd: 11, kn: 'trang', mul: 2.5, t: 1.5, note: 'Trăng khuyết bay ra rồi quay về' },
+      { name: 'Tố Nữ Luân Hồi', cd: 23, kn: 'hut', mul: 7, heal: 0.15, t: 1.2, note: 'Hút quái lại rồi nổ, hồi máu' }] },
   ];
   // Thang tu vi: Luyện Khí có 13 tầng, mỗi đại cảnh giới sau có 4 tiểu cảnh giới.
   const REALMS = ['Luyện Khí', 'Trúc Cơ', 'Kết Đan', 'Nguyên Anh', 'Hóa Thần', 'Luyện Hư', 'Hợp Thể', 'Đại Thừa', 'Chân Tiên', 'Kim Tiên', 'Thái Ất', 'Đại La', 'Đạo Tổ'];
-  // Đột phá đại cảnh giới: Trúc Cơ mở chiêu 4, Kết Đan mở chiêu 5, các cảnh giới sau tăng lực mọi chiêu thêm 8%.
-  const SKN = lv => lv ? Math.min(5, 3 + realm(lv)) : 1, SKP = lv => 1 + 0.08 * Math.max(0, realm(lv) - 2);
+  // Đột phá đại cảnh giới: mỗi lần mở thêm một chiêu, tới Hóa Thần đủ bảy; từ Nguyên Anh mọi chiêu còn mạnh thêm 8%.
+  const SKN = lv => lv ? Math.min(7, 3 + realm(lv)) : 1, SKP = lv => 1 + 0.08 * Math.max(0, realm(lv) - 2);
   const SUBS = ['sơ kỳ', 'trung kỳ', 'hậu kỳ', 'đại viên mãn'];
   const QI = 13, LASTLV = QI + (REALMS.length - 1) * SUBS.length, MAXLV = QI + 4 * SUBS.length; // phần hạ giới dừng ở Hóa Thần đại viên mãn; LASTLV để dành cho Linh Giới
   const realm = lv => lv <= QI ? 0 : 1 + Math.floor((lv - QI - 1) / 4);
@@ -217,10 +221,11 @@
   // Trong một map, hạ đủ quái là qua một đợt. Ba loại đợt thay phiên: nhiều đan, nhiều trang bị, rồi tới trùm (có trứng, linh nhục).
   // Cấp trang bị rớt không vượt quá sức của cảnh giới đang có, dù đánh sâu tới đâu.
   const gearCap = lv => lv <= QI ? 1 + Math.floor(lv * 0.55) : [9, 11, 12, 14, 15, 16, 17, 18, 19, 21, 23, 26, 27, 28, 29, 30][lv - QI - 1] || 30;
+  const KN6 = 1.06, KN7 = 1.14; // quái vùng Nguyên Anh, Hóa Thần dày máu hơn để cân với hai chiêu lớn
   function stage(i, k, h = MAPS[i].h || 0) {
     const M = MAPS[i], z = M.z + (k - 1) * M.step, q = (z - 11) / 4, low = z < 10.5, qh = (z + h - 11) / 4;
     return { i, k, kind: (k - 1) % 3, tier: M.tier, name: M.name, bg: M.bg, foes: [M.foes[(k - 1) % 2], M.foes[(k - 1) % 2], M.foes[k % 2]], boss: k % BOSSAT ? null : M.boss,
-      H: (low ? 32 * Math.pow(1.5, z - 1) : 2300 * Math.pow(2.42, qh)) * (1 + 0.85 * i / 7), A: low ? 5.5 * Math.pow(1.43, z - 1) : 300 * Math.pow(2.4, qh),
+      H: (low ? 32 * Math.pow(1.5, z - 1) : 2300 * Math.pow(2.42, qh)) * (1 + 0.85 * i / 7) * (i > 5 ? KN7 : i > 2 ? KN6 : 1), A: low ? 5.5 * Math.pow(1.43, z - 1) : 300 * Math.pow(2.4, qh),
       xp: low ? 5 * (1 + 0.35 * (z - 1)) : 17 * Math.pow(1.32, q), st: low ? 2 + z : 10 * Math.pow(1.6, q), lv: Math.min(M.gear[1], M.gear[0] + Math.floor((k - 1) / 2)) };
   }
   // Trấn Yêu Tháp: năm tầng một khu, mỗi khu là một vùng đất, tầng thứ năm là trùm. Qua tầng nào ghi tầng đó (st.thap), hết 40 tầng thì quay lại vùng đầu và mạnh dần mãi
@@ -863,7 +868,7 @@
       this.map = map;
       this.st = st; this.s = heroStats(st); this.K = HEROES[st.hero]; this.buff = { thu: 0, ne: 0, no: 0, si: 0 }; this.bao = Object.fromEntries(Object.keys(BAO).map(k => [k, st.bao[k][0]])); this.tran = null; this.tranCd = 0; this.baoT = { kiem: 4, si: 6, dinh: 0 }; this.giang = [];
       this.hero = { x: 0, y: 0, hp: this.s.hp, max: this.s.hp, cd: 0.4, sh: 0, face: 1, move: 0, safe: 0 };
-      this.n = SKN(st.lv); this.sp = SKP(st.lv); this.cd = [0, 0, 0, 0, 0].slice(0, this.n); this.has = []; // vào trận chỉ có đánh thường; chiêu rút được khi lên cấp trong trận
+      this.n = SKN(st.lv); this.sp = SKP(st.lv); this.cd = Array(this.n).fill(0); this.has = []; this.kns = []; // vào trận chỉ có đánh thường; chiêu rút được khi lên cấp trong trận
       this.time = 0; this.over = null; this.ev = []; this.loot = []; this.dmg = {}; this.src = ''; this.lt = 0; this.ltT = 0; this.ltM = 0; this.sum = { xp: 0, stone: 0, herb: 0, meat: 0, lenh: 0, up: 0, book: [], skin: [], pills: {}, join: [], lost: 0, seed: {}, mat: {}, dew: 0 }; this.soul = st.na;
       for (const k of ['xp', 'stone', 'herb', 'meat', 'lenh', 'kills']) this[k] = 0;
       this.foes = []; this.orbs = []; this.shots = []; this.bolts = []; this.zones = []; this.pools = []; this.chests = []; this.far = 290; this.acts = 0; this.slow = 0; this.mq = []; this.fid = 0; this.spT = 0.3; this.rush = 8; this.chief = null; this.chiefT = 0;
@@ -1018,7 +1023,7 @@
       this.cd[i] = k.cd * (1 - Math.min(40, this.s.cdr) / 100) * Math.pow(0.88, this.b('chieu'));
       if (k.heal) this.heal(h.max * k.heal);
       if (k.buff) this.buff[k.buff[0]] = k.buff[1];
-      const ar = this.area; this.src = 's' + i;
+      const ar = this.area; if (k.kn) return this.kyNang(i, k, h, foe, ar); this.src = 's' + i;
       if (i === 0) { // đâm xuyên một đường, ưu tiên kẻ đang gồng
         const t = this.foes.find(f => !f.dead && f.wind > 0 && d2(f, h) < 380 * 380) || foe, a = Math.atan2(t.y - h.y, t.x - h.x), len = 330 * ar, w = 34 * ar;
         this.emit('cast', { i, k, a, len });
@@ -1041,6 +1046,27 @@
       }
       this.src = '';
       return true;
+    }
+    /* bốn chiêu lớn. Sét nhảy tính ngay; ba chiêu còn lại sống vài giây trong this.kns, mỗi bước tính một lần ở knTick */
+    kyNang(i, k, h, foe, ar) {
+      const o = { i, k, kn: k.kn, x: h.x, y: h.y, t: 0, d: k.t || 0, ar };
+      if (k.kn === 'loi') { const P = [], da = new Set(); let t = foe; while (t && P.length < k.n) { P.push(t); da.add(t); let b = null, m = (190 * ar) ** 2; for (const f of this.foes) if (!f.dead && !da.has(f)) { const d = d2(f, t); if (d < m) { m = d; b = f; } } t = b; } o.p = P.map(f => [f.x, f.y]); this.emit('cast', o); this.src = 's' + i; P.forEach((f, j) => { this.stun(f, k.stun); this.hit(f, k.mul * 0.95 ** j * this.sp, 'lan', 6); }); this.src = ''; return true; }
+      if (k.kn === 'tran') { o.r = 150 * ar; o.n = 0; }
+      if (k.kn === 'trang') { o.a = Math.atan2(foe.y - h.y, foe.x - h.x); o.L = 310 * ar; o.r = 52 * ar; o.da = [new Set(), new Set()]; }
+      if (k.kn === 'hut') { const c = this.near(h.x, h.y, 300).slice(0, 24); let b = foe, m = -1; for (const f of c) { let n = 0; for (const g of c) if (d2(f, g) < 14400) n++; if (n > m) { m = n; b = f; } } o.x = b.x; o.y = b.y; o.r = 200 * ar; }
+      this.kns.push(o); this.emit('cast', o); return true;
+    }
+    knTick(dt) {
+      const h = this.hero; if (!this.kns.length) return;
+      for (const o of this.kns) { o.t += dt; this.src = 's' + o.i; const k = o.k;
+        if (o.kn === 'tran') { o.x = h.x; o.y = h.y; if (o.t >= (o.n + 1) * 0.3) { o.n++; for (const f of this.near(h.x, h.y, o.r)) this.hit(f, k.mul * this.sp, 'lan', 2); } }
+        else if (o.kn === 'trang') { // đi thẳng ra rồi bay về chỗ nhân vật đang đứng, mỗi lượt trúng mỗi con một lần
+          const u = Math.min(1, o.t / o.d), v = u > 0.5 ? 1 : 0, q = Math.sin(u * Math.PI), bx = o.x0 ??= o.x, by = o.y0 ??= o.y, ox = v ? h.x + (bx - h.x) * (1 - u) * 2 : bx, oy = v ? h.y + (by - h.y) * (1 - u) * 2 : by, w = Math.sin(u * Math.PI * 2) * 46;
+          o.x = ox + Math.cos(o.a) * o.L * q - Math.sin(o.a) * w; o.y = oy + Math.sin(o.a) * o.L * q + Math.cos(o.a) * w;
+          for (const f of this.near(o.x, o.y, o.r)) if (!o.da[v].has(f)) { o.da[v].add(f); this.hit(f, k.mul * this.sp, 'lan', 8); } }
+        else { for (const f of this.near(o.x, o.y, o.r * 1.25)) if (!f.f.boss) { const dx = o.x - f.x, dy = o.y - f.y, l = Math.hypot(dx, dy) || 1, m = Math.min(Math.max(0, l - 12), (f.chief ? 90 : 230) * dt); f.x += dx / l * m; f.y += dy / l * m; }
+          if (o.t >= o.d) { this.emit('hutno', { x: o.x, y: o.y, r: o.r }); for (const f of this.near(o.x, o.y, o.r)) this.hit(f, k.mul * this.sp, 'no', 26); } } }
+      this.src = ''; this.kns = this.kns.filter(o => o.t < o.d);
     }
     escort(dt) { // đồng hành và linh thú: có quái trong vòng quanh nhân vật thì tự chạy tới đánh, mỗi người một con; hết quái hoặc đi quá xa thì về đội hình
       const h = this.hero, T = this.trail, RA = 330, XA = 380, OFF = [[-96, 6], [96, 6], [-60, 68], [60, 68], [-78, -62], [78, -62], [0, 92]];
@@ -1273,7 +1299,7 @@
       if (this.over || this.choice) return;
       const h = this.hero; this.time += dt; if (this.tuan) this.im = Math.hypot(mx, my) > 0.1 ? 0 : (this.im || 0) + dt; if (this.tuan && this.time > TUANG) { this.het = 1; this.over = 'lose'; this.emit('lose'); return; }
       for (let i = 0; i < this.n; i++) this.cd[i] = Math.max(0, this.cd[i] - dt);
-      this.tranTick(dt); for (const k in this.buff) this.buff[k] = Math.max(0, this.buff[k] - dt);
+      this.tranTick(dt); this.knTick(dt); for (const k in this.buff) this.buff[k] = Math.max(0, this.buff[k] - dt);
       h.safe -= dt;
       // tay điều khiển được làm mềm: tăng tốc và dừng trong khoảng một phần mười giây, đổi hướng không giật
       { const q = Math.min(1, dt * (mx || my ? 60 : 30)); this.ix = (this.ix || 0) + (mx - (this.ix || 0)) * q; this.iy = (this.iy || 0) + (my - (this.iy || 0)) * q; if (!mx && !my && Math.hypot(this.ix, this.iy) < 0.12) this.ix = this.iy = 0; mx = this.ix; my = this.iy; }

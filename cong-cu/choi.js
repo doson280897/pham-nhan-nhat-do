@@ -23,7 +23,7 @@ function run(st,map,hard,maxT){const B=new L.Arena(st,map,hard);let mx=0,my=0,k=
   if(k++%HZ===0){[mx,my]=bot(B);if(Math.random()>SK+.15){mx=my=0}}
   B.step(DT,mx,my);
   if(TRAN&&k%15===0&&B.bay&&!B.tran&&B.near(B.hero.x,B.hero.y,220).length>3)B.bay();
-  if(k%6===0){const h=B.hero,m=B.near(h.x,h.y,200).length,w=B.foes.some(f=>f.wind>0),big=B.foes.some(f=>(f.chief||f.elite)&&Math.hypot(f.x-h.x,f.y-h.y)<330);if(w||m>4)B.cast(0);if(m>6||big){B.cast(1);B.cast(3);B.cast(4)}if(h.hp<h.max*.6)B.cast(2)}
+  if(k%6===0){const h=B.hero,m=B.near(h.x,h.y,200).length,w=B.foes.some(f=>f.wind>0),big=B.foes.some(f=>(f.chief||f.elite)&&Math.hypot(f.x-h.x,f.y-h.y)<330);if(w||m>4)B.cast(0);if(m>6||big){B.cast(1);B.cast(3);B.cast(4);B.cast(6)}if(m>3||big)B.cast(5);if(h.hp<h.max*.6)B.cast(2)}
   B.ev.length=0}
  const o={z:B.z,t:B.time,win:B.over!=='lose',kills:B.kills};B.finish();return o}
 function up(st){ // lam moi viec nen lam
