@@ -1146,7 +1146,7 @@ function drawSpoils(dt, X, Y) {
 
 /* phi kiếm dưới chân: hướng theo đường đi, sau đuôi là vệt sáng */
 function ride(x, y, l, al, q, ox, oy, bare, me) { const k = ['#9fe8d8', '#9fe8d8', '#7fe0ff', '#ffc46a', '#c79bff', '#ffd98a'][rlm()] || '#7fe0ff', h = B.hero; let a = me ? me.a : A.ang ?? (h.face < 0 ? Math.PI : 0); c.setTransform(q, 0, 0, q, ox, oy); c.save(); c.translate(x, y); c.scale(1, .55); c.globalAlpha = Math.min(1, al * 1.6); const sy = Math.atan2(Math.sin(a), Math.cos(a)); if (me ? me.v > .15 : h.move) V.fx.streak(c, 0, 0, sy, l * (me ? .9 + me.v * 1.7 : 1.9), l * .3, k, al * .8); V.fx.glow(c, 0, 0, l * 1.3, k, al * .5); c.globalAlpha = Math.min(1, al * 1.6); if (!bare) V.fx.blade(c, 0, 0, sy, l * 1.25); c.restore(); c.globalAlpha = 1; }
-const BC = { tac: '#ff7a4a', phap: '#ff5ad0', thiem: '#ff7a1f', yeu: '#ff5a8a', ala: '#8aff5a', bp: '#6fd0ff', chu: '#b06aff', su: '#8aff5a' };
+const BC = { hon: '#8affd0', tac: '#ff7a4a', phap: '#ff5ad0', thiem: '#ff7a1f', yeu: '#ff5a8a', ala: '#8aff5a', bp: '#6fd0ff', chu: '#b06aff', su: '#8aff5a' };
 const HC = { set: '#b9b4ff', hoa: '#ff9a3c', bang: '#bff0ff', kiem: '#9fe8ff', gio: '#ffb3dc', phu: '#d9ffe8' };
 const TINTED = { hoa: 1, bang: 1, set: 1 };
 function events() {
@@ -1191,6 +1191,7 @@ function events() {
     else if (e.type === 'book') { spill(e.f || h, '#5ff0d0', 3, ''); feed(sachI(e.k), L.ARTBOOK[e.k].name, '#9ff2df'); chime([523, 784, 1047]); }
     else if (e.type === 'evo') { big({ t: 0, s: L.EVO[e.k].name, c: '#ffd84a' }); flash = .6; call9(e.k + '_lon', 1); chime([523, 659, 784, 1047, 1319]); }
     else if (e.type === 'zone') { big(B.thap ? { t: 0, s: `Tầng ${B.thap + e.z - 1}`, b: B.def.boss ? 'Trùm trấn tháp' : '', c: '#ffe2a0' } : e.z > 1 ? { t: 0, s: `Đợt ${e.z}`, b: B.def.boss ? 'Trùm sắp tới' : '', c: '#fff' } : { t: 0, s: 'Đợt 1', b: '', c: '#fff' }); }
+    else if (e.type === 'tai') { const [s, c] = { suong: ['Huyết vụ dâng lên', '#9ce87a'], song: ['Sóng dữ ập tới', '#8fe0f0'], loc: ['Lốc xoáy kéo đến', '#e8d3a0'], nham: ['Dung nham trào lên', '#ff9a5c'], hon: ['Oan hồn vây tới', '#a8f0d0'], da: ['Núi lở, đá rơi', '#e0d6c4'], tuyet: ['Bão tuyết nổi lên', '#cfeaff'] }[e.k]; note(s, c); V.am.play(e.k === 'song' || e.k === 'loc' || e.k === 'tuyet' ? 'phong' : 'gam', .5); if (e.k === 'da' || e.k === 'nham') shake = Math.max(shake, .5); }
     else if (e.type === 'rush') { note('Cả đàn đang ùa vào', '#ff9a85'); beep(90, 60, .5, 'sawtooth', .06); }
     else if (e.type === 'meet') { big({ t: 0, s: L.MEET[e.k] + (f ? ' ' + f.f.name : '') + '!', b: { dong: 'Theo mũi tên xanh để tới', thuong: 'Theo mũi tên xanh để mua đồ', hiem: 'Hạ nó để lấy đồ bộ', kiep: 'Né các vòng sét' }[e.k], c: e.k === 'kiep' ? '#c9b8ff' : '#8ff0d0', d: 2.4 }); chime(e.k === 'kiep' ? [220, 185, 147] : [523, 659, 988]); }
     else if (e.type === 'poi') { const c0 = { ruong: '#ffd35c', tuyen: '#7ff0c0', bia: '#ff8a4a', thao: '#9be87a' }[e.t]; V.fx.ring(e.x, e.y, 60, c0); feed({ ruong: mx(0), thao: mx(1) }[e.t] || '', { ruong: 'Linh thạch', tuyen: 'Hồi 35% máu', bia: 'Công +50%, 8 giây', thao: 'Linh thảo' }[e.t], c0); chime([523, 784, 1047]); }
@@ -1365,6 +1366,7 @@ function arena(dt) {
   for (const s of B.shots) if (!s.mul && s.w === 1) blit(shotSp(1), X(s.x), Y(s.y), 1, s.a);
   c.setTransform(q, 0, 0, q, ox, oy);
   for (const s of B.shots) if (s.mul) V.fx.shot(c, s, s.col, time);
+  V.fx.tro(c, B.tro, time, calm); for (const o of B.zones) if (o.da) V.fx.roi(c, o, time);
   for (const b of B.bolts) V.fx.glow(c, b.x, b.y - 14, b.k === 'tac' ? 40 : 58, BC[b.k] || '#ff2f4f', .9);
   c.globalCompositeOperation = 'lighter'; for (const b of B.bolts) { const k = BC[b.k] || '#ff4f5a', a = Math.atan2(b.vy, b.vx); V.fx.streak(c, b.x, b.y - 14, a, 44, 18, k); if (b.k === 'tac') { V.fx.blade(c, b.x, b.y - 14, a + time * 16, 34); continue; } c.globalCompositeOperation = 'lighter'; c.drawImage(V.fx.mote(k), b.x - 13, b.y - 27, 26, 26); } c.globalCompositeOperation = 'source-over';
   if (A.dinh > 0) { // Hư Thiên Đỉnh giáng xuống trên đầu rồi tan
@@ -1375,7 +1377,7 @@ function arena(dt) {
   for (let i = fx.length; i--;) { const e = fx[i]; e.t += dt; const p = e.t / e.d; if (p >= 1) { fx.splice(i, 1); continue; } drawFx(e, p); }
   c.globalAlpha = 1;
   // HUD
-  c.setTransform(D, 0, 0, D, 0, 0); air(cx, cy); V.canh.D(D); V.canh.weather(c, W, H, cx, cy, z, time, L.MAPS[B.map].id, calm);
+  c.setTransform(D, 0, 0, D, 0, 0); air(cx, cy); V.canh.D(D); V.canh.weather(c, W, H, cx, cy, z, time, L.MAPS[B.map].id, calm); if (B.tro?.k === 'tuyet') V.fx.bao(c, W, H, time, Math.min(1, B.tro.t, 6.5 - B.tro.t));
   if (B.chief) { bar(W * .3, 62, W * .4, B.chief.hp / B.chief.max, '#e2553d', 9); txt(B.chief.f.boss ? B.chief.f.name : 'Thủ lĩnh ' + B.chief.f.name, W / 2, 88, 13, '#fff'); }
   for (const f of B.foes) if (f.chief || f.elite) { const dx = f.x - cx, dy = f.y - cy; if (Math.abs(dx) > W / z / 2 || Math.abs(dy) > H / z / 2) { const a = Math.atan2(dy, dx), x = Math.min(W - 24, Math.max(24, W / 2 + Math.cos(a) * W)), y = Math.min(H - 150, Math.max(110, H * .47 + Math.sin(a) * H * .4)); c.save(); c.translate(x, y); c.rotate(a); V.f(c, 'M12 0L-8 -9L-3 0L-8 9Z', f.chief ? '#ff5a3c' : '#ffc53d', 2); c.restore(); } }
   if (B.meet && (B.meet.k === 'dong' || B.meet.k === 'thuong')) { const dx = B.meet.x - cx, dy = B.meet.y - cy, l = Math.hypot(dx, dy); if (l > 130) { const a = Math.atan2(dy, dx), R = Math.min(l * z - 50, W * .33), x = W / 2 + Math.cos(a) * R, y = H * .47 + Math.sin(a) * R; c.save(); c.translate(x, y); c.rotate(a); V.f(c, 'M18 0L-12 -13L-5 0L-12 13Z', '#5ff0c0', 3); c.restore(); } }

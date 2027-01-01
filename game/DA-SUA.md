@@ -37,3 +37,7 @@ Hiện con đã hạ mình và một nút nâng việc lợi nhất.
 
 ## 6. Loạn Tinh Hải: xong, bản 49
 Nền mới là bãi cát ướt với lạch nước nông có viền bọt.
+
+## 14. Mối nguy từng vùng: xong, bản 49
+Từ đợt hai, khoảng hai mươi giây một lần, luôn báo trước, không ra lúc đánh trùm, không có trong tháp (`tai` trong logic.js). Huyết Sắc: huyết vụ độc. Loạn Tinh Hải: sóng quét, cuốn cả quái. Mộ Lan: lốc đuổi, hút quái. Trụy Ma Cốc: dung nham. Đại Tấn: oan hồn đuổi theo. Côn Ngô Sơn: đá rơi, trúng cả quái. Tiểu Cực Cung: bão tuyết làm chậm. Thiên Nam để yên cho người mới.
+Xem nhanh: trong console `__game.B.enter(2); __game.B.troT = 0`.
