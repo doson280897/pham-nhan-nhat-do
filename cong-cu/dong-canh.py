@@ -64,3 +64,4 @@ for f in glob.glob(f'{D}/*-trum-*.png'):
 for n in('kiem','bang','ngon','nut','lua'):
     if os.path.exists(f'{D}/fx_{n}.png'):luu(Image.open(f'{D}/fx_{n}.png').convert('RGBA'),f'fx_{n}',90)
 if os.path.exists(f'{D}/hx-day-leo.png'):luu(hop(f'{D}/hx-day-leo.png').resize((150,170),3),'fx_leo',90)
+for f in glob.glob(f'{D}/**/sach.png',recursive=True):luu(Image.open(f).convert('RGBA'),'sach',88)

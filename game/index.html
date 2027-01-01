@@ -6,6 +6,14 @@
 <title>Phàm Nhân Nhặt Đồ</title>
 <meta name="claude:search" content="Game tu tiên hành động bằng tiếng Việt, chơi bằng một ngón tay trên điện thoại. Chạy trong một map vô tận, quái ùa vào từng đàn, chọn kĩ năng rồi ghép thành chiêu mới. Thua thì giữ đồ, nâng cấp, đột phá từ phàm nhân tới Hóa Thần, luyện công pháp, chiêu mộ nhân vật phụ, nuôi linh thú, sưu tầm ngoại trang. Survivors-like, roguelite, xianxia.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* điện thoại nằm ngang: cả trang co lại cho đủ cao 560 điểm, không màn nào bị cắt hay phải chia trang */
+(() => {
+  const m = document.querySelector('meta[name=viewport]'), goc = m.content; let cu = goc;
+  const co = () => { const w = innerWidth, h = innerHeight, thap = Math.min(screen.width, screen.height) < 560, c = matchMedia('(pointer:coarse)').matches && thap && w > h * 1.2 ? 'width=' + Math.round(560 * w / h) + ',viewport-fit=cover' : goc; if (c !== cu && !(cu !== goc && c !== goc && Math.abs(parseInt(c.slice(6)) - parseInt(cu.slice(6))) < 12)) m.content = cu = c; };
+  co(); addEventListener('resize', co); addEventListener('orientationchange', () => setTimeout(co, 250));
+})();
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Philosopher:wght@700&family=Charm:wght@700&display=swap">
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="img/icon180.jpg">

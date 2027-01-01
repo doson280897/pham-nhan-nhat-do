@@ -25,9 +25,9 @@ S.do = () => {
 /* các huy hiệu nổi trên cảnh: chia đều khoảng trống thật giữa mục nhỏ ở trên và hàng nút ở dưới; chật thì cùng nhỏ lại */
 S.xep = () => {
   const N = [...document.querySelectorAll('#panel>.node,#panel>.duyen9')]; if (!N.length) { S.node = {}; return; }
-  const { T, B, W } = S.o;
+  const { T, B } = S.o, pr = $('#panel').getBoundingClientRect(), lechP = pr.left - app.getBoundingClientRect().left, rongP = pr.width; // màn rộng thì bảng nút hẹp hơn màn và nằm giữa
   const L = N.map(e => ({ e, k: e.dataset.a.replace('up:', ''), x: parseFloat(e.style.left) / 100, y: +(e.dataset.y ||= parseFloat(e.style.top)), h: e.offsetHeight, i: (e.querySelector(':scope>i') || e).offsetHeight, duy: e.classList.contains('duyen9') })), tr = L[0].e.classList.contains('lg');
-  const dat2 = (o, tam, z) => { o.e.style.scale = z < 1 ? z : ''; o.e.style.top = tam + 'px'; o.e.style.marginTop = o.duy ? '0' : -o.i / 2 + 'px'; o.e.style.transformOrigin = o.duy ? '50% 50%' : `50% ${o.i / 2}px`; S.node[o.k] = [o.x * W, tam]; };
+  const dat2 = (o, tam, z) => { o.e.style.scale = z < 1 ? z : ''; o.e.style.top = tam + 'px'; o.e.style.marginTop = o.duy ? '0' : -o.i / 2 + 'px'; o.e.style.transformOrigin = o.duy ? '50% 50%' : `50% ${o.i / 2}px`; S.node[o.k] = [lechP + o.x * rongP, tam]; };
   S.node = {};
   if (tr) { // so le hai bên: mỗi cái cách cái cùng bên hai nấc
     L.sort((p, q) => p.y - q.y); const h = Math.max(...L.map(o => o.h)), n = L.length, z = Math.min(1, (B - T) / (h + (n - 1) * (h + 10) / 2)), b = (B - T - h * z) / Math.max(1, n - 1); L.forEach((o, i) => dat2(o, T + b * i + (o.duy ? h * z / 2 : o.i * z / 2), z));

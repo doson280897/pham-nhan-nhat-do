@@ -872,7 +872,7 @@
       this.n = SKN(st.lv); this.sp = SKP(st.lv); this.cd = Array(this.n).fill(0); this.has = []; this.kns = []; // vào trận chỉ có đánh thường; chiêu rút được khi lên cấp trong trận
       this.time = 0; this.over = null; this.ev = []; this.loot = []; this.dmg = {}; this.src = ''; this.lt = 0; this.ltT = 0; this.ltM = 0; this.sum = { xp: 0, stone: 0, herb: 0, meat: 0, lenh: 0, up: 0, book: [], skin: [], pills: {}, join: [], lost: 0, seed: {}, mat: {}, dew: 0 }; this.soul = st.na;
       for (const k of ['xp', 'stone', 'herb', 'meat', 'lenh', 'kills']) this[k] = 0;
-      this.foes = []; this.orbs = []; this.shots = []; this.bolts = []; this.zones = []; this.pools = []; this.chests = []; this.far = 290; this.acts = 0; this.slow = 0; this.mq = []; this.fid = 0; this.spT = 0.3; this.rush = 8; this.chief = null; this.chiefT = 0;
+      this.foes = []; this.orbs = []; this.shots = []; this.bolts = []; this.zones = []; this.pools = []; this.chests = []; this.far = 290; this.rong = this.cao = 0; this.acts = 0; this.slow = 0; this.mq = []; this.fid = 0; this.spT = 0.3; this.rush = 8; this.chief = null; this.chiefT = 0;
       this.orb = 0; this.rank = 1; this.need = 2; this.boon = {}; this.evo = {}; this.choice = null; this.spin = 0; this.setT = 2; this.hoaT = 1; this.bangT = 3; this.auraT = 0;
       this.help = []; const tm = 1 + 0.1 * book(st, 'tam');
       team(st).forEach((c, i) => c.roots.forEach((x, j) => this.help.push({ who: i, name: ROOTS[x].sk, fx: ROOTS[x].fx, p: ROOTS[x].p * cPow(c) * tm, cd: ROOTS[x].cd, t: 3 + j * 1.7 + i })));
@@ -901,9 +901,11 @@
     get area() { return 1 + 0.15 * this.b('tam'); }
     near(x, y, rad) { return this.foes.filter(f => !f.dead && (f.x - x) ** 2 + (f.y - y) ** 2 < (rad + f.r) ** 2); }
     closest(rad = 1e9) { let b = null, m = rad * rad; for (const f of this.foes) if (!f.dead) { const d = d2(f, this.hero); if (d < m) { m = d; b = f; } } return b; }
+    // chỗ quái bước vào: vòng tròn ngoài mép trên dưới. Màn rộng (rong: nửa bề ngang thấy được, 0 là màn dọc) thì đẩy ra hẳn ngoài mép, phần lớn về phía trên dưới, số ít từ hai bên
+    cua(a, d = this.far) { const X = Math.cos(a), Y = Math.sin(a), R = this.rong; if (!R || d < this.far - 60 || Math.abs(X) * d > R + 30 || Math.abs(Y) * d > this.cao + 20) return [X * d, Y * d]; return Math.abs(X) > 0.9 ? [Math.sign(X) * (R + 40 + d - this.far), Y * d] : [X * d, (Y < 0 ? -1 : 1) * (this.cao + 30 + Math.max(0, d - this.far))]; }
     add(k, o = {}) { // quái vào từ ngoài màn hình
       const f = FOES[k], h = this.hero; let x, y; const a = o.a ?? rnd() * 6.283;
-      x = h.x + Math.cos(a) * (o.d || this.far); y = h.y + Math.sin(a) * (o.d || this.far);
+      [x, y] = this.cua(a, o.d); x += h.x; y += h.y;
       const hp = Math.round(this.def.H * f.hp * (o.hp || 0.5) * (this.tuan && !o.chief ? 0.1 : 1)), e = { id: this.fid++, k, f, x, y, hp, max: hp, atk: this.def.A * f.atk * (o.atk || 0.62) * this.ease, sp: f.sp * between(0.9, 1.12) * (o.sp || 1), r: f.r * (o.big || 1), big: o.big || 1, chief: !!o.chief, elite: !!o.elite, hc: 0, stun: 0, wind: 0, act: 2.5, n: 0, psn: 0, pd: 0, pt: 0, face: 1, dead: false };
       this.foes.push(e); return e;
     }
@@ -1322,14 +1324,14 @@
         if (f.f.boss ? this.boss(f, dt) : (f.chief || f.elite) && this.brain(f, dt)) continue;
         if (f.mv ? this.moving(f, dt) : !f.chief && !f.elite && this.trick(f, dt)) { if (this.over) return; continue; }
         let dx = h.x - f.x, dy = h.y - f.y; const d = Math.hypot(dx, dy) || 1;
-        if (d > this.far + 380) { const a = rnd() * 6.283; f.x = h.x + Math.cos(a) * this.far; f.y = h.y + Math.sin(a) * this.far; continue; }
+        if (d > Math.max(this.far, this.rong) + 380) { const [x, y] = this.cua(rnd() * 6.283); f.x = h.x + x; f.y = h.y + y; continue; }
         if (Math.abs(dx) > 10) f.face = dx < 0 ? -1 : 1;
         if (!f.f.boss && f.f.shoot && d < 300 && d > 60 && this.bolts.length < 14 && (f.sh = (f.sh ?? f.f.shoot * rnd()) - dt) <= 0) { f.sh = f.f.shoot; this.fan(f, f.k === 'yeu' ? 3 : 1, 0.26, 150, 1.2); } // quái đánh xa, bắn chậm để né được
         if (d < f.r + 21) { if (f.hc <= 0) { f.hc = 0.8; this.strike(f.atk, false, f); if (this.over) return; } }
         else {
           let ux = dx / d, uy = dy / d;
           if (f.av > 0) { f.av -= dt; ux = ux * 0.35 - f.ny * f.side; uy = uy * 0.35 + f.nx * f.side; const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l; }
-          const sp = f.sp * (f.ghost > 0 ? 1.7 : 1); f.x += ux * sp * dt; f.y += uy * sp * dt;
+          const sp = f.sp * (f.ghost > 0 ? 1.7 : 1) * (this.rong && d > this.far + 40 ? 2 : 1); f.x += ux * sp * dt; f.y += uy * sp * dt;
         }
         const cx = Math.floor(f.x / C) + 1e5, cy = Math.floor(f.y / C) + 1e5; let c = 0;
         for (let i = -1; i < 2 && c < 6; i++) for (let j = -1; j < 2 && c < 6; j++) { const a = G.get((cx + i) * 1e6 + cy + j); if (a) for (const o of a) if (o !== f && !o.dead) { const ex = f.x - o.x, ey = f.y - o.y, q = ex * ex + ey * ey, R = (f.r + o.r) * 0.85; if (q < R * R) { const l = Math.sqrt(q) || 1, p = (R - l) * (f.big > o.big ? 0.05 : 0.3); f.x += (ex || 0.5) / l * p; f.y += ey / l * p; if (++c > 5) break; } } }
