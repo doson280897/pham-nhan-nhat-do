@@ -1151,7 +1151,7 @@ const manSp = (id, sw, o, z, key) => sprite('m' + id + sw + key + z, 180, 170, 9
 /* nhân vật chính trong trận dựng từ đúng tấm ảnh ở Sảnh, thu nhỏ thật mịn và viền sáng nhẹ cho nổi khỏi nền */
 /* dáng thật của nhân vật chính: 0 đứng, 1-3 chạy, 4-5 đánh, 6 cưỡi kiếm. Vũ khí vẽ vào đúng bàn tay */
 // đồ đang mặc -> ảnh: ao = bộ của áo (không có bộ thì áo thường), vk = kiểu vũ khí (cột trong mon.webp)
-function mac9() { const [v, a, m, g] = st.eq, bo = x => x ? x.b && L.SETS[x.b] ? x.b : 'thuong' : ''; V.lead.ao = a ? 'bo' + bo(a) : ''; V.lead.mu = bo(m); V.lead.giay = bo(g); V.lead.vk = v ? V.mon(v)[0] : -1; }
+function mac9() { const [v, a, m, g] = st.eq, bo = x => x ? x.b && L.SETS[x.b] ? x.b : 'thuong' : ''; const ngheo = L.realm(st.lv) < 1; V.lead.ao = a ? 'bo' + bo(a) : ngheo ? 'bothuong' : ''; V.lead.mu = bo(m) || (ngheo ? 'thuong' : ''); V.lead.giay = bo(g); V.lead.vk = v || ngheo ? V.mon(v || { s: 0, w: st.path, r: 0 })[0] : -1; } // tay trắng ở Phàm nhân, Luyện Khí thì mặc vải thô, cầm vũ khí thường
 // một chỗ quyết định diện mạo cho cả Sảnh, túi đồ lẫn trận: V.lead.now. Ảnh nào chưa gỡ được vũ khí thì tạm lấy thân áo kiếm của người đó
 const chayThat = () => { const r = window.THAN[TK() + 'x1']; return !!r && (!r[9] || !!V.get(r[9])); };
 const TK = () => { const n = V.lead.now(st.hero, rlm()).split('_')[0]; const o = n.replace(/w\d(k\d+)?$/, ''); return window.THAN[n] ? n : window.THAN[o] ? o : st.hero ? 'nv1w0' : 'nv0'; }, posed = () => !!V.get('than') && !!V.get(window.THAN[TK()][9] || 'than');
