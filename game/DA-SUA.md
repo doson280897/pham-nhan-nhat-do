@@ -8,6 +8,9 @@ Dung luyện có hình lò nuốt đồ, Thả đi có hình xích đứt, cả 
 ## 2. Màn Thành tựu khó hiểu: xong, bản 47
 Tám hàng vừa một màn: hình, việc cần làm, thanh tiến độ, bậc, phần thưởng. Nhận được thì lên đầu kèm nút Nhận, xong năm bậc thì mờ và xuống cuối.
 
+## 16. Nút Nhận xấu: xong, bản 50
+Bỏ nút bầu dục, chính phần thưởng là chỗ bấm: linh thạch to, quầng vàng dịu, chữ "Nhận" nhỏ. Chạm thì món bay lên. Nhiệm vụ ngày và Điểm danh dùng cùng kiểu. Chữ "Vượt tổng 5 đợt ở các map" đã đổi.
+
 ## 4. Truyện thiếu tranh: xong phần nền, bản 48
 Cảnh chưa có tranh riêng thì nền là tranh vùng đất của cảnh đó. Ba tranh của Nam Cung Uyển đã lắp (102d, 105d, 110d). Còn 64 cảnh dùng tranh vùng đất.
 
