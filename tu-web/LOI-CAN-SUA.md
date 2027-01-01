@@ -14,20 +14,20 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 39, LÀM TRƯỚC HẾT:** túi đầy thì mất món thưởng Đại yêu. Kèm số máu trùm mới. Laptop không kịp thì cứ bàn giao, bên web làm.
-2. **Hình mới trên Drive** (thư mục `anh`, lấy lại theo tên, chỉ dùng khung chạy khi có file, không có thì giữ hình đứng):
+1. **Hình mới trên Drive** (thư mục `anh`, lấy lại theo tên, chỉ dùng khung chạy khi có file, không có thì giữ hình đứng):
    - **Bên web kiểm ở bản 85: cây, đá, cỏ bảy vùng và ba quái (rắn biển, cóc lửa, sư tử đá) đạt.** Vào đủ bảy vùng, không lỗi, quái không còn mảng đất dưới chân.
    - Vẽ lại, bỏ mảng đất dưới chân, TÊN CŨ: `hs-trum-vkl`, `ml-trum-dtt`, `tm-trum-mth`, `dt-trum-su`, `cn-trum-tst`. Mới: `tn-trum-loi`. Xong thêm: `lt-trum-chu`, `tc-trum-bp`. Ở bản 84, màn Đại yêu đang lộ mảng đất dưới chân Ngân Sí Dạ Xoa.
    - Quái bước đi: `<quái>-chay-1.png`, `-chay-2.png`, cùng khung và chân với `<quái>.png`. Lúc đi thì đổi lần lượt `<quái>`, `-chay-1`, `<quái>`, `-chay-2`, mỗi khung khoảng 130 mili giây. Có rồi: `tn-quai-tac`, `tn-quai-soi`. Tối nay thêm 24 loại và 6 trùm. Hồn, rắn, cóc, cua, nhện (`lt-quai-cua`, `hs-quai-trung` và loại 2) không có, giữ hình đứng.
    - Đồng hành chạy: `dh-<x>-chay-1..4.png`, cùng khung với `dh-<x>-tran.png`. Có rồi: `dh-mong`, `dh-ngan`. 26 người còn lại khoảng 16:20 tới 17:40.
    - 27 tranh truyện cũ nửa dưới đen vẽ lại, giữ tên, sau 15:40. 21 vật nhìn từ trên cho bảy vùng.
-3. **Mục 23 và 24, phần còn sót.** Xem dòng kiểm ở hai mục đó.
-4. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi.
-5. **Hết việc thì ghi bàn giao** ở đầu `game/DA-SUA.md`, bên web làm tiếp.
+2. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi.
+3. **Hết việc thì ghi bàn giao** ở đầu `game/DA-SUA.md`, bên web làm tiếp.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
 
-## 39. Túi đầy thì mất món thưởng Đại yêu (LÀM TRƯỚC HẾT)
+## 39. Túi đầy thì mất món thưởng Đại yêu
+
+**Bên web kiểm ở bản 88: đạt.** Túi 60/60, thắng bốn lần ở bốn bản lưu, lần nào món dấu tuần cũng còn. Máu mới, 32 trận né: Kết Đan thắng 13, Nguyên Anh thắng 10, đứng yên 0 trên 16. Giữ số này.
 
 Kiểm ở bản 84: bản lưu cuối Nguyên Anh, túi 60/60, hạ Đại yêu lần đầu trong tuần. Bốn lần thắng thì ba lần món Pháp bảo dấu tuần biến mất, chỉ còn mấy trăm linh thạch. `addItem()` khi túi đầy bỏ món yếu nhất, mà món thưởng không có bộ nên bị coi là yếu nhất. Người chơi lâu thì túi gần như luôn đầy, lại đã tính là nhận thưởng tuần này rồi.
 
@@ -286,6 +286,8 @@ Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để 
 
 ## 23. Tải sẵn phần trận
 
+**Bên web kiểm ở bản 88: gần đạt, khép lại.** Cấp 28, mạng giả 9 Mbps, vào trận ngay: từ 10 giây, 10,4 MB còn 5,8 giây, 6,0 MB. Trang phục tách tấm hiện đúng ở cả hai nhân vật. Không cần làm thêm.
+
 **Bên web kiểm ở bản 71: đạt.** Mạng 4G giả 9 Mbps: người mới bấm được sau 1,9 giây, đã tải 1,42 MB. Còn sót: mở game rồi bấm vào trận ngay thì đợi 10 giây, tải 10,4 MB. Lúc đó cho tải hình của trận trước, nhạc và giọng tải sau, đừng bắt trận đợi âm thanh. Cần: đánh được trong 5 giây.
 
 Lần đầu mở game tải 6,8 MB, vào trận tải thêm 8,9 MB, phần lớn là `am/tran.mp3` (1,5), nhạc map (1,1), `than.webp` (0,9), `am/loi-trum.mp3` (0,7), ảnh map (0,4). Đo ở bản 60.
@@ -294,6 +296,8 @@ Lần đầu mở game tải 6,8 MB, vào trận tải thêm 8,9 MB, phần lớ
 - Đạt khi: ở Sảnh 15 giây rồi vào trận thì tải thêm dưới 1,5 MB; mở lần đầu dưới 4 MB trước khi bấm được.
 
 ## 24. Khựng trong trận
+
+**Bên web kiểm ở bản 88: đạt.** Trụy Ma Cốc, 45 giây, 2.700 khung: khung dài nhất kiếm 17, thương 23 mili giây, không khung nào quá 35.
 
 **Bên web kiểm ở bản 71: gần đạt.** 45 giây mỗi hệ, khoảng 2.700 khung, tính riêng mã game: kiếm 2 khung quá 35 mili giây, cung 1, thương 1, quạt 2, khung giữa chỉ 2,3. Hệ nào cũng có đúng một khung khoảng 70. Tìm khung đó là việc gì rồi làm trước lúc chuyển cảnh.
 
