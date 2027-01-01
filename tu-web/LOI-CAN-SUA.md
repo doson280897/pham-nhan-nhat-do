@@ -27,8 +27,8 @@ Bên web đang làm từ trên xuống, từ 16:25 ngày 01/01/2027.
 2. **Hình mới, tới đâu lắp tới đó.** Lắp xong: tám trùm, ba quái, cây đá bảy vùng, 20 tranh truyện, khung bước của `tn-quai-tac`, `tn-quai-soi`, `dh-mong`, `dh-ngan` (bản 92). Còn đợi:
    - Khung bước của các quái, trùm và 26 đồng hành khác. Có gói mới thì chạy `tu-web/cong-cu/dong-buoc.py`. Hồn, rắn, cóc, cua, nhện giữ hình đứng.
    - Tranh `506c 604c 610c 803c 102d 102c 105d 110d`. Trùm Thiên Nam mới `tn-trum-loi` (hình có rồi, chưa lắp).
-3. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi.
-4. Các mục còn mở ở dưới.
+
+**Các mục khác đã khép lại (16:30, 01/01/2027).** Mục 30 phần B: laptop đã thử, hình bị phủ mờ mà không nhanh hơn, bỏ. Mục 14: mối nguy của vùng nay lấy ít nhất 13% máu mỗi lần trúng, không còn quá nhẹ. Mục 38: soát ở bản 92 trên bốn cỡ máy, mọi màn sạch.
 
 ## 40. Mốc cuối "Kết giao" không ai đạt được
 
