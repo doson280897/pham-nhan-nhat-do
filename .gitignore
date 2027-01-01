@@ -37,6 +37,8 @@
 !/game/app.webmanifest
 !/game/sw.js
 !/game/anh.json
+!/game/tai.json
+!/game/tai.js
 !/game/nhac.js
 !/game/am.js
 !/game/chay.js
