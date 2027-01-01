@@ -4,11 +4,16 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
 ## Laptop báo
 - **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 14:52, 01/01/2027. Mới nhất: bản 80.
-- Vừa xong: trùm tuần (mục 26), chơi được từ Kết Đan.
-- **Đang làm: cây đá mới trên map** (sáu vùng), chỉ đụng `that.js`, hình và một dòng trong `main.js`.
-- Kế tiếp: phần sót mục 23 và 24. Khôi lỗi chưa làm.
+- 15:02, 01/01/2027. Mới nhất: bản 81.
+- Vừa xong: mục 36 (bảng chọn chiêu), mục 26 bước 2 (bản 80).
+- **Đang làm, mỗi món một bản:** chỗ sót mục 32, máu trùm tuần (còn quá dễ theo số đo của bên web), cây đá mới, mục 37, phần sót 23 và 24, mục 30 phần B, khôi lỗi.
+- Sau danh sách này laptop nghỉ và giao mã cho bên web. Việc mới xin để bên web làm, trừ lỗi người chơi gặp.
 - Kẹt: không. Cần hỏi người chơi: không.
+
+## Mục 36 (bảng chọn chiêu đè nút) và màn Chí bảo, bản 81
+- Lúc chọn chiêu, nút chiêu và hàng phù ẩn đi, chọn xong hiện lại. Dùng đúng dòng CSS của bên web. Đo ở mười cỡ máy, cấp 5 và cấp 28 đủ năm chiêu, bốn phù (`thu/chon-chieu.py`): không chỗ nào chạm nhau.
+- Màn Chí bảo từ bản 77 thêm một dòng nên chữ đè lên món dưới (lỗi của laptop, `soat.js` báo 15 chỗ). Nay số sát thương thật nằm luôn trong câu mô tả thay cho phần trăm công, hết đè ở mọi cỡ.
+- Chưa thử trên iPhone thật.
 
 ## Mục 26 (trùm tuần), bước 2 trên 2: màn hình và thưởng, bản 80
 - Hành trình có mục **Đại yêu** (từ Kết Đan): hình lớn của trùm tuần này, luật của tuần, thưởng, nút Khiêu chiến. Trong trận có đếm ngược ba phút và thanh khiên. Hạ rồi thì có dấu ấn trong Sổ sưu tập, trang Trùm. Món thưởng có dấu tuần ở góc.
