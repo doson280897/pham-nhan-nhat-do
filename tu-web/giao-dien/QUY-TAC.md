@@ -32,4 +32,12 @@ Người chơi dặn: "nên đồng bộ giữa tất cả các giao diện tron
 
 **Chuyển động**: chỉ `transform` và `opacity`, dưới 0,35 giây. Không thêm gì vào trong trận. Tôn trọng `prefers-reduced-motion`.
 
-**Trước khi đẩy**: xem ở 390x844 và 375x664 (Safari còn khoảng đó). Màn thấp dùng ngưỡng `max-height:730px`. Không cuộn, không chữ đè nhau, đóng được mà không phải chọn, đặt cạnh màn Nhân vật thấy cùng một game.
+**Chỗ đứng: không ghim số theo một máy**
+Người chơi dặn (11:58, 01/01/2027): "bạn phải tự scale theo màn hình chứ, hardcode hoài".
+- Mọi chỗ đứng lấy từ một số đo chung trong `san.js`. Trong JS: `Ve.san.o` (`W`, `H` cỡ thật; `T`, `B` mép trên và dưới của vùng trống; `h` chiều cao vùng trống). Trong CSS: `--tren`, `--duoi`, `--h`, `--H`. Không tự đọc `innerHeight`, `100vh`: mở từ màn hình chính iPhone thì số đó hụt đúng phần tai thỏ.
+- Không đặt gì ngoài khoảng `T` tới `B`. Không có gì nằm dưới thanh dưới.
+- Nhãn đi theo vật: tính từ chân vật, không đặt riêng. Nhãn không chạm vật khác, không chạm nhãn khác.
+- Vật vẽ trên canvas thì thêm khung của nó vào `Ve.san.vat` để máy dò thấy.
+- Chật thì thu nhỏ vật theo `h`, không xếp chồng.
+
+**Trước mỗi lần đẩy**: `node tu-web/giao-dien/cong-cu/soat.js` phải in "Sạch hết". Lệnh mở mọi màn ở mười cỡ máy, từ 375x553 tới 820x1180, gồm cả hai cỡ mở từ màn hình chính iPhone, mất khoảng một phút. Màn mới thì thêm một dòng vào bảng `M` trong file đó. Máy dò không thấy nhân vật và vũ khí vẽ trên canvas, nên vẫn xem bằng mắt: thêm `--anh thu-muc` để lấy ảnh. Không cuộn, đóng được mà không phải chọn, đặt cạnh màn Nhân vật thấy cùng một game.

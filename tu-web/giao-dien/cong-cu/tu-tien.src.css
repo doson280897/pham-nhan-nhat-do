@@ -141,3 +141,22 @@
 @media(prefers-reduced-motion:no-preference){.node.can i,.ng9 .ok i,.hh9 .ok i,.dd9 .nay .o9{animation:tt-tho 1.8s ease-in-out infinite alternate}.q7.nhan9{animation:tt-sang 1.6s ease-in-out infinite alternate;background-size:100% 100%}@keyframes tt-tho{to{transform:scale(1.045)}}@keyframes tt-sang{from{opacity:.78}}}
 /* Safari trên iPhone chỉ còn cao chừng 664: Bốc bảo thu lại cho nút không chui xuống thanh dưới */
 @media(max-height:730px){.pt8.boc .ban9{margin-top:26px;width:min(64vw,32vh)}.ban9 span{transform:rotate(var(--a)) translateX(calc(min(64vw,32vh)*.42)) rotate(calc(var(--a)*-1)) scale(.72)}.pt8.boc .boc9 i{width:42px;height:42px}.pt8.boc .tl9{padding:4px 34px}}
+/* khoảng trống thật, số do san.js đo: không đặt số riêng cho một máy */
+html{height:var(--cao,100%)!important}body{height:100%}
+#app .low{bottom:calc(var(--duoi,108px) + 8px)}#app .pt8{top:calc(var(--tren,62px) + 40px);bottom:calc(var(--duoi,106px) + 6px)}#app.t-ai #panel{padding-bottom:calc(var(--duoi,114px) + 8px)}.t-tui #panel{bottom:var(--duoi,90px)}.sw{top:calc(var(--tren,62px) - 4px)}
+#app.t-ai:not(.bat):not(:has(#veil:not([hidden]))):not(:has(#trieu)):not(:has(#kiep)) #sub{bottom:calc(var(--duoi,104px) + 2px)}
+.pt8.boc::before{bottom:calc(-1*var(--hut,0px))}
+/* túi đồ: hai cột đồ đang mặc nằm gọn giữa mục nhỏ và phần túi */
+.home #gear{top:calc(var(--tren,62px) + 40px);height:calc(40% - var(--tren,62px) - 48px)}#app .col{--s:clamp(28px,calc((var(--H,760px)*.4 - var(--tren,62px) - 48px)/3 - 7px),46px)}
+/* đội: tên không lấn sang người bên */
+.t-dh .nm b{font-size:min(17px,4vw)}
+/* bốc bảo: đĩa lấy phần còn lại sau khi đã chừa chỗ cho chữ và nút */
+.pt8.boc{--bw:clamp(120px,calc(var(--h,600px) - 300px),min(84vw,400px))}#app .pt8.boc .boc9 i{width:clamp(32px,calc(var(--h,600px)*.1),60px);height:clamp(32px,calc(var(--h,600px)*.1),60px)}#app .pt8.boc .boc9 button{padding:0;gap:4px}#app .pt8.boc .tl9{padding:2px 34px}#app .pt8.boc .ban9{width:var(--bw);margin-top:8px}#app .pt8.boc .ban9 span{width:calc(var(--bw)*.2);height:calc(var(--bw)*.2);margin:calc(var(--bw)*-.1);transform:rotate(var(--a)) translateX(calc(var(--bw)*.41)) rotate(calc(var(--a)*-1))}.ban9 span>*{zoom:clamp(.5,calc(var(--h,600px)/620px),1)}#app.t-pt:not(.bat):not(:has(#veil:not([hidden]))):not(:has(#trieu)):not(:has(#kiep)) #sub{top:calc(var(--tren,62px) + 68px)}
+/* nền đầu trang phủ lên cả phần tai thỏ, không để lộ vạch */
+.home header{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.cave span{font-size:var(--f,21px);padding:0 14px}.node,.node.lg{transition:none}
+.boc9 b{text-shadow:0 0 4px #000,0 1px 4px #000,0 0 10px #000}
+/* máy thấp: danh sách dài bớt chữ cho vừa, không đè nhau */
+@media(max-height:620px){.v7 b{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v7 small,.v7 em{font-size:11px;line-height:1.1}.v7 s{margin:2px 0}.h7{zoom:.8}.q7.nhan9{min-height:40px}.nhan9 em{font-size:15px}.tt7{top:66px;bottom:14px}.th9{zoom:.86;bottom:200px}}
+[data-a$=":the"].node{translate:-15px 0}
+#app .kyb button>i{height:min(140px,max(20.6cqw,11.6cqh));bottom:max(1.8cqw,1cqh)}@media(max-height:620px){#app .kyb span{top:6px}}

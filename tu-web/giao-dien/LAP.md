@@ -1,8 +1,8 @@
 # Lắp giao diện Tu Tiên
 
-Một lớp giao diện chung phủ lên mọi màn: huy hiệu đồng cổ khảm ngọc, nút thẻ ngọc viền đồng, chữ thư pháp, bảng lụa mực có núi, nút nguy hiểm màu chu sa. Không sửa dòng nào trong `main.js`, `style.css`, `giao-dien.css`.
+Một lớp giao diện chung phủ lên mọi màn: huy hiệu đồng cổ khảm ngọc, nút thẻ ngọc viền đồng, chữ thư pháp, bảng lụa mực có núi, nút nguy hiểm màu chu sa. `lap.py` không sửa `main.js`, `style.css`, `giao-dien.css`. `va-san.py` có sửa `main.js`: chỗ đứng của các màn lấy từ `san.js`, Động phủ tách từng vật ra khỏi nền. Nếu mã không khớp thì nó báo chỗ và không ghi gì.
 
-1. Từ thư mục gốc: `python -X utf8 tu-web/giao-dien/lap.py`
+1. Từ thư mục gốc: `python -X utf8 tu-web/giao-dien/va-san.py`, rồi `python -X utf8 tu-web/giao-dien/lap.py`, rồi `node tu-web/giao-dien/cong-cu/soat.js`
 2. Mở game xem qua các màn, ghi số bản mới, cập nhật `game/anh.json` bằng cách đẩy như thường, rồi đẩy.
 3. Ghi "Mục 20: xong, bản ..." vào `game/DA-SUA.md`.
 

@@ -12,14 +12,35 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
-2. **Mục 17 rồi 18** (người chơi đã chọn, 11:37 ngày 01/01/2027): luật lắp bằng một lệnh, hình và chữ làm tay.
-3. **Mục 23 và 24:** tải sẵn phần trận, hết khựng.
-4. **Mục 25:** lưu trận đang đánh dở.
-5. **Mục 26:** trùm tuần.
-6. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+1. **Mục 27: chồng chữ, tự co giãn theo màn hình.** Người chơi đang bực chỗ này, làm trước mọi việc. Bốn lệnh.
+2. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
+3. **Mục 17 rồi 18** (người chơi đã chọn, 11:37 ngày 01/01/2027): luật lắp bằng một lệnh, hình và chữ làm tay.
+4. **Mục 23 và 24:** tải sẵn phần trận, hết khựng.
+5. **Mục 25:** lưu trận đang đánh dở.
+6. **Mục 26:** trùm tuần.
+7. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
+
+## 27. Chồng chữ ở Động phủ, chỗ đứng ghim theo một máy (LÀM TRƯỚC HẾT)
+
+Người chơi gửi ảnh Động phủ lúc 11:58, 01/01/2027: "thấy gì k, cái gì mà overlap tùm lum", "bạn phải tự scale theo màn hình chứ, hardcode hoài". Máy 440x956, mở từ màn hình chính.
+
+**Vì sao.** Mở từ màn hình chính thì iPhone báo chiều cao thiếu phần tai thỏ (894 thay vì 956), nên cả khung hụt 62 điểm và "Vẽ phù", "Dược viên" chui dưới thanh. Chỗ đứng lại ghim số nên máy khác cỡ là lệch.
+
+**Làm**
+1. `git pull`
+2. `python -X utf8 tu-web/giao-dien/va-san.py`
+3. `python -X utf8 tu-web/giao-dien/lap.py`
+4. `node tu-web/giao-dien/cong-cu/soat.js` tới khi in "Sạch hết" (thiếu playwright thì `npm i -D playwright` ở ngoài kho; có Chrome sẵn là chạy).
+
+Rồi xem mắt, ghi số bản, đẩy, ghi "Mục 27: xong, bản ..." vào `game/DA-SUA.md`. Nếu `va-san.py` báo không khớp thì nó chưa ghi gì: ghi chỗ nó báo vào `game/DA-SUA.md` và đẩy, bên web sửa lệnh.
+
+**Có gì mới.** `san.js` đo màn thật một lần cho mọi trang. Động phủ tách nền và sáu vật (Trận kỳ của bản 64 cắm giữa lò và đe, mở rồi mới hiện), tự xếp theo chỗ trống, nhãn dưới chân từng vật. Nhân vật, Đội, Linh thú, Bốc bảo, Hành trình cũng lấy chỗ từ số đo đó. Màn Trận kỳ: nền bỏ năm lá vẽ sẵn (trước thấy hai lớp cờ), cờ cắm đúng trụ và co theo màn để không đè giá.
+
+**Từ nay** mọi màn mới theo phần "Chỗ đứng" trong `tu-web/giao-dien/QUY-TAC.md`, và chạy `soat.js` trước mỗi lần đẩy.
+
+**Bên web đã thử trên bản sao của bản 65:** 34 màn ở mười cỡ máy, không còn chỗ chồng. Chưa thử trên iPhone thật. Ảnh: `giao-dien/xem/co-gian-truoc-sau.jpg`.
 
 ## 17. Đứng yên vẫn thắng gần bằng người né giỏi
 
