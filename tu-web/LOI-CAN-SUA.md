@@ -104,6 +104,7 @@ Cho vết cắt chéo khoảng 15 tới 20 độ, mép mờ dần 4 tới 6 đi�
 
 **Bên web kiểm ở bản 78: đạt, còn một chỗ nhỏ.** Tải đủ 71,6 MB cho 71,5 MB cần, kể cả một lần ngắt mạng ở 11,9 MB rồi tải tiếp. Xong tự mở lại. Mở lại và vào trận tải 0 MB. Tắt mạng vẫn vào được Thiên Nam, Đại Tấn, Tiểu Cực Cung. Đổi một hình thì chỉ hình đó tải lại. Bản lưu không mất gì.
 - **Còn sót:** lúc mất mạng, nút "Tải tiếp" hiện ra nhưng chữ "Mất mạng, đã giữ phần tải rồi" bị số MB đè mất. Khi một file hỏng, ba file đang chạy cũng dừng và gọi `bao()` trừ byte sau khi màn báo đã vẽ. Trong `tai()` của `tai.js`, bỏ qua `bao` khi `cat.signal.aborted`. Màn "hết chỗ trống" cũng dính như vậy.
+- **Đọc code thấy thêm, chưa thử:** `tai.js` cất `img/*.json` theo `?dấu`, còn `sw.js` tìm theo địa chỉ trơn, nên mất mạng thì khung chạy của trang phục có thể không lên. Sửa: trong `sw.js`, chỗ lấy từ kho khi mất mạng dùng `c.match(q.url, { ignoreSearch: true })`.
 - Chưa thử trên iPhone thật.
 
 Lời người chơi: "nên thêm tính năng, trong cài đặt, chọn tải toàn bộ tài nguyên, lúc tải thì lock ở giao diện tải, nào tải xong reload game lại cho mượt mà".
