@@ -58,6 +58,14 @@ Mỗi cảnh giới lâu khoảng gấp đôi cảnh giới trước. Từ đầ
 - Máy tiêu linh thạch thừa vào chiêu mộ như người biết tính; `TUYEN=0` là người không biết. `LOGIC=<đường dẫn>` để thử bản `logic.js` khác.
 - Báo số giờ tính cả nghỉ, kèm tên cảnh giới. "Lên đỉnh" nghĩa là Hóa Thần đại viên mãn. Dược viên, tháp, độ khó cao chưa tính.
 
+## 22. Giao diện: cập nhật lớp tu tiên sau khi soát bản 54 (10:15, 01/01/2027), làm nhanh vì chỉ một lệnh
+
+- Lắp: `python -X utf8 tu-web/giao-dien/lap.py`, không phải sửa mã.
+- **Bốc bảo trên máy thấp**: ở 375x667 nút "Bốc một món" chui xuống dưới thanh điều hướng. Nguyên nhân là ngưỡng `max-height:660px`, trong khi Safari trên iPhone thường còn cao khoảng 664. Lớp mới dùng ngưỡng 730px. Màn mới sau này cũng nên lấy 730px và thử ở 375x664.
+- **Độ kiếp**: tên, mạng, khiên, đợt và chữ báo giờ cùng kiểu với các màn khác.
+- Luyện đan, Luyện khí: mục đang chọn theo kiểu chung. Món vừa nhặt không còn nằm trong viên thuốc. Nút "Về bản chơi thật" gọn một dòng.
+- **Nhẹ hơn**: nhịp sáng ở nút nhận thưởng, Điểm danh, Nhiệm vụ ngày và huy hiệu đang sáng trước đây đổi `filter`, `box-shadow`, `background-size` liên tục nên máy phải tô lại từng khung. Giờ chỉ đổi `transform` và `opacity`. Hiệu ứng lặp mới cũng nên chỉ dùng hai thứ này.
+
 ## 20. Giao diện đậm chất tu tiên, đồng bộ mọi màn (08:50, 01/01/2027), làm trước các mục còn lại vì lắp bằng một lệnh
 
 **Bên web kiểm ở bản 51: đạt.** Đã xem sảnh, nhân vật, túi đồ, bảng món, đội, phường thị, động phủ, hành trình, cài đặt: đồng bộ, không phải cuộn. Việc nhỏ: khi bật chế độ thử, chữ "Chế độ thử" đè lên thẻ đầu ("Mua", "Đồng hành"); tên Chung Vệ Nương sát tên Mặc Thải Hoàn.

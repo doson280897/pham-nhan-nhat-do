@@ -32,4 +32,4 @@ Người chơi dặn: "nên đồng bộ giữa tất cả các giao diện tron
 
 **Chuyển động**: chỉ `transform` và `opacity`, dưới 0,35 giây. Không thêm gì vào trong trận. Tôn trọng `prefers-reduced-motion`.
 
-**Trước khi đẩy**: xem ở 390x844 và 375x667. Không cuộn, không chữ đè nhau, đóng được mà không phải chọn, đặt cạnh màn Nhân vật thấy cùng một game.
+**Trước khi đẩy**: xem ở 390x844 và 375x664 (Safari còn khoảng đó). Màn thấp dùng ngưỡng `max-height:730px`. Không cuộn, không chữ đè nhau, đóng được mà không phải chọn, đặt cạnh màn Nhân vật thấy cùng một game.
