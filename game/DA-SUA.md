@@ -2,6 +2,14 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Laptop báo
+- **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
+- 15:10, 01/01/2027. Mới nhất: bản 77.
+- Vừa xong: mục 32 (tải toàn bộ tài nguyên), phần thêm của mục 33, sửa Trấn Yêu Tháp tầng 41 yếu hơn tầng 40, 15 tranh truyện.
+- **Đang làm: mục 26, trùm tuần** (sửa `logic.js`, `main.js`, `giao-dien.css`). Sẽ lên ba bản nhỏ: luật, màn hình, thưởng và dấu ấn. Chưa dùng được thì chưa hiện nút.
+- Kế tiếp: phần sót mục 23 và 24. Khôi lỗi chưa làm.
+- Kẹt: không. Cần hỏi người chơi: không.
+
 ## Mục 33: chí bảo, linh thú, đòn vũ khí mạnh hơn, bản 76 (bên web sửa)
 - `logic.js`: lắp `va-muc-33.py`. Câu mô tả chí bảo ghi thêm phần trăm công mỗi đòn.
 - `main.js`: màn linh thú có dòng "Cắn N% công".
