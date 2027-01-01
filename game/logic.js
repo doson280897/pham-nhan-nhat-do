@@ -1397,7 +1397,7 @@
     buy(i) {
       const st = this.st, x = this.meet?.shop?.[i], id = MAPS[this.map].id; if (!x || x.sold || st.stone < x.c) return false;
       st.stone -= x.c; x.sold = 1; const f = { x: this.hero.x, y: this.hero.y, f: {} };
-      if (x.k === 'bo') this.drop(rarityAt(this.def.tier), f, undefined, 1); else if (x.k === 'khi') this.pill('khi'); else if (x.k === 'lenh') { st.lenh++; this.sum.lenh++; }
+      if (x.k === 'bo') this.drop(rarityAt(this.def.tier), f, undefined, 1); else if (x.k === 'khi') this.pill('khi', 1, 1); else if (x.k === 'lenh') { st.lenh++; this.sum.lenh++; }
       else if (x.k === 'dew') { st.dew = Math.min(DEWMAX, st.dew + 3); this.sum.dew += 3; } else this.sow('seed', id, f);
       return true;
     }
