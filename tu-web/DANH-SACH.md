@@ -4,6 +4,12 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
+## 2027-01-01, 08:33: ảnh sắp có và vừa có trên Drive (thư mục pham_nhan)
+
+- **Tranh truyện, đừng đặt vẽ lại**: máy thuê đang tự vẽ đủ 77 cảnh còn thiếu (35 của Hàn Lập, 42 của Nam Cung Uyển), dự kiến từ 10:40 tới 13:15. Tên là `tranh-<mã cảnh>.png`, ví dụ `tranh-101c.png`. Có tranh nào thì lắp tranh đó; cảnh chưa có thì giữ nền đang dùng. Liên quan mục 4 trong `LOI-CAN-SUA.md`
+- **Loạn Tinh Hải, đã có**: nền bờ biển `lt-dat`, `lt-nuoc`, `lt-song`. Dùng cho mục 6
+- **Bốc bảo**: linh thạch thật ba phẩm đã có, `nl-thach`, `nl-thach-trung`, `nl-thach-thuong`. Máy thuê cũng sẽ vẽ nền `nen-boc-bao`, trừ khi laptop đã đặt rồi. Dùng cho mục 11
+
 ## 2027-01-01, khoảng 08:20: ảnh mới trên Drive (thư mục pham_nhan)
 
 - **5 quái dáng thứ hai cần chép lại**, đã vẽ lại cùng tên để bỏ mảng đất dưới chân: `lt-quai-xa-2`, `tc-quai-tuyet-2`, `tc-quai-yeu-2`, `tm-quai-ma-2`, `tm-quai-thiem-2`. Game đang dùng bản cũ: `v_lt.webp`, `v_tc.webp`, `v_tm.webp` đóng gói lúc 07:51, trước khi có ảnh mới. Cần đóng gói lại ba file này
