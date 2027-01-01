@@ -955,7 +955,7 @@ addEventListener('keydown', e => { if ('12345'.includes(e.key)) cast(e.key - 1);
 const cv = $('#cv'), c = cv.getContext('2d', { alpha: false }), fx = [];
 V.ready = n => { if (B && !need().includes(n)) return; sprites.clear(); bgn = -1; if (B) warm(); };
 // những ảnh một trận cần: tải đủ rồi mới vào, đang đánh không phải chờ gì nữa
-const need = (m = B ? B.map : 0) => [...V.lead.files(V.lead.now(st.hero, rlm())), 'than', ...(Object.values(st.bao).some(x => x[0]) ? ['bao'] : []), ...(THAT[L.MAPS[m].id] ? ['v_' + L.MAPS[m].id, 'd_' + L.MAPS[m].id] : []), 'qua', 'batquai', 'chieu', 'foes', 'boss', 'pets', 'mates', 'ruong', 'deco', 'items', 'mon', 'mats', 'vuon', 'meet', 'card', 'wb', 'wm', 'wp', 'poi', 'gs', 'ports', 'heroes', ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : []), 'g' + L.MAPS[m].bg];
+const need = (m = B ? B.map : 0) => [...V.lead.files(V.lead.now(st.hero, rlm())), 'than', ...(window.THAN[TK() + 'x1']?.[9] ? [window.THAN[TK() + 'x1'][9]] : []), ...(Object.values(st.bao).some(x => x[0]) ? ['bao'] : []), ...(THAT[L.MAPS[m].id] ? ['v_' + L.MAPS[m].id, 'd_' + L.MAPS[m].id] : []), 'qua', 'batquai', 'chieu', 'foes', 'boss', 'pets', 'mates', 'ruong', 'deco', 'items', 'mon', 'mats', 'vuon', 'meet', 'card', 'wb', 'wm', 'wp', 'poi', 'gs', 'ports', 'heroes', ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : []), 'g' + L.MAPS[m].bg];
 let W = 0, H = 0, D = 1, bgc = null, bgn = -1, A = {}, shake = 0, flash = 0, endT = 0, time = 0, banner = null, trail = [], look = {}, slow = ui.net?.[0] === BAN.n ? ui.net[1] : 0; // mức nét máy này theo kịp, đo lại sau mỗi bản
 const net = () => Math.min([3, 2.5, 2, 1.4][slow] || 1.4, devicePixelRatio || 1); // độ nét nền vẽ: đủ pixel thật của máy (iPhone Pro Max 3x), máy đuối thì hạ từng nấc
 // ngoài sảnh có nhân vật trên nền vẽ riêng (3x), còn tranh nền gốc rộng 780 pixel nên vẽ 2x là đủ nét
@@ -1029,6 +1029,7 @@ const manSp = (id, sw, o, z, key) => sprite('m' + id + sw + key + z, 180, 170, 9
 // đồ đang mặc -> ảnh: ao = bộ của áo (không có bộ thì áo thường), vk = kiểu vũ khí (cột trong mon.webp)
 function mac9() { const [v, a] = st.eq; V.lead.ao = a ? 'bo' + (a.b && L.SETS[a.b] ? a.b : 'thuong') : ''; V.lead.vk = v ? V.mon(v)[0] : -1; }
 // một chỗ quyết định diện mạo cho cả Sảnh, túi đồ lẫn trận: V.lead.now. Ảnh nào chưa gỡ được vũ khí thì tạm lấy thân áo kiếm của người đó
+const chayThat = () => { const r = window.THAN[TK() + 'x1']; return !!r && (!r[9] || !!V.get(r[9])); };
 const TK = () => { const n = V.lead.now(st.hero, rlm()); const o = n.replace(/w\d(k\d+)?$/, ''); return window.THAN[n] ? n : window.THAN[o] ? o : st.hero ? 'nv1w0' : 'nv0'; }, posed = () => !!V.get('than');
 function arm(g, w, k) { // vũ khí nằm ngang, tay cầm ở gốc tọa độ
   g.save(); g.scale(k, k); const gold = g.createLinearGradient(0, -20, 0, 20); gold.addColorStop(0, '#fff0b8'); gold.addColorStop(.5, '#d79a3a'); gold.addColorStop(1, '#6b3c10');
@@ -1039,7 +1040,7 @@ function arm(g, w, k) { // vũ khí nằm ngang, tay cầm ở gốc tọa độ
   else V.fx.blade(g, 72, 0, 0, 210);
   g.restore();
 }
-const cut = (r, z, g) => { g.imageSmoothingQuality = 'high'; g.drawImage(V.get('than'), r[0], r[1], r[2], r[3], r[4], r[5], r[2] / z, r[3] / z); };
+const cut = (r, z, g) => { g.imageSmoothingQuality = 'high'; g.drawImage(V.get(r[9] || 'than'), r[0], r[1], r[2], r[3], r[4], r[5], r[2] / z, r[3] / z); };
 const poseSp = (x = '') => sprite('dang' + TK() + x, 190, 170, 95, 130, 1, g => { cut(window.THAN[TK() + x], window.THAN.q, g); mood(g, .9, 1.1, .1); });
 const armSp = w => { const m = /w\dk(\d+)$/.exec(V.lead.now(st.hero, rlm())), t = m && window.THAN[`k${w}_${m[1]}`] ? `k${w}_${m[1]}` : 'v' + st.hero + w, r = window.THAN[t]; return r ? sprite('vk' + t, r[2] / 3.6 + 4, r[3] / 3.6 + 4, 2 - r[4], 2 - r[5], 1, g => { cut(r, window.THAN.q, g); mood(g, .95, 1.2, 0); }) : sprite('vk' + w, 100, 90, 38, 45, 1, g => { arm(g, w, 100 / 398); mood(g, .9, 1, 0); }); };
 // chân bước: 16 nhịp, hai độ mạnh để vào chạy và dừng lại đều êm
@@ -1053,7 +1054,7 @@ function lead(e, h, x, y, q, ox, oy, dt) {
   A.run = ease(A.run || 0, h.move && !die && !fly ? 1 : 0, 11, dt); A.ln = ease(A.ln || 0, h.move && !die ? fly ? .09 : .075 : 0, 8, dt);
   A.idle = A.aim === undefined ? 9 : A.idle + dt; const fight = A.idle < 1.5, u = 1 - (A.h || 0), hitN = A.h > 0 ? Math.sin(u * 3.14) : 0;
   let s = poseSp(), s2 = null, m2 = 0, rot = A.ln + (fly && !calm ? Math.sin(time * 1.7) * .018 : 0);
-  if (fly) { up = 13 + (calm ? 0 : Math.sin(time * 2.4) * 1.8); ride(e.x, e.y - up + 3, 66, A.fly, q, ox, oy, 1); rot += Math.sin(A.ang || 0) * (A.ln / .09) * .1; } else if (window.THAN[TK() + 'x1']) { if (A.run > .3) { const u = (A.wd / 84 % 1 + 1) % 1 * 4, i = u | 0, k = u - i; s = poseSp('x' + (i + 1)); if (k > .62) { s2 = poseSp('x' + ((i + 1) % 4 + 1)); m2 = (k - .62) / .38; } } } else s = stepSp('d' + TK(), s, A.wd / 84, A.run);
+  if (fly) { up = 13 + (calm ? 0 : Math.sin(time * 2.4) * 1.8); ride(e.x, e.y - up + 3, 66, A.fly, q, ox, oy, 1); rot += Math.sin(A.ang || 0) * (A.ln / .09) * .1; } else if (chayThat()) { if (A.run > .3) { const u = (A.wd / 84 % 1 + 1) % 1 * 4, i = u | 0, k = u - i; s = poseSp('x' + (i + 1)); if (k > .62) { s2 = poseSp('x' + ((i + 1) % 4 + 1)); m2 = (k - .62) / .38; } } } else s = stepSp('d' + TK(), s, A.wd / 84, A.run);
   A.hb = ease(A.hb || 0, fight ? hitN * .035 : 0, 18, dt); rot = die ? -1.4 * Math.min(1, endT * 3) : rot + A.hb; const body = (al) => { blit(s, x, y - up * q, fx, rot * fx, A.fl > 0, al); if (s2) blit(s2, x, y - up * q, fx, rot * fx, false, al * m2); if (A.tw > 0 && !calm) blit(s, x, y - up * q, -fx, -rot * fx, false, al * .55 * A.tw / .07); };
   const al = B.buff.ne > 0 ? .5 : 1; if (w < 0 || die || window.THAN[TK()][8] === 999) { body(al); return; }
   // bàn tay (đứng dưới đất) hoặc vũ khí tự bay cạnh vai (đang cưỡi kiếm)
@@ -1099,7 +1100,7 @@ let cam = null;
 /* vẽ sẵn mọi hình của map ngay lúc vào trận, để đang chạy không bị khựng khi gặp thứ mới */
 let gen = 0;
 // đang ở Sảnh và rảnh tay thì tải dần ảnh của các trang khác, mỗi lần một tấm
-const idle = () => { const a = [...V.lead.files(V.lead.now(st.hero, rlm())), 'gs', 'gw', 'gh', 'gf', 'gb' + V.lookOf(st).b, 'bgt', 'bgb', 'bgd', 'bgs', 'bgh', ...L.MAPS.filter((_, i) => L.mapOpen(st, i)).flatMap(m => ['bg' + m.bg, 'g' + m.bg]), ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : [])].filter(n => !V.has(n)); const go = () => { if (B) return setTimeout(go, 4000); const n = a.shift(); if (n) V.load([n]).then(() => setTimeout(go, 160)); }; go(); };
+const idle = () => { const a = [...V.lead.files(V.lead.now(st.hero, rlm())), ...(window.THAN[TK() + 'x1']?.[9] ? [window.THAN[TK() + 'x1'][9]] : []), 'gs', 'gw', 'gh', 'gf', 'gb' + V.lookOf(st).b, 'bgt', 'bgb', 'bgd', 'bgs', 'bgh', ...L.MAPS.filter((_, i) => L.mapOpen(st, i)).flatMap(m => ['bg' + m.bg, 'g' + m.bg]), ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : [])].filter(n => !V.has(n)); const go = () => { if (B) return setTimeout(go, 4000); const n = a.shift(); if (n) V.load([n]).then(() => setTimeout(go, 160)); }; go(); };
 addEventListener('load', () => setTimeout(idle, 1800));
 async function enter(map, thap = 0) {
   const m = L.MAPS[map], id = ++gen, box = $('#tai'), bar = box.querySelector('i'); box.style.setProperty('--b', `url(img/${CANH.includes(m.id) ? 'm_' + m.id : 'bgh'}.webp)`); box.querySelector('b').textContent = thap ? 'Trấn Yêu Tháp' : m.name; bar.style.transform = 'scaleX(.02)'; box.hidden = false; const go = v => { bar.style.transform = `scaleX(${v})`; }, wait = ms => new Promise(r => setTimeout(r, ms));
@@ -1112,7 +1113,7 @@ async function enter(map, thap = 0) {
 function steps() {
   const a = [warm, ...V.fx.steps(st.hero)], o = meO(), fly = rlm() > 1, all = f => { for (let i = 0; i < V.chay.N; i++) a.push(() => f(i / V.chay.N + .001)); };
   const walk = (k, f) => { for (const l of [.33, .66, 1]) for (let i = 0; i < STEP; i++) a.push(() => stepSp(k, f(), (i + .1) / STEP, l)); };
-  if (posed()) { a.push(() => { poseSp(); if (L.styleOf(st) >= 0) armSp(L.styleOf(st)); }); if (!fly) if (window.THAN[TK() + 'x1']) for (let i = 1; i < 5; i++) a.push(() => poseSp('x' + i)); else walk('d' + TK(), () => poseSp()); } else fly ? a.push(() => heroSp(B.K.id, 0, o)) : walk(heroKey(B.K.id, 0, o), () => heroSp(B.K.id, 0, o));
+  if (posed()) { a.push(() => { poseSp(); if (L.styleOf(st) >= 0) armSp(L.styleOf(st)); }); if (!fly) if (chayThat()) for (let i = 1; i < 5; i++) a.push(() => poseSp('x' + i)); else walk('d' + TK(), () => poseSp()); } else fly ? a.push(() => heroSp(B.K.id, 0, o)) : walk(heroKey(B.K.id, 0, o), () => heroSp(B.K.id, 0, o));
   for (const m of B.mates) m.pet ? all(d => gait('p' + m.pet.k + m.pet.mut + 0, petSp(m.pet, 0), petK(m.pet), d)) : fly ? a.push(() => manSp(m.c.look, 0, {}, .42, '')) : walk('m' + m.c.look, () => manSp(m.c.look, 0, {}, .42, ''));
   for (const k of [...B.def.foes, ...(B.def.boss ? [B.def.boss] : [])]) for (const v of L.FOES[k].boss ? [0] : [0, 1, 2, 3]) a.push(() => V.canh.warm(foeSp(k, 0, 1, v)));
   for (const [k, g] of [...B.def.foes.flatMap(k => [1, 1.45, 1.8].map(g => [k, g])), ...(B.def.boss ? [[B.def.boss, 1]] : [])]) for (const v of g > 1 || L.FOES[k].boss ? [0] : [0, 1, 2, 3]) V.chay.KIND[k] ? all(d => gait(k + g + 'v' + v, foeSp(k, 0, g, v), V.chay.KIND[k], d)) : walk(k + g + 'v' + v, () => foeSp(k, 0, g, v));

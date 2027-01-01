@@ -2,6 +2,11 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Trang phục chạy bằng khung vẽ thật: bản 62
+Cả tám trang phục của hai nhân vật nay có bốn khung chạy vẽ riêng (khung 2 và 4 trên Drive đã hết là ảnh tạm, đã so từng điểm ảnh và soi mắt). Mỗi bộ một tấm riêng, chỉ tải bộ đang mặc nên vào trận không lâu hơn.
+- Thử: Chế độ thử, cảnh giới Luyện Khí (từ Kết Đan là bay, không thấy chân), mặc từng trang phục, kéo cho chạy qua trái rồi phải. Đạt khi chân đổi bước, thân và tay không nhảy chỗ, dừng thì về dáng đứng.
+- Tranh truyện trên Drive: 24 tấm, đã lắp hết từ trước, không có tấm mới.
+
 ## 3. Mặc đồ nào hiện đồ đó: bản 61
 18 bộ (tám vùng và áo thường, hai nhân vật) đã lắp, ở Sảnh, mọi màn có hình nhân vật và trong trận. Vũ khí cũng là đúng món đang cầm: 48 kiểu (bốn hệ, mỗi hệ bốn phẩm và tám bộ). Có trang phục thì áo là trang phục, vũ khí vẫn là món đang cầm.
 Ô áo trống: giữ nguyên hình của hệ, kể cả vũ khí vẽ liền trong hình đó, ở cả sảnh lẫn trận. Áo thường bốn phẩm dùng chung một hình. Ảnh về chân còn mang tất trắng, đã nhuộm thành giày vải theo màu từng bộ; giày và mũ đang mặc chưa hiện riêng vì chưa có ảnh.
