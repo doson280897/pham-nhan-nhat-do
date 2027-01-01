@@ -6,6 +6,57 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 - Bên web khoảng mỗi tiếng xem có bản mới không, có thì chơi thử rồi ghi "Bên web kiểm" ngay dưới mục: đạt, hoặc chưa đạt vì sao. Mục ghi chưa đạt thì làm lại trước khi sang mục mới.
 - `.gitignore` đang chặn `game/DA-SUA.md`. Thêm dòng `!/game/DA-SUA.md` để file này lên được GitHub.
 - Số dòng dưới đây tính theo bản 46, có thể lệch khi code đổi. Tìm theo tên trong dấu `` ` `` thì chắc hơn.
+- **Ai đang giữ mã.** Bình thường laptop sửa `game/`, bên web thử. Nếu 60 phút laptop không đẩy gì dưới `game/` mà danh sách còn việc, bên web được sửa thay (người chơi nhờ, 09:51 ngày 01/01/2027: "tự mần đi tôi k vào local được"). Bên nào nhận thay thì ghi ngay dưới dòng này "Bên web đang sửa mục ... từ ..." và đẩy lên trước khi sửa. Laptop thấy dòng đó thì bỏ qua các mục ấy, làm mục khác, hoặc đợi. Laptop đẩy lại thì bên web làm nốt mục dở, xóa dòng và trả mã.
+
+## 21. Game ngắn quá: linh thạch khó kiếm hơn, và giới hạn mỗi ngày (LÀM TRƯỚC HẾT)
+
+Người chơi, 09:47 ngày 01/01/2027: "nếu vậy thì lỏ quá, chơi game gì nhanh òm chán v, vậy giờ làm linh thạch khó kiếm hơn đi chứ", rồi "thêm kiểu, giới hạn 1 ngày kiếm đc bao nhiêu tài nguyên hay gì thôi".
+
+**Vì sao ngắn.** Ở bản 54, máy tự chơi biết mua lượt Chiêu mộ bằng linh thạch tới Hóa Thần sau khoảng 4 giờ. Người đã đủ sao mà gặp lại thì `meetMan` trả linh thảo và Tụ Linh Đan (`TANG`), số lượt không giới hạn, mà đánh một giờ đủ tiền mua năm trăm tới hơn một nghìn lượt. Hai bên từng đo lệch (8,7 và hơn 50 giờ) chỉ vì máy của laptop có mua lượt, máy của bên web thì không. Số ngắn mới đúng.
+
+**Phần A, số liệu: lắp một lệnh**, từ thư mục gốc: `python -X utf8 tu-web/do-kho/va-muc-21.py game/logic.js`
+
+| Chỗ sửa | Cũ | Mới |
+|---|---|---|
+| Linh thạch từ quái, liên trảm, rương trong trận | 1 | 0,33 |
+| `rollCost`, kéo theo giá bốc bảo, sạp, cường hóa | 60 × 1,6^cảnh giới | 60 × 2,2^cảnh giới |
+| Gặp lại người đủ sao, `TANG` | linh thảo 6 hoặc 12, đan, trứng, 2 Canh Tinh | Huyền Thiết 1, 2, 4, 8, hoặc 1 Canh Tinh |
+| Linh thạch hoàn lại lúc đó | 0,6 | 0,25 của `leaveGain` |
+| `PILLN` Trúc Cơ, Kết Đan, Nguyên Anh, Hóa Thần | 800, 1700, 3000, 4600 | 450, 1100, 2000, 4600 |
+
+Cần thêm tay: hình Huyền Thiết ở màn chiêu mộ khi gặp lại người đủ sao. Bế quan, thành tựu, nhiệm vụ ngày, điểm danh, tháp để nguyên: chúng tính theo giá lượt nên tự giữ giá trị, và mỗi ngày chỉ bằng vài lượt. Bán đồ thì giá không tăng theo `rollCost` nên tự nhẹ dần.
+
+Đã cho ba máy chơi hết từ Phàm Nhân tới đỉnh với số mới (thương khéo, thương vụng, kiếm khéo), giờ tính cả nghỉ 45 giây mỗi lượt:
+
+| Tới | Trúc Cơ | Kết Đan | Nguyên Anh | Hóa Thần | Đại viên mãn |
+|---|---|---|---|---|---|
+| Giờ | 1,4 tới 1,6 | 4,2 tới 5,0 | 10,2 tới 11,4 | 22,8 tới 23,5 | 45,1 tới 46,7 |
+
+Mỗi cảnh giới lâu khoảng gấp đôi cảnh giới trước. Từ đầu tới hết Kết Đan không lượt nào về tay không.
+
+**Phần B, giới hạn mỗi ngày.** Tính từ Trúc Cơ; Luyện Khí không giới hạn để người mới chơi trọn buổi đầu.
+
+| Nhặt trong trận, mỗi ngày | Trúc Cơ | Kết Đan | Nguyên Anh | Hóa Thần |
+|---|---|---|---|---|
+| Linh thạch | 90.000 | 220.000 | 500.000 | 600.000 |
+| Linh thảo | 3.500 | 3.500 | 3.500 | 3.500 |
+| Tụ Linh Đan | 100 | 100 | 100 | 100 |
+
+- Mức này bằng khoảng hai giờ rưỡi đánh. Chơi hai giờ một ngày thì gần như không chạm, nên không bị phạt hai lần; lên đỉnh mất ít nhất khoảng 18 ngày.
+- Chặn ở `bank` (linh thạch, linh thảo) và `pill('khi')`. Linh thạch bán đồ và `price` khi túi đầy cũng tính vào. Quà nhiệm vụ, điểm danh, thành tựu, tháp, bế quan không tính.
+- Lượt chiêu mộ không cần giới hạn riêng, vì linh thạch đã có giới hạn.
+- Trang bị, Huyền Thiết, công pháp, mảnh chí bảo, vật liệu độ kiếp, kinh nghiệm chiến đấu, truyện, mốc map vẫn rơi bình thường. Đã thử sáu lượt liền không có linh thạch, thảo, đan: lực chiến vẫn tăng 16 tới 21%.
+- Hiện: một vạch mảnh ở Hành trình, chữ "Cơ duyên hôm nay", lấy món gần đầy nhất; chạm thì thấy ba con số. Đầy thì màn cuối lượt ghi một dòng: "Cơ duyên hôm nay đã đủ, trang bị vẫn rơi". Không hiện bảng chặn giữa trận.
+
+**Phần C, chỉnh giờ điện thoại.** Đã thử trên `logic.js`: chỉnh giờ tới rồi lui lại thì lặp mãi được ba thứ: bế quan (mười lần là 120 linh thảo và hơn một tiểu cảnh giới), cây trong dược viên (ba lần là quá vạn năm), sạp phường thị có hàng lại.
+- Thêm `st.gio`: giờ muộn nhất từng thấy. Mọi chỗ dùng giờ (`beQuan`, `grow`, ngày của sạp, nhiệm vụ, giới hạn) lấy `max(st.gio, giờ máy)`. Lui giờ thì mọi thứ đứng yên cho tới khi giờ thật đuổi kịp.
+- Khi có mạng, lấy giờ thật từ đầu `Date` của lần tải `ban.js` (main.js đã tải sẵn). Lệch giờ máy quá 10 phút thì dùng giờ mạng, và kéo `st.gio` về giờ mạng nếu nó đang ở tương lai, để người lỡ chỉnh giờ không bị kẹt.
+- Ngày mới chỉ tính khi chuỗi ngày lớn hơn ngày đã lưu, không phải khác ngày đã lưu.
+
+**Cách đo chung**
+- `node tu-web/do-kho/choi.js 1 2 0.8 50 0 1`, chạy lại cùng lệnh là chơi tiếp. Đổi luật thì xóa `do-kho-s_*` trong thư mục tạm trước. Chơi tới đỉnh mất khoảng năm phút máy.
+- Máy tiêu linh thạch thừa vào chiêu mộ như người biết tính; `TUYEN=0` là người không biết. `LOGIC=<đường dẫn>` để thử bản `logic.js` khác.
+- Báo số giờ tính cả nghỉ, kèm tên cảnh giới. "Lên đỉnh" nghĩa là Hóa Thần đại viên mãn. Dược viên, tháp, độ khó cao chưa tính.
 
 ## 20. Giao diện đậm chất tu tiên, đồng bộ mọi màn (08:50, 01/01/2027), làm trước các mục còn lại vì lắp bằng một lệnh
 
@@ -114,6 +165,8 @@ Tổng hơn 50 giờ là đủ dài. **Đừng kéo dài thêm bằng cách tăn
 - Đạt khi: từ Trúc Cơ tới Hóa Thần, đứng yên tới nhiều nhất nửa số đợt của người né đòn (`do-kho/dung-yen.js`).
 
 ## 18. Từ Nguyên Anh, đánh mãi không mạnh thêm
+
+**Bên web kiểm ở bản 54: khá hơn, chưa đạt.** Lượt về tay không ở Nguyên Anh còn 22 trên 190 (trước khoảng chín phần mười ở cuối game), nhưng ở Hóa Thần vẫn 215 trên 344. Một lý do: cấp chiến đấu chạm trần 300 ngay khi vào Hóa Thần (giờ thứ 23 trên 46), không phải khoảng 200 như ghi trong `DA-SUA.md`. Nên cho `cNeed` dốc hơn từ cấp 180 để 300 rơi vào cuối Hóa Thần. Làm sau mục 21.
 
 - Luyện thể và Thần thức đầy 30 tầng từ Trúc Cơ hậu kỳ, khoảng giờ thứ 4. Cấp chiến đấu kịch 300 khoảng giờ thứ 24. Cường hóa chạm trần ngay khi vừa lên cảnh giới. Cuối đường còn dư khoảng 34 triệu linh thạch, 36 nghìn Huyền Thiết, 250 nghìn linh nhục, 1.600 Canh Tinh.
 - Vì thế sức nhảy gấp 2,5 tới 3,5 lần lúc đột phá đại cảnh giới rồi gần như đứng im nhiều giờ.
@@ -230,28 +283,3 @@ Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để 
 Bên web đề nghị làm **trận pháp** trước, sau mục 17 tới 19: bày trận ở một chỗ trên map, đứng trong trận thì mạnh hơn nhưng phải bỏ chỗ khi có đòn báo trước, mỗi lượt đổi chỗ vài lần. Nó làm việc chọn chỗ đứng có ý nghĩa, hợp truyện (trận kỳ, Đại Canh Kiếm Trận) và tiêu được linh thạch, Canh Tinh đang dư. Phù lục, khôi lỗi để sau, chỉ làm khi trận pháp đã ổn, tránh quá nhiều thứ cùng lúc.
 
 Người chơi đã cho thêm tính năng mới (08:28, 01/01/2027: "2 bên tự luân phiên nhau fix và test nhé thêm tính năng nếu có"), nên tới lượt thì làm luôn, không cần gửi kế hoạch trước. Làm từng món một, món đầu chạy ổn rồi mới sang món sau.
-
-## 21. Chiêu mộ bằng linh thạch làm game ngắn đi nhiều lần (làm trước 18 và 19)
-
-**Vì sao hai bên đo lệch.** Bên laptop ra 8,7 giờ, bên web ra hơn 50 giờ. Không phải do thời gian nghỉ (bên web cộng 45 giây giữa hai lượt, chỉ khoảng một phần mười), cũng không phải do dược viên hay cách đánh. Đổi chéo từng phần của `sim4.js` bản cũ và `choi.js` thì chỉ một chỗ gây lệch: máy của laptop dùng linh thạch thừa để chiêu mộ liên tục, máy của bên web chỉ dùng Chiêu Hiền Lệnh. (Bên web không có `sim4.js` mới nhất của laptop; bản cũ chạy trên luật bản 51 ra Hóa Thần trung kỳ ở 8,6 giờ, cùng cỡ với 8,7.)
-
-**Lỗ hổng.** Người đã đủ sao mà gặp lại thì `meetMan` trả linh thảo, Tụ Linh Đan và một phần linh thạch (`TANG`). Mua lượt không giới hạn nên linh thạch đổi thẳng ra tu vi: đo được hơn hai nghìn lượt chiêu mộ mỗi giờ chơi.
-
-| Giờ tới nơi (tính cả nghỉ) | Trúc Cơ | Kết Đan | Nguyên Anh | Hóa Thần |
-|---|---|---|---|---|
-| Bản 51, có mua lượt (hai máy) | khoảng 0,5 | 1,4 | 2,3 và 2,6 | 4,0 và 4,4 |
-| Bản 51, không mua lượt | 1,3 và 1,4 | 5,9 và 7,5 | bản 48: khoảng 16 | bản 48: khoảng 35 |
-| Thử bỏ linh thảo và đan khỏi `TANG`, vẫn mua lượt | 1,4 và 1,5 | 6,9 và 8,0 | chưa đo | chưa đo |
-
-Vậy số ngắn mới đúng với người chơi biết bấm Chiêu mộ. Người chơi muốn game khó và càng lâu càng tốt, nên cần sửa.
-
-**Nên sửa**
-1. Gặp lại người đã đủ sao thì không ra linh thảo, Tụ Linh Đan nữa. Cho thứ không đẩy tu vi, ví dụ một ít linh thạch hoặc Canh Tinh, và hoàn lại ít hơn giá lượt.
-2. Sửa xong thì riêng đoạn Trúc Cơ dài hơn 5 giờ, gấp bốn đoạn trước, hơi gắt. Mốc nên nhắm, mỗi cảnh giới lâu gấp đôi cảnh giới trước: Trúc Cơ 1,5 giờ, Kết Đan 4,5, Nguyên Anh 10,5, Hóa Thần 22,5, Hóa Thần đại viên mãn khoảng 46.
-3. Kéo dài bằng tu vi và độ khó, không bằng lượt trống: mỗi lượt vẫn phải mang về một thứ nhìn thấy được. Mục 18 và 19 lo phần này.
-
-**Cách đo chung từ nay**
-- Dùng `tu-web/do-kho/choi.js`, chạy `node choi.js 1 2 0.8 50 0 1` và `node choi.js 2 2 0.5 50 0 1`. Chạy lại cùng lệnh là chơi tiếp; đổi luật thì xóa `do-kho-s_*` trong thư mục tạm trước.
-- Máy giờ tiêu linh thạch thừa vào chiêu mộ, như người chơi biết tính. `TUYEN=0` là người không biết mẹo. `LOGIC=<đường dẫn>` để thử một bản `logic.js` khác.
-- Nó in hai số: giờ trong trận, và giờ tính cả nghỉ 45 giây mỗi lượt. Khi báo thì ghi số thứ hai, kèm tên cảnh giới. Dược viên, tháp, phường thị, độ khó cao chưa tính, nên người thật có thể nhanh hơn một chút.
-- Kể từ nay "lên đỉnh" nghĩa là Hóa Thần đại viên mãn.
