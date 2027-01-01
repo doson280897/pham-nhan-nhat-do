@@ -17,7 +17,7 @@ Người chơi không vào được máy laptop để dán lệnh, nên việc n
 1. **Mục 36, LÀM TRƯỚC HẾT:** bảng chọn kỹ năng đè lên nút chiêu. Một dòng CSS, lên bản ngay.
 2. **Mục 26 bước 2:** màn Đại yêu. Chỉnh lại máu trùm trước, xem dòng kiểm ở mục 26.
 3. **Mục 32, một chỗ nhỏ:** mất mạng mà không hiện chữ báo. Xem dòng kiểm ở mục 32.
-4. **Tranh truyện trên Drive:** đủ 71 tấm mới ở `pham_nhan/anh`, tên `tranh-<cảnh>c` (Hàn Lập) và `tranh-<cảnh>d` (Nam Cung Uyển), cảnh 101 tới 805. `tranh-803d` đang vẽ lại, đợi tấm mới. Từ khoảng 14:50 tới 15:40, 27 tấm cũ nửa dưới đen được vẽ lại và giữ nguyên tên: tấm nào đã lắp thì sau 15:40 tải và đóng gói lại.
+4. **Tranh truyện trên Drive:** bên web so bản 79 với 70 tấm mới nhất, khớp hết, kể cả 606d, 702c, 703c, 705c, 805c vẽ lại hôm nay. Không cần tải lại. Còn 27 tấm cũ nửa dưới đen đang vẽ lại và giữ nguyên tên: sau 15:40 thì tải và đóng gói lại những tấm đó. Trên Drive còn 21 vật nhìn từ trên cho bảy vùng (`<vùng>-tren-cay-3`, `-da-2`, `-co-3`), chưa lắp thì lắp.
 5. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi.
 6. **Mục 23 và 24, phần còn sót.** Xem dòng kiểm ở hai mục đó.
 7. **Mục 37:** quái bị chém đôi trông như hình bị cắt khung.
