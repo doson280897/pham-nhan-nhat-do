@@ -7,3 +7,30 @@ Dung luyện có hình lò nuốt đồ, Thả đi có hình xích đứt, cả 
 
 ## 2. Màn Thành tựu khó hiểu: xong, bản 47
 Tám hàng vừa một màn: hình, việc cần làm, thanh tiến độ, bậc, phần thưởng. Nhận được thì lên đầu kèm nút Nhận, xong năm bậc thì mờ và xuống cuối.
+
+## 4. Truyện thiếu tranh: xong phần nền, bản 48
+Cảnh chưa có tranh riêng thì nền là tranh vùng đất của cảnh đó. Ba tranh của Nam Cung Uyển đã lắp (102d, 105d, 110d). Còn 64 cảnh dùng tranh vùng đất.
+
+## 5. Chỉ cách chạy: xong, bản 48
+Trận đầu có bàn tay kéo mẫu và chữ "Kéo để chạy", mất hẳn khi kéo lần đầu (`ui.keo`).
+
+## 7. Nhân vật chính bị chìm: xong, bản 48
+Vòng lửa thấp và mờ hơn, liền vòng. Đồng hành đứng cách nhau gần gấp đôi, rảnh thì vây quanh nhân vật.
+
+## 8. Lời thoại đè lên nhân vật ở sảnh: xong, bản 48
+Trên nút Xuất trận không đủ chỗ trống, nên lời nằm ngay dưới nút, thay dòng gợi ý trong lúc nói.
+
+## 9. Chí bảo chật: xong, bản 48
+Mỗi món một dòng công dụng, đỉnh nhỏ lại, lửa không che giá nữa.
+
+## 10. Bìa công pháp: xong, bản 48
+Mười bìa vẽ riêng (`img/sach.webp`).
+
+## 11. Bốc bảo: xong, bản 48
+Linh thạch ba phẩm là ảnh thật (`img/lth.webp`), dưới nút có sáu món mẫu đúng các phẩm có tỉ lệ. Tỉ lệ giữ nguyên.
+
+## 12. Túi đồ: xong, bản 48
+Còn một hàng nút, bộ lọc nằm sau nút Lọc, Bộ và Lưu phái cũng ở đó. Màn cao hiện 18 món thay vì 12.
+
+## 13. Màn thua: xong, bản 48
+Hiện con đã hạ mình và một nút nâng việc lợi nhất.

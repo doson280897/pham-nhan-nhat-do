@@ -438,9 +438,9 @@
   const ripe = st => isGate(st.lv) && st.xp >= xpNeed(st.lv), kiepOk = st => st.kl.every(n => n > 0), canBreak = st => ripe(st) && (st.lv > 0 ? kiepOk(st) : Object.keys(st.book).length > 0);
   /* chí bảo: gom mảnh ở Loạn Tinh Hải và Mộ Lan, sáu bậc, vào trận tự phát huy. st.bao[k] = [bậc, mảnh] */
   const BAO = {
-    kiem: { name: 'Đại Canh Kiếm Trận', map: 'lt', cd: n => 9.5 - 0.6 * n, sl: n => 4 + 2 * n, mul: n => 0.7 + 0.16 * n, note: n => `Mỗi ${dec(9.5 - 0.6 * n)} giây, ${4 + 2 * n} thanh kiếm từ trời giáng xuống quái gần nhất` },
-    si: { name: 'Phong Lôi Sí', map: 'ml', cd: n => 13 - 0.8 * n, sl: n => 2 + n, mul: n => 1 + 0.2 * n, note: n => `Mỗi ${dec(13 - 0.8 * n)} giây lướt nhanh hơn 45% một đoạn, sét đánh ${2 + n} con quanh người` },
-    dinh: { name: 'Hư Thiên Đỉnh', map: 'lt', cd: n => 50 - 4 * n, sl: n => 0.1 + 0.05 * n, mul: n => 1 + 0.35 * n, note: n => `Máu dưới 45% thì đỉnh giáng xuống, khiên bằng ${10 + 5 * n}% máu, đóng băng quái quanh người. Chờ ${50 - 4 * n} giây` },
+    kiem: { name: 'Đại Canh Kiếm Trận', map: 'lt', cd: n => 9.5 - 0.6 * n, sl: n => 4 + 2 * n, mul: n => 0.7 + 0.16 * n, note: n => `${4 + 2 * n} thanh kiếm giáng xuống quái, mỗi ${dec(9.5 - 0.6 * n)} giây` },
+    si: { name: 'Phong Lôi Sí', map: 'ml', cd: n => 13 - 0.8 * n, sl: n => 2 + n, mul: n => 1 + 0.2 * n, note: n => `Lướt nhanh 45%, sét đánh ${2 + n} con, mỗi ${dec(13 - 0.8 * n)} giây` },
+    dinh: { name: 'Hư Thiên Đỉnh', map: 'lt', cd: n => 50 - 4 * n, sl: n => 0.1 + 0.05 * n, mul: n => 1 + 0.35 * n, note: n => `Máu dưới 45%: khiên ${10 + 5 * n}% máu, đóng băng quái, chờ ${50 - 4 * n} giây` },
   }, BAOMAX = 6, baoCan = n => [4, 8, 14, 22, 32, 45][n], baoGia = (st, k) => Math.round(rollCost(st) * (2 + 2 * st.bao[k][0])), baoMo = st => MAPS.some((m, i) => m.id === 'lt' && mapOpen(st, i)) || Object.values(st.bao).some(x => x[0] || x[1]);
   const baoOk = (st, k) => st.bao[k][0] < BAOMAX && st.bao[k][1] >= baoCan(st.bao[k][0]) && st.stone >= baoGia(st, k);
   function luyenBao(st, k) { if (!BAO[k] || !baoOk(st, k)) return false; const b = st.bao[k]; st.stone -= baoGia(st, k); b[1] -= baoCan(b[0]); b[0]++; return true; }
@@ -884,7 +884,7 @@
       if (f.dead) return;
       if (this.five.tm && kind !== 'no') this.booms.push([f.x, f.y]);
       if (this.five.dt && this.shots.length < 60 && rnd() < 0.35) { let t = null, m = 260 * 260; for (const o of this.foes) if (!o.dead && o !== f) { const q = d2(o, f); if (q < m) { m = q; t = o; } } if (t) { const a = Math.atan2(t.y - f.y, t.x - f.x); this.shots.push({ x: f.x, y: f.y - 14, vx: Math.cos(a) * 300, vy: Math.sin(a) * 300, a, t: 1, p: 2, hit: [f.id], mul: 1.3, col: 6 }); } }
-      if (f.k === 'trung' && this.pools.length < 8 && rnd() < 0.22) this.pools.push({ x: f.x, y: f.y, r: 34, t: 3, T: 3, k: 'doc', d: f.atk * 0.45, n: 0.5 });
+      if (f.k === 'trung' && this.pools.length < 8 && rnd() < 0.22) this.pools.push({ x: f.x, y: f.y, r: 34, t: 3, T: 3, k: 'doc', d: f.atk * 0.45, n: 0.5, by: f });
       f.dead = true; f.hp = 0; this.breakOff(f); this.kills++; this.got++; bump(this.st, 'kill'); this.ltT = 2.6; if (++this.lt > this.ltM) this.ltM = this.lt; if (this.lt === 25 || this.lt % 50 === 0) { const n = Math.max(1, Math.round(this.def.st * Math.min(12, 2 + this.lt / 25))); this.stone += n; this.emit('lien', { n: this.lt, st: n }); } // liên trảm: giết liền tay không ngắt quá 2,6 giây
       const big = f.chief ? 14 : f.elite ? 7 : 1, u = 0.24 * big, D = this.def;
       this.xp += D.xp * u; this.stone += D.st * u;
@@ -957,7 +957,7 @@
       return true;
     }
     escort(dt) { // đồng hành và linh thú: có quái trong vòng quanh nhân vật thì tự chạy tới đánh, mỗi người một con; hết quái hoặc đi quá xa thì về đội hình
-      const h = this.hero, T = this.trail, RA = 330, XA = 380, OFF = [[-46, 2], [46, 2], [-27, 32], [27, 32], [-62, -20], [62, -20], [0, 46]];
+      const h = this.hero, T = this.trail, RA = 330, XA = 380, OFF = [[-74, 6], [74, 6], [-48, 52], [48, 52], [-62, -44], [62, -44], [0, 70]];
       if (!T.length || (T[0].x - h.x) ** 2 + (T[0].y - h.y) ** 2 > 80) { T.unshift({ x: h.x, y: h.y }); if (T.length > 30) T.pop(); }
       for (const m of this.mates) {
         if (m.pet) { this.fetch(m, dt, T, OFF); continue; }
@@ -973,9 +973,9 @@
         if (f) {
           const l = Math.sqrt(d2(f, m)) || 1, want = keep + f.r; if (l > want + 22) m.go = 1; else if (l < want + 4) m.go = 0;
           const k = m.go ? (l - want) / l : 0; dx = (f.x - m.x) * k; dy = (f.y - m.y) * k; cap = m.pet ? 250 : 215;
-        } else { const p = T[Math.min(T.length - 1, 2 + m.i * 3)]; dx = p.x + OFF[m.i][0] - m.x; dy = p.y + OFF[m.i][1] - m.y; cap = far > 420 * 420 ? 1e4 : 330; }
+        } else { const p = T[Math.min(T.length - 1, 3)]; dx = p.x + OFF[m.i][0] - m.x; dy = p.y + OFF[m.i][1] - m.y; cap = far > 420 * 420 ? 1e4 : 330; }
         const l = Math.hypot(dx, dy), sp = l > 1.5 ? Math.min(cap, l * 5) : 0, q = Math.min(1, dt * 12), ux = l ? dx / l : 0, uy = l ? dy / l : 0;
-        let ax = 0, ay = 0; for (const o of this.mates) if (o !== m) { const u = m.x - o.x, v = m.y - o.y, g = Math.hypot(u, v); if (g < 24 && sp > 20) { ax += (g ? u / g : m.i - o.i) * (24 - g) * 5; ay += (g ? v / g : 1) * (24 - g) * 5; } }
+        let ax = 0, ay = 0; for (const o of this.mates) if (o !== m) { const u = m.x - o.x, v = m.y - o.y, g = Math.hypot(u, v); if (g < 46 && (sp > 20 || g < 30)) { ax += (g ? u / g : m.i - o.i) * (46 - g) * 4; ay += (g ? v / g : 1) * (46 - g) * 4; } }
         m.vx += (ux * sp + ax - m.vx) * q; m.vy += (uy * sp + ay - m.vy) * q; m.x += m.vx * dt; m.y += m.vy * dt;
         if (!m.pet) { const n = this.world.push(m, 7); if (n && sp > 20) { m.side ||= ux * -n.y + uy * n.x < 0 ? -1 : 1; m.x += -n.y * m.side * sp * 0.7 * dt; m.y += n.x * m.side * sp * 0.7 * dt; } else if (!n) m.side = 0; }
         if ((m.cd -= dt) > 0) continue;
@@ -1038,8 +1038,8 @@
       if (rk > 1 && ++this.heavy % 8 === 0) { const r = (135 + 22 * rk) * this.area; this.emit('great', { a, r, w }); for (const f of this.near(h.x, h.y, r)) this.hit(f, 0.45 + 0.1 * rk, 'dai', 18); }
       if (this.five.ml && ++this.swings % 4 === 0) for (let i = 0; i < 8; i++) { const b = i * 0.785; this.shots.push({ x: h.x, y: h.y - 12, vx: Math.cos(b) * 380, vy: Math.sin(b) * 380, a: b, t: 0.6, p: 4, hit: [], q: 0.9, w: 9 }); }
     }
-    strike(d0, big, f) {
-      const h = this.hero;
+    strike(d0, big, f, by = f) {
+      const h = this.hero; this.by = by?.k ? by : this.chief && !this.chief.dead ? this.chief : this.by;
       if (this.buff.ne > 0) { if (h.safe <= 0) { h.safe = 0.4; this.emit('miss'); } return; }
       if (!big && h.safe > 0) return;
       h.safe = big ? 0.35 : 0.16;
@@ -1070,7 +1070,7 @@
       this.emit('poi', { t: P.t, x: P.x, y: P.y });
     }
     /* ---- chiêu riêng của từng loài: luôn báo trước, mỗi lúc chỉ vài con ra chiêu ---- */
-    fan(f, n, gap, v, m, a0) { const h = this.hero, a = a0 ?? Math.atan2(h.y - f.y, h.x - f.x); for (let i = 0; i < n && this.bolts.length < 60; i++) { const b = a + (i - (n - 1) / 2) * gap; this.bolts.push({ x: f.x, y: f.y - 14, vx: Math.cos(b) * v, vy: Math.sin(b) * v, t: 380 / v, d: f.atk * m, k: f.k }); } }
+    fan(f, n, gap, v, m, a0) { const h = this.hero, a = a0 ?? Math.atan2(h.y - f.y, h.x - f.x); for (let i = 0; i < n && this.bolts.length < 60; i++) { const b = a + (i - (n - 1) / 2) * gap; this.bolts.push({ x: f.x, y: f.y - 14, vx: Math.cos(b) * v, vy: Math.sin(b) * v, t: 380 / v, d: f.atk * m, k: f.k, by: f }); } }
     warn(f, x, y, r, T, m, o = {}) { this.zones.push({ by: f, x, y, r, T, w: T, m, ...o }); }
     line(f, a, len, hw, T, m, o = {}) { const x1 = o.x1 ?? f.x, y1 = o.y1 ?? f.y, x2 = x1 + Math.cos(a) * len, y2 = y1 + Math.sin(a) * len, h = this.hero, u = Math.max(0, Math.min(1, ((h.x - x1) * (x2 - x1) + (h.y - y1) * (y2 - y1)) / len / len)); this.zones.push({ by: f, ln: [x1, y1, x2, y2, hw], x: x1 + (x2 - x1) * u, y: y1 + (y2 - y1) * u, r: hw + 8, T, w: T, m, ...o }); }
     inside(z, h) { if (!z.ln) return d2(z, h) < (z.r + 8) ** 2; const [a, b, c, d, w] = z.ln, L = (c - a) ** 2 + (d - b) ** 2, u = Math.max(0, Math.min(1, ((h.x - a) * (c - a) + (h.y - b) * (d - b)) / L)); return (h.x - a - (c - a) * u) ** 2 + (h.y - b - (d - b) * u) ** 2 < (w + 8) ** 2; }
@@ -1107,7 +1107,7 @@
       const h = this.hero; this.acts = 0; for (const f of this.foes) { if (f.mv) this.acts++; if (f.ghost > 0) f.ghost -= dt; if (f.inv > 0) f.inv -= dt; }
       for (const z of this.zones) if (z.w !== undefined && !z.off) { if (z.by?.dead) { z.off = 1; continue; } if (z.wait > 0) { z.wait -= dt; continue; } if ((z.w -= dt) > 0) continue; z.off = 1; if (!z.soft) this.emit(z.ln ? 'slam' : 'boom', { x: z.x, y: z.y, r: z.r, ln: z.ln, small: !z.by?.f.boss, cold: z.cold }); if (z.pool) this.pools.push({ x: z.x, y: z.y, r: z.r, t: 3.2, T: 3.2, k: z.pool, d: z.d * 0.5, n: 0.4 }); if (z.m && this.inside(z, h)) { this.strike((z.d ?? z.by.atk) * z.m, true, z.by); if (z.cold) this.slow = 1.3; if (this.over) return; } }
       if (this.zones.some(z => z.off)) this.zones = this.zones.filter(z => !z.off);
-      for (const p of this.pools) { p.t -= dt; if ((p.n -= dt) <= 0) { p.n = 0.5; if (d2(p, h) < (p.r + 4) ** 2) { this.strike(p.d, true, null); if (this.over) return; } } } if (this.pools.length) this.pools = this.pools.filter(p => p.t > 0);
+      for (const p of this.pools) { p.t -= dt; if ((p.n -= dt) <= 0) { p.n = 0.5; if (d2(p, h) < (p.r + 4) ** 2) { this.strike(p.d, true, null, p.by); if (this.over) return; } } } if (this.pools.length) this.pools = this.pools.filter(p => p.t > 0);
       for (const q of this.mq) if ((q.t -= dt) <= 0) { q.off = 1; if (!q.by.dead) q.f(); } if (this.mq.length) this.mq = this.mq.filter(q => !q.off);
     }
     /* ---- trùm: mỗi trùm một chuỗi chiêu, mất một phần ba máu thì sang giai đoạn mới ---- */
@@ -1138,7 +1138,7 @@
       }
       if ((f.act -= dt) > 0 || d2(f, h) > 420 * 420) return false;
       f.n++;
-      if ((f.k === 'chu' || f.k === 'dtt' || f.k === 'su' || f.k === 'bp') && f.n % 3 === 0) { for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283 + f.n; this.bolts.push({ x: f.x, y: f.y, vx: Math.cos(a) * 170, vy: Math.sin(a) * 170, t: 3.4, d: f.atk * 1.4 }); } this.emit('ring', { f }); f.act = 1.8; return false; }
+      if ((f.k === 'chu' || f.k === 'dtt' || f.k === 'su' || f.k === 'bp') && f.n % 3 === 0) { for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283 + f.n; this.bolts.push({ x: f.x, y: f.y, vx: Math.cos(a) * 170, vy: Math.sin(a) * 170, t: 3.4, d: f.atk * 1.4, by: f }); } this.emit('ring', { f }); f.act = 1.8; return false; }
       if (f.f.boss && f.n % 4 === 1) { for (let i = 0; i < 7; i++) this.add(pick(this.def.foes)); }
       f.wind = 1.15; const far = f.f.boss ? 3 : 1;
       for (let i = 0; i < far; i++) this.zones.push({ by: f, x: i ? h.x + between(-170, 170) : h.x, y: i ? h.y + between(-170, 170) : h.y, r: f.f.boss ? 82 : 72, T: 1.15 });
@@ -1195,7 +1195,7 @@
       if ((h.cd -= dt) <= 0) this.attack();
       for (const s of this.shots) { s.x += s.vx * dt; s.y += s.vy * dt; s.t -= dt; for (const f of this.foes) if (!f.dead && s.p > 0 && !s.hit.includes(f.id) && (f.x - s.x) ** 2 + (f.y - 14 - s.y) ** 2 < (f.r + 9) ** 2) { s.hit.push(f.id); s.p--; if (s.mul) { f.el = s.col; f.ka = s.a; this.emit('sh', { el: s.col, x: f.x, y: f.y, a: s.a }); } this.src = s.who != null ? 'm' + s.who : ''; this.hit(f, s.mul || s.q, s.mul ? 'phu' : s.w === 9 ? 'gio' : 'danh', s.mul ? 0 : s.w === 1 ? 12 : 4); this.src = ''; } }
       this.shots = this.shots.filter(s => s.t > 0 && s.p > 0);
-      for (const b of this.bolts) { b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt; if ((b.x - h.x) ** 2 + (b.y - h.y + 14) ** 2 < 400) { b.t = 0; this.strike(b.d, true, null); } else if (b.t > 0 && this.world.push({ x: b.x, y: b.y }, 2, true)) { b.t = 0; this.emit('chip', { x: b.x, y: b.y }); } }
+      for (const b of this.bolts) { b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt; if ((b.x - h.x) ** 2 + (b.y - h.y + 14) ** 2 < 400) { b.t = 0; this.strike(b.d, true, null, b.by); } else if (b.t > 0 && this.world.push({ x: b.x, y: b.y }, 2, true)) { b.t = 0; this.emit('chip', { x: b.x, y: b.y }); } }
       this.bolts = this.bolts.filter(b => b.t > 0); if (this.over) return;
       if (this.booms.length) for (const [x, y] of this.booms.splice(0, 10)) { this.emit('fire', { x, y, r: 66 }); for (const f of this.near(x, y, 66)) this.hit(f, 0.55, 'no'); }
       for (const k in this.bao) { // chí bảo tự phát huy
