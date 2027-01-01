@@ -20,3 +20,8 @@ if os.path.exists(f'{D}/ruong-1.png'): # 4 cột phẩm, hàng trên đóng, hà
 if os.path.exists(f'{D}/mui-ten.png'):i=hop(f'{D}/mui-ten.png');luu(i.resize((320,round(320*i.height/i.width)),3),'muiten')
 for f in glob.glob(f'{D}/*-trum-*-nga.png'):
     i=hop(f);luu(i.resize((480,round(480*i.height/i.width)),3),'nga_'+re.search(r'trum-(\w+)-nga',f)[1])
+NL=['yeu-cot','duong-hon-moc','hoang-long-dan','phu-chi'] # nguyên liệu, đúng thứ tự L.NL trong logic.js
+if os.path.exists(f'{D}/nl-yeu-cot.png'):
+    S=Image.new('RGBA',(720,180))
+    for n,k in enumerate(NL):i=hop(f'{D}/nl-{k}.png');i.thumbnail((168,168),3);S.alpha_composite(i,(n*180+90-i.width//2,90-i.height//2))
+    luu(S,'nl')

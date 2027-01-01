@@ -41,7 +41,7 @@ function up(st){ // lam moi viec nen lam
    if(L.canBreak(st)){L.breakUp(st,1);did=1}
    if(L.gardenOpen(st)){/* duoc vien bo qua */}
    while(st.herb>=(L.PILLS.khi.herb)&&st.lv<L.MAXLV&&!L.ripe(st)&&L.brew(st,'khi'))did=1;
-   const c=[];for(const k of['the','than'])if(st[k]<(L.artMax?L.artMax(st):30))c.push([L.artCost(st[k]),()=>L.train(st,k)]);for(const m of L.team(st))if(m.lv<L.CLV)c.push([L.compCost(m),()=>L.trainComp(st,m)]);
+   const c=[];for(const k of['the','than'])if(L.artOk?L.artOk(st,k):st[k]<(L.artMax?L.artMax(st):30))c.push([L.artCost(st[k]),()=>L.train(st,k)]);for(const m of L.team(st))if(L.compOk?L.compOk(st,m):m.lv<L.CLV)c.push([L.compCost(m),()=>L.trainComp(st,m)]);
    c.sort((a,b)=>a[0]-b[0]);if(c[0]&&st.stone>=c[0][0]&&!(DANH&&c[0][0]>DANH*.25)){c[0][1]();did=1}
    if(!did)break}}
 module.exports={L,run,up};

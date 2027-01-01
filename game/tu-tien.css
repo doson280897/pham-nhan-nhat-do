@@ -222,3 +222,5 @@ button:not(:disabled),[data-a]{cursor:pointer}button:focus:not(:focus-visible){o
 .chi9{animation:chi9 1.2s ease-in-out 3!important}@keyframes chi9{50%{filter:brightness(1.35) drop-shadow(0 0 10px #ffd98a)}}
 /* chuông chỉ thuộc về Sảnh: vào trận, mở bảng, bản đồ, truyện, độ kiếp, chiêu mộ thì không hiện */
 #app:not(.t-ai) #chuong,#app.bat #chuong,#app:has(#veil:not([hidden])) #chuong,#app:has(#trieu,#kiep) #chuong{display:none}
+.mx.nl9{background:url(img/nl.webp) calc(var(--x)*33.333%) 0/400% 100% no-repeat}.vg9 .g99{display:inline-flex;align-items:center;gap:1px;white-space:nowrap}.vg9 .g99 .mx{width:15px;height:15px;display:inline-block;margin:0;border:0;box-shadow:none}.vg9 .g99.thieu{color:#ff9a8a}
+.n-daily .hnf .hns{text-wrap:balance}
