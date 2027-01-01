@@ -12,19 +12,11 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 3:** lắp 18 bộ đồ mặc (`bo-hl-*`, `bo-ncu-*`) và dáng trận của chúng từ thư mục `pham_nhan` trên Drive, để sảnh và trận đều hiện đúng đồ đang mặc.
-2. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
-3. **Mục ghi "chưa đạt"**, trước hết là 17 và 18.
-4. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+1. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
+2. **Mục ghi "chưa đạt"**. Riêng 17 và 18 đang chờ người chơi chọn cách sửa, chưa làm.
+3. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
-
-## 3. Mặc đồ mà hình nhân vật không đổi
-
-- Thấy gì: mặc đủ 5/5 bộ Mặc Giao (đỏ) hay Băng Phách (trắng), Hàn Lập vẫn áo xanh, kiếm ngọc ở sảnh, túi đồ và trong trận.
-- Cần làm: có trang phục thì hiện trang phục, không thì hiện đồ đang mặc, ô trống giữ áo của hệ. Sảnh và trận dùng cùng một hình. Ít nhất vũ khí và áo phải đúng.
-- Ảnh: máy thuê đang vẽ 18 bộ theo đồ mặc, kèm hình trong trận, dự kiến khoảng 10:30 sáng 01/01 giờ Việt Nam có trong thư mục Drive `pham_nhan`. Chưa có thì làm mục khác trước.
-- Chỗ chọn hình: `V.lead.now` trong `game/dan.js`.
 
 ## 17. Đứng yên vẫn thắng gần bằng người né giỏi
 
@@ -77,6 +69,15 @@ Người chơi đã cho thêm tính năng mới (08:28, 01/01/2027: "2 bên tự
 Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để tám map chơi khác nhau.
 
 # Đã xong, giữ để tra
+
+## 3. Mặc đồ mà hình nhân vật không đổi
+
+**Bên web kiểm ở bản 61: đạt.** Đã thử cả 9 kiểu áo cho cả hai nhân vật ở Sảnh, với đủ bốn hệ vũ khí: tay cầm đúng món, không lệch, không thiếu ảnh. Trong trận thử bốn bộ cho mỗi người (Mặc Giao thương, Băng Phách cung, Phần Ma quạt, Phong Vân kiếm): cùng áo, cùng vũ khí với Sảnh. Chưa thử trên iPhone thật.
+
+- Thấy gì: mặc đủ 5/5 bộ Mặc Giao (đỏ) hay Băng Phách (trắng), Hàn Lập vẫn áo xanh, kiếm ngọc ở sảnh, túi đồ và trong trận.
+- Cần làm: có trang phục thì hiện trang phục, không thì hiện đồ đang mặc, ô trống giữ áo của hệ. Sảnh và trận dùng cùng một hình. Ít nhất vũ khí và áo phải đúng.
+- Ảnh: máy thuê đang vẽ 18 bộ theo đồ mặc, kèm hình trong trận, dự kiến khoảng 10:30 sáng 01/01 giờ Việt Nam có trong thư mục Drive `pham_nhan`. Chưa có thì làm mục khác trước.
+- Chỗ chọn hình: `V.lead.now` trong `game/dan.js`.
 
 ## 21. Game ngắn quá: linh thạch khó kiếm hơn, và giới hạn mỗi ngày (LÀM TRƯỚC HẾT)
 
