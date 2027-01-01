@@ -2,6 +2,11 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Mục 33: chí bảo, linh thú, đòn vũ khí mạnh hơn, bản 76 (bên web sửa)
+- `logic.js`: lắp `va-muc-33.py`. Câu mô tả chí bảo ghi thêm phần trăm công mỗi đòn.
+- `main.js`: màn linh thú có dòng "Cắn N% công".
+- Đã thử: bản lưu cũ ở đỉnh Hóa Thần mở bình thường, lực chiến không đổi; đánh thật đợt 8 Tiểu Cực Cung, chí bảo khoảng 17 tới 19% sát thương, linh thú 14%. Hiệu ứng giữ cỡ cũ cho đỡ rối mắt. Chưa thử trên iPhone thật.
+
 ## Mục 31 (giao diện dịu mắt, khung máy tính), bản 73
 - Chạy đủ bốn lệnh. `soat.js`: lượt đầu "Sạch hết" ở mọi cỡ. Lượt hai báo bốn chỗ "Trần Xảo Thiến × Chiêu mộ" ở hai cỡ 375, là báo nhầm đã gặp từ bản 69: máy bận thì màn Đội chưa xếp xong lúc đo.
 - Xem lại bằng mắt ở 440x796 và 1366x760: Sảnh, chọn map, Hành trình, Nhân vật, Đội. Huy hiệu Điểm danh, chọn map và thanh dưới còn nguyên.

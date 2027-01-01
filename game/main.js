@@ -564,7 +564,7 @@ function compSheet(c, isNew) {
 function petSheet(p, note) {
   const P = L.PETS[p.k], k = L.pPow(p), cost = L.feedCost(p), on = p.id === st.pet, mx9 = p.lv >= L.PLV;
   hinhSheet({ thu: 1, n: p.mut ? 4 : 2, s: Math.min(5, 1 + Math.floor(p.lv * 4 / L.PLV)), im: 'c_' + P.id + (p.mut ? 1 : 0), col: p.mut ? '#ffc53d' : '#7fc8ff', name: L.petName(p), sub: `${P.kind}${p.mut ? ' dị bản' : ''} · cấp ${p.lv}`, say: 'Vào trận tự chạy đi nhặt rương, cõng về cho chủ nhân.', di: quanh(st.pets, p, 'pet'), on, note,
-    gem: [gem(GEM[4], p.mut ? '#ffc53d' : '#7fc8ff', `${P.label} +${dec(P.v * k)}%`, 'Luôn có khi đi cùng'), gem(GEM[0], '#e8e2c8', `Mỗi ${P.cd} giây`, 'Tự ' + P.note)],
+    gem: [gem(GEM[4], p.mut ? '#ffc53d' : '#7fc8ff', `${P.label} +${dec(P.v * k)}%`, 'Luôn có khi đi cùng'), gem(GEM[0], '#e8e2c8', `Mỗi ${P.cd} giây`, 'Tự ' + P.note), gem(GEM[2], '#ff9a6a', `Cắn ${Math.round(22 * k * L.thuDon(p))}% công`, 'Mỗi cú, lên cấp cắn đau hơn')],
     trai: vongN('free:' + p.id, 0, 1, ic('tha'), 'Thả đi', 'mất hẳn', 1), go: [`petgo:${p.id}`, on ? 'Đang ra trận' : 'Cho ra trận', on],
     phai: vongN('feed:' + p.id, mx9 ? 1 : st.meat / cost, !mx9 && st.meat >= cost, ic('len'), mx9 ? 'Cấp tối đa' : 'Cho ăn', mx9 ? p.lv : num(cost) + ' nhục') });
 }

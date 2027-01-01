@@ -15,7 +15,7 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
 1. **Mục 32:** nút tải toàn bộ tài nguyên. Người chơi yêu cầu.
-2. **Mục 33:** bên web đang làm từ 14:22. Laptop bỏ qua.
+2. **Mục 33 xong ở bản 76** (bên web sửa `logic.js`, `main.js`). `git pull` trước khi sửa tiếp.
 3. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
 4. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
 5. **Mục 26:** trùm tuần.
