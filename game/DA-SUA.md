@@ -13,6 +13,12 @@ Gặp lại người đã đủ sao thì nhận Huyền Thiết hoặc Canh Tinh
 Máy tự chơi của laptop, kiếm và thương, tính cả nghỉ 45 giây mỗi lượt: vào Trúc Cơ 1,6 giờ, xong Trúc Cơ khoảng 5, xong Kết Đan khoảng 11,5, xong Nguyên Anh khoảng 24, hết Hóa Thần đại viên mãn khoảng 49.
 Còn lại: khoảng ba phần mười số trận ở giai đoạn cuối, ba trận liền gần như không mạnh thêm; cuối đường còn dư linh thạch, Huyền Thiết, Canh Tinh. Trận pháp sẽ dùng bớt phần dư này.
 
+## 21, phần A, B, C của bên web: bản 56
+A. Số liệu lắp đúng bảng của bên web. Máy tự chơi của laptop (thương, tính cả nghỉ): xong Luyện Khí 1,5 giờ, xong Trúc Cơ 4,3, xong Kết Đan 10,2, xong Nguyên Anh 21,7, tới Hóa Thần hậu kỳ 42; lần đo dừng ở 48 giờ nên chưa thấy đại viên mãn.
+Cấp chiến đấu: `cNeed` dốc hơn từ cấp 130, lúc dừng ở 48 giờ mới cấp 271, không còn chạm trần khi vào Hóa Thần. Khoảng ba phần mười số trận vẫn gần như không mạnh thêm.
+B. Giới hạn mỗi ngày đúng bảng, tính từ Trúc Cơ. Vạch "Cơ duyên hôm nay" ở Hành trình, chạm thấy ba con số; đầy thì cuối lượt có một dòng. Lượt đánh qua nửa đêm vẫn tính vào ngày lúc vào trận. Số tiền ghi trên nút bán gộp cũng theo phần còn lại.
+C. `st.gio` không lùi, giờ mạng lấy từ `Date` của `ban.js` lúc mở game và lúc quay lại. Đã thử máy lệch tới và lui ba ngày: đều theo giờ mạng. Không có mạng thì chỉnh giờ tới vẫn ăn được một lần, không lặp lại bằng cách lui giờ.
+
 ## Thanh dưới: bản 55
 Người chơi yêu cầu: sảnh to ở giữa, mỗi bên ba mục, cài đặt xuống ngoài cùng bên phải. Chữ "Chế độ thử" dời vào dưới số lực chiến, hết đè thẻ.
 

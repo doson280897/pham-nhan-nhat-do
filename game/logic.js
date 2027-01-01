@@ -412,9 +412,20 @@
     return w;
   }
   // Dọn túi: giá theo phẩm, bậc, loại; đồ bộ được giá gấp rưỡi
+  /* cơ duyên mỗi ngày: linh thạch, linh thảo, Tụ Linh Đan nhặt trong trận và bán đồ có mức, từ Trúc Cơ trở lên. Quà (nhiệm vụ, điểm danh, thành tựu, tháp, bế quan) không tính.
+     st.hn = { d: ngày, stone, herb, khi }; ngày do main.js ghi qua homNay. st.gio: giờ muộn nhất từng thấy, lui đồng hồ thì mọi thứ đứng yên */
+  const HAN = { stone: [90000, 220000, 500000, 600000], herb: [3500, 3500, 3500, 3500], khi: [100, 100, 100, 100] };
+  const hanMuc = (st, k) => realm(st.lv) < 1 ? Infinity : HAN[k][Math.min(3, realm(st.lv) - 1)], hanCon = (st, k) => Math.max(0, hanMuc(st, k) - st.hn[k]);
+  function homNay(st, d) { if (!st.hn.d || d > st.hn.d) st.hn = { d, stone: 0, herb: 0, khi: 0 }; return st.hn; }
+  function nhat(st, k, n) { if (!st.hn.d || realm(st.lv) < 1) return n; n = Math.min(n, hanCon(st, k)); st.hn[k] += n; return n; } // phần thật sự được nhận
+  const gio = (st, now) => st.gio = Math.max(st.gio || 0, now);
+  function gioThat(st, now, d) { // có giờ mạng mà bản lưu đang ở tương lai: kéo về, để người lỡ chỉnh đồng hồ không bị kẹt
+    if (st.gio <= now + 6e5) return false; st.gio = now; st.gt = Math.min(st.gt, now); st.t = Math.min(st.t, now);
+    for (const k of ['day', 'cho', 'dd', 'hn']) if (st[k]?.d > d) st[k].d = d; return true;
+  }
   const price = it => Math.max(1, Math.round((4 + it.lv * 0.9) * [1, 3, 10, 30][it.r] * [1.3, 1.2, 0.9, 0.9, 1.6][it.s] * (it.b ? 1.5 : 1) * [0.9, 1, 1.3, 1.8][it.p]));
-  function sell(st, ids) { const s = new Set(ids), out = st.bag.filter(x => s.has(x.id)), n = out.reduce((a, x) => a + price(x), 0); const th = out.reduce((a, x) => a + thietOf(x), 0); st.bag = st.bag.filter(x => !s.has(x.id)); st.stone += n; st.thiet += th; return { n: out.length, stone: n, thiet: th }; }
-  const sell0 = (st, w) => { st.stone += price(w); st.thiet += thietOf(w); };
+  function sell(st, ids) { const s = new Set(ids), out = st.bag.filter(x => s.has(x.id)), n = nhat(st, 'stone', out.reduce((a, x) => a + price(x), 0)); const th = out.reduce((a, x) => a + thietOf(x), 0); st.bag = st.bag.filter(x => !s.has(x.id)); st.stone += n; st.thiet += th; return { n: out.length, stone: n, thiet: th }; }
+  const sell0 = (st, w) => { st.stone += nhat(st, 'stone', price(w)); st.thiet += thietOf(w); };
   const xpNeed = lv => !lv ? 22 : Math.round(12 * Math.pow(lv, 1.3) * Math.pow(1.6, realm(lv)));
   // Kinh nghiệm chiến đấu (cl, cx) tăng công, máu, thủ. Dược lực (lv, xp) chỉ có từ đan, tăng cảnh giới.
   const CMAX = 300, cNeed = n => Math.round(14 * Math.pow(n, 1.35) * Math.max(1, (n / 130) ** 2.2));
@@ -464,7 +475,7 @@
   }
   // Đan mỗi phẩm có lượng tu vi cố định, nên đan cấp thấp gần như vô dụng ở cảnh giới cao.
   // Số viên cần cho một đại cảnh giới tăng dần, để cảnh giới sau luôn lâu hơn cảnh giới trước (đo bằng sim4.js).
-  const PILLN = [0, 480, 1200, 2400, 4600, 2300, 3800, 6300, 10500, 17500, 29000, 48000, 80000];
+  const PILLN = [0, 450, 1100, 2000, 4600, 2300, 3800, 6300, 10500, 17500, 29000, 48000, 80000];
   const pillXp = t => t ? Math.max(1, Math.round(xpNeed(QI + 4 * t - 2) * 4.3 / PILLN[t])) : 8;
   function takePill(st, t) {
     if (!st.khi[t] || ripe(st) || st.lv >= MAXLV) return false;
@@ -485,7 +496,7 @@
     return true;
   }
   /* ---------- nhân vật phụ ---------- */
-  const rollCost = st => Math.round(60 * Math.pow(1.6, realm(st.lv)));
+  const rollCost = st => Math.round(60 * Math.pow(2.2, Math.max(0, realm(st.lv))));
   function roll(st) {
     if (st.lenh > 0) st.lenh--; else if (st.stone >= rollCost(st)) st.stone -= rollCost(st); else return null;
     let x = rnd() * 100, n = 0;
@@ -495,10 +506,11 @@
     const all = men(st).filter(k => MEN[k].roots.length === n + 1), con = all.filter(k => !(st.comp.find(c => c.look === k)?.up >= UPM)), who = pick(con.length ? con : all); return meetMan(st, who);
   }
   // gặp lại người đã có thì góp vào nâng sao; đủ 5 sao rồi thì nhận tài nguyên theo phẩm. Người đủ rồi chỉ ra lại khi cả phẩm đó đã đủ
-  const TANG = [['thiet', 1], ['thiet', 2], ['thiet', 4], ['ct', 1], ['ct', 2]]; // không trả linh thảo hay đan: linh thạch thừa không được đổi ra tu vi
+  const THACH = 0.33; // linh thạch nhặt trong trận; quà theo giá lượt thì giữ nguyên
+  const TANG = [['thiet', 1], ['thiet', 2], ['thiet', 4], ['thiet', 8], ['ct', 1]]; // không trả linh thảo hay đan: linh thạch thừa không được đổi ra tu vi
   function meetMan(st, look) {
     const c = st.comp.find(x => x.look === look); if (!c) { const n = { id: st.nextId++, name: MEN[look].name, look, roots: MEN[look].roots.slice(), lv: 1, up: 0, sa: 1 }; st.comp.push(n); fillTeam(st, n); return { c: n, neu: 1 }; }
-    if (c.up < UPM) { c.up++; return { c }; } const pay = Math.round(leaveGain(st, c) * .6), [k, n] = TANG[c.roots.length - 1], r = realm(st.lv); st.stone += pay; if (k === 'khi') st.khi[r] += n; else if (k === 'egg') st.egg[Math.min(r, st.egg.length - 1)] += n; else st[k] += n; return { c, pay, k, n };
+    if (c.up < UPM) { c.up++; return { c }; } const pay = Math.round(leaveGain(st, c) * .25), [k, n] = TANG[c.roots.length - 1], r = realm(st.lv); st.stone += pay; if (k === 'khi') st.khi[r] += n; else if (k === 'egg') st.egg[Math.min(r, st.egg.length - 1)] += n; else st[k] += n; return { c, pay, k, n };
   }
   function fillTeam(st, c) { const i = st.team.findIndex(id => !st.comp.some(x => x.id === id)); if (i >= 0 && i < seats(st)) st.team[i] = c.id; }
   function joinNpc(st) {
@@ -530,7 +542,7 @@
   const BOC = [{ name: 'Hạ phẩm', c: 1.5, r: [78, 20, 2, 0] }, { name: 'Trung phẩm', c: 6, r: [35, 50, 15, 0] }, { name: 'Thượng phẩm', c: 25, r: [0, 52, 44, 4] }];
   const marketOpen = st => st.wins > 0 || st.lv > 0;
   function market(st, d) {
-    if (st.cho?.d === d) return st.cho; const R = rollCost(st), h = k => hashS(d + k) % 1000 / 1000, lv = gearCap(Math.max(1, st.lv));
+    if (st.cho && !(d > st.cho.d)) return st.cho; const R = rollCost(st), h = k => hashS(d + k) % 1000 / 1000, lv = gearCap(Math.max(1, st.lv));
     const a = [['ct', 9 * R], ['khi', 3 * R], ['lenh', 1.2 * R], ['herb', 1.5 * R], ['egg', 5 * R]]; if (gardenOpen(st)) a.push(['dew', 2 * R]);
     const g = makeItem(st, lv, h('r') < .25 ? 2 : 1), o = a.sort((x, y) => (x[0] === 'ct' ? -1 : y[0] === 'ct' ? 1 : h(x[0]) - h(y[0]))).slice(0, 5).map(([k, c]) => ({ k, c: Math.round(c * (.9 + .3 * h(k + 'c'))), s: 0 }));
     o.push({ k: 'do', c: Math.max(Math.round(g.r > 1 ? 14 * R : 4 * R), price(g) * 3), s: 0, it: g }); return st.cho = { d, o };
@@ -580,7 +592,7 @@
     return g;
   }
 
-  const newState = () => ({ v: 2, am: 0, phu: { hoa: 2, kim: 2, dinh: 2, tu: 2 }, thap: 0, path: -1, ct: 0, thiet: 0, cu: [0, 0, 0, 0, 0], cf: [0, 0, 0, 0, 0], kl: [0, 0, 0], pf: 0, t: 0, hero: 0, cl: 1, cx: 0, stone: 0, chosen: false, npc: [], comp: [], team: [0, 0, 0, 0, 0, 0], pets: [], pet: 0, lenh: 1, pity: 0, best: 0, book: {}, bookOn: [], skins: [], skin: '', meat: 0, egg: Array(13).fill(0), khi: Array(13).fill(0), herb: 0, dot: Array(13).fill(0), the: 0, than: 0, fail: 0, seen: [], pn: 1, plot: [null, null, null, null, null, null], seed: { thao: 1, lt: 0, ml: 0, tm: 0, cn: 0 }, dew: 3, gt: 0, wood: { lt: [0, 0], ml: [0, 0], tm: [0, 0], cn: [0, 0] }, mat: { lt: 0, ml: 0, tm: 0, cn: 0 }, van: 0, na: 0, col: [], bao: { kiem: [0, 0], si: [0, 0], dinh: [0, 0] }, dd: { d: '', n: 0 }, dem: { kill: 0, boss: 0, lien: 0, cay: 0 }, tt: {}, day: null, lv: 0, xp: 0, open: 1, rec: {}, eq: [null, null, null, null, null], bag: [], nextId: 1, wins: 0, mute: false, auto: true, tip: 0 });
+  const newState = () => ({ v: 2, gio: 0, hn: { d: '', stone: 0, herb: 0, khi: 0 }, am: 0, phu: { hoa: 2, kim: 2, dinh: 2, tu: 2 }, thap: 0, path: -1, ct: 0, thiet: 0, cu: [0, 0, 0, 0, 0], cf: [0, 0, 0, 0, 0], kl: [0, 0, 0], pf: 0, t: 0, hero: 0, cl: 1, cx: 0, stone: 0, chosen: false, npc: [], comp: [], team: [0, 0, 0, 0, 0, 0], pets: [], pet: 0, lenh: 1, pity: 0, best: 0, book: {}, bookOn: [], skins: [], skin: '', meat: 0, egg: Array(13).fill(0), khi: Array(13).fill(0), herb: 0, dot: Array(13).fill(0), the: 0, than: 0, fail: 0, seen: [], pn: 1, plot: [null, null, null, null, null, null], seed: { thao: 1, lt: 0, ml: 0, tm: 0, cn: 0 }, dew: 3, gt: 0, wood: { lt: [0, 0], ml: [0, 0], tm: [0, 0], cn: [0, 0] }, mat: { lt: 0, ml: 0, tm: 0, cn: 0 }, van: 0, na: 0, col: [], bao: { kiem: [0, 0], si: [0, 0], dinh: [0, 0] }, dd: { d: '', n: 0 }, dem: { kill: 0, boss: 0, lien: 0, cay: 0 }, tt: {}, day: null, lv: 0, xp: 0, open: 1, rec: {}, eq: [null, null, null, null, null], bag: [], nextId: 1, wins: 0, mute: false, auto: true, tip: 0 });
 
   function clean(o) { // bản lưu hỏng hoặc bị sửa thì chỉ giữ phần hợp lệ
     const s = newState(), int = (v, a, b, d) => Number.isFinite(v) ? Math.min(b, Math.max(a, Math.floor(v))) : d;
@@ -598,6 +610,7 @@
     for (const k in PHU) s.phu[k] = int(o.phu?.[k], 0, PHUMAX, 2);
     s.am = int(o.am, 0, 30, Math.max(int(o.the, 0, 30, 0), int(o.than, 0, 30, 0)));
     s.thap = int(o.thap, 0, 9999, 0); s.thiet = int(o.thiet, 0, 1e7, s.lv || o.wins ? 140 + 25 * s.lv : 0); for (let i = 0; i < 5; i++) { s.cu[i] = int(o.cu?.[i], 0, CUONG, 0); s.cf[i] = int(o.cf?.[i], 0, 9, 0); } // save trước khi có cường hóa: tặng ít Huyền Thiết để dùng ngay
+    s.gio = int(o.gio, 0, 9e15, 0); if (/^\d{4}-\d\d-\d\d$/.test(o.hn?.d)) s.hn = { d: o.hn.d, stone: int(o.hn.stone, 0, 1e9, 0), herb: int(o.hn.herb, 0, 1e9, 0), khi: int(o.hn.khi, 0, 1e9, 0) };
     s.dd = { d: /^\d{4}-\d\d-\d\d$/.test(o.dd?.d) ? o.dd.d : '', n: int(o.dd?.n, 0, 1e6, 0) };
     for (const k in s.bao) s.bao[k] = [int(o.bao?.[k]?.[0], 0, BAOMAX, 0), int(o.bao?.[k]?.[1], 0, 9999, 0)];
     for (const k in s.dem) s.dem[k] = int(o.dem?.[k], 0, 1e9, 0); for (const k in TTUU) { const n = int(o.tt?.[k], 0, 5, 0); if (n) s.tt[k] = n; }
@@ -658,7 +671,7 @@
   }, DAYDROP = 1.5;
   const hashS = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); return (h ^ h >>> 13) >>> 0; };
   function today(st, d) {
-    if (st.day?.d === d) return st.day;
+    if (st.day && !(d > st.day.d)) return st.day;
     const a = Object.keys(TASKS).filter(k => !TASKS[k].g || gardenOpen(st)).sort((x, y) => hashS(d + x) - hashS(d + y)).slice(0, 3), m = MAPS.filter((_, i) => mapOpen(st, i));
     return st.day = { d, map: m[hashS(d) % m.length].id, t: a.map(k => ({ k, n: 0, got: 0 })), all: 0 };
   }
@@ -895,9 +908,9 @@
       if (this.five.tm && kind !== 'no') this.booms.push([f.x, f.y]);
       if (this.five.dt && this.shots.length < 60 && rnd() < 0.35) { let t = null, m = 260 * 260; for (const o of this.foes) if (!o.dead && o !== f) { const q = d2(o, f); if (q < m) { m = q; t = o; } } if (t) { const a = Math.atan2(t.y - f.y, t.x - f.x); this.shots.push({ x: f.x, y: f.y - 14, vx: Math.cos(a) * 300, vy: Math.sin(a) * 300, a, t: 1, p: 2, hit: [f.id], mul: 1.3, col: 6 }); } }
       if (f.k === 'trung' && this.pools.length < 8 && rnd() < 0.22) this.pools.push({ x: f.x, y: f.y, r: 34, t: 3, T: 3, k: 'doc', d: f.atk * 0.45, n: 0.5, by: f });
-      f.dead = true; f.hp = 0; this.breakOff(f); this.kills++; this.got++; bump(this.st, 'kill'); this.ltT = 2.6; if (++this.lt > this.ltM) this.ltM = this.lt; if (this.lt === 25 || this.lt % 50 === 0) { const n = Math.max(1, Math.round(this.def.st * Math.min(12, 2 + this.lt / 25))); this.stone += n; this.emit('lien', { n: this.lt, st: n }); } // liên trảm: giết liền tay không ngắt quá 2,6 giây
+      f.dead = true; f.hp = 0; this.breakOff(f); this.kills++; this.got++; bump(this.st, 'kill'); this.ltT = 2.6; if (++this.lt > this.ltM) this.ltM = this.lt; if (this.lt === 25 || this.lt % 50 === 0) { const n = Math.max(1, Math.round(THACH * this.def.st * Math.min(12, 2 + this.lt / 25))); this.stone += n; this.emit('lien', { n: this.lt, st: n }); } // liên trảm: giết liền tay không ngắt quá 2,6 giây
       const big = f.chief ? 14 : f.elite ? 7 : 1, u = 0.24 * big, D = this.def;
-      this.xp += D.xp * u; this.stone += D.st * u;
+      this.xp += D.xp * u; this.stone += D.st * u * THACH;
       if (rnd() < (D.kind === 0 ? 0.6 : 0.25) * u) this.herb += Math.ceil(big / 6) * this.boi();
       if (f.f.boss) this.herb += Math.round(6 * this.hd.gain);
       this.meat += (D.kind === 2 ? 1.5 + Math.floor(D.tier / 2) : 0.3) * u;
@@ -1085,7 +1098,7 @@
     }
     find(P) { // vật nhặt được trên đường đi
       const D = this.def, f = { x: P.x, y: P.y, f: {} };
-      if (P.t === 'ruong') { this.stone += D.st * 1.2; if (rnd() < 0.22) this.drop(rarityAt(D.tier), f); }
+      if (P.t === 'ruong') { this.stone += D.st * 1.2 * THACH; if (rnd() < 0.22) this.drop(rarityAt(D.tier), f); }
       else if (P.t === 'tuyen') this.heal(this.hero.max * 0.35);
       else if (P.t === 'bia') this.buff.no = Math.max(this.buff.no, 8);
       else { this.herb += 2 + Math.floor(D.tier / 2); if (gardenOpen(this.st) && rnd() < 0.12) this.sow('seed', 'thao', f); }
@@ -1326,10 +1339,10 @@
       if (k === 'mau') { const a = Math.round(this.s.hp * 0.1); this.hero.max += a; this.hero.hp += a; this.heal(this.hero.max * 0.3); }
     }
     boi() { const g = this.hd.gain; return Math.floor(g) + (rnd() < g % 1 ? 1 : 0); } // phần thưởng nhân theo độ khó
-    pill(k, n = 1) { const t = this.def.tier; this.st[k][t] += n; const q = k + t; this.sum.pills[q] = (this.sum.pills[q] || 0) + n; }
+    pill(k, n = 1, qua = 0) { const t = this.def.tier; if (k === 'khi' && !qua) { const q = nhat(this.st, k, n); if (q < n) this.sum.han = 1; if (!(n = q)) return; } this.st[k][t] += n; const q = k + t; this.sum.pills[q] = (this.sum.pills[q] || 0) + n; }
     leo() { // qua một tầng tháp: nhận quà lần đầu, hết khu thì ra ngoài
       const st = this.st, F = this.thap + this.z - 1, Q = thapQua(st, F), R = rarityAt(this.def.tier, this.def.boss); st.thap = Math.max(st.thap, F); bump(st, 'zone'); if (this.def.boss) bump(st, 'boss');
-      this.stone += Q.stone; if (Q.khi) this.pill('khi'); if (Q.lenh) this.lenh += Q.lenh; if (Q.ct) { st.ct += Q.ct; this.sum.ct = (this.sum.ct || 0) + Q.ct; }
+      { const n = Math.round(Q.stone); st.stone += n; this.sum.stone += n; } if (Q.khi) this.pill('khi', 1, 1); if (Q.lenh) this.lenh += Q.lenh; if (Q.ct) { st.ct += Q.ct; this.sum.ct = (this.sum.ct || 0) + Q.ct; }
       const a = Object.keys(BAO).filter(k => st.bao[k][0] < BAOMAX); if (Q.manh && a.length) { const k = pick(a); st.bao[k][1] += Q.manh; (this.sum.manh ||= {})[k] = (this.sum.manh[k] || 0) + Q.manh; this.emit('manh', { f: this.chief, k, n: Q.manh }); }
       this.drop(R, this.chief, undefined, this.def.boss ? 1 : undefined); this.heal(this.hero.max * 0.35); this.bank(); this.emit('clear', { z: this.z, first: true, thap: F });
       if (F % 5 === 0) { this.over = 'win'; return; }
@@ -1358,7 +1371,7 @@
     }
     bank() { // cất phần thưởng ngay, thua hay thoát giữa chừng cũng không mất
       const st = this.st, m = this.sum;
-      for (const k of ['xp', 'stone', 'herb', 'meat', 'lenh']) { const n = Math.floor(this[k]); this[k] -= n; m[k] += n; if (k === 'xp') m.up += addFight(st, n); else st[k] += n; }
+      for (const k of ['xp', 'stone', 'herb', 'meat', 'lenh']) { let n = Math.floor(this[k]); this[k] -= n; if (k === 'stone' || k === 'herb') { const q = nhat(st, k, n); if (q < n) m.han = 1; n = q; } m[k] += n; if (k === 'xp') m.up += addFight(st, n); else st[k] += n; }
       m.join.push(...joinNpc(st));
     }
     finish() { // gọi một lần khi thua hoặc rút lui
@@ -1383,6 +1396,6 @@
     if (open.includes('lt')) for (const k in s.bao) s.bao[k] = [Math.min(5, Math.max(1, Math.round(6 * f))), 60];
     jot(s); return clean(JSON.parse(JSON.stringify(s)));
   }
-  const api = { artMax, PHU, PHUMAX, PHUDUNG, phuGia, phuOk, vePhu, makeItem, PHAM, DSAO, DSK, DSN, ghepOk, CUONG, CUK, CUD, cuMax, cuGia, cuOk, cuongHoa, thietOf, moi, dungLuyen, dongPhu, phamK, thapMap, thapTang, thapQua, ddOk, ddQua, diemDanh, BAO, BAOMAX, baoCan, baoGia, baoMo, baoOk, luyenBao, TTUU, tuu, nhanTuu, tuuHot, beQuan, xuatQuan, SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
+  const api = { HAN, hanMuc, hanCon, homNay, gio, gioThat, artMax, PHU, PHUMAX, PHUDUNG, phuGia, phuOk, vePhu, makeItem, PHAM, DSAO, DSK, DSN, ghepOk, CUONG, CUK, CUD, cuMax, cuGia, cuOk, cuongHoa, thietOf, moi, dungLuyen, dongPhu, phamK, thapMap, thapTang, thapQua, ddOk, ddQua, diemDanh, BAO, BAOMAX, baoCan, baoGia, baoMo, baoOk, luyenBao, TTUU, tuu, nhanTuu, tuuHot, beQuan, xuatQuan, SAOM, SAOK, sao, saoCan, saoOk, saoUp, KIEP, kiepOk, PATHCOST, setW, setPath, fits, strip, price, sell, testSave, MEN, UPM, men, CH, LAND, POI, World, ALBUM, jot, page, TASKS, DAYDROP, today, claim, dayPay, HARD, HARDAT, hardOpen, MEET, PLANT, AGES, AGEN, HERB, DEWMAX, ageOf, plots, gardenOpen, grow, plant, water, reap, forgeCost, forge, temperCost, temper, SOULMAX, SOULB, soulCost, soulHp, soulReady, soulUp, WEAPS, SETS, SETDROP, SCHOOL, schools, setCount, styleOf, better, SLOTS, RARITY, DROP, AFFIX, MAPS, BOSSAT, mapOpen, gearCap, stage, FOES, TREAS, ROOTS, QUAL, ROLL, PITY, COMPS, CLV, PETS, PLV, PETCAP, rarityAt, dropAt, seats, SEATAT, sources, team, petOf, bestTeam, cPow, pPow, petName, SKN, SKP, ARTBOOK, ALV, bookNeed, bookSeats, book, upBook, useBook, CMAX, cNeed, pillXp, takePill, brewCost, rollCost, roll, compCost, trainComp, setTeam, setSeat, BOC, marketOpen, market, buyMarket, bocCost, boc, hatch, feedCost, feed, release, HEROES, REALMS, SUBS, QI, MAXLV, realm, lvName, isGate, ARTS, artCost, PILLS, canBreak, ripe, breakRate, breakUp, train, brew, BAG, MERGE, BOONS, BMAX, EVO, SKINS, SKINFROM, skinOf, Arena, heroStats, itemBase, gain, equip, equipBest, mates, merge, mergeAll, xpNeed, newState, clean, spent, reset };
   if (typeof module !== 'undefined') module.exports = api; else root.Luat = api;
 })(this);

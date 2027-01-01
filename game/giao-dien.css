@@ -458,3 +458,6 @@ header button{color:#c4cfd4}
 #who:has(.thu) .pw small{visibility:hidden}#who .thu{left:auto;right:0;width:auto;transform:none;translate:none;margin:0;top:auto;bottom:-2px;min-height:24px;padding:0;font-size:11.5px}
 @media(max-width:400px){#app #nav button{font-size:10px;letter-spacing:-.01em}#app #nav [data-a="tab:ai"]{font-size:12.5px}}@media(max-height:660px){#app #nav [data-a="tab:ai"]::before{width:44px;height:44px;margin-top:-12px}}
 @media(max-width:400px){#app #nav{grid-template-columns:repeat(3,minmax(0,1fr)) 1.1fr repeat(3,minmax(0,1fr));padding-left:2px;padding-right:2px}#app #nav button{font-size:9.8px}}
+/* cơ duyên mỗi ngày */
+.duyen9{position:absolute;left:71%;top:85%;translate:-50% -50%;width:150px;min-height:44px;display:grid;align-content:center;gap:6px;background:none;border:0;color:#cfd3c6;font-size:12.5px;text-shadow:0 1px 5px #000}.duyen9>i,.duyen8 .v{display:block;height:3px;border-radius:3px;background:#0009;box-shadow:0 0 0 1px #e6c58533}.duyen9>i>i,.duyen8 .v>i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#2f8f74,#9cf0cf)}
+.duyen8{display:grid;gap:18px;margin:16px 6px}.duyen8>div{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:7px 10px}.duyen8 b{font-size:14px;color:#f0dfb4}.duyen8 .v{grid-column:1/-1}.duyen0{color:#ffd98a;font-size:13.5px;margin:8px 0 0}
