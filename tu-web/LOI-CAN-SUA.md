@@ -14,11 +14,12 @@ Người chơi không vào được máy laptop để dán lệnh, nên việc n
 
 1. **Mục 31: giao diện dịu mắt và khung trên máy tính.** Có sẵn script, chạy bốn lệnh rồi lên bản.
 2. **Mục 32:** nút tải toàn bộ tài nguyên. Người chơi yêu cầu.
-3. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
-4. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
-5. **Mục 26:** trùm tuần.
-6. **Mục 23 và 24, phần còn sót:** vào trận ngay khi mạng chậm, và một khung 70 mili giây. Xem dòng kiểm ở hai mục đó.
-7. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+3. **Mục 33:** chí bảo, linh thú, đòn vũ khí mạnh hơn. Có sẵn script, một lệnh.
+4. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
+5. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
+6. **Mục 26:** trùm tuần.
+7. **Mục 23 và 24, phần còn sót:** vào trận ngay khi mạng chậm, và một khung 70 mili giây. Xem dòng kiểm ở hai mục đó.
+8. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
 
@@ -77,6 +78,22 @@ Lời người chơi: "nên thêm tính năng, trong cài đặt, chọn tải t
 - Ngắt mạng giữa chừng rồi tải tiếp: tổng byte tải không quá 105% kích thước thật.
 - Đổi một hình rồi đẩy bản mới: chỉ hình đó và code tải lại.
 - Bản lưu trước và sau giống hệt. Bộ nhớ lúc tải không tăng quá 60 MB.
+
+## 33. Chí bảo, linh thú, đòn vũ khí mạnh hơn (người chơi chọn "Làm cả 3", 13:36 ngày 01/01/2027)
+
+Đo ở bản 69: cuối game, chí bảo nâng tối đa chỉ góp 3% sát thương, linh thú 1%, đòn vũ khí dưới 10%. Bỏ chí bảo ra vẫn tới đúng đợt cũ. Nuôi lâu mà không thấy gì.
+
+**Lắp một lệnh**, ở gốc repo: `python -X utf8 tu-web/do-kho/va-muc-33.py game/logic.js`. Script báo lỗi nghĩa là dòng đó đã đổi, sửa tay theo ý dưới:
+- Đòn thường và đòn lớn của vũ khí nhân theo đại cảnh giới: 1 / 1,3 / 1,8 / 2,5 / 3,3.
+- Chí bảo: sát thương nhân thêm `1 + 1,8 x bậc`. Khiên của Hư Thiên Đỉnh từ `10 + 5n` lên `15 + 7,5n` phần trăm máu, câu mô tả đổi theo.
+- Linh thú: cú cắn nhân thêm `1 + 0,7 x (cấp - 1)`; hồi máu và khiên dày dần, cấp 20 gấp gần 1,5.
+- Quái dày máu thêm theo vùng để bù: Thiên Nam giữ nguyên, tăng dần tới 85% ở Tiểu Cực Cung.
+
+**Đo sau khi lắp** (máy giả lập, bốn hệ, từ đầu tới đỉnh): Trúc Cơ 1,4 giờ, Kết Đan 4, Nguyên Anh 10, Hóa Thần 21, đỉnh 40 tới 42,5. Phần sát thương cuối game: chí bảo 18%, linh thú 10%, vũ khí 17%. Bỏ chí bảo mất 1,3 đợt, bỏ linh thú mất gần 2.
+
+**Cho người chơi thấy:** ba chí bảo và linh thú giờ đánh to hơn, nên số sát thương và hiệu ứng lúc trúng phải xứng. Dùng hiệu ứng đang có, chỉ cho to dần theo bậc. Trong màn Chí bảo và Linh thú ghi con số sát thương thật, để thấy nó tăng khi nâng.
+
+**Đạt khi:** `node tu-web/do-kho/ti-trong.js <bản lưu> 7` ở Hóa Thần cho chí bảo trên 12%, linh thú trên 7%, vũ khí trên 13%; bản lưu cũ mở bình thường.
 
 ## 29. Số hồi ở màn Cốt truyện bị nhảy (13:08, 01/01/2027)
 
@@ -194,7 +211,7 @@ Có khung hình mất 80 tới 90 mili giây, trong đó `getImageData` ở `fx.
 
 ## 25. Lưu trận đang đánh dở
 
-**Người chơi bảo bỏ. Đừng làm.** Thay bằng nhận gì vào túi luôn, bản 72.
+**Người chơi bảo bỏ. Đừng làm.** Thay bằng nhận gì vào túi luôn, bản 72. **Bên web kiểm ở bản 72: đạt.** Nhặt đồ, chuyển ứng dụng rồi quay lại, đóng trang giữa trận, mở lại: đồ và linh thạch đủ, không nhân đôi. Chưa thử trên iPhone thật.
 
 iPhone tắt trang khi có cuộc gọi hoặc mở app khác lâu thì mất lượt. Không cần lưu cả chiến trường: lưu **đầu mỗi đợt**.
 - Sau mỗi lần `enter(z)` trong trận ghi vào bản lưu: map, độ khó, đợt, giờ, số quái, kỹ năng đã chọn và bậc, máu, hồi sinh còn hay hết, tổng nhặt được (`sum`), số phù đã dùng, ngày của cơ duyên.
