@@ -127,7 +127,7 @@ function draw() {
 const opened = () => ({ ai: 1, nv: 1, dh: st.lv || st.lenh || st.comp.length || st.pets.length || st.egg.some(Boolean), dp: st.lv || L.gardenOpen(st), tr: st.wins || st.lv || st.seen.length, pt: L.marketOpen(st) });
 const rlm = () => st.lv ? Math.min(4, L.realm(st.lv)) : -1, subq = () => { const r = rlm(); return r < 0 ? 0 : r ? ((st.lv - 14) % 4) / 3 : (st.lv - 1) / 12; }, auC = () => rlm() < 0 ? '#8d97a3' : V.aura.AU[rlm() + (st.hero ? 5 : 0)][0];
 const sw2 = (a, cur, list) => `<div class="sw">${list.map(([k, n, d]) => `<button data-a="${a}:${k}" class="${cur === k ? 'on' : ''}" aria-pressed="${cur === k}">${n}${d ? '<b></b>' : ''}</button>`).join('')}</div>`;
-const can3 = () => st.bag.some(x => x.r < 2 && L.mates(st, x).length >= 3);
+const can3 = () => L.ghepDuoc(st);
 const bar2 = (name, right, v, full) => `<div class="row"><b class="g">${name}</b><span class="sub">${right}</span></div><div class="bar ${full ? 'full' : ''}"><i style="width:${v * 100}%"></i></div>`;
 const kl9s = () => `<div class="kls">${L.KIEP.map((n, i) => `<span>${kl9(i)}<b>${st.kl[i]}</b><small>${n}</small></span>`).join('')}</div>`;
 const fBar = () => bar2('Chiến đấu cấp ' + st.cl, `Kinh nghiệm ${num(st.cx)}/${num(L.cNeed(st.cl))}`, st.cx / L.cNeed(st.cl));
@@ -743,7 +743,7 @@ function itemSheet(it) {
   const big = (x, t) => `<div class="cmpi"><div class="it q${x.r}${x.tu ? ' tu8' : ''}" style="--c:${V.RC[x.r]}">${pic(x)}<small>${x.lv}</small></div><small>${t}</small></div>`;
   openSheet(`<div class="cmp2">${old && !on ? big(old, 'Đang mặc') + `<em class="${g > 0 ? 'up' : g < 0 ? 'down' : ''}">${g > 0 ? '▲' : g < 0 ? '▼' : '='}</em>` : ''}${big(it, on ? 'Đang mặc' : 'Món này')}</div><h2 class="mid" style="color:${V.RC[it.r]}">${nm(it)}</h2><p class="sub mid">${loaiT(it)}${it.tu ? ' · dấu Đại yêu' : ''}${it.sa ? ` · ${it.sa}★` : ''}${it.s ? '' : ' · ' + L.WEAPS[it.w].name}</p>
   ${on ? `<ul class="stat">${statText(it, st.cu[it.s])}</ul>` : `<p class="mid pwr"><b class="${g >= 0 ? 'up' : 'down'}">${g > 0 ? '+' : ''}${lc(g)}</b> lực chiến</p><ul class="chg">${ch.map(([k, t]) => `<li class="${b[k] > a[k] ? 'up' : 'down'}">${b[k] > a[k] ? '▲' : '▼'} ${t} <b>${val(k, Math.abs(b[k] - a[k]))}</b></li>`).join('') || '<li>Chỉ số ngang nhau</li>'}</ul>${it.af.length ? `<p class="sub mid dp9">${L.dongPhu(it, st.cu[it.s]).map(([k, v]) => `${L.AFFIX[k].name} +${dec(v)}%`).join(' · ')}</p>` : ''}`}${it.b ? setBox(it.b) : ''}
-  <div class="pair ba9" style="margin-top:12px">${on ? `<button class="big" data-a="cuong:${it.s}">Cường hóa</button><button class="big alt" data-a="off:${it.s}">Gỡ</button>` : L.fits(st, it) ? `<button class="big" data-a="wear:${it.id}">Mặc</button>` : `<button class="big alt" data-a="path">Khác hệ, đổi hệ</button>`}${on || !L.ghepOk(st, it.r) ? '' : `<button class="big alt" data-a="merge:${it.id}" ${n < 3 ? 'disabled' : ''}>Ghép ${Math.min(n, 3)}/3</button>`}${on ? '' : `<button class="big alt nguy" data-a="sell1:${it.id}">Bán ${num(L.price(it))} ${mx(0)}</button>`}<button class="big alt" data-a="close">Đóng</button></div>`);
+  ${!on && it.r === 1 && !it.x && !it.tu && !L.ghepOk(st, 1) ? '<p class="sub mid">Tới Kết Đan mới ghép được món này</p>' : ''}<div class="pair ba9" style="margin-top:12px">${on ? `<button class="big" data-a="cuong:${it.s}">Cường hóa</button><button class="big alt" data-a="off:${it.s}">Gỡ</button>` : L.fits(st, it) ? `<button class="big" data-a="wear:${it.id}">Mặc</button>` : `<button class="big alt" data-a="path">Khác hệ, đổi hệ</button>`}${on || it.r > 1 || it.x || it.tu ? '' : !L.ghepOk(st, it.r) ? '' : `<button class="big alt" data-a="merge:${it.id}" ${n < 3 ? 'disabled' : ''}>Ghép ${Math.min(n, 3)}/3</button>`}${on ? '' : `<button class="big alt nguy" data-a="sell1:${it.id}">Bán ${num(L.price(it))} ${mx(0)}</button>`}<button class="big alt" data-a="close">Đóng</button></div>`);
 }
 /* chọn map trước khi vào trận: bên dưới là những gì rớt ở map đang chọn */
 let mapSel = -1, hardSel = 0;
@@ -910,7 +910,7 @@ const act = {
   respecok() { L.reset(st); save(); closeSheet(); draw(); },
   doall() {
     if (!todo().some(x => x.run)) return whyNot();
-    const a = snap(); for (let i = 0, n; i < 300 && (n = todo().find(x => x.run)); i++) n.run();
+    const a = snap(), bo = new Set(); for (let i = 0, n; i < 300 && (n = todo().find(x => x.run && !bo.has(x.name))); i++) { const cu = JSON.stringify(st); n.run(); if (JSON.stringify(st) === cu) bo.add(n.name); } // việc nào làm mà không đổi gì thì bỏ qua, không để nó chặn việc sau
     chime([440, 554, 659, 880]); save(); prevS = null; draw(); riseSheet('Mạnh lên rồi!', a);
   },
   eatmax() { const n = todo().find(x => x.id === 'canh' && x.run); if (n) { n.run(); chime([523, 659, 880]); again(); } }, trainmax(k) { while (L.train(st, k)); chime([440, 659, 880]); again(); },
