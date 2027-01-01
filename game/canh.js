@@ -26,9 +26,9 @@ const dead = [], TINT = { hoa: ['#1a0d08', .8], bang: ['#bfeaff', .55], set: ['#
 const tinted = (s, k) => { const m = TINT[k]; if (!m) return s.a; return (s.tt ||= {})[k] ||= (() => { const a = document.createElement('canvas'); a.width = s.a.width; a.height = s.a.height; const g = a.getContext('2d'); g.drawImage(s.a, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = m[1]; g.fillStyle = m[0]; g.fillRect(0, 0, a.width, a.height); return a; })(); };
 /* kiểu chết theo đòn cuối: chem đứt đôi, xa văng xa, gio cuốn bay, hoa cháy thành tro từ trên xuống, bang đông cứng rồi vỡ, set cháy đen rồi sụp, tho bị đè bẹp, moc bị dây leo kéo xuống, doc rữa ra. Trùm ngã kiểu cũ */
 const LIVE = { chem: .7, xa: .7, gio: .8, hoa: .95, bang: .95, set: .85, tho: .7, moc: .85, doc: .75 };
-function fall(f, s, kind, h, big) {
-  const a = f.lk === 'phu' && f.ka != null ? f.ka : Math.atan2(f.y - h.y, f.x - h.x), old = big > 1.7 && f.f.boss || !LIVE[kind], v = old ? kind === 'bang' ? 0 : 150 + Math.random() * 90 : kind === 'xa' ? 330 + Math.random() * 90 : kind === 'chem' ? 95 : kind === 'gio' ? 150 : 0;
-  if (dead.length > 36) dead.shift(); const o = { x: f.x, y: f.y, vx: Math.cos(a) * v / big, vy: Math.sin(a) * v / big, s, kind, old, big, face: f.face || 1, t: 0, d: old ? big > 1.7 ? 1.3 : .55 : LIVE[kind], r: (Math.cos(a) < 0 ? -1 : 1), sd: Math.random() * 9 }; dead.push(o); if (old) return;
+function fall(f, s, kind, h, big, nga) {
+  const a = f.lk === 'phu' && f.ka != null ? f.ka : Math.atan2(f.y - h.y, f.x - h.x), old = big > 1.7 && f.f.boss || !LIVE[kind], v = old ? kind === 'bang' && !nga ? 0 : 150 + Math.random() * 90 : kind === 'xa' ? 330 + Math.random() * 90 : kind === 'chem' ? 95 : kind === 'gio' ? 150 : 0;
+  if (dead.length > 36) dead.splice(Math.max(0, dead.findIndex(o => !o.nga)), 1); const o = { x: f.x, y: f.y, vx: Math.cos(a) * v / big, vy: Math.sin(a) * v / big, s, kind, old, big, nga, face: f.face || 1, t: 0, d: nga ? 4.2 : old ? big > 1.7 ? 1.3 : .55 : LIVE[kind], r: (Math.cos(a) < 0 ? -1 : 1), sd: Math.random() * 9 }; dead.push(o); if (old) return;
   if (kind === 'set') V.fx.zap(f.x, f.y - 16, 30 * big); else if (kind === 'tho') { V.fx.puff(f.x, f.y + 8, 15 * big); V.fx.rubble(f.x, f.y, 7, ['#6b5a44', '#8a765a', '#4a3e30'], 140); } else if (kind === 'moc') V.fx.land(1, f.x, f.y, a); else if (kind === 'xa') V.fx.dust(f.x, f.y);
 }
 /* mặt nạ cháy: lửa liếm từ đầu xuống theo vân khói, 24 nấc dùng chung cho mọi con; m = 1 là riêng viền than đỏ */
@@ -43,6 +43,12 @@ const CHEO = .3, nua = new WeakMap(); const doi = (s, cy) => { let r = nua.get(s
   const em = v => { v = cl(v); return v * v * (3 - 2 * v); }; nua.set(s.a, r = [lam(d => em(.5 - d * .5)), lam(d => em(.5 + d * .5)), lam(d => .8 * em(1 - Math.abs(d) * 1.6), '#ffe2a6')]); return r; };
 function bodies(c, dt, X, Y, q) {
   for (let i = dead.length; i--;) { const o = dead[i], p = (o.t += dt) / o.d; if (p >= 1) { dead.splice(i, 1); continue; } o.x += o.vx * dt; o.y += o.vy * dt; o.vx *= 1 - 3 * dt; o.vy *= 1 - 3 * dt; const s = o.s, K = o.kind, W = s.a.width, H = s.a.height, foot = Math.min(H, s.oy), x = X(o.x), y = Y(o.y);
+    if (o.nga) { // trùm có hình nằm: đổ người, chạm đất thì thành hình nằm, nằm lại một lúc rồi mờ
+      const t = o.t, n = o.nga, m = cl((t - .36) / .16), u = Math.min(1, t / .46) ** 2 * 1.25 * o.r, a = Math.cos(u), b = Math.sin(u);
+      if (m < 1) { c.setTransform(a * o.face, b * o.face, -b, a, x, y); c.globalAlpha = 1 - m * m; c.drawImage(s.a, -s.ox, -s.oy); }
+      if (m > 0) { if (!o.b) { o.b = 1; V.fx.dust(o.x - 24, o.y); V.fx.dust(o.x + 24, o.y); V.fx.puff(o.x, o.y + 6, 30); } c.setTransform(o.r, 0, 0, 1, x, y); c.globalAlpha = m * cl((o.d - t) / .9); c.drawImage(n.a, -n.ox, -n.oy); }
+      continue;
+    }
     if (o.old) {
       if (K && !o.b && p > .45) { o.b = 1; V.fx.bits(o.x, o.y - 14, 5, { hoa: '#ff8a3c', bang: '#c8f0ff', set: '#b49cff' }[K] || '#ffe9b0', 80, { z: 26, up: 70 }); }
       const u = K === 'bang' ? 0 : ease(cl(p * 1.8)) * 1.35 * o.r, up = K === 'bang' ? 0 : Math.sin(cl(p * 1.8) * 3.14) * 26 * q, a = Math.cos(u), b = Math.sin(u), k = K === 'bang' && p > .5 ? 1.05 : 1;
