@@ -21,15 +21,16 @@ doi('    tai(dt) {', '''    sat(dt) { // sát cơ: từ Trúc Cơ, đứng mãi 
     }
     tai(dt) {''')
 doi('const h = this.hero; n = Math.min(h.max - h.hp, n);', 'const h = this.hero; if (this.sc?.lau) n *= 0.35; n = Math.min(h.max - h.hp, n);')
-# 18: trận kỳ, năm lá, mỗi lá 12 bậc, mở từ Nguyên Anh, trần theo tiểu cảnh giới
-doi('  function heroStats(st, eq = st.eq) {', '''  const KY = { kim: { name: 'Kim kỳ', st: 'pa', v: 1 }, moc: { name: 'Mộc kỳ', st: 'ph', v: 1 }, thuy: { name: 'Thủy kỳ', st: 'cdr', v: 0.5 }, hoa: { name: 'Hỏa kỳ', st: 'cm', v: 2 }, tho: { name: 'Thổ kỳ', st: 'pd', v: 2 } }, KYMAX = 12;
-  const kyMo = st => realm(st.lv) > 2, kyTran = st => kyMo(st) ? Math.min(KYMAX, Math.round(1.5 * (st.lv - QI - 8))) : 0;
-  const kyGia = (st, k) => { const n = st.ky[k]; return { stone: Math.round(rollCost(st) * (6 + 3 * n)), thiet: 60 + 40 * n, ct: 4 + 2 * n }; };
+# 18: trận kỳ, năm lá, mỗi lá 24 bậc, mở từ Nguyên Anh (tới bậc 8), Hóa Thần tới hết
+doi('  function heroStats(st, eq = st.eq) {', '''  const KY = { kim: { name: 'Kim kỳ', st: 'pa', v: 1 }, moc: { name: 'Mộc kỳ', st: 'ph', v: 1 }, thuy: { name: 'Thủy kỳ', st: 'spd', v: 1 }, hoa: { name: 'Hỏa kỳ', st: 'cm', v: 2 }, tho: { name: 'Thổ kỳ', st: 'pd', v: 2 } }, KYMAX = 24;
+  const kyMo = st => realm(st.lv) > 2, kyTran = st => kyMo(st) ? realm(st.lv) > 3 ? KYMAX : 8 : 0;
+  const kyGia = (st, k) => { const n = st.ky[k]; return { stone: Math.round(rollCost(st) * (4 + 1.2 * n)), thiet: 20 + 8 * n, ct: 1 + Math.floor(n / 4) }; };
   const kyOk = (st, k) => { const g = kyGia(st, k); return !!KY[k] && st.ky[k] < kyTran(st) && st.stone >= g.stone && st.thiet >= g.thiet && st.ct >= g.ct; };
   function kyUp(st, k) { if (!kyOk(st, k)) return false; const g = kyGia(st, k); st.stone -= g.stone; st.thiet -= g.thiet; st.ct -= g.ct; st.ky[k]++; return true; }
   function heroStats(st, eq = st.eq) {''')
 doi('    help *= 1 + t.dh / 100;', '    for (const k in KY) t[KY[k].st] += KY[k].v * (st.ky?.[k] || 0);\n    help *= 1 + t.dh / 100;')
 doi('const newState = () => ({ v: 2,', 'const newState = () => ({ v: 2, ky: { kim: 0, moc: 0, thuy: 0, hoa: 0, tho: 0 },')
 doi('    s.gio = int(o.gio,', '    for (const k in KY) s.ky[k] = int(o.ky?.[k], 0, KYMAX, 0);\n    s.gio = int(o.gio,')
+doi('PILLN = [0, 450, 1100, 2000, 4600,', 'PILLN = [0, 450, 1100, 2000, 5000,') # trận kỳ làm mạnh hơn, giữ độ dài Hóa Thần
 doi('const api = {', 'const api = { KY, KYMAX, kyMo, kyTran, kyGia, kyOk, kyUp,')
 open(out, 'w', encoding='utf-8', newline='').write(s); print('xong', out)

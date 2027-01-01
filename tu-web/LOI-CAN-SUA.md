@@ -39,8 +39,10 @@ Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20
 ## 18. Từ Nguyên Anh, đánh mãi không mạnh thêm
 
 **Cách sửa đã chọn: năm lá trận kỳ**, cùng lệnh lắp với mục 17.
-- Mở từ Nguyên Anh. Kim, Mộc, Thủy, Hỏa, Thổ, mỗi lá 12 bậc, trần tăng theo tiểu cảnh giới. Mỗi bậc thêm 1% công, 1% máu, 0,5% hồi chiêu, 2% lực chí mạng hoặc 2% thủ. Giá gồm linh thạch, Huyền Thiết, Canh Tinh (`kyGia`).
-- Làm tay: một chỗ "Trận kỳ" trong Động phủ, một màn không cuộn, năm lá cờ cắm quanh vòng trận, dưới mỗi lá là bậc và giá, chạm lá nào nâng lá đó. Chấm báo khi có lá nâng được. Nút "Nâng nhanh hết" nâng luôn trận kỳ. Cả năm lá cùng đạt bậc 3, 6, 9, 12 thì vòng trận trong trận sáng và dày thêm một nấc.
+- Mở từ Nguyên Anh (tới bậc 8), vào Hóa Thần thì tới bậc 24. Kim, Mộc, Thủy, Hỏa, Thổ, mỗi bậc thêm 1% công, 1% máu, 1% tốc đánh, 2% lực chí mạng hoặc 2% thủ. Giá gồm linh thạch, Huyền Thiết, Canh Tinh (`kyGia`). Lệnh lắp cũng nâng số đan của Hóa Thần từ 4600 lên 5000 để giữ độ dài.
+- Đã cho hai máy chơi từ Nguyên Anh tới đỉnh: lượt không mạnh thêm ở Nguyên Anh 0 trên 112, ở Hóa Thần 29 trên 194 (trước 120 trên 204). Tới đỉnh 43 giờ khi chưa nâng số đan; với 5000 thì ước chừng hơn 44, chưa chạy lại.
+- Còn lại: nhân vật đã lên đỉnh và nâng hết trận kỳ thì đứng yên vẫn tới khoảng 60 tới 70% số đợt của người né. Từ đầu tới lúc vừa vào Hóa Thần thì đạt.
+- Làm tay: một chỗ "Trận kỳ" trong Động phủ, một màn không cuộn, năm lá cờ cắm quanh vòng trận, dưới mỗi lá là bậc và giá, chạm lá nào nâng lá đó. Chấm báo khi có lá nâng được. Nút "Nâng nhanh hết" nâng luôn trận kỳ. Cả năm lá cùng đạt bậc 6, 12, 18, 24 thì vòng trận trong trận sáng và dày thêm một nấc.
 
 **Bên web kiểm ở bản 60: Nguyên Anh đạt, Hóa Thần chưa.** Máy đo của bên web có lỗi tiêu tiền (bỏ sót chí bảo và cấp đồng hành), nay đã sửa nên số dưới đây thay cho các số cũ. Lượt không mạnh thêm: Nguyên Anh 5 trên 113, Hóa Thần 120 trên 204. Tới đỉnh vẫn 44 tới 45 giờ, nhưng dư 0,8 tới 2,2 triệu linh thạch, hơn 40 nghìn Huyền Thiết và 1.500 Canh Tinh không có chỗ dùng.
 
@@ -110,6 +112,8 @@ Làm sau cùng. Một chỗ "Đại yêu" trong Hành trình, mở từ Kết Đ
 - Đạt khi: máy đứng yên không bao giờ thắng, máy né thắng trong khoảng một phần ba tới hai phần ba số lần ở cuối mỗi cảnh giới.
 
 # Đã xong, giữ để tra
+
+**Bên web kiểm ở bản 62: trang phục chạy bốn khung, đạt.** Xem bốn bộ `lien`, `loan`, `long`, `truc` lúc Luyện Khí: chân đổi bước thật, thân và vũ khí không nhảy chỗ.
 
 ## 3. Mặc đồ mà hình nhân vật không đổi
 
