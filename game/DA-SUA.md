@@ -34,3 +34,6 @@ Còn một hàng nút, bộ lọc nằm sau nút Lọc, Bộ và Lưu phái cũn
 
 ## 13. Màn thua: xong, bản 48
 Hiện con đã hạ mình và một nút nâng việc lợi nhất.
+
+## 6. Loạn Tinh Hải: xong, bản 49
+Nền mới là bãi cát ướt với lạch nước nông có viền bọt.
