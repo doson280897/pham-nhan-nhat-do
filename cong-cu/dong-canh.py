@@ -3,7 +3,7 @@
 import glob,os,re,sys
 from PIL import Image,ImageEnhance
 D=sys.argv[1];O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../game/img/')
-NEN={'dong-hanh':('n_doi',.72,.8),'thanh-tuu':('n_tuu',.9,1),'tuan':('n_tuan',.72,.9),'tang-kinh':('n_kinh',.9,1)} # tên trong game, độ màu, độ sáng: nền phải dịu
+NEN={'dong-hanh':('n_doi',.72,.8),'thanh-tuu':('n_tuu',.9,1),'tuan':('n_tuan',.72,.9),'tang-kinh':('n_kinh',.9,.72)} # tên trong game, độ màu, độ sáng: nền phải dịu
 def luu(i,n,q=84):i.save(O+n+'.webp',quality=q,method=6,alpha_quality=90);print(n,i.size,os.path.getsize(O+n+'.webp')//1024,'KB')
 def hop(f):i=Image.open(f).convert('RGBA');return i.crop(i.getchannel('A').point(lambda a:255 if a>12 else 0).getbbox())
 for k,(n,m,s) in NEN.items():
