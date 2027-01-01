@@ -189,13 +189,20 @@ const VS='attribute vec2 a;varying vec2 v;uniform vec4 R;void main(){v=R.xy+R.zw
 let gc = null, fc = null, fx = null, gl = null, U = {}, dead = false, nb = 2, hit = 0, bits = [], T0 = {};
 function init(host) {
   gc = document.createElement('canvas'); gc.id = 'dan'; gc.hidden = true; fc = document.createElement('canvas'); fc.id = 'dan2'; host.querySelector('#cv').after(gc, fc); fx = fc.getContext('2d'); gl = gc.getContext('webgl', { alpha: true, premultipliedAlpha: true }); if (!gl) return dead = true;
-  gc.addEventListener('webglcontextlost', () => { dead = true; gc.hidden = true; });
+  // iPhone hay thu lại mặt vẽ này khi khóa máy hoặc chuyển app: tạm đứng hình, máy trả lại thì dựng lại cho người cử động tiếp
+  gc.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; gc.hidden = true; });
+  gc.addEventListener('webglcontextrestored', () => { T0 = {}; U = {}; dead = false; gc.width = gc.height = 1; dung(); });
+  dung();
+}
+function dung() {
   const pr = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) return dead = true; gl.attachShader(pr, h); }
   gl.linkProgram(pr); gl.useProgram(pr); for (const k of ['T', 'Z', 'hr', 'el', 'skin', 'hx', 'es', 'ea', 'kr', 'gs', 'ts', 'E', 'W', 't', 'cx', 'neck', 'waist', 'male', 'bl', 'hit', 'R', 'pw', 'den', 'c1', 'c2']) U[k] = gl.getUniformLocation(pr, k);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 }
 const tex = (i, im) => { if (T0[i]) return T0[i]; const x = T0[i] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return x; };
 const hide = () => { if (fc && !fc.hidden) fc.hidden = gc.hidden = true; };
+/* vào trận thì hai mặt vẽ của Sảnh và các bộ đồ đã ghép của người khác nhả bộ nhớ, về Sảnh show() tự dựng lại */
+const nghi = giu => { hide(); for (const e of [fc, gc]) if (e) e.width = e.height = 1; for (const n of [...DA.keys()]) if (n !== giu) { DA.delete(n); if (T0[n]) { gl?.deleteTexture(T0[n]); delete T0[n]; } } };
 /* vẽ một khung hình ở Sảnh. Trả về false khi ảnh chưa tải xong. o: {hero, r, q, t, dt, calm, burst, W, H, D, foot, top} */
 function show(c, o) {
   const i = o.hero, n = name(i, o.r), im = lay(n), q = C[n]; if (!im) return false; if (!gc && !dead) init(document.querySelector('#stage'));
@@ -227,5 +234,5 @@ const full = (cv, i, r = -1, sk) => cho(name(i, r, sk), im => { const q = C[name
 const face = (cv, i, r = -1) => cho(name(i, r), im => { const q = C[name(i, r)], s = 200, y = (q.e[1] + q.e[3]) / 2; cv.width = cv.height = 150; const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, (q.e[0] + q.e[2] + q.hx * 2) / 4 - s / 2, y - s * .5, s, s, 0, 0, 150, 150); });
 /* ảnh tĩnh theo hệ vũ khí cho bảng chọn; hệ chưa có ảnh riêng thì đặt vũ khí cạnh người (arm) */
 const still = (cv, i, w, arm) => { const own = C[`nv${i}w${w}`], n = own ? `nv${i}w${w}` : 'nv' + i; V.when(n, im => { const q = C[n], W = +cv.dataset.w || 270, H = 600, z = +cv.dataset.z || 1, body = q.bh || q.h, k = 505 / body; cv.width = W * z; cv.height = H * z; const c = cv.getContext('2d'); c.scale(z, z); c.imageSmoothingQuality = 'high'; const mid = own ? q.w / 2 : q.cx; c.drawImage(im, W / 2 - mid * k, H - 8 - q.h * k, q.w * k, q.h * k); if (!own && w !== (i ? 3 : 0)) { c.translate((W - 270) / 2, 0); arm(c); } }); };
-V.lead = { files: n => mat(n)?.filter(Boolean) || [n], has, still, path: -1, skin: '', ao: '', vk: -1, now: name, small, face, full, show, hide, tap, voice: null, box: null };
+V.lead = { files: n => mat(n)?.filter(Boolean) || [n], has, still, path: -1, skin: '', ao: '', vk: -1, now: name, small, face, full, show, hide, nghi, tap, voice: null, box: null };
 }
