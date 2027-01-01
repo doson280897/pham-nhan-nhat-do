@@ -13,14 +13,22 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
 1. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
-2. **Mục ghi "chưa đạt"**. Riêng 17 và 18 đang chờ người chơi chọn cách sửa, chưa làm.
-3. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+2. **Mục 17 rồi 18** (người chơi đã chọn, 11:37 ngày 01/01/2027): luật lắp bằng một lệnh, hình và chữ làm tay.
+3. **Mục 23 và 24:** tải sẵn phần trận, hết khựng.
+4. **Mục 25:** lưu trận đang đánh dở.
+5. **Mục 26:** trùm tuần.
+6. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
 
 ## 17. Đứng yên vẫn thắng gần bằng người né giỏi
 
-**Bên web kiểm ở bản 60: chưa đạt ở cuối game.** Số đợt đứng yên so với né, mỗi bên bốn lượt: Huyết Sắc 3 so với 8; Loạn Tinh Hải 7,5 so với 12; Mộ Lan 10 so với 14; Đại Tấn 11,5 so với 15; Côn Ngô 7,5 so với 11. Trận pháp không làm đứng yên lợi hơn. Lý do còn lại: từ Nguyên Anh, hồi máu từ mọi nguồn cộng lại khoảng 8% mỗi giây, nhiều hơn số máu mất. Cách sửa đang chờ người chơi chọn, chưa làm vội.
+**Cách sửa đã chọn.** Lắp luật cho cả mục 17 và 18: `python -X utf8 tu-web/do-kho/va-muc-17-18.py game/logic.js`
+- Từ Trúc Cơ, quanh quẩn trong 70 điểm quá 4 giây thì mọi nguồn hồi máu chỉ còn 35%, và cứ 2,2 giây một vòng đỏ giáng ngay dưới chân, báo trước 1,1 giây. Bước ra khỏi chỗ là hết.
+- Làm tay trong `main.js`: sự kiện `sat` hiện một câu "Đứng lâu, khí huyết ngưng trệ", mỗi lượt tối đa hai lần; khi `B.sc?.lau` thì thanh máu ngả xám.
+- Đã thử, mỗi bên bốn lượt, đứng yên so với né: Huyết Sắc 1,5 so với 9; Loạn Tinh Hải 1 so với 11; Mộ Lan 5,5 so với 14; Đại Tấn 5 so với 15; Côn Ngô 4 so với 11. Người né gần như không đổi. Vẫn bày được Ngũ Hành Trận, vì vòng trận rộng 105 điểm, bước qua lại trong đó là đủ.
+
+**Bên web kiểm ở bản 60: chưa đạt ở cuối game.** Số đợt đứng yên so với né, mỗi bên bốn lượt: Huyết Sắc 3 so với 8; Loạn Tinh Hải 7,5 so với 12; Mộ Lan 10 so với 14; Đại Tấn 11,5 so với 15; Côn Ngô 7,5 so với 11. Trận pháp không làm đứng yên lợi hơn. Lý do còn lại: từ Nguyên Anh, hồi máu từ mọi nguồn cộng lại khoảng 8% mỗi giây, nhiều hơn số máu mất.
 
 **Bên web kiểm ở bản 51: đạt một phần.** Số đợt đứng yên so với né: Huyết Sắc 3 so với 12 (đạt); Loạn Tinh Hải 14 so với 16 (chưa đạt, bên laptop đo ra 0,33); Mộ Lan 15 so với 19 (chưa đạt, khớp số laptop). Đo bằng `tu-web/do-kho/dung-yen.js`, nhân vật vừa lên cảnh giới. Chuyện 8,7 giờ: xem mục 21.
 
@@ -30,7 +38,11 @@ Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20
 
 ## 18. Từ Nguyên Anh, đánh mãi không mạnh thêm
 
-**Bên web kiểm ở bản 60: Nguyên Anh đạt, Hóa Thần chưa.** Máy đo của bên web có lỗi tiêu tiền (bỏ sót chí bảo và cấp đồng hành), nay đã sửa nên số dưới đây thay cho các số cũ. Lượt không mạnh thêm: Nguyên Anh 5 trên 113, Hóa Thần 120 trên 204. Tới đỉnh vẫn 44 tới 45 giờ, nhưng dư 0,8 tới 2,2 triệu linh thạch, hơn 40 nghìn Huyền Thiết và 1.500 Canh Tinh không có chỗ dùng. Cách sửa đang chờ người chơi chọn, chưa làm vội.
+**Cách sửa đã chọn: năm lá trận kỳ**, cùng lệnh lắp với mục 17.
+- Mở từ Nguyên Anh. Kim, Mộc, Thủy, Hỏa, Thổ, mỗi lá 12 bậc, trần tăng theo tiểu cảnh giới. Mỗi bậc thêm 1% công, 1% máu, 0,5% hồi chiêu, 2% lực chí mạng hoặc 2% thủ. Giá gồm linh thạch, Huyền Thiết, Canh Tinh (`kyGia`).
+- Làm tay: một chỗ "Trận kỳ" trong Động phủ, một màn không cuộn, năm lá cờ cắm quanh vòng trận, dưới mỗi lá là bậc và giá, chạm lá nào nâng lá đó. Chấm báo khi có lá nâng được. Nút "Nâng nhanh hết" nâng luôn trận kỳ. Cả năm lá cùng đạt bậc 3, 6, 9, 12 thì vòng trận trong trận sáng và dày thêm một nấc.
+
+**Bên web kiểm ở bản 60: Nguyên Anh đạt, Hóa Thần chưa.** Máy đo của bên web có lỗi tiêu tiền (bỏ sót chí bảo và cấp đồng hành), nay đã sửa nên số dưới đây thay cho các số cũ. Lượt không mạnh thêm: Nguyên Anh 5 trên 113, Hóa Thần 120 trên 204. Tới đỉnh vẫn 44 tới 45 giờ, nhưng dư 0,8 tới 2,2 triệu linh thạch, hơn 40 nghìn Huyền Thiết và 1.500 Canh Tinh không có chỗ dùng.
 
 **Bên web kiểm ở bản 57: cấp chiến đấu đạt, lượt trống chưa.** Lượt không mạnh thêm: Luyện Khí tới Kết Đan không có lượt nào, Nguyên Anh 46 trên 197, Hóa Thần 222 trên 359. Cuối đường lại dư linh thạch, Huyền Thiết, Canh Tinh. Nên để trận pháp ở mục 15 lo luôn chỗ này, xem đề nghị ở đó.
 
@@ -48,7 +60,7 @@ Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20
 
 ## 15. Trận pháp, phù lục, khôi lỗi
 
-**Bên web kiểm ở bản 60: trận pháp đạt.** Bày được, vòng trận rõ, trúng đòn nặng thì vỡ. Đề nghị trận kỳ bên dưới đang chờ người chơi chọn, chưa làm vội.
+**Bên web kiểm ở bản 60: trận pháp đạt.** Bày được, vòng trận rõ, trúng đòn nặng thì vỡ. Trận kỳ làm theo mục 18, không theo bản đề nghị cũ bên dưới.
 
 **Đề nghị cho trận pháp (bản 57), làm tiếp theo.** Một trận duy nhất, không thêm màn rối: **Điên Đảo Ngũ Hành Trận**, mở ở Nguyên Anh, đặt trong Động phủ.
 - Năm lá trận kỳ Kim, Mộc, Thủy, Hỏa, Thổ, mỗi lá 12 bậc, tổng 60 bậc nhỏ. Nâng bằng linh thạch, Huyền Thiết, Canh Tinh đang dư. Giá đặt sao cho khoảng hai lượt ở Nguyên Anh, bốn lượt ở Hóa Thần thì được một bậc, mỗi bậc thêm chừng 0,5 tới 1% một chỉ số theo hệ.
@@ -67,6 +79,35 @@ Người chơi đã cho thêm tính năng mới (08:28, 01/01/2027: "2 bên tự
 **Bên web kiểm ở bản 49: hình đạt, sức còn quá nhẹ.** Đã gọi thử sóng, lốc, dung nham, bão tuyết, đều báo trước rõ. Nhưng ở bản lưu thử Hóa Thần, một lần trúng chỉ mất 100 tới 246 máu trên 76 tới 86 nghìn, nên không cần né. Sửa chung ở mục 17.
 
 Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để tám map chơi khác nhau.
+
+## 23. Tải sẵn phần trận
+
+Lần đầu mở game tải 6,8 MB, vào trận tải thêm 8,9 MB, phần lớn là `am/tran.mp3` (1,5), nhạc map (1,1), `than.webp` (0,9), `am/loi-trum.mp3` (0,7), ảnh map (0,4). Đo ở bản 60.
+- Ở Sảnh, khi hình đã hiện và máy rảnh (`requestIdleCallback`, không có thì `setTimeout`), tải dần: `than.webp`, ảnh map của map cao nhất đang mở, `tran.mp3`, nhạc map đó. Từng file một, nhường cho hình đang cần.
+- Màn chọn nhân vật của người mới chỉ tải thứ nó hiện; `mon.webp`, `pets.webp`, `mates.webp` tải sau.
+- Đạt khi: ở Sảnh 15 giây rồi vào trận thì tải thêm dưới 1,5 MB; mở lần đầu dưới 4 MB trước khi bấm được.
+
+## 24. Khựng trong trận
+
+Có khung hình mất 80 tới 90 mili giây, trong đó `getImageData` ở `fx.js` (tô màu hình hiệu ứng lần đầu dùng) hết khoảng 85. Đo trên máy của bên web, chưa đo trên iPhone, nên nguyên nhân mới là phỏng đoán.
+- Tô màu sẵn mọi hiệu ứng của hệ vũ khí, chí bảo và năm hệ trong lúc đang chuyển cảnh vào trận (đã có `wait(80)` ở `enter`), mỗi khung một hình.
+- Không bớt hiệu ứng. Đạt khi: trong trận không còn khung nào trên 35 mili giây do JS.
+
+## 25. Lưu trận đang đánh dở
+
+iPhone tắt trang khi có cuộc gọi hoặc mở app khác lâu thì mất lượt. Không cần lưu cả chiến trường: lưu **đầu mỗi đợt**.
+- Sau mỗi lần `enter(z)` trong trận ghi vào bản lưu: map, độ khó, đợt, giờ, số quái, kỹ năng đã chọn và bậc, máu, hồi sinh còn hay hết, tổng nhặt được (`sum`), số phù đã dùng, ngày của cơ duyên.
+- Mở game mà còn trận dở dưới 12 giờ: một bảng nhỏ "Đang đánh dở đợt N ở ..." với hai nút "Đánh tiếp" và "Thôi". "Thôi" thì hiện bảng cuối lượt như thua.
+- Đồ đã vào túi từ các đợt trước thì không được cộng lại. Đánh tiếp bắt đầu lại từ đầu đợt đó, máu như lúc lưu, và chỉ được dùng một lần cho mỗi đợt, để không tắt mở cho tới khi thắng. Trấn Yêu Tháp cũng vậy.
+- Đạt khi: tắt hẳn trang ở giữa đợt 5 rồi mở lại thì vào đúng đợt 5, kỹ năng đủ, linh thạch và túi đồ không nhiều hơn.
+
+## 26. Trùm tuần
+
+Làm sau cùng. Một chỗ "Đại yêu" trong Hành trình, mở từ Kết Đan, không thêm mục ở thanh dưới.
+- Mỗi tuần một trùm lấy trong tám trùm đã có, xoay vòng theo tuần (tính từ `st.gio`, thứ hai đổi), ghép thêm một trong các luật: nhanh hơn, hai vòng đạn, gọi quái, hút máu, khiên từng chặng. Màn chờ nói rõ trùm và luật tuần này.
+- Chỉ có trùm, không có đàn quái, ba phút. Máu và đòn theo cảnh giới của người chơi, đặt sao cho máy né giỏi vừa lên cảnh giới thua, gần cuối cảnh giới mới thắng. Không giới hạn số lần thử, thưởng nhận một lần mỗi tuần.
+- Thưởng lần đầu hạ: một món trang bị bậc cao nhất đang mặc được, chắc chắn Pháp bảo, có dấu ấn tuần (viền riêng, không thêm chỉ số lạ), và 5 Canh Tinh. Không thưởng đan, linh thảo hay linh thạch, để không làm game ngắn đi. Mỗi trùm hạ được ghi một con dấu vào Sổ sưu tập.
+- Đạt khi: máy đứng yên không bao giờ thắng, máy né thắng trong khoảng một phần ba tới hai phần ba số lần ở cuối mỗi cảnh giới.
 
 # Đã xong, giữ để tra
 

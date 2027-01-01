@@ -31,6 +31,7 @@ function up(st){ // lam moi viec nen lam
    while((st.lenh>0||TUYEN&&st.stone>L.rollCost(st)*3&&st.comp.some(c=>c.up<L.UPM))&&L.roll(st))did=1;const DANH=Object.keys(L.BAO).filter(k=>st.bao[k][0]<L.BAOMAX&&st.bao[k][1]>=L.baoCan(st.bao[k][0])).map(k=>L.baoGia(st,k)).sort((a,b)=>a-b)[0];st.team=L.bestTeam(st);
    while(st.egg.some(Boolean)&&st.pets.length<L.PETCAP&&L.hatch(st))did=1;
    if(st.pets.length){const b=st.pets.slice().sort((a,b)=>L.pPow(b)*(b.k===0?1.2:1)-L.pPow(a)*(a.k===0?1.2:1))[0];if(!L.petOf(st)||L.pPow(b)>1.3*L.pPow(L.petOf(st)))st.pet=b.id;const p=L.petOf(st);while(L.feed(st,p))did=1}
+   if(L.KY)for(const k of Object.keys(L.KY).sort((a,b)=>st.ky[a]-st.ky[b]))if(L.kyUp(st,k))did=1;
    if(L.equipBest(st))did=1;if(L.mergeAll(st).length)did=1;
    for(const k in st.book)while(L.upBook(st,k))did=1;for(const c of st.comp)while(L.saoUp(c))did=1;for(const k in L.BAO)while(L.baoOk(st,k)&&L.luyenBao(st,k))did=1;
    for(const it of st.eq)if(it)while(L.moi(st,it).some(x=>!x.b)&&L.dungLuyen(st,it,L.moi(st,it).find(x=>!x.b)))did=1;
@@ -46,7 +47,7 @@ function up(st){ // lam moi viec nen lam
 module.exports={L,run,up};
 if(require.main===module){
 const fs=require('fs'),id=`s_${seed0}_${path}_${skill}${TUYEN?'':'_k'}${process.env.TEN||''}`,F=`${require("os").tmpdir()}/do-kho-${id}.json`;
-let S={T:0,runs:0,bad:{},log:[],ev:[]},st;if(fs.existsSync(F)){const o=JSON.parse(fs.readFileSync(F));S=o.S;st=o.st;s0=S.runs*104729+(+seed0)}else{st=L.newState();st.chosen=true;st.hero=0;L.setPath(st,+path)}
+let S={T:0,runs:0,bad:{},log:[],ev:[]},st;if(fs.existsSync(F)){const o=JSON.parse(fs.readFileSync(F));S=o.S;st=L.clean(o.st);s0=S.runs*104729+(+seed0)}else{st=L.newState();st.chosen=true;st.hero=0;L.setPath(st,+path)}
 const t0=Date.now(),P=()=>L.heroStats(st).power;let cur=0,last=st.lv;
 while(Date.now()-t0<+wall*1000&&st.lv<L.MAXLV){let m=0;for(let i=0;i<8;i++)if(L.mapOpen(st,i)&&!(S.bad[i]>S.runs))m=i;cur=m;const p0=P();
  const r=run(st,m,0,1500);S.runs++;S.T+=r.t+45;S.D=(S.D||0)+r.t;if(r.z<3&&m>0)S.bad[m]=S.runs+5;up(st);S.log.push([S.runs,m,r.z,Math.round(r.t),p0,P(),st.lv,r.win?1:0]);
