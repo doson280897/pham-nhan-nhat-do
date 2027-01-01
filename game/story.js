@@ -81,4 +81,4 @@ window.Truyen = {
     '610c': [['huong', 'Linh khí hạ giới cạn rồi, Hóa Thần là hết đường. Muốn đi tiếp phải tìm không gian tiết điểm mà sang Linh Giới. Mười người đi, chín người không tới.'], ['han', 'Từ thôn nghèo tới đây, lần nào chẳng là đường một phần mười.'], ['', '{H} mài lại bảy mươi hai thanh kiếm, tưới vườn thuốc lần cuối, rồi ngẩng nhìn trời. Hạ giới tới đây là hết. Chuyện phi thăng, để lần sau kể.']],
   },
 };
-/* tranh */ window.Truyen.pic = {'102c': 'tr_102c', '103c': 'tr_103c', '105c': 'tr_105c', '106c': 'tr_106c', '203c': 'tr_203c', '406c': 'tr_406c', '506c': 'tr_506c', '604c': 'tr_604c', '608c': 'tr_608c', '610c': 'tr_610c', '803c': 'tr_803c'}; // ve/that/tranh.py ghi
+/* tranh */ window.Truyen.pic = {'102c': 'tr_102c', '103c': 'tr_103c', '105c': 'tr_105c', '106c': 'tr_106c', '110c': 'tr_110c', '203c': 'tr_203c', '209c': 'tr_209c', '303c': 'tr_303c', '304c': 'tr_304c', '306c': 'tr_306c', '307c': 'tr_307c', '404c': 'tr_404c', '406c': 'tr_406c', '506c': 'tr_506c', '604c': 'tr_604c', '608c': 'tr_608c', '610c': 'tr_610c', '803c': 'tr_803c'}; // ve/that/tranh.py ghi
