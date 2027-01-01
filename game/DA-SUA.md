@@ -6,6 +6,14 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 - `logic.js`: lắp `va-muc-33.py`. Câu mô tả chí bảo ghi thêm phần trăm công mỗi đòn.
 - `main.js`: màn linh thú có dòng "Cắn N% công".
 - Đã thử: bản lưu cũ ở đỉnh Hóa Thần mở bình thường, lực chiến không đổi; đánh thật đợt 8 Tiểu Cực Cung, chí bảo khoảng 17 tới 19% sát thương, linh thú 14%. Hiệu ứng giữ cỡ cũ cho đỡ rối mắt. Chưa thử trên iPhone thật.
+## Mục 33 (màn Đội vẽ lại) và trả lại hào quang cảnh giới, bản 74
+- Lắp đủ năm lệnh. `soat.js`: "Sạch hết" cả 12 cỡ, có chụp ảnh; đã xem 375x667, 440x796 và 1366x650.
+- Bản 73 lỡ lắp bản script mục 31 cũ nên hào quang cảnh giới bị làm dịu. Bản 74 đã trả về như trước, màn Cảnh giới cũng vậy.
+
+## Mục 30 phần B: đã thử, bỏ
+- Sau lớp sương và hạt nhiễu còn vẽ thanh máu trùm, tên trùm, mũi tên chỉ đường, cần điều khiển, chữ báo và chớp sáng. Đưa sương và hạt ra lớp nằm trên `#cv` thì những thứ này bị phủ mờ. Muốn giữ đúng phải thêm một lớp nữa cỡ cả màn cho chúng, tức lại tô và ghép đủ màn như cũ.
+- Cắt nền và hạt nhiễu vừa khít màn: hình không đổi nhưng gần như không nhanh hơn. Đo 60 khung ở 1320x2868, ba lượt: nền 4,4 tới 5,7 ms so với 4,2 tới 4,4; cả nền và hạt 9,7 tới 10,2 ms so với 9,6 tới 10,3. Phần lòi ra ngoài màn vốn không bị tô.
+- Chưa đo được trên iPhone thật.
 
 ## Mục 31 (giao diện dịu mắt, khung máy tính), bản 73
 - Chạy đủ bốn lệnh. `soat.js`: lượt đầu "Sạch hết" ở mọi cỡ. Lượt hai báo bốn chỗ "Trần Xảo Thiến × Chiêu mộ" ở hai cỡ 375, là báo nhầm đã gặp từ bản 69: máy bận thì màn Đội chưa xếp xong lúc đo.
