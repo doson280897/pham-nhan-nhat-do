@@ -3,10 +3,13 @@
 Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam. Làm theo thứ tự trong file từ trên xuống; số mục chỉ để gọi tên, không phải thứ tự.
 
 - Laptop sửa xong thì ghi vào `game/DA-SUA.md`: số mục, đã sửa gì, ở bản nào (số trong `game/ban.js`). Không cần sửa file này.
+- Bên web khoảng mỗi tiếng xem có bản mới không, có thì chơi thử rồi ghi "Bên web kiểm" ngay dưới mục: đạt, hoặc chưa đạt vì sao. Mục ghi chưa đạt thì làm lại trước khi sang mục mới.
 - `.gitignore` đang chặn `game/DA-SUA.md`. Thêm dòng `!/game/DA-SUA.md` để file này lên được GitHub.
 - Số dòng dưới đây tính theo bản 46, có thể lệch khi code đổi. Tìm theo tên trong dấu `` ` `` thì chắc hơn.
 
 ## 1. Nút gây mất đồ trông như nút quay lại (08:00, 01/01/2027)
+
+**Bên web kiểm ở bản 47: đạt.** Đã bấm thử Dung luyện, Thả đi, bảng xác nhận Thả đi, Bán ở bảng xem món và Reset: hình đúng nghĩa, viền đỏ rõ. Chưa bấm Xóa tiến trình và Bán món thường cuối trận.
 
 Người chơi viết: "những cái như dung luyện hay thả, đổi thành hình khác đi, để như hình quay lại dễ hiểu lầm quá, nên để viền đỏ hay gì kiểu để nhận biết nó là nguy hiểm"
 
@@ -28,6 +31,8 @@ Các nút cùng loại, nên đánh dấu đỏ cho đồng bộ (bên web tự 
 Nút **Reset** chỉ số (`respec`, dòng 185) hoàn lại đủ nên không cần viền đỏ, nhưng hình `xoay` là mũi tên vòng, cũng dễ hiểu thành quay lại. Nên đổi hình.
 
 ## 2. Màn Thành tựu khó hiểu, khó hình dung (08:02, 01/01/2027)
+
+**Bên web kiểm ở bản 47: đạt.** Tám hàng vừa một màn, nhận liên tục tới hết thì số chờ nhận, bậc và thứ tự đều đúng, xong năm bậc thì mờ và xuống cuối. Kiểu nút Nhận làm theo mục 16. Một chữ nên đổi: "Kỷ lục các map cộng lại 5 đợt" khó hiểu và dài hai dòng, đổi thành "Vượt tổng 5 đợt ở các map".
 
 Người chơi viết: "hệ thống thành tựu khó hiểu khó hình dung ghê"
 
@@ -87,6 +92,7 @@ Muốn thấy lại các màn sau này: Cài đặt, bật Chế độ thử, ch
 ## 4. Truyện thiếu tranh
 
 - Thấy gì: 11 trong 98 cảnh có tranh riêng (`Truyen.pic` trong `game/story.js`), 45 cảnh của Nam Cung Uyển chưa có cảnh nào. Cảnh đầu kể về thôn nghèo mà nền là sảnh.
+- Bản 47: đã có 21 cảnh có tranh, 3 cảnh của Nam Cung Uyển. Nền tạm cho các cảnh còn lại thì chưa đổi.
 - Cần làm trước: trong `story()` (`game/main.js`), cảnh không có tranh đang dùng ảnh `bgs`. Đổi sang tranh vùng đất của cảnh đó, chính là tranh ở màn chọn map. Tranh riêng vẽ dần sau.
 
 ## 5. Người mới không được chỉ cách chạy
@@ -141,4 +147,4 @@ Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để 
 
 ## 15. Trận pháp, phù lục, khôi lỗi
 
-Thêm lối đánh mới. Chưa có thiết kế, nên viết kế hoạch ngắn cho người chơi xem trước khi code.
+Thêm lối đánh mới. Người chơi đã cho thêm tính năng mới (08:28, 01/01/2027: "2 bên tự luân phiên nhau fix và test nhé thêm tính năng nếu có"), nên tới lượt thì làm luôn, không cần gửi kế hoạch trước. Làm từng món một, món đầu chạy ổn rồi mới sang món sau.
