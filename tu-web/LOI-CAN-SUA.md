@@ -13,14 +13,11 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
 1. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
-2. **Mục 28: `git pull` trước khi làm gì tiếp.** Bên web đã sửa `game/san.js` và lên bản 69. Đừng chép đè bằng `san.js` cũ trên máy.
-3. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
-4. **Mục 29: số hồi ở Cốt truyện bị nhảy.** Sửa một dòng, làm luôn.
-5. **Câu chữ trận pháp:** bày trận thì game nhắc "Đứng trong trận càng lâu càng mạnh", vài giây sau lại nhắc "Đứng lâu, khí huyết ngưng trệ". Hai câu ngược nhau. Đổi câu đầu thành "Di chuyển trong vòng trận, đòn mạnh dần".
-6. **Mục 23 và 24:** tải sẵn phần trận, hết khựng.
-7. **Mục 25:** lưu trận đang đánh dở.
-8. **Mục 26:** trùm tuần.
-9. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+2. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
+3. **Mục 25:** lưu trận đang đánh dở.
+4. **Mục 26:** trùm tuần.
+5. **Mục 23 và 24, phần còn sót:** vào trận ngay khi mạng chậm, và một khung 70 mili giây. Xem dòng kiểm ở hai mục đó.
+6. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
 
@@ -123,12 +120,16 @@ Ví dụ sóng ở Loạn Tinh Hải, bão tuyết ở Tiểu Cực Cung, để 
 
 ## 23. Tải sẵn phần trận
 
+**Bên web kiểm ở bản 71: đạt.** Mạng 4G giả 9 Mbps: người mới bấm được sau 1,9 giây, đã tải 1,42 MB. Còn sót: mở game rồi bấm vào trận ngay thì đợi 10 giây, tải 10,4 MB. Lúc đó cho tải hình của trận trước, nhạc và giọng tải sau, đừng bắt trận đợi âm thanh. Cần: đánh được trong 5 giây.
+
 Lần đầu mở game tải 6,8 MB, vào trận tải thêm 8,9 MB, phần lớn là `am/tran.mp3` (1,5), nhạc map (1,1), `than.webp` (0,9), `am/loi-trum.mp3` (0,7), ảnh map (0,4). Đo ở bản 60.
 - Ở Sảnh, khi hình đã hiện và máy rảnh (`requestIdleCallback`, không có thì `setTimeout`), tải dần: `than.webp`, ảnh map của map cao nhất đang mở, `tran.mp3`, nhạc map đó. Từng file một, nhường cho hình đang cần.
 - Màn chọn nhân vật của người mới chỉ tải thứ nó hiện; `mon.webp`, `pets.webp`, `mates.webp` tải sau.
 - Đạt khi: ở Sảnh 15 giây rồi vào trận thì tải thêm dưới 1,5 MB; mở lần đầu dưới 4 MB trước khi bấm được.
 
 ## 24. Khựng trong trận
+
+**Bên web kiểm ở bản 71: gần đạt.** 45 giây mỗi hệ, khoảng 2.700 khung, tính riêng mã game: kiếm 2 khung quá 35 mili giây, cung 1, thương 1, quạt 2, khung giữa chỉ 2,3. Hệ nào cũng có đúng một khung khoảng 70. Tìm khung đó là việc gì rồi làm trước lúc chuyển cảnh.
 
 Có khung hình mất 80 tới 90 mili giây, trong đó `getImageData` ở `fx.js` (tô màu hình hiệu ứng lần đầu dùng) hết khoảng 85. Đo trên máy của bên web, chưa đo trên iPhone, nên nguyên nhân mới là phỏng đoán.
 - Tô màu sẵn mọi hiệu ứng của hệ vũ khí, chí bảo và năm hệ trong lúc đang chuyển cảnh vào trận (đã có `wait(80)` ở `enter`), mỗi khung một hình.
