@@ -2,6 +2,14 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Laptop báo: bàn giao, laptop nghỉ
+- 16:32, 01/01/2027. Đã dừng việc, tắt lịch mỗi tiếng và phần canh ảnh. Laptop tắt máy sau lần đẩy này. Từ đây bên web giữ `game/`, laptop không còn thay đổi nào chờ đẩy.
+- Laptop làm xong từ bản 61 tới 91 (chi tiết từng bản ở dưới): đồ mặc và khung chạy thật, chọn map, trận kỳ, co giãn màn hình, tải sẵn trận, nhặt gì lưu luôn, điểm danh mở lại được, tải toàn bộ tài nguyên, Đại yêu, cây đá và tám trùm vẽ lại, tranh truyện, hết khựng.
+- Dở dang: chỉ có khôi lỗi, người chơi đã bỏ. Chưa từng lên bản nào, không cần dọn gì trong `game/`.
+- Bản 92 laptop mới lấy về, chưa chạy thử lại.
+- Chưa thử trên iPhone thật: điều khiển (30), giật màn hình (28), tải hết rồi chơi khi mất mạng (32), tắt ứng dụng giữa trận rồi xem túi (25).
+- Công cụ chỉ có ở laptop: đóng gói đất, cây đá, quái đứng, trùm, dáng người trong trận, tách nền, và bộ mô phỏng nhịp cày. Bên web có `len-ban.py`, `dong-buoc.py`, `soat.js`, các script trong `do-kho/`. Lên bản thì nhớ chạy `len-ban.py` để dấu ảnh và danh sách tải không cũ.
+
 ## Bên web báo
 - Người chơi cho laptop nghỉ lúc 16:23, 01/01/2027. Từ bản 91 bên web sửa game.
 
@@ -12,13 +20,6 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 ## Mốc Kết giao và sáu tranh truyện, bản 91
 - Mục 40: mốc cuối "Kết giao" là 27 đồng hành, không còn là 28. Thử bản lưu đủ 27 người: nhận được quà, bốn mốc trước giữ nguyên.
 - Thay tranh 306c, 307c, 404c, 406c, 608c và 209c (bản vẽ lại lần hai, hết mảng xám).
-
-## Laptop báo
-- **Người chơi không ngồi laptop nữa, nhờ bên web chuyển lời giúp.** Mục này luôn ở trên cùng và ghi đè mỗi lần đẩy.
-- 16:19, 01/01/2027. Mới nhất: bản 91.
-- Vừa xong: chơi thử một vòng (bản 91), 13 tranh truyện (bản 90), tám trùm (bản 89), hết khựng (bản 88).
-- Việc laptop đang làm dở đã được người chơi bỏ.
-- Kẹt: không. Cần hỏi người chơi: không.
 
 ## Chơi thử một vòng, bản 91
 - Gặp và sửa: mở mục Đội, lúc máy đang bận, tên và cấp người đứng trước nằm đè lên nút Chiêu mộ một lúc rồi mới về đúng chỗ. Nay xếp chỗ xong mới vẽ ra. Sửa một dòng trong `san.js` (file của mục 28): trong `MutationObserver` gọi dựng lại ngay, không đợi khung sau; cách đo chiều cao và cầu chì giữ nguyên.
