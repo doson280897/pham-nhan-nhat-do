@@ -18,7 +18,7 @@ const load = (a, step) => { let k = 0; return Promise.all(a.map(n => new Promise
 const HS = ['kiem', 'van'], KS = ['', 'lien', 'loan', 'da', 'ho', 'long', 'dien', 'truc', 'nguyet'], MS = ['truong', 'hoan', 'le', 'te', 'am', 'huong', 'lenh', 'chung', 'mong', 'tinh', 'hac', 'lyhn', 'huyen', 'ham', 'yen', 'luc', 'nguyet', 'tu', 'mai', 'linh', 'lang', 'phai', 'lac', 'ngoc', 'nguy', 'daidien', 'ngan', 'bach', 'hanly'];
 const FS = ['tac', 'soi', 'tuyet', 'sat', 'thi', 'ma', 'cua', 'tien', 'vkl', 'cgv', 'trung', 'xa', 'ky', 'phap', 'thiem', 'dxa', 'thach', 'tst', 'ala', 'yeu', 'bp'], BO = ['loi', 'su', 'mth', 'ttg', 'chu', 'dtt'], PS = ['nghi', 'diep', 'tam', 'hat', 'ho', 'quy'];
 const THATM = new Set('truong hoan le te am huong lenh chung mong tinh hac lyhn huyen ham yen luc nguyet tu mai linh lang phai lac ngoc nguy daidien ngan bach'.split(' ')); // đồng hành đã có ảnh thật, do ve/that/dong-hanh.py ghi
-const PORT = [...HS, ...MS, ...BO, 'khue', 'tac', 'ma', 'tien', 'tst', 'bp'];
+const PORT = [...HS, ...MS.slice(0, 28)];
 const wx = (id, w) => w > 0 || (w === 0 && id === 'van') ? '_w' + w : ''; // hình cầm vũ khí nào; bản gốc: nam cầm kiếm, nữ cầm châm
 const big = (id, skin, w) => HS.includes(id) ? 'h_' + id + (skin ? '_' + skin : '') + wx(id, w) : 'm_' + id;
 function unit(c, id, t, o = {}) {
