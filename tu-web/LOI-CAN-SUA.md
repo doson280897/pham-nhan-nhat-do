@@ -14,13 +14,14 @@ Lỗi người chơi báo, bên web ghi lại cho laptop sửa. Giờ Việt Nam
 
 Người chơi không vào được máy laptop để dán lệnh, nên việc nằm hết ở đây. Làm từ trên xuống.
 
-1. **Mục 32:** nút tải toàn bộ tài nguyên. Người chơi yêu cầu.
-2. **Mục 33 xong ở bản 76** (bên web sửa `logic.js`, `main.js`). `git pull` trước khi sửa tiếp.
-3. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi. Phần A đã đạt ở bản 71.
-4. **Ảnh mới trên Drive**, có cái nào lắp cái đó.
-5. **Mục 26:** trùm tuần.
-6. **Mục 23 và 24, phần còn sót:** vào trận ngay khi mạng chậm, và một khung 70 mili giây. Xem dòng kiểm ở hai mục đó.
-7. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+1. **Mục 36, LÀM TRƯỚC HẾT:** bảng chọn kỹ năng đè lên nút chiêu. Một dòng CSS, lên bản ngay.
+2. **Mục 26 bước 2:** màn Đại yêu. Chỉnh lại máu trùm trước, xem dòng kiểm ở mục 26.
+3. **Mục 32, một chỗ nhỏ:** mất mạng mà không hiện chữ báo. Xem dòng kiểm ở mục 32.
+4. **Tranh truyện trên Drive:** đủ 71 tấm mới ở `pham_nhan/anh`, tên `tranh-<cảnh>c` (Hàn Lập) và `tranh-<cảnh>d` (Nam Cung Uyển), cảnh 101 tới 805. `tranh-803d` đang vẽ lại, đợi tấm mới. Từ khoảng 14:50 tới 15:40, 27 tấm cũ nửa dưới đen được vẽ lại và giữ nguyên tên: tấm nào đã lắp thì sau 15:40 tải và đóng gói lại.
+5. **Mục 30 phần B:** vẽ nền nhẹ hơn mà hình không đổi.
+6. **Mục 23 và 24, phần còn sót.** Xem dòng kiểm ở hai mục đó.
+7. **Mục 37:** quái bị chém đôi trông như hình bị cắt khung.
+8. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
 
@@ -81,7 +82,29 @@ Dòng cuối phải ra "Sạch hết". `va-muc-31.py` không khớp chỗ nào t
 - Tin "Lên 2 sao" xuống dưới chân, không che mặt. "Thiếu linh thạch" ở sạp hiện giữa sạp, không chìm dưới thanh dưới. Tên ở màn hết trận không bị cắt.
 - Câu sai: đủ dược lực mà thiếu vật liệu thì Sảnh từng ghi "Tìm một công pháp để nhập đạo" dù đã nhập đạo. Bấm Chí bảo khi thiếu mảnh thì im.
 
+## 36. Bảng chọn kỹ năng đè lên nút chiêu (LÀM TRƯỚC HẾT, 14:45 ngày 01/01/2027)
+
+Người chơi gửi ảnh chụp iPhone: "cái skill với bảng chọn skill bị đè lên nhau kìa". Năm chấm bậc của "Thông mạch" nằm trên nút "Tự tung". Ở cảnh giới cao còn đè cả "Hộ Thể", "Phá Phong", "Vạn Kiếm" và hàng phù bên trái.
+
+Lúc chọn thì trận đứng, các nút đó không dùng được. Cho chúng ẩn đi, chọn xong hiện lại. Thêm vào cuối `game/giao-dien.css`:
+```
+#app:has(>#veil.rutv:not([hidden])) #hud :is(.sk,.phu4){opacity:0;pointer-events:none}
+```
+Đã thử trên bản 78 ở 375x553, 393x852, 440x796, cấp thấp và cấp 28: trước có 5 tới 8 chỗ đè, sau thì sạch, chọn xong nút hiện lại. Đừng đẩy ba hình lên giữa màn và đừng đổi thành bảng che kín.
+
+**Đạt khi:** ba lựa chọn không chạm nút nào ở mười cỡ máy của `soat.js`, kể cả lúc đủ năm chiêu và bốn phù.
+
+## 37. Quái bị chém đôi trông như hình bị cắt khung
+
+Cũng trong ảnh đó, tên cướp ngã bên trái nhân vật có một cạnh thẳng đứng như bị khung cắt. Đây là kiểu chết `chem` trong `bodies()` ở `game/canh.js`: nửa trên trượt khỏi nửa dưới, cắt ngang thắt lưng bằng một đường thẳng tuyệt đối, xoay nằm ra thì thành cạnh dọc. Lúc trận đứng để chọn kỹ năng thì nhìn rất rõ.
+
+Cho vết cắt chéo khoảng 15 tới 20 độ, mép mờ dần 4 tới 6 điểm, thêm một vệt sáng mảnh theo màu đòn. Dựng sẵn hai nửa một lần cho mỗi hình rồi dùng lại, đừng tính lại mỗi khung. **Đạt khi:** dừng hình lúc quái đang ngã, không thấy cạnh thẳng nào.
+
 ## 32. Tải toàn bộ tài nguyên (người chơi yêu cầu, 13:35 ngày 01/01/2027)
+
+**Bên web kiểm ở bản 78: đạt, còn một chỗ nhỏ.** Tải đủ 71,6 MB cho 71,5 MB cần, kể cả một lần ngắt mạng ở 11,9 MB rồi tải tiếp. Xong tự mở lại. Mở lại và vào trận tải 0 MB. Tắt mạng vẫn vào được Thiên Nam, Đại Tấn, Tiểu Cực Cung. Đổi một hình thì chỉ hình đó tải lại. Bản lưu không mất gì.
+- **Còn sót:** lúc mất mạng, nút "Tải tiếp" hiện ra nhưng chữ "Mất mạng, đã giữ phần tải rồi" bị số MB đè mất. Khi một file hỏng, ba file đang chạy cũng dừng và gọi `bao()` trừ byte sau khi màn báo đã vẽ. Trong `tai()` của `tai.js`, bỏ qua `bao` khi `cat.signal.aborted`. Màn "hết chỗ trống" cũng dính như vậy.
+- Chưa thử trên iPhone thật.
 
 Lời người chơi: "nên thêm tính năng, trong cài đặt, chọn tải toàn bộ tài nguyên, lúc tải thì lock ở giao diện tải, nào tải xong reload game lại cho mượt mà".
 
@@ -256,6 +279,12 @@ iPhone tắt trang khi có cuộc gọi hoặc mở app khác lâu thì mất l�
 - Đạt khi: tắt hẳn trang ở giữa đợt 5 rồi mở lại thì vào đúng đợt 5, kỹ năng đủ, linh thạch và túi đồ không nhiều hơn.
 
 ## 26. Trùm tuần
+
+**Bên web kiểm luật ở bản 78: chưa đạt, trùm quá dễ từ khi có mục 33.** Đo bằng `do-kho/dai-yeu.js`, 20 trận né và 10 trận đứng yên mỗi mốc, bản lưu chơi theo số của mục 33:
+- Cuối Kết Đan: né thắng 20/20, đứng yên 1/10. Cuối Nguyên Anh: né 20/20, đứng yên 4/10. Cuối Hóa Thần: né 9/20, đứng yên 0/10, đạt. Mới vào mỗi cảnh giới: 0/20, đạt.
+- Tăng máu 1,5 lần: cuối Kết Đan né còn 14/20, cuối Nguyên Anh 12/20, đứng yên 2/10 và 0/10. Nên lấy `TUANH` khoảng 1,6 lần ở Kết Đan và 1,5 lần ở Nguyên Anh, Hóa Thần giữ nguyên.
+- Riêng đứng yên ở Kết Đan vẫn thắng 2/10: thêm đòn nhắm thẳng chỗ đang đứng, đứng quá 4 giây thì đau hơn.
+- Phần thưởng đúng: một Pháp bảo, 5 Canh Tinh, một dấu ấn, không linh thạch.
 
 Làm sau cùng. Một chỗ "Đại yêu" trong Hành trình, mở từ Kết Đan, không thêm mục ở thanh dưới.
 - Mỗi tuần một trùm lấy trong tám trùm đã có, xoay vòng theo tuần (tính từ `st.gio`, thứ hai đổi), ghép thêm một trong các luật: nhanh hơn, hai vòng đạn, gọi quái, hút máu, khiên từng chặng. Màn chờ nói rõ trùm và luật tuần này.
