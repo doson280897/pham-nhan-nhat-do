@@ -1237,7 +1237,7 @@
       this.tranTick(dt); for (const k in this.buff) this.buff[k] = Math.max(0, this.buff[k] - dt);
       h.safe -= dt;
       // tay điều khiển được làm mềm: tăng tốc và dừng trong khoảng một phần mười giây, đổi hướng không giật
-      { const q = Math.min(1, dt * (mx || my ? 20 : 26)); this.ix = (this.ix || 0) + (mx - (this.ix || 0)) * q; this.iy = (this.iy || 0) + (my - (this.iy || 0)) * q; if (!mx && !my && Math.hypot(this.ix, this.iy) < 0.12) this.ix = this.iy = 0; mx = this.ix; my = this.iy; }
+      { const q = Math.min(1, dt * (mx || my ? 60 : 30)); this.ix = (this.ix || 0) + (mx - (this.ix || 0)) * q; this.iy = (this.iy || 0) + (my - (this.iy || 0)) * q; if (!mx && !my && Math.hypot(this.ix, this.iy) < 0.12) this.ix = this.iy = 0; mx = this.ix; my = this.iy; }
       const m = Math.hypot(mx, my), v = 148 * (1 + this.s.mv / 100) * (1 + 0.1 * this.b('chay')) * (this.buff.si > 0 ? 1.45 : 1) * (this.slow > 0 ? 0.62 : 1); if (this.slow > 0) this.slow -= dt;
       h.move = m > 0.12 ? Math.min(1, m) : 0;
       if (h.move) { h.x += mx / m * h.move * v * dt; h.y += my / m * h.move * v * dt; }

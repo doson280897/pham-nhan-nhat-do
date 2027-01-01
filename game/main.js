@@ -999,9 +999,9 @@ $('#stage').addEventListener('pointerdown', e => {
 });
 $('#stage').addEventListener('pointermove', e => {
   if (e.pointerId !== joy.id) return;
-  const r = cv.getBoundingClientRect(); let x = e.clientX - r.left - joy.x0, y = e.clientY - r.top - joy.y0; const d = Math.hypot(x, y), R = 46;
+  const r = cv.getBoundingClientRect(); let x = e.clientX - r.left - joy.x0, y = e.clientY - r.top - joy.y0; const d = Math.hypot(x, y), R = 22, DU = 14, CHET = 2; // tâm bám theo ngón ở 22 điểm; kéo 14 điểm là chạy hết tốc độ
   if (d > R) { const q = (d - R) / d; joy.x0 += x * q; joy.y0 += y * q; x -= x * q; y -= y * q; }
-  joy.x = x / R; joy.y = y / R; if (!ui.keo && d > 14) { ui.keo = 1; saveUi(); }
+  const n = Math.hypot(x, y), v = n < CHET ? 0 : Math.min(1, n / DU) / n; joy.x = x * v; joy.y = y * v; if (!ui.keo && d > 14) { ui.keo = 1; saveUi(); }
 });
 const joyEnd = e => { if (e.pointerId === joy.id) Object.assign(joy, { id: null, x: 0, y: 0, on: false }); };
 for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) $('#stage').addEventListener(t, joyEnd);
