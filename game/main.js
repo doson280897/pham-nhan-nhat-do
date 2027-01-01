@@ -1002,7 +1002,7 @@ let RK = 1, DT = 0; /* RK: nét thật của mặt vẽ so với D, chỉ khác 
 V.ready = n => { if (B && !need().includes(n)) return; if (B && !B.hold) return dungLai(); sprites.clear(); bgn = -1; if (B) warm(); };
 // những ảnh một trận cần: tải đủ rồi mới vào, đang đánh không phải chờ gì nữa
 /* hình của trận: need là thứ phải có mới đánh được, sau là hình vẽ tay dự phòng và hình đồ nhặt, tải ngay khi trận bắt đầu */
-const need = (m = B ? B.map : 0) => ['than', ...(window.THAN[TK()]?.[9] ? [window.THAN[TK()][9]] : []), ...(window.THAN[TK() + 'x1']?.[9] ? [window.THAN[TK() + 'x1'][9]] : []), ...(Object.values(st.bao).some(x => x[0]) ? ['bao'] : []), ...(THAT[L.MAPS[m].id] ? ['v_' + L.MAPS[m].id, 'd_' + L.MAPS[m].id] : []), ...buocNeed(m), 'pets', 'mates', 'qua', 'batquai', 'chieu', 'poi', 'ruong', 'ports', ...(THAT[L.MAPS[m].id] && window.THAN[TK()] ? [] : ['wb', 'wm', 'wp', ...vetay(m)])]; // hình vẽ tay cũ chỉ tải khi vùng nào đó chưa có ảnh thật
+const need = (m = B ? B.map : 0) => ['than', ...(window.THAN[TK()]?.[9] ? [window.THAN[TK()][9]] : []), ...(window.THAN[TK() + 'x1']?.[9] ? [window.THAN[TK() + 'x1'][9]] : []), ...doMac().a, ...(Object.values(st.bao).some(x => x[0]) ? ['bao'] : []), ...(THAT[L.MAPS[m].id] ? ['v_' + L.MAPS[m].id, 'd_' + L.MAPS[m].id] : []), ...buocNeed(m), 'pets', 'mates', 'qua', 'batquai', 'chieu', 'poi', 'ruong', 'ports', ...(THAT[L.MAPS[m].id] && window.THAN[TK()] ? [] : ['wb', 'wm', 'wp', ...vetay(m)])]; // hình vẽ tay cũ chỉ tải khi vùng nào đó chưa có ảnh thật
 const buocNeed = m => { const M = L.MAPS[m]; return [...M.foes.flatMap(k => [k, k + 2]), M.boss, ...(rlm() > 1 ? [] : L.team(st).map(c => 'dh_' + c.look))].filter(k => window.BUOC?.[k]).map(k => 'buoc_' + k); }; // từ Kết Đan đồng hành đứng trên kiếm, không cần khung chạy
 const vetay = m => ['foes', 'boss', 'deco', 'heroes', ...(L.styleOf(st) >= 0 ? ['heroes_w' + L.styleOf(st)] : []), 'g' + L.MAPS[m].bg], sau = m => ['mats', 'mon', 'vuon', 'card', 'meet', ...V.lead.files(V.lead.now(st.hero, rlm()))];
 let W = 0, H = 0, D = 1, bgc = null, bgn = -1, A = {}, shake = 0, flash = 0, endT = 0, time = 0, banner = null, trail = [], look = {}, slow = ui.net?.[0] === BAN.n ? ui.net[1] : 0; // mức nét máy này theo kịp, đo lại sau mỗi bản
@@ -1080,10 +1080,10 @@ const manSp = (id, sw, o, z, key) => sprite('m' + id + sw + key + z, 180, 170, 9
 /* nhân vật chính trong trận dựng từ đúng tấm ảnh ở Sảnh, thu nhỏ thật mịn và viền sáng nhẹ cho nổi khỏi nền */
 /* dáng thật của nhân vật chính: 0 đứng, 1-3 chạy, 4-5 đánh, 6 cưỡi kiếm. Vũ khí vẽ vào đúng bàn tay */
 // đồ đang mặc -> ảnh: ao = bộ của áo (không có bộ thì áo thường), vk = kiểu vũ khí (cột trong mon.webp)
-function mac9() { const [v, a] = st.eq; V.lead.ao = a ? 'bo' + (a.b && L.SETS[a.b] ? a.b : 'thuong') : ''; V.lead.vk = v ? V.mon(v)[0] : -1; }
+function mac9() { const [v, a, m, g] = st.eq, bo = x => x ? x.b && L.SETS[x.b] ? x.b : 'thuong' : ''; V.lead.ao = a ? 'bo' + bo(a) : ''; V.lead.mu = bo(m); V.lead.giay = bo(g); V.lead.vk = v ? V.mon(v)[0] : -1; }
 // một chỗ quyết định diện mạo cho cả Sảnh, túi đồ lẫn trận: V.lead.now. Ảnh nào chưa gỡ được vũ khí thì tạm lấy thân áo kiếm của người đó
 const chayThat = () => { const r = window.THAN[TK() + 'x1']; return !!r && (!r[9] || !!V.get(r[9])); };
-const TK = () => { const n = V.lead.now(st.hero, rlm()); const o = n.replace(/w\d(k\d+)?$/, ''); return window.THAN[n] ? n : window.THAN[o] ? o : st.hero ? 'nv1w0' : 'nv0'; }, posed = () => !!V.get('than') && !!V.get(window.THAN[TK()][9] || 'than');
+const TK = () => { const n = V.lead.now(st.hero, rlm()).split('_')[0]; const o = n.replace(/w\d(k\d+)?$/, ''); return window.THAN[n] ? n : window.THAN[o] ? o : st.hero ? 'nv1w0' : 'nv0'; }, posed = () => !!V.get('than') && !!V.get(window.THAN[TK()][9] || 'than');
 function arm(g, w, k) { // vũ khí nằm ngang, tay cầm ở gốc tọa độ
   g.save(); g.scale(k, k); const gold = g.createLinearGradient(0, -20, 0, 20); gold.addColorStop(0, '#fff0b8'); gold.addColorStop(.5, '#d79a3a'); gold.addColorStop(1, '#6b3c10');
   const wood = g.createLinearGradient(0, -5, 0, 5); wood.addColorStop(0, '#b06a3c'); wood.addColorStop(1, '#3a1a10'); const steel = g.createLinearGradient(0, -12, 0, 12); steel.addColorStop(0, '#ffffff'); steel.addColorStop(.5, '#bfe6ee'); steel.addColorStop(1, '#4f7f94');
@@ -1094,8 +1094,16 @@ function arm(g, w, k) { // vũ khí nằm ngang, tay cầm ở gốc tọa độ
   g.restore();
 }
 const cut = (r, z, g) => { g.imageSmoothingQuality = 'high'; g.drawImage(V.get(r[9] || 'than'), r[0], r[1], r[2], r[3], r[4], r[5], r[2] / z, r[3] / z); };
-const poseSp = (x = '') => sprite('dang' + TK() + x, 190, 170, 95, 130, 1, g => { cut(window.THAN[TK() + x], window.THAN.q, g); mood(g, .9, 1.1, .1); });
-const armSp = w => { const m = /w\dk(\d+)$/.exec(V.lead.now(st.hero, rlm())), t = m && window.THAN[`k${w}_${m[1]}`] ? `k${w}_${m[1]}` : 'v' + st.hero + w, r = window.THAN[t]; return r ? sprite('vk' + t, r[2] / 3.6 + 4, r[3] / 3.6 + 4, 2 - r[4], 2 - r[5], 1, g => { cut(r, window.THAN.q, g); mood(g, .95, 1.2, 0); }) : sprite('vk' + w, 100, 90, 38, 45, 1, g => { arm(g, w, 100 / 398); mood(g, .9, 1, 0); }); };
+// mũ và giày đang mang, đè lên từng khung trong trận: mũ xoá trâm cũ rồi đặt theo đầu, giày nhuộm đúng màu món
+const doMac = () => { const [, u, f] = V.lead.now(st.hero, rlm()).split('_x'), k = TK(), T = window.MAC.tran; return { u: u && T.dau[k] ? u : '', f: f && T.de[k] ? f : '', a: [...(u && T.dau[k] ? ['mutran' + st.hero] : []), ...(f && T.de[k] ? ['de_' + k] : [])] }; };
+function dapMac(g, k, m) {
+  const T = window.MAC.tran, r = window.THAN[k], z = window.THAN.q, d = T.de[k], h = T.dau[k]; g.save(); g.translate(r[4], r[5]); g.scale(1 / z, 1 / z);
+  if (m.f && d) { const im = V.get('de_' + TK()), c = document.createElement('canvas'); c.width = d[1]; c.height = d[2]; const q = c.getContext('2d'), ve = () => q.drawImage(im, d[0], 0, d[1], d[2], 0, 0, d[1], d[2]); ve(); q.globalCompositeOperation = 'multiply'; q.fillStyle = T.mau[m.f]; q.fillRect(0, 0, d[1], d[2]); q.globalCompositeOperation = 'destination-in'; ve(); g.drawImage(c, d[3], d[4]); }
+  if (m.u && h) { const [w, H, x, y] = T.o; g.translate(h[1], h[2]); g.scale(h[0], h[0]); g.globalCompositeOperation = 'destination-out'; for (const p of T.xoa[st.hero]) { g.beginPath(); for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.fill(); } g.globalCompositeOperation = 'source-over'; g.drawImage(V.get('mutran' + st.hero), T.thu.indexOf(m.u) * w, 0, w, H, -x, -y, w, H); }
+  g.restore();
+}
+const poseSp = (x = '', m = doMac(), co = m.a.every(n => V.get(n))) => sprite('dang' + TK() + x + (co ? m.u + '.' + m.f : ''), 190, 170, 95, 130, 1, g => { cut(window.THAN[TK() + x], window.THAN.q, g); if (co) dapMac(g, TK() + x, m); mood(g, .9, 1.1, .1); });
+const armSp = w => { const m = /w\dk(\d+)$/.exec(V.lead.now(st.hero, rlm()).split('_')[0]), t = m && window.THAN[`k${w}_${m[1]}`] ? `k${w}_${m[1]}` : 'v' + st.hero + w, r = window.THAN[t]; return r ? sprite('vk' + t, r[2] / 3.6 + 4, r[3] / 3.6 + 4, 2 - r[4], 2 - r[5], 1, g => { cut(r, window.THAN.q, g); mood(g, .95, 1.2, 0); }) : sprite('vk' + w, 100, 90, 38, 45, 1, g => { arm(g, w, 100 / 398); mood(g, .9, 1, 0); }); };
 // chân bước: 16 nhịp, hai độ mạnh để vào chạy và dừng lại đều êm
 const STEP = 16, stepSp = (key, s, d, amp) => { const n = ((d % 1 + 1) % 1 * STEP) | 0, l = amp > .75 ? 1 : amp > .4 ? .66 : amp > .12 ? .33 : 0; if (!l) return s; const k = 'st' + key + l + '_' + n; let r = sprites.get(k); if (!r) sprites.set(k, r = V.chay.step(s, n / STEP, l)); return r; };
 const near = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a)), ease = (v, to, r, dt) => v + (to - v) * (1 - Math.exp(-dt * r)); // góc lệch ngắn nhất; tiến dần tới đích

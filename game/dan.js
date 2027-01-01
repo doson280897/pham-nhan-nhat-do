@@ -109,6 +109,17 @@ const K = {
   nvk1w2: {w:1152,h:77,g:[484,38],L:1760,a:-90,dat:1,kr:14,gs:.8,tua:[880,722,62]},
   nvk1w3: {w:304,h:672,doc:1,g:[152,591],L:330,a:100,kr:60,gs:1},
 };
+// Đội mũ, mang giày: xoá tóc cũ rồi đè đầu mới lên, cắt bàn chân cũ rồi lót giày dưới gấu áo. Trả về ảnh và hàng số đã dời xuống t điểm cho mũ cao.
+const MAC = window.MAC, macA = (n, mu, gi) => [mu && MAC.dau[n] ? ['mu' + n[2] + '_' + mu, 'xoa' + n[2]] : [], gi && MAC.chan[n] ? ['gi' + n[2] + '_' + gi] : []].flat();
+function mac(im, R, n, mu, gi) {
+  const A = macA(n, mu, gi); if (!A.length) return [im, R]; const M = MAC.dau[n], m = mu && M && MAC.mu[n[2] + mu], t = m ? Math.max(0, Math.ceil(4 - M[2] - m[1] * M[0])) : 0;
+  const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height + t; const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, t);
+  if (gi && MAC.chan[n]) { const [s, x, y, cat] = MAC.chan[n], g = MAC.gi[n[2] + gi]; c.save(); c.beginPath(); c.rect(0, 0, cv.width, R.h + t); c.clip(); c.setTransform(s, 0, 0, s, x, y + t); c.globalCompositeOperation = 'destination-out'; c.beginPath(); for (const p of cat) { c.moveTo(p[0], 500); for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.lineTo(p[p.length - 2], 500); c.closePath(); } c.fill(); c.globalCompositeOperation = 'destination-over'; c.drawImage(V.get(A[A.length - 1]), g[0], g[1]); c.restore(); }
+  if (m) { const x = MAC.xoa[n[2]]; c.setTransform(M[0], 0, 0, M[0], M[1], M[2] + t); c.globalCompositeOperation = 'destination-out'; c.drawImage(V.get(A[1]), x[0], x[1]); c.globalCompositeOperation = 'source-over'; c.drawImage(V.get(A[0]), m[0], m[1]); }
+  const q = { ...R, h: R.h + t, bh: R.bh || R.h, hy: (R.hy ?? R.neck * .62) + t, neck: R.neck + t, waist: R.waist + t, e: R.e.map((v, i) => i % 2 ? v + t : v) };
+  if (R.tay) { q.tay = [R.tay[0], R.tay[1] + t, R.tay[2], R.tay[3]]; q.g = [R.g[0], R.g[1] + t]; } if (R.sw) q.sw = R.sw.map((v, i) => i % 2 ? v + t : v); if (R.ts) q.ts = [R.ts[0], R.ts[1] + t, R.ts[2], R.ts[3] + t];
+  return [cv, q];
+}
 // Ghép vũ khí vào tay người mặc trang phục. B = hàng của ảnh người (g: tâm lòng bàn tay, tay: [x,y,w,h] miếng ngón tay nằm ngay dưới ảnh), K = hàng vũ khí
 // K: w,h ảnh; doc: ảnh dựng đứng; g: chỗ cầm; L: chiều dài khi đặt; a: hướng mũi (độ, 0 = sang phải, 90 = xuống đất); dat: chuôi chạm đất; kr, gs, tua
 function ghep(im, B, vk, K) {
@@ -122,7 +133,7 @@ function ghep(im, B, vk, K) {
   c.save(); c.translate(l + B.g[0], t + B.g[1]); c.rotate(r); c.scale(k, k); c.drawImage(vk, -g[0], -g[1], K.w, K.h); c.restore();
   const [x, y, m, n] = B.tay; c.drawImage(im, 0, B.h, m, n, l + x, t + y, m, n);
   const e = K.doc ? [at(g[0], K.h), at(g[0], 0)] : [at(0, g[1]), at(K.w, g[1])];
-  const q = { ...B, w, h, bh: B.h, hy: B.hy + t, e: B.e.map((v, i) => v + (i % 2 ? t : l)), cx: B.cx + l, hx: B.hx + l, neck: B.neck + t, waist: B.waist + t, sw: [e[0][0] + l, e[0][1] + t, e[1][0] + l, e[1][1] + t], kr: K.kr, gs: K.gs };
+  const q = { ...B, w, h, bh: B.bh || B.h, hy: B.hy + t, e: B.e.map((v, i) => v + (i % 2 ? t : l)), cx: B.cx + l, hx: B.hx + l, neck: B.neck + t, waist: B.waist + t, sw: [e[0][0] + l, e[0][1] + t, e[1][0] + l, e[1][1] + t], kr: K.kr, gs: K.gs };
   if (K.tua) { const [u, v] = [at(K.tua[0], g[1]), at(K.tua[1], g[1])]; q.ts = [u[0] + l, u[1] + t, K.tua[2], v[1] + t]; }
   return { im: cv, q };
 }
@@ -130,14 +141,16 @@ function ghep(im, B, vk, K) {
 // thêm k<kiểu>: cầm đúng món đang mặc (ảnh vk<hệ>_<kiểu>); CAM: người ấy cầm hệ ấy thế nào, R = bề ngang cho quạt
 const CAM = [[{ L: 760, a: 116, kr: 12, gs: .2 }, { doc: 1, L: 1300, a: -90, kr: 90, gs: 2 }, { L: 1790, a: -90, dat: 1, kr: 14, gs: .8 }, { doc: 1, R: 430, a: 118, kr: 150, gs: 2 }], [{ L: 780, a: 112, kr: 12, gs: .2 }, { doc: 1, L: 1300, a: -90, kr: 120, gs: 1 }, { L: 1760, a: -90, dat: 1, kr: 14, gs: .8 }, { doc: 1, R: 380, a: 112, kr: 130, gs: 1 }]];
 const vat = (b, k) => { const m = /^vk(\d)_/.exec(k); if (!m || !K[k]) return K[k]; const c = CAM[+b[2]][m[1]], q = K[k]; return { ...q, ...c, L: c.L || c.R * q.h / q.w }; };
-const mat = n => { const m = /^nv(\d)s([a-z]+)(?:w(\d))?(?:k(\d+))?$/.exec(n); if (!m) return null; const b = `nv${m[1]}s${m[2]}`, k = m[4] ? `vk${m[3]}_${m[4]}` : `nvk${m[1]}w${m[3]}`; return B[b] && (!m[3] || K[k]) ? [b, m[3] ? k : ''] : null; };
+// đuôi _<mũ>_<giày>: bộ của món đang đội và đang mang, trống thì giữ nguyên người
+const mat = n => { const [b0, mu, gi] = n.split('_x'), m = /^nv(\d)s([a-z]+)(?:w(\d))?(?:k(\d+))?$/.exec(b0); if (!m) return mu || gi ? [b0, '', ...macA(b0, mu, gi)] : null; const b = `nv${m[1]}s${m[2]}`, k = m[4] ? `vk${m[3]}_${m[4]}` : `nvk${m[1]}w${m[3]}`; return B[b] && (!m[3] || K[k]) ? [b, m[3] ? k : '', ...macA(b, mu, gi)] : null; };
 const DA = new Map();
-const lay = n => { const m = mat(n); if (!m) return V.get(n); if (DA.has(n)) return DA.get(n); const a = V.get(m[0]), v = m[1] ? V.get(m[1]) : null; if (!a || (m[1] && !v)) return null;
-  const r = ghep(a, B[m[0]], v, vat(m[0], m[1])); C[n] = r.q; if (DA.size > 3) { const o = DA.keys().next().value; DA.delete(o); if (T0[o]) { gl?.deleteTexture(T0[o]); delete T0[o]; } } DA.set(n, r.im); return r.im; };
-const cho = (n, f) => { const m = mat(n); m ? V.when(m[0], () => m[1] ? V.when(m[1], () => f(lay(n))) : f(lay(n))) : V.when(n, f); };
+const lay = n => { const m = mat(n); if (!m) return V.get(n); if (DA.has(n)) return DA.get(n); const A = m.map(k => k ? V.get(k) : 1); if (A.some(x => !x)) return null;
+  const [, mu, gi] = n.split('_x'), R = B[m[0]], [a, q] = mac(A[0], R || C[m[0]], m[0], mu, gi), r = R ? ghep(a, q, m[1] && A[1], vat(m[0], m[1])) : { im: a, q }; C[n] = r.q; if (DA.size > 3) { const o = DA.keys().next().value; DA.delete(o); if (T0[o]) { gl?.deleteTexture(T0[o]); delete T0[o]; } } DA.set(n, r.im); return r.im; };
+const cho = (n, f) => { const m = mat(n)?.filter(Boolean) || [n], k = i => i < m.length ? V.when(m[i], () => k(i + 1)) : f(lay(n)); k(0); };
 /*HET GHEP*/
 // ảnh theo hệ vũ khí: nv0w2 = Hàn Lập cầm thương (0 kiếm, 1 cung, 2 thương, 3 quạt). Thêm ảnh thì thêm một hàng trong C là tự dùng
-const name = (i, r, s = V.lead?.skin || V.lead?.ao) => { const w = V.lead?.path ?? -1, v = V.lead?.vk ?? -1; for (const k of [...(s ? [...(v < 0 ? [] : [`nv${i}s${s}w${w}k${v}`]), `nv${i}s${s}w${w}`, `nv${i}s${s}`] : []), `nv${i}w${w}r${r + 1}`, `nv${i}w${w}`, `nv${i}r${r + 1}`]) if (C[k] || mat(k)) return k; return 'nv' + i; };
+const name = (i, r, s) => { if (s !== undefined) return name0(i, r, s); const n = name0(i, r, V.lead?.skin || V.lead?.ao), u = V.lead?.skin ? '' : V.lead?.mu || '', g = V.lead?.skin || !MAC.chan[n.slice(0, n.search(/w|$/))] ? '' : V.lead?.giay || ''; return u || g ? `${n}_x${u}_x${g}` : n; };
+const name0 = (i, r, s) => { const w = V.lead?.path ?? -1, v = V.lead?.vk ?? -1; for (const k of [...(s ? [...(v < 0 ? [] : [`nv${i}s${s}w${w}k${v}`]), `nv${i}s${s}w${w}`, `nv${i}s${s}`] : []), `nv${i}w${w}r${r + 1}`, `nv${i}w${w}`, `nv${i}r${r + 1}`]) if (C[k] || mat(k)) return k; return 'nv' + i; };
 const DEN = [.35, .35, .35, .5, .62, .74], rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const FS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform vec2 Z,hr;uniform vec4 el;uniform vec3 skin;uniform float es,ea,hx,kr,gs;uniform vec4 ts;uniform vec4 E,W;uniform float t,cx,neck,waist,male,bl,hit,pw,den;uniform vec3 c1,c2;
 float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));}
@@ -204,8 +217,10 @@ const hide = () => { if (fc && !fc.hidden) fc.hidden = gc.hidden = true; };
 /* vào trận thì hai mặt vẽ của Sảnh và các bộ đồ đã ghép của người khác nhả bộ nhớ, về Sảnh show() tự dựng lại */
 const nghi = giu => { hide(); for (const e of [fc, gc]) if (e) e.width = e.height = 1; for (const n of [...DA.keys()]) if (n !== giu) { DA.delete(n); if (T0[n]) { gl?.deleteTexture(T0[n]); delete T0[n]; } } };
 /* vẽ một khung hình ở Sảnh. Trả về false khi ảnh chưa tải xong. o: {hero, r, q, t, dt, calm, burst, W, H, D, foot, top} */
+let truoc = '';
 function show(c, o) {
-  const i = o.hero, n = name(i, o.r), im = lay(n), q = C[n]; if (!im) return false; if (!gc && !dead) init(document.querySelector('#stage'));
+  const i = o.hero; let n = name(i, o.r), im = lay(n); if (im) truoc = n; else if (truoc[2] === n[2] && DA.has(truoc)) { n = truoc; im = DA.get(n); } const q = C[n]; if (!im) return false; // đang tải món mới thì giữ hình cũ, không chớp trống
+  if (!gc && !dead) init(document.querySelector('#stage'));
   const { W, H, D, t } = o, s = Math.min((o.foot - o.top) / (q.bh || q.h), W * .97 / q.w), ox = Math.max((W - q.w * s) < 12 ? (W - q.w * s) / 2 : 6, Math.min(W / 2 - q.cx * s, W - 6 - q.w * s)), oy = o.foot - q.h * s, x = ox + q.cx * s, w = Math.min(W, q.h * s * .98), her = i;
   const z = { w, m: oy + q.h * s * .42, h: oy + (q.hy ?? q.neck * .62) * s, d: oy + q.waist * s, s: 1, top: oy }; hit = Math.max(0, hit - o.dt * 1.3);
   V.aura.back(c, x, o.foot - 6, 0, o.r, o.q, t, o.burst, her, z); c.drawImage(o.shade, x - w * .3, o.foot - 6 - w * .07, w * .6, w * .14);
@@ -234,5 +249,5 @@ const full = (cv, i, r = -1, sk, n = name(i, r, sk)) => cho(n, im => { const q =
 const face = (cv, i, r = -1, n = name(i, r)) => cho(n, im => { const q = C[n], s = 200, y = (q.e[1] + q.e[3]) / 2; cv.width = cv.height = 150; const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, (q.e[0] + q.e[2] + q.hx * 2) / 4 - s / 2, y - s * .5, s, s, 0, 0, 150, 150); });
 /* ảnh tĩnh theo hệ vũ khí cho bảng chọn; hệ chưa có ảnh riêng thì đặt vũ khí cạnh người (arm) */
 const still = (cv, i, w, arm) => { const own = C[`nv${i}w${w}`], n = own ? `nv${i}w${w}` : 'nv' + i; V.when(n, im => { const q = C[n], W = +cv.dataset.w || 270, H = 600, z = +cv.dataset.z || 1, body = q.bh || q.h, k = 505 / body; cv.width = W * z; cv.height = H * z; const c = cv.getContext('2d'); c.scale(z, z); c.imageSmoothingQuality = 'high'; const mid = own ? q.w / 2 : q.cx; c.drawImage(im, W / 2 - mid * k, H - 8 - q.h * k, q.w * k, q.h * k); if (!own && w !== (i ? 3 : 0)) { c.translate((W - 270) / 2, 0); arm(c); } }); };
-V.lead = { files: n => mat(n)?.filter(Boolean) || [n], has, still, path: -1, skin: '', ao: '', vk: -1, now: name, small, face, full, show, hide, nghi, tap, voice: null, box: null };
+V.lead = { files: n => mat(n)?.filter(Boolean) || [n], has, still, path: -1, skin: '', ao: '', mu: '', giay: '', vk: -1, now: name, small, face, full, show, hide, nghi, tap, voice: null, box: null };
 }
