@@ -39,3 +39,8 @@ if os.path.exists(f'{D}/chieu-hl-6.png'):
     for r,h in enumerate(('hl','ncu')):
         for c in(6,7):S.paste(Image.open(f'{D}/chieu-{h}-{c}.png').convert('RGB').resize((192,192),3),((c-1)*192,r*192))
     luu(S,'chieu',88)
+# năm linh căn: kim mộc thủy hỏa thổ, mỗi ô 144
+if os.path.exists(f'{D}/goc-kim.png'):
+    S=Image.new('RGBA',(144*5,144))
+    for i,k in enumerate(('kim','moc','thuy','hoa','tho')):S.paste(Image.open(f'{D}/goc-{k}.png').convert('RGBA').resize((144,144),3),(i*144,0))
+    luu(S,'goc',88)
