@@ -197,7 +197,7 @@ button:not(:disabled),[data-a]{cursor:pointer}button:focus:not(:focus-visible){o
 #app:has(.pt8.boc):not(:has(#trieu)) #sub{opacity:0!important}
 /* tin vừa lên sao, đủ người: nằm dưới chân, không che mặt */
 .hn9 .hnd:has(>.up){bottom:0}.hn9 .hnd>.up{position:absolute;left:0;right:0;bottom:calc(192px + env(safe-area-inset-bottom,0px));margin:0 auto!important}
-/* ===== MỤC 33: màn Đội và bảng chọn người ===== */
+/* ===== MỤC 34: màn Đội và bảng chọn người ===== */
 .ten10{z-index:1;pointer-events:none;text-shadow:0 0 4px #060b0f,0 1px 4px #000,0 0 12px #060b0f}.t-dh .ten10 b{display:block;font-size:min(19px,4.7cqw);line-height:1.15;color:#f0e6cc}.ten10 small{display:flex!important;align-items:center;justify-content:center;gap:6px;margin-top:2px;font-size:12px!important;color:#b9c6c8!important}
 .ten10 small i{width:6px;height:6px;transform:rotate(45deg);background:var(--c)}.ten10 u,.ch10 em{display:inline-flex;align-items:center;gap:2px;text-decoration:none;font-style:normal;color:#e3c27c}.ten10 u svg,.ch10 em svg{width:10px;height:10px;fill:#e3c27c;stroke:none}
 .ten10.moi small{color:#b5e4d6!important}.ten10.shut small{color:#a7b3b6!important}

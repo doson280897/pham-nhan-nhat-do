@@ -1,5 +1,5 @@
-# Mục 33: màn Đội và bảng chọn người vẽ lại. Chạy từ thư mục gốc:
-#   python -X utf8 tu-web/giao-dien/va-muc-33.py      rồi chạy lap.py.   Chạy lại bao nhiêu lần cũng được. Cần va-san.py chạy trước.
+# mục 34: màn Đội và bảng chọn người vẽ lại. Chạy từ thư mục gốc:
+#   python -X utf8 tu-web/giao-dien/va-muc-34.py      rồi chạy lap.py.   Chạy lại bao nhiêu lần cũng được. Cần va-san.py chạy trước.
 import pathlib, shutil, sys
 day = pathlib.Path(__file__).resolve().parent; game = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else day.parents[1] / 'game'
 F, loi = {}, []
@@ -38,4 +38,4 @@ p = game.parent / '.gitignore'
 if p.exists():
     b = p.read_bytes().decode('utf-8')
     if '!/game/tu-tien.js' in b and '!/game/doi-hinh.js' not in b: p.write_bytes(b.replace('!/game/tu-tien.js', '!/game/doi-hinh.js' + ('\r\n' if '\r\n' in b else '\n') + '!/game/tu-tien.js', 1).encode('utf-8'))
-print('Xong mục 33. Chạy tiếp lap.py rồi soat.js.')
+print('Xong mục 34. Chạy tiếp lap.py rồi soat.js.')
