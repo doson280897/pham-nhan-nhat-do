@@ -321,9 +321,9 @@
   }
   // đột phá đại cảnh giới nhảy một bước nhỏ, phần còn lại chia đều cho ba tiểu cảnh giới sau đó
   const realmMul = lv => realm(lv) ? 1.3 * Math.pow(1.7, realm(lv) - 1 + (lv - QI - 1) % 4 * 0.25) : 1;
-  const KY = { kim: { name: 'Kim kỳ', st: 'pa', v: 1 }, moc: { name: 'Mộc kỳ', st: 'ph', v: 1 }, thuy: { name: 'Thủy kỳ', st: 'cdr', v: 0.5 }, hoa: { name: 'Hỏa kỳ', st: 'cm', v: 2 }, tho: { name: 'Thổ kỳ', st: 'pd', v: 2 } }, KYMAX = 12;
-  const kyMo = st => realm(st.lv) > 2, kyTran = st => kyMo(st) ? Math.min(KYMAX, Math.round(1.5 * (st.lv - QI - 8))) : 0;
-  const kyGia = (st, k) => { const n = st.ky[k]; return { stone: Math.round(rollCost(st) * (6 + 3 * n)), thiet: 60 + 40 * n, ct: 4 + 2 * n }; };
+  const KY = { kim: { name: 'Kim kỳ', st: 'pa', v: 1 }, moc: { name: 'Mộc kỳ', st: 'ph', v: 1 }, thuy: { name: 'Thủy kỳ', st: 'spd', v: 1 }, hoa: { name: 'Hỏa kỳ', st: 'cm', v: 2 }, tho: { name: 'Thổ kỳ', st: 'pd', v: 2 } }, KYMAX = 24;
+  const kyMo = st => realm(st.lv) > 2, kyTran = st => kyMo(st) ? realm(st.lv) > 3 ? KYMAX : 8 : 0;
+  const kyGia = (st, k) => { const n = st.ky[k]; return { stone: Math.round(rollCost(st) * (4 + 1.2 * n)), thiet: 20 + 8 * n, ct: 1 + Math.floor(n / 4) }; };
   const kyOk = (st, k) => { const g = kyGia(st, k); return !!KY[k] && st.ky[k] < kyTran(st) && st.stone >= g.stone && st.thiet >= g.thiet && st.ct >= g.ct; };
   function kyUp(st, k) { if (!kyOk(st, k)) return false; const g = kyGia(st, k); st.stone -= g.stone; st.thiet -= g.thiet; st.ct -= g.ct; st.ky[k]++; return true; }
   function heroStats(st, eq = st.eq) {
@@ -483,7 +483,7 @@
   }
   // Đan mỗi phẩm có lượng tu vi cố định, nên đan cấp thấp gần như vô dụng ở cảnh giới cao.
   // Số viên cần cho một đại cảnh giới tăng dần, để cảnh giới sau luôn lâu hơn cảnh giới trước (đo bằng sim4.js).
-  const PILLN = [0, 450, 1100, 2000, 4600, 2300, 3800, 6300, 10500, 17500, 29000, 48000, 80000];
+  const PILLN = [0, 450, 1100, 2000, 5000, 2300, 3800, 6300, 10500, 17500, 29000, 48000, 80000];
   const pillXp = t => t ? Math.max(1, Math.round(xpNeed(QI + 4 * t - 2) * 4.3 / PILLN[t])) : 8;
   function takePill(st, t) {
     if (!st.khi[t] || ripe(st) || st.lv >= MAXLV) return false;
