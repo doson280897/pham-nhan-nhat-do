@@ -14,13 +14,28 @@ Người chơi không vào được máy laptop để dán lệnh, nên việc n
 
 1. **Mục 28: `git pull` trước khi làm gì tiếp.** Bên web đã sửa `game/san.js` và lên bản 69. Đừng chép đè bằng `san.js` cũ trên máy.
 2. **Ảnh mới trên Drive**, có cái nào lắp cái đó: khung chạy của trang phục và đồ mặc khi đủ bốn khung vẽ thật, tranh truyện `tranh-*`.
-3. **Câu chữ trận pháp:** bày trận thì game nhắc "Đứng trong trận càng lâu càng mạnh", vài giây sau lại nhắc "Đứng lâu, khí huyết ngưng trệ". Hai câu ngược nhau. Đổi câu đầu thành "Di chuyển trong vòng trận, đòn mạnh dần".
-4. **Mục 23 và 24:** tải sẵn phần trận, hết khựng.
-5. **Mục 25:** lưu trận đang đánh dở.
-6. **Mục 26:** trùm tuần.
-7. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
+3. **Mục 29: số hồi ở Cốt truyện bị nhảy.** Sửa một dòng, làm luôn.
+4. **Câu chữ trận pháp:** bày trận thì game nhắc "Đứng trong trận càng lâu càng mạnh", vài giây sau lại nhắc "Đứng lâu, khí huyết ngưng trệ". Hai câu ngược nhau. Đổi câu đầu thành "Di chuyển trong vòng trận, đòn mạnh dần".
+5. **Mục 23 và 24:** tải sẵn phần trận, hết khựng.
+6. **Mục 25:** lưu trận đang đánh dở.
+7. **Mục 26:** trùm tuần.
+8. **Hết việc thì chơi thử**, sửa lỗi gặp được, làm mượt hơn trên iPhone. Không thêm tính năng cho có.
 
 Danh sách trống thì đừng dừng và đừng hỏi người chơi: cứ 20 phút `git pull`, xem lại mục này và Drive, rồi làm tiếp. Xong món nào thì ghi vào `game/DA-SUA.md`.
+
+## 29. Số hồi ở màn Cốt truyện bị nhảy (13:08, 01/01/2027)
+
+Người chơi gửi ảnh Thiên Nam và Huyết Sắc Cấm Địa: "sao số thứ tự k liên tục vậy". Thiên Nam hiện 8 rồi tới 10, Huyết Sắc hiện 7 rồi tới 9. Các vùng sau cũng có chỗ nhảy.
+
+**Vì sao.** Vòng tròn đang ghi số đợt quái, tức khóa của `Truyen.at` trong `game/story.js`. Đợt nào không có cảnh truyện thì mất số đó.
+
+**Làm.** Trong `talesSheet` (`game/main.js`, dòng 592), ghi thứ tự của hồi trong vùng thay cho số đợt: 1, 2, 3... tới đúng tổng ở dòng "Đã qua 9/9 hồi".
+- `<i>${on ? n : LOCK}</i>` thành `<i>${on ? i + 1 : LOCK}</i>`
+- `aria-label`: `'Đợt ' + n` thành `'Hồi ' + (i + 1)`
+
+Áp dụng cho cả tám vùng và cả hai nhân vật. Bên web tìm trong `main.js` không thấy chỗ nào khác ghi số hồi; nếu laptop gặp thì sửa cùng cách.
+
+**Giữ nguyên:** khóa đợt trong `Truyen.at`, mã cảnh, bản lưu, và lúc nào mở hồi nào. Chỉ đổi số hiện ra.
 
 ## 28. Màn hình giật lên xuống trên iPhone (bên web đã sửa, bản 69)
 
