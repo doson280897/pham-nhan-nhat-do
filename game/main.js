@@ -107,7 +107,7 @@ function draw() {
   const p = $('#panel'); $('#app').className = B ? 'bat' : 'home t-' + tab; p.className = B ? 'gone' : ''; if (tab !== 'tui' || B) $('#gear').innerHTML = ''; $('#hud').hidden = !B;
   $('#nav').hidden = !!B; $('#nav').style.display = B ? 'none' : '';
   if (B) { prevS = null; return drawFight(); }
-  V.lead.path = st.path; if (tab !== 'tui' || bagTab !== 'phuc') tryK = ''; V.lead.skin = tryK || (st.skin && !st.hide ? st.skin : ''); const s = L.heroStats(st), s0 = tab === 'tui' ? 'nv' : tab, has = opened();
+  V.lead.path = st.path; mac9(); if (tab !== 'tui' || bagTab !== 'phuc') tryK = ''; V.lead.skin = tryK || (st.skin && !st.hide ? st.skin : ''); const s = L.heroStats(st), s0 = tab === 'tui' ? 'nv' : tab, has = opened();
   // chấm sáng: chỉ khi có thứ mới kể từ lần cuối mở mục đó
   const sum = a => a.reduce((x, y) => x + y, 0), sig = { nv: (L.canBreak(st) ? 'b' + st.lv : sum(st.khi) ? 'k' + sum(st.khi) : '') + (st.bag.filter(x => L.better(st, x)).map(x => 'i' + x.id).sort().pop() || ''), dh: st.lenh || sum(st.egg) ? `l${st.lenh}e${sum(st.egg)}` : '', dp: L.gardenOpen(st) && gardenHot() ? 'g' : '', tr: (dayHot() ? 'd' + dstr() : '') + (L.tuuHot(st) ? 't' : ''), pt: L.marketOpen(st) ? dstr() : '' }, dot = {};
   if (s0 in sig && ui.seen[s0] !== sig[s0]) { ui.seen[s0] = sig[s0]; saveUi(); }
@@ -1026,8 +1026,10 @@ const meO = () => { if (st.skin && !st.hide) return { skin: st.skin, w: L.styleO
 const manSp = (id, sw, o, z, key) => sprite('m' + id + sw + key + z, 180, 170, 90, 140, z, g => { o.look ? (i => i && g.drawImage(i, -50, -117, 130, 130))(V.wear(o.look, 240, sw)) : V.unit(g, id, .3, { ...o, swing: sw }); V.that.has(id) ? mood(g, .92, 1.02, .12) : mood(g, .62, .84); });
 /* nhân vật chính trong trận dựng từ đúng tấm ảnh ở Sảnh, thu nhỏ thật mịn và viền sáng nhẹ cho nổi khỏi nền */
 /* dáng thật của nhân vật chính: 0 đứng, 1-3 chạy, 4-5 đánh, 6 cưỡi kiếm. Vũ khí vẽ vào đúng bàn tay */
+// đồ đang mặc -> ảnh: ao = bộ của áo (không có bộ thì áo thường), vk = kiểu vũ khí (cột trong mon.webp)
+function mac9() { const [v, a] = st.eq; V.lead.ao = a ? 'bo' + (a.b && L.SETS[a.b] ? a.b : 'thuong') : ''; V.lead.vk = v ? V.mon(v)[0] : -1; }
 // một chỗ quyết định diện mạo cho cả Sảnh, túi đồ lẫn trận: V.lead.now. Ảnh nào chưa gỡ được vũ khí thì tạm lấy thân áo kiếm của người đó
-const TK = () => { const n = V.lead.now(st.hero, rlm()); const o = n.replace(/w\d$/, ''); return window.THAN[n] ? n : window.THAN[o] ? o : st.hero ? 'nv1w0' : 'nv0'; }, posed = () => !!V.get('than');
+const TK = () => { const n = V.lead.now(st.hero, rlm()); const o = n.replace(/w\d(k\d+)?$/, ''); return window.THAN[n] ? n : window.THAN[o] ? o : st.hero ? 'nv1w0' : 'nv0'; }, posed = () => !!V.get('than');
 function arm(g, w, k) { // vũ khí nằm ngang, tay cầm ở gốc tọa độ
   g.save(); g.scale(k, k); const gold = g.createLinearGradient(0, -20, 0, 20); gold.addColorStop(0, '#fff0b8'); gold.addColorStop(.5, '#d79a3a'); gold.addColorStop(1, '#6b3c10');
   const wood = g.createLinearGradient(0, -5, 0, 5); wood.addColorStop(0, '#b06a3c'); wood.addColorStop(1, '#3a1a10'); const steel = g.createLinearGradient(0, -12, 0, 12); steel.addColorStop(0, '#ffffff'); steel.addColorStop(.5, '#bfe6ee'); steel.addColorStop(1, '#4f7f94');
@@ -1039,7 +1041,7 @@ function arm(g, w, k) { // vũ khí nằm ngang, tay cầm ở gốc tọa độ
 }
 const cut = (r, z, g) => { g.imageSmoothingQuality = 'high'; g.drawImage(V.get('than'), r[0], r[1], r[2], r[3], r[4], r[5], r[2] / z, r[3] / z); };
 const poseSp = (x = '') => sprite('dang' + TK() + x, 190, 170, 95, 130, 1, g => { cut(window.THAN[TK() + x], window.THAN.q, g); mood(g, .9, 1.1, .1); });
-const armSp = w => { const r = window.THAN['v' + st.hero + w]; return r ? sprite('vk' + st.hero + w, r[2] / 3.6 + 4, r[3] / 3.6 + 4, 2 - r[4], 2 - r[5], 1, g => { cut(r, window.THAN.q, g); mood(g, .95, 1.2, 0); }) : sprite('vk' + w, 100, 90, 38, 45, 1, g => { arm(g, w, 100 / 398); mood(g, .9, 1, 0); }); };
+const armSp = w => { const m = /w\dk(\d+)$/.exec(V.lead.now(st.hero, rlm())), t = m && window.THAN[`k${w}_${m[1]}`] ? `k${w}_${m[1]}` : 'v' + st.hero + w, r = window.THAN[t]; return r ? sprite('vk' + t, r[2] / 3.6 + 4, r[3] / 3.6 + 4, 2 - r[4], 2 - r[5], 1, g => { cut(r, window.THAN.q, g); mood(g, .95, 1.2, 0); }) : sprite('vk' + w, 100, 90, 38, 45, 1, g => { arm(g, w, 100 / 398); mood(g, .9, 1, 0); }); };
 // chân bước: 16 nhịp, hai độ mạnh để vào chạy và dừng lại đều êm
 const STEP = 16, stepSp = (key, s, d, amp) => { const n = ((d % 1 + 1) % 1 * STEP) | 0, l = amp > .75 ? 1 : amp > .4 ? .66 : amp > .12 ? .33 : 0; if (!l) return s; const k = 'st' + key + l + '_' + n; let r = sprites.get(k); if (!r) sprites.set(k, r = V.chay.step(s, n / STEP, l)); return r; };
 const near = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a)), ease = (v, to, r, dt) => v + (to - v) * (1 - Math.exp(-dt * r)); // góc lệch ngắn nhất; tiến dần tới đích
@@ -1102,7 +1104,7 @@ addEventListener('load', () => setTimeout(idle, 1800));
 async function enter(map, thap = 0) {
   const m = L.MAPS[map], id = ++gen, box = $('#tai'), bar = box.querySelector('i'); box.style.setProperty('--b', `url(img/${CANH.includes(m.id) ? 'm_' + m.id : 'bgh'}.webp)`); box.querySelector('b').textContent = thap ? 'Trấn Yêu Tháp' : m.name; bar.style.transform = 'scaleX(.02)'; box.hidden = false; const go = v => { bar.style.transform = `scaleX(${v})`; }, wait = ms => new Promise(r => setTimeout(r, ms));
   await Promise.race([Promise.all([V.load(need(map), v => go(v * .5)), V.fx.load()]), wait(15000)]); if (id !== gen) return;
-  B = new L.Arena(st, map, hardSel, thap); B.hold = 1; acc = 0; fx.length = 0; V.fx.clear(); V.fx.rank = rlm() + 1; tryK = ''; V.lead.skin = st.skin && !st.hide ? st.skin : ''; spoils.length = khui.length = 0; V.canh.clear(); A = {}; endT = 0; trail = []; banner = null; wait9.length = feeds.length = 0; B.far = Math.max(440, H / Z() / 2 + 30); sprites.clear(); lastZ = B.z; cam = null; words.clear(); Object.assign(joy, { id: null, on: false, x: 0, y: 0 }); draw(); await wait(80);
+  B = new L.Arena(st, map, hardSel, thap); B.hold = 1; acc = 0; fx.length = 0; V.fx.clear(); V.fx.rank = rlm() + 1; tryK = ''; mac9(); V.lead.skin = st.skin && !st.hide ? st.skin : ''; spoils.length = khui.length = 0; V.canh.clear(); A = {}; endT = 0; trail = []; banner = null; wait9.length = feeds.length = 0; B.far = Math.max(440, H / Z() / 2 + 30); sprites.clear(); lastZ = B.z; cam = null; words.clear(); Object.assign(joy, { id: null, on: false, x: 0, y: 0 }); draw(); await wait(80);
   const S = steps(); let i = 0; await new Promise(done => { const run = () => { const t = performance.now(); while (i < S.length && performance.now() - t < 14) S[i++](); go(.5 + .5 * i / S.length); i < S.length ? setTimeout(run) : done(); }; run(); });
   A.z0 = Z() * D; B.hold = 0; A.pal = time; V.loi.ready(B.def.boss || L.MAPS[B.map].boss, B.mates.filter(m => m.c).map(m => m.c.look)); if (rlm() > 0 && Math.random() < .5) V.loi.chieu(st.hero ? 'uyen' : 'han', 'ngu_kiem', 1); else say1('vao_tran'); { const m = pal9(); if (m) setTimeout(() => B && V.loi.mate(m, 'vao', 1), 3600); } box.classList.add('out'); tune(); setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, 320);
 }

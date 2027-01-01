@@ -2,6 +2,12 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## 3. Mặc đồ nào hiện đồ đó: bản 61
+18 bộ (tám vùng và áo thường, hai nhân vật) đã lắp, ở Sảnh, mọi màn có hình nhân vật và trong trận. Vũ khí cũng là đúng món đang cầm: 48 kiểu (bốn hệ, mỗi hệ bốn phẩm và tám bộ). Có trang phục thì áo là trang phục, vũ khí vẫn là món đang cầm.
+Ô áo trống: giữ nguyên hình của hệ, kể cả vũ khí vẽ liền trong hình đó, ở cả sảnh lẫn trận. Áo thường bốn phẩm dùng chung một hình. Ảnh về chân còn mang tất trắng, đã nhuộm thành giày vải theo màu từng bộ; giày và mũ đang mặc chưa hiện riêng vì chưa có ảnh.
+- Thử: Chế độ thử, mặc lần lượt áo Mặc Giao, Băng Phách, áo thường, đổi bốn hệ vũ khí; vào trận xem cùng áo, cùng vũ khí; cởi áo; mặc rồi ẩn trang phục. Đạt khi sảnh và trận luôn giống nhau.
+- Laptop đã chụp 18 bộ ở sảnh, và trận cho cả hai người với đủ bốn hệ. Chưa thử trên iPhone thật.
+
 ## 1. Nút gây mất đồ trông như nút quay lại: xong, bản 47
 Dung luyện có hình lò nuốt đồ, Thả đi có hình xích đứt, cả hai viền đỏ (`vongN` thêm tham số `nguy`). Viền đỏ cho cả xác nhận Thả đi, Xóa, Chơi lại từ đầu, Đổi món, Bán, Bán món thường. Reset chỉ số đổi sang hình cái cân, không viền đỏ. Mũi tên `lui` chỉ còn để quay lại và lật trang.
 

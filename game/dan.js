@@ -16,6 +16,24 @@ const C = {
 /*GHEP*/
 // B = người mặc trang phục, tay không; K = vũ khí
 const B = {
+  nv1sbothuong: {w:487,h:1673,tay:[0,758,82,96],g:[38,804],e:[197,230,258,201.5],es:1.63,ea:-0.44,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:263,hx:228,hr:[78,130],neck:325,waist:583,hy:210,male:0},
+  nv1sbotc: {w:702,h:1674,tay:[102,757,86,96],g:[144,803],e:[303,228,364,199.5],es:1.63,ea:-0.44,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:369,hx:334,hr:[78,130],neck:323,waist:581,hy:208,male:0},
+  nv1sbocn: {w:550,h:1666,tay:[38,754,86,96],g:[80,800],e:[239,224,300,195.5],es:1.63,ea:-0.44,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:305,hx:270,hr:[78,130],neck:319,waist:579,hy:204,male:0},
+  nv1sbodt: {w:648,h:1701,tay:[58,758,86,96],g:[100,804],e:[259,230,320,201.5],es:1.63,ea:-0.44,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:325,hx:290,hr:[78,130],neck:325,waist:584,hy:210,male:0},
+  nv1sbotm: {w:709,h:1674,tay:[116,757,86,96],g:[158,803],e:[318,230,379,201.5],es:1.63,ea:-0.44,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:384,hx:348,hr:[78,130],neck:325,waist:583,hy:210,male:0},
+  nv1sboml: {w:624,h:1676,tay:[39,759,86,96],g:[81,805],e:[240,231,301,202.5],es:1.63,ea:-0.44,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:306,hx:270,hr:[78,130],neck:326,waist:584,hy:211,male:0},
+  nv1sbolt: {w:560,h:1683,tay:[2,770,86,96],g:[44,816],e:[215,228,276,199.5],es:1.63,ea:-0.44,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:281,hx:246,hr:[78,130],neck:323,waist:583,hy:208,male:0},
+  nv1sbohs: {w:669,h:1669,tay:[103,754,86,96],g:[145,800],e:[305,227,366,198.5],es:1.63,ea:-0.44,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:371,hx:336,hr:[78,130],neck:322,waist:580,hy:207,male:0},
+  nv1sbotn: {w:514,h:1677,tay:[0,762,81,96],g:[37,808],e:[195,230,256,201.5],es:1.63,ea:-0.44,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:261,hx:226,hr:[78,130],neck:325,waist:584,hy:210,male:0},
+  nv0sbothuong: {w:570,h:1661,tay:[7,802,82,86],g:[49,834],e:[260.8,167.8,309.7,165.6],es:0.94,ea:-0.04,el:[-3.6,0,0,4.6],skin:[.5,.36,.3],cx:288,hx:285,hr:[60,100],neck:255,waist:622,hy:174,male:1},
+  nv0sbotc: {w:852,h:1671,tay:[49,689,82,98],g:[90,738],e:[313.8,165.8,362.7,163.6],es:0.94,ea:-0.04,el:[-3.6,0,0,4.6],skin:[.5,.36,.3],cx:341,hx:338,hr:[60,100],neck:253,waist:621,hy:172,male:1},
+  nv0sbocn: {w:562,h:1668,tay:[0,690,78,98],g:[37,739],e:[261.8,165.8,310.7,163.6],es:0.94,ea:-0.04,el:[-3.6,0,0,4.6],skin:[.5,.36,.3],cx:289,hx:286,hr:[60,100],neck:253,waist:618,hy:172,male:1},
+  nv0sbodt: {w:684,h:1676,tay:[7,686,82,98],g:[48,735],e:[274.8,166.8,323.7,164.6],es:0.94,ea:-0.04,el:[-3.6,0,0,4.6],skin:[.5,.36,.3],cx:302,hx:299,hr:[60,100],neck:254,waist:621,hy:173,male:1},
+  nv0sbotm: {w:853,h:1671,tay:[58,687,82,98],g:[99,736],e:[325.8,165.8,374.7,163.6],es:0.94,ea:-0.04,el:[-3.6,0,0,4.6],skin:[.5,.36,.3],cx:353,hx:350,hr:[60,100],neck:253,waist:623,hy:172,male:1},
+  nv0sboml: {w:643,h:1663,tay:[31,686,82,98],g:[72,735],e:[296.8,164.8,345.7,162.6],es:0.94,ea:-0.04,el:[-3.6,0,0,4.6],skin:[.5,.36,.3],cx:324,hx:321,hr:[60,100],neck:252,waist:620,hy:171,male:1},
+  nv0sbolt: {w:639,h:1681,tay:[3,696,82,98],g:[44,745],e:[268.8,169.8,317.7,167.6],es:0.94,ea:-0.04,el:[-3.6,0,0,4.6],skin:[.5,.36,.3],cx:296,hx:293,hr:[60,100],neck:257,waist:628,hy:176,male:1},
+  nv0sbohs: {w:702,h:1660,tay:[5,684,82,98],g:[46,733],e:[271.8,166.8,320.7,164.6],es:0.94,ea:-0.04,el:[-3.6,0,0,4.6],skin:[.5,.36,.3],cx:299,hx:296,hr:[60,100],neck:254,waist:621,hy:173,male:1},
+  nv0sbotn: {w:605,h:1665,tay:[0,688,82,98],g:[41,737],e:[265.8,167.8,314.7,165.6],es:0.94,ea:-0.04,el:[-3.6,0,0,4.6],skin:[.5,.36,.3],cx:293,hx:290,hr:[60,100],neck:255,waist:622,hy:174,male:1},
   nv0struc: {w:806,h:1689,tay:[0,708,104,98],g:[52,748],e:[331,169.5,379.5,168.5],es:0.93,ea:-0.02,el:[-3.6,0,0,4.6],skin:[.5,.36,.3],cx:330,hx:355,hr:[60,100],neck:256,waist:617,hy:176,male:1},
   nv1sda: {w:651,h:1619,tay:[62,765,86,96],g:[104,818],e:[281,194,337,169],es:1.48,ea:-0.42,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:384,hx:309,hr:[78,130],neck:281,waist:560,hy:176,male:0},
   nv1struc: {w:728,h:1680,tay:[78,670,84,88],g:[112,718],e:[311,203,367,179],es:1.47,ea:-0.4,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:410,hx:339,hr:[78,130],neck:290,waist:535,hy:185,male:0},
@@ -34,6 +52,54 @@ const B = {
   nv1sloan: {w:1088,h:1762,tay:[235,810,115,115],g:[282,884],e:[498,290,554,264],es:1.5,ea:-.43,el:[-7.5,0,0,5.2],skin:[.92,.735,.675],cx:610,hx:530,hr:[78,130],neck:378,waist:690,hy:270,male:0},
 };
 const K = {
+  vk0_0: {w:620,h:93,g:[65,47]},
+  vk0_1: {w:620,h:78,g:[65,39]},
+  vk0_2: {w:620,h:108,g:[65,57]},
+  vk0_3: {w:612,h:80,g:[64,39]},
+  vk0_4: {w:620,h:138,g:[65,92]},
+  vk0_5: {w:620,h:97,g:[65,47]},
+  vk0_6: {w:620,h:132,g:[65,84]},
+  vk0_7: {w:620,h:156,g:[65,114]},
+  vk0_8: {w:620,h:106,g:[65,51]},
+  vk0_9: {w:620,h:82,g:[65,41]},
+  vk0_10: {w:620,h:123,g:[65,62]},
+  vk0_11: {w:620,h:138,g:[65,86]},
+  vk1_0: {w:134,h:743,g:[106,372]},
+  vk1_1: {w:99,h:507,g:[60,254]},
+  vk1_2: {w:54,h:464,g:[41,232]},
+  vk1_3: {w:76,h:496,g:[57,248]},
+  vk1_4: {w:123,h:717,g:[48,358]},
+  vk1_5: {w:127,h:749,g:[96,374]},
+  vk1_6: {w:162,h:731,g:[128,366]},
+  vk1_7: {w:168,h:706,g:[128,353]},
+  vk1_8: {w:184,h:698,g:[137,349]},
+  vk1_9: {w:171,h:734,g:[60,367]},
+  vk1_10: {w:122,h:730,g:[102,365]},
+  vk1_11: {w:112,h:676,g:[75,338]},
+  vk2_0: {w:938,h:54,g:[394,30]},
+  vk2_1: {w:722,h:90,g:[303,24],tua:[486,568,37]},
+  vk2_2: {w:687,h:90,g:[289,23],tua:[430,616,39]},
+  vk2_3: {w:641,h:56,g:[269,29],tua:[450,533,23]},
+  vk2_4: {w:1011,h:74,g:[425,24],tua:[697,811,35]},
+  vk2_5: {w:985,h:108,g:[414,64],tua:[686,881,29]},
+  vk2_6: {w:1000,h:93,g:[420,44],tua:[676,872,35]},
+  vk2_7: {w:1010,h:119,g:[424,45],tua:[667,908,56]},
+  vk2_8: {w:976,h:77,g:[410,29],tua:[652,877,29]},
+  vk2_9: {w:986,h:109,g:[414,25],tua:[644,886,44]},
+  vk2_10: {w:1082,h:106,g:[454,52],tua:[706,953,37]},
+  vk2_11: {w:972,h:81,g:[408,24],tua:[688,873,33]},
+  vk3_0: {w:480,h:612,g:[240,526]},
+  vk3_1: {w:480,h:318,g:[235,296]},
+  vk3_2: {w:478,h:328,g:[234,310]},
+  vk3_3: {w:480,h:301,g:[226,282]},
+  vk3_4: {w:480,h:411,g:[240,260]},
+  vk3_5: {w:480,h:397,g:[238,296]},
+  vk3_6: {w:480,h:401,g:[242,263]},
+  vk3_7: {w:480,h:516,g:[243,388]},
+  vk3_8: {w:480,h:340,g:[230,311]},
+  vk3_9: {w:480,h:431,g:[238,289]},
+  vk3_10: {w:480,h:378,g:[240,240]},
+  vk3_11: {w:480,h:308,g:[237,282]},
   nvk0w0: {w:865,h:93,g:[86,46],L:700,a:116,kr:12,gs:.2},
   nvk0w1: {w:84,h:909,doc:1,g:[71,454],L:1400,a:-90,kr:90,gs:2},
   nvk0w3: {w:551,h:320,doc:1,g:[276,301],L:225,a:118,kr:150,gs:2},
@@ -61,14 +127,17 @@ function ghep(im, B, vk, K) {
   return { im: cv, q };
 }
 // tên ảnh nv<người>s<trang phục>w<hệ> -> [ảnh người, ảnh vũ khí]; hệ chưa có vũ khí thì để tay không
-const mat = n => { const m = /^nv(\d)s([a-z]+)(?:w(\d))?$/.exec(n); if (!m) return null; const b = `nv${m[1]}s${m[2]}`, k = `nvk${m[1]}w${m[3]}`; return B[b] && (!m[3] || K[k]) ? [b, m[3] ? k : ''] : null; };
+// thêm k<kiểu>: cầm đúng món đang mặc (ảnh vk<hệ>_<kiểu>); CAM: người ấy cầm hệ ấy thế nào, R = bề ngang cho quạt
+const CAM = [[{ L: 760, a: 116, kr: 12, gs: .2 }, { doc: 1, L: 1300, a: -90, kr: 90, gs: 2 }, { L: 1790, a: -90, dat: 1, kr: 14, gs: .8 }, { doc: 1, R: 430, a: 118, kr: 150, gs: 2 }], [{ L: 780, a: 112, kr: 12, gs: .2 }, { doc: 1, L: 1300, a: -90, kr: 120, gs: 1 }, { L: 1760, a: -90, dat: 1, kr: 14, gs: .8 }, { doc: 1, R: 380, a: 112, kr: 130, gs: 1 }]];
+const vat = (b, k) => { const m = /^vk(\d)_/.exec(k); if (!m || !K[k]) return K[k]; const c = CAM[+b[2]][m[1]], q = K[k]; return { ...q, ...c, L: c.L || c.R * q.h / q.w }; };
+const mat = n => { const m = /^nv(\d)s([a-z]+)(?:w(\d))?(?:k(\d+))?$/.exec(n); if (!m) return null; const b = `nv${m[1]}s${m[2]}`, k = m[4] ? `vk${m[3]}_${m[4]}` : `nvk${m[1]}w${m[3]}`; return B[b] && (!m[3] || K[k]) ? [b, m[3] ? k : ''] : null; };
 const DA = new Map();
 const lay = n => { const m = mat(n); if (!m) return V.get(n); if (DA.has(n)) return DA.get(n); const a = V.get(m[0]), v = m[1] ? V.get(m[1]) : null; if (!a || (m[1] && !v)) return null;
-  const r = ghep(a, B[m[0]], v, K[m[1]]); C[n] = r.q; if (DA.size > 3) { const o = DA.keys().next().value; DA.delete(o); if (T0[o]) { gl?.deleteTexture(T0[o]); delete T0[o]; } } DA.set(n, r.im); return r.im; };
+  const r = ghep(a, B[m[0]], v, vat(m[0], m[1])); C[n] = r.q; if (DA.size > 3) { const o = DA.keys().next().value; DA.delete(o); if (T0[o]) { gl?.deleteTexture(T0[o]); delete T0[o]; } } DA.set(n, r.im); return r.im; };
 const cho = (n, f) => { const m = mat(n); m ? V.when(m[0], () => m[1] ? V.when(m[1], () => f(lay(n))) : f(lay(n))) : V.when(n, f); };
 /*HET GHEP*/
 // ảnh theo hệ vũ khí: nv0w2 = Hàn Lập cầm thương (0 kiếm, 1 cung, 2 thương, 3 quạt). Thêm ảnh thì thêm một hàng trong C là tự dùng
-const name = (i, r, s = V.lead?.skin) => { const w = V.lead?.path ?? -1; for (const k of [...(s ? [`nv${i}s${s}w${w}`, `nv${i}s${s}`] : []), `nv${i}w${w}r${r + 1}`, `nv${i}w${w}`, `nv${i}r${r + 1}`]) if (C[k] || mat(k)) return k; return 'nv' + i; };
+const name = (i, r, s = V.lead?.skin || V.lead?.ao) => { const w = V.lead?.path ?? -1, v = V.lead?.vk ?? -1; for (const k of [...(s ? [...(v < 0 ? [] : [`nv${i}s${s}w${w}k${v}`]), `nv${i}s${s}w${w}`, `nv${i}s${s}`] : []), `nv${i}w${w}r${r + 1}`, `nv${i}w${w}`, `nv${i}r${r + 1}`]) if (C[k] || mat(k)) return k; return 'nv' + i; };
 const DEN = [.35, .35, .35, .5, .62, .74], rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const FS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform vec2 Z,hr;uniform vec4 el;uniform vec3 skin;uniform float es,ea,hx,kr,gs;uniform vec4 ts;uniform vec4 E,W;uniform float t,cx,neck,waist,male,bl,hit,pw,den;uniform vec3 c1,c2;
 float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));}
@@ -158,5 +227,5 @@ const full = (cv, i, r = -1, sk) => cho(name(i, r, sk), im => { const q = C[name
 const face = (cv, i, r = -1) => cho(name(i, r), im => { const q = C[name(i, r)], s = 200, y = (q.e[1] + q.e[3]) / 2; cv.width = cv.height = 150; const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, (q.e[0] + q.e[2] + q.hx * 2) / 4 - s / 2, y - s * .5, s, s, 0, 0, 150, 150); });
 /* ảnh tĩnh theo hệ vũ khí cho bảng chọn; hệ chưa có ảnh riêng thì đặt vũ khí cạnh người (arm) */
 const still = (cv, i, w, arm) => { const own = C[`nv${i}w${w}`], n = own ? `nv${i}w${w}` : 'nv' + i; V.when(n, im => { const q = C[n], W = +cv.dataset.w || 270, H = 600, z = +cv.dataset.z || 1, body = q.bh || q.h, k = 505 / body; cv.width = W * z; cv.height = H * z; const c = cv.getContext('2d'); c.scale(z, z); c.imageSmoothingQuality = 'high'; const mid = own ? q.w / 2 : q.cx; c.drawImage(im, W / 2 - mid * k, H - 8 - q.h * k, q.w * k, q.h * k); if (!own && w !== (i ? 3 : 0)) { c.translate((W - 270) / 2, 0); arm(c); } }); };
-V.lead = { files: n => mat(n)?.filter(Boolean) || [n], has, still, path: -1, skin: '', now: name, small, face, full, show, hide, tap, voice: null, box: null };
+V.lead = { files: n => mat(n)?.filter(Boolean) || [n], has, still, path: -1, skin: '', ao: '', vk: -1, now: name, small, face, full, show, hide, tap, voice: null, box: null };
 }
