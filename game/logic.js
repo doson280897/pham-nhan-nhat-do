@@ -1404,7 +1404,7 @@
     meetStep(dt) {
       const h = this.hero, m = this.meet, D = this.def;
       if (!m) { if (this.meetAt && !this.chief && this.got > this.quota * this.meetAt) { this.meetAt = 0; this.startMeet(); } return; }
-      if ((m.t -= dt) <= 0) { if (m.f) { m.f.dead = true; } this.meet = null; this.emit('gone', { k: m.k }); return; }
+      if ((m.t -= dt) <= 0) { if (m.f) { this.breakOff(m.f); m.f.dead = true; } this.meet = null; this.emit('gone', { k: m.k }); return; }
       if (m.k === 'dong' && d2(m, h) < 46 * 46) {
         const f = { x: m.x, y: m.y, f: {} }, id = MAPS[this.map].id; this.meet = null; this.stone += D.st * 7; this.herb += 5; this.drop(rarityAt(D.tier), f); this.drop(rarityAt(D.tier), f, undefined, rnd() < 0.3 ? 1 : undefined);
         if (gardenOpen(this.st)) this.sow('seed', PLANT[id] && rnd() < 0.35 ? id : 'thao', f);
@@ -1462,7 +1462,7 @@
       if (p(D.boss ? 60 : O.book / 3) || (this.z === 2 && !Object.keys(st.book).length)) { const k = Object.keys(st.book).length ? pick(MAPS[this.map].books) : 'moc'; gainBook(st, k); this.sum.book.push(k); this.emit('book', { k }); }
       this.heal(this.hero.max * 0.25);
       this.bank(); this.emit('clear', { z: this.z, first });
-      if (this.meet) { if (this.meet.f) this.meet.f.dead = true; this.zones = this.zones.filter(z => !z.by?.sky); this.meet = null; }
+      if (this.meet) { if (this.meet.f) { this.breakOff(this.meet.f); this.meet.f.dead = true; } this.zones = this.zones.filter(z => !z.by?.sky); this.meet = null; }
       this.enter(this.z + 1); this.offer('gift'); // thủ lĩnh rớt một kĩ năng
     }
     bank() { // cất phần thưởng ngay, thua hay thoát giữa chừng cũng không mất
