@@ -7,8 +7,17 @@ Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 - `main.js`: màn linh thú có dòng "Cắn N% công".
 - Đã thử: bản lưu cũ ở đỉnh Hóa Thần mở bình thường, lực chiến không đổi; đánh thật đợt 8 Tiểu Cực Cung, chí bảo khoảng 17 tới 19% sát thương, linh thú 14%. Hiệu ứng giữ cỡ cũ cho đỡ rối mắt. Chưa thử trên iPhone thật.
 ## Mục 33 (màn Đội vẽ lại) và trả lại hào quang cảnh giới, bản 74
+## Mục 35 (đồng hành trong trận), bản 75
+- Lắp xong. Xem ảnh trận ở 440x796 và 375x664, đội 1 người và 6 người: nhân vật chính không bị che, rương vẽ trên cùng, vòng lửa nằm dưới đất, quầng và kiếm dưới chân nhạt đi nhưng còn đủ.
+- Lúc đông quái, đồng hành đứng cách nhau rõ hơn. Chưa đo lại số khung trên iPhone.
+- `va-san.py` nay báo không khớp ở một chỗ của màn Đội (`k0 = ...`) vì mục 34 đã thay đoạn đó; nó không ghi gì nên không hại.
+
+## Tranh truyện, bản 75
+Lắp 8 tấm, đã soi: `606d` (bản vẽ lại, chỉ còn một Hàn Lập) `701c 701d 702c 702d 703c 703d 705c`.
+
+## Mục 34 (màn Đội vẽ lại), bản 75
 - Lắp đủ năm lệnh. `soat.js`: "Sạch hết" cả 12 cỡ, có chụp ảnh; đã xem 375x667, 440x796 và 1366x650.
-- Bản 73 lỡ lắp bản script mục 31 cũ nên hào quang cảnh giới bị làm dịu. Bản 74 đã trả về như trước, màn Cảnh giới cũng vậy.
+- Hào quang cảnh giới giữ theo bản 74 của bên web, không bị đè lại.
 
 ## Mục 30 phần B: đã thử, bỏ
 - Sau lớp sương và hạt nhiễu còn vẽ thanh máu trùm, tên trùm, mũi tên chỉ đường, cần điều khiển, chữ báo và chớp sáng. Đưa sương và hạt ra lớp nằm trên `#cv` thì những thứ này bị phủ mờ. Muốn giữ đúng phải thêm một lớp nữa cỡ cả màn cho chúng, tức lại tô và ghép đủ màn như cũ.
