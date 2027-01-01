@@ -64,6 +64,7 @@ const chime = a => a.forEach((x, i) => setTimeout(() => beep(x, x, .35, 'sine', 
 
 /* ---------- biểu tượng ---------- */
 const I = {
+  chuong: 'M12 3.500q-5 .5-5 6.500v4l-2 3h14l-2-3v-4q0-6-5-6.500zM12 3.500V2M10 19.500q2 2.500 4 0',
   nghi: 'M8 5v14M16 5v14', cho: 'M3 9l2-5h14l2 5M3 9q0 3 3 3t3-3q0 3 3 3t3-3q0 3 3 3t3-3M5 12v8h14v-8M10 20v-5h4v5', can: 'M12 3v17M7 20h10M5 7h14M5 7l-3 6q3 3 6 0zM19 7l-3 6q3 3 6 0z', boc: 'M12 3a9 9 0 1 0 .01 0M12 7l4 5-4 5-4-5z',
   mu: 'M4 16q0-10 8-10t8 10zM2 16h20M12 6V3M8 16v3M16 16v3', giay: 'M8 3v10l-4 3v4h15q1-5-4-6V3zM8 7h7M4 18h15', bvat: 'M12 3l7 6-7 12L5 9zM5 9h14M12 3l-3 6 3 12 3-12z', cung: 'M6 3q13 2 13 9T6 21M6 3v18M3 12h17M17 9l3 3-3 3', giao: 'M4 20L15 9M14 10q0-5 6-6-1 6-6 6zM9 11l4 4',
   quat: 'M12 20L3 9q9-9 18 0zM12 20V5M12 20L7 6M12 20l5-14',
@@ -121,7 +122,7 @@ function draw() {
   if (ui.thu) $('#who').insertAdjacentHTML('beforeend', '<button class="thu" data-a="thu">Chế độ thử</button>');
   const top = p.scrollTop, bx = p.querySelector('.box')?.scrollTop;
   p.innerHTML = { ai: vAi, nv: vNv, tui: vTui, dh: vDh, dp: vDp, tr: vTr, pt: vPt }[tab](s); if (tab === 'tui') { $('#gear').innerHTML = gearCols(s); pics($('#gear')); }
-  if (tab !== 'ai' && tab !== 'nv' && tab !== 'tui' && tab !== 'pt') V.loi.hush(); p.scrollTop = top; if (bx) { const e = p.querySelector('.box'); if (e) e.scrollTop = bx; } pics(p); fitBox(); if (prevS) gained(doneMsg); else prevS = snap(); doneMsg = '';
+  if (tab !== 'ai' && tab !== 'nv' && tab !== 'tui' && tab !== 'pt') V.loi.hush(); p.scrollTop = top; if (bx) { const e = p.querySelector('.box'); if (e) e.scrollTop = bx; } pics(p); fitBox(); if (prevS) gained(doneMsg); else prevS = snap(); doneMsg = ''; chuongVe();
 }
 /* tính năng nào chưa tới thì ẩn hẳn, tới cảnh giới mới hiện */
 const opened = () => ({ ai: 1, nv: 1, dh: st.lv || st.lenh || st.comp.length || st.pets.length || st.egg.some(Boolean), dp: st.lv || L.gardenOpen(st), tr: st.wins || st.lv || st.seen.length, pt: L.marketOpen(st) });
@@ -151,10 +152,30 @@ function vAi(s, part) {
   <ul class="srcs"><li>Trang bị, quái thường<b>${dec(L.DROP.mob * 100)}%</b></li><li>Trang bị, tinh anh<b>${dec(L.DROP.elite * 100)}%</b></li><li>Trang bị, thủ lĩnh và trùm<b>chắc chắn</b></li><li>Phẩm từ quái<b class="rq">${q(R)}</b></li><li>Phẩm từ trùm<b class="rq">${q(Q)}</b></li><li>Tụ Linh Đan, thủ lĩnh<b>${dec(O.khi / 3)}-${dec(O.khi)}%</b></li><li>Phá Cảnh Đan, trùm<b>${dec(O.dot)}%</b></li><li>Trứng, trùm<b>${dec(O.egg)}%</b></li><li>Công pháp, thủ lĩnh / trùm<b>${dec(O.book / 3)}% / 60%</b></li><li>Trang phục, quái / trùm<b>${String(L.DROP.skin.mob * 100).replace('.', ',')}% / ${dec(L.DROP.skin.boss * 100)}%</b></li></ul>
   <p class="sub">Trang phục hoàn toàn hên xui, không có lượt chắc chắn.</p><button class="big" style="margin-top:10px" data-a="close">Đóng</button>`;
 }
-function hint() { // một dòng việc nên làm tiếp, bấm là làm luôn
-  if (ddHot()) return `<button class="hint hot" data-a="dd">${ic('lich')}<span>Điểm danh nhận quà</span></button>`;
-  const n = todo()[0], v = Math.min(1, st.xp / L.xpNeed(st.lv)); if (n) return `<button class="hint hot" data-a="do1">${ic('len')}<span>${n.name}</span></button>`;
-  return `<button class="hint" data-a="tab:nv"><span>${noBook() ? st.lv ? 'Đủ dược lực, còn thiếu vật liệu độ kiếp' : 'Tìm một công pháp để nhập đạo' : st.lv >= L.MAXLV ? 'Hạ giới viên mãn' : `Còn ${Math.ceil((1 - v) * 100)}% tới ${L.lvName(st.lv + 1)}`}</span></button>`;
+function hint() { // dòng nhỏ dưới nút Xuất trận: còn bao xa tới bậc sau. Việc làm được ngay thì nằm ở chuông
+  const v = Math.min(1, st.xp / L.xpNeed(st.lv)), c = L.canBreak(st);
+  return `<button class="hint" data-a="${c ? 'up:canh' : 'tab:nv'}"><span>${c ? `Đã có thể ${upV().toLowerCase()} ${nextR()}` : noBook() ? st.lv ? 'Đủ dược lực, còn thiếu vật liệu độ kiếp' : 'Tìm một công pháp để nhập đạo' : st.lv >= L.MAXLV ? 'Hạ giới viên mãn' : `Còn ${Math.ceil((1 - v) * 100)}% tới ${L.lvName(st.lv + 1)}`}</span></button>`;
+}
+/* chuông đề xuất ở góc phải Sảnh: chỉ kể việc làm được ngay (cùng điều kiện với nút thật), bấm thì nhảy tới đúng chỗ, không tự nâng gì */
+const HUY9 = { canh: [0, 0], than: [1, 0], phap: [2, 0], the: [3, 0], do: [4, 3], cuonggo: [4, 0], moi: [3, 2], nguoi: [2, 3], thu: [4, 2], bao: [1, 3], ky: [2, 2], dd: [0, 2], daily: [0, 3], tuu: [1, 2], garden: [4, 2] };
+let chuongMo = 0, chuongL = [];
+function dexuat() {
+  const a = todo(), D = tday(), add = (id, name, rank, den) => a.push({ id, name, rank, den }), co = new Set();
+  if (ddHot()) add('dd', 'Điểm danh nhận quà', 2e9, ['dd', '']);
+  if (dayHot()) { const i = D.t.findIndex(t => !t.got && t.n >= L.TASKS[t.k].n); add('daily', 'Nhận thưởng nhiệm vụ', 7.8e8, ['daily', 'claim:' + (i < 0 ? 3 : i)]); }
+  const tt = Object.keys(L.TTUU).find(k => L.tuu(st, k).ok); if (tt) add('tuu', `Nhận thưởng ${L.TTUU[tt].name}`, 7.7e8, ['tuu', 'tuuk:' + tt]);
+  if (L.gardenOpen(st) && gardenHot()) add('garden', 'Chăm dược viên', 5.2e8, ['garden', '']);
+  return a.sort((x, y) => y.rank - x.rank).filter(x => { const k = x.id + x.den.at(-1).split(':')[0]; return !co.has(k) && co.add(k); }).slice(0, 6);
+}
+function chuongVe() {
+  let e = $('#chuong'); if (B || tab !== 'ai' || !st.chosen || st.path < 0) { chuongMo = 0; e?.remove(); return; }
+  if (!e) { e = document.createElement('div'); e.id = 'chuong'; $('#app').insertBefore(e, $('#gain')); }
+  chuongL = dexuat(); const n = chuongL.length;
+  e.innerHTML = `${chuongMo ? '<button class="cgn" data-a="chuong" aria-label="Đóng đề xuất"></button>' : ''}<button class="cgb" data-a="chuong" aria-expanded="${!!chuongMo}" aria-label="Đề xuất, ${n} việc">${ic('chuong')}${n ? `<b>${n}</b>` : ''}</button>${chuongMo ? `<div class="cgl" role="menu">${chuongL.map((x, i) => { const [X, Y] = HUY9[x.den.at(-1)] || HUY9[x.id] || [3, 3]; return `<button data-a="den:${i}" role="menuitem"><i style="--x:${X};--y:${Y}"></i><span>${x.name}</span></button>`; }).join('') || '<p>Chưa có gì để nâng. Xuất trận thôi!</p>'}</div>` : ''}`;
+}
+function denCho(x) { // mở từng bước rồi làm sáng nút cần bấm
+  const d = x.den, nut = d.at(-1); chuongMo = 0; closeSheet(); for (const b of d.slice(0, -1)) { const [a, v] = b.split(':'); act[a](v); }
+  if (nut) setTimeout(() => { const e = [...document.querySelectorAll(`[data-a="${nut}"],[data-a^="${nut}:"]`)].find(e => (e.offsetWidth || e.firstElementChild?.offsetWidth) && !e.disabled); if (!e) return; e.classList.add('chi9'); setTimeout(() => e.classList.remove('chi9'), 3600); }, 420);
 }
 const statBox = (t, a) => `<h3>${t}</h3><div class="stats n${a.length}">${a.map(([k, n, v]) => `<button data-a="stat:${k}">${n}<b>${v}</b></button>`).join('')}</div>`;
 const SN = { cm: 'Lực chí mạng', bs: 'Đánh trùm', dh: 'Sức đồng hành', atk: 'Công', crit: 'Chí mạng', spd: 'Tốc đánh', cdr: 'Hồi chiêu', hp: 'Máu', def: 'Thủ', ls: 'Hút máu', mv: 'Tốc chạy', mag: 'Tầm hút' }, PCT = ['cm', 'bs', 'dh', 'crit', 'spd', 'cdr', 'ls', 'mv', 'mag'];
@@ -162,21 +183,21 @@ const bookReady = () => Object.keys(st.book).some(k => st.book[k].lv < L.ALV && 
 /* Mọi việc có thể làm ngay để mạnh hơn. Lợi nhất đứng đầu: việc miễn phí trước, rồi tới chỗ một linh thạch đem lại nhiều lực chiến nhất. */
 const powOf = o => L.heroStats({ ...st, ...o }).power;
 function todo() {
-  const p0 = powOf({}), a = [], T0 = L.team(st), pt = L.petOf(st), add = (id, name, note, run, rank) => a.push({ id, name, note, run, rank });
-  if (L.canBreak(st)) add('canh', `${upV()} ${nextR()}`, st.lv ? 'Đủ vật liệu, lên đỉnh núi đón lôi kiếp' : 'Đã có công pháp và đủ dược lực', null, 1e9);
-  else if (st.khi.some(Boolean) && st.lv < L.MAXLV && !L.ripe(st)) add('canh', 'Uống Tụ Linh Đan', `Đang có ${st.khi.reduce((x, y) => x + y, 0)} viên`, () => { while (!L.ripe(st)) { let t = 12; while (t >= 0 && !st.khi[t]) t--; if (t < 0 || !L.takePill(st, t)) break; } }, 9e8);
-  if (st.bag.some(x => L.better(st, x))) add('do', 'Mặc đồ tốt hơn', 'Có món trong túi mạnh hơn món đang mặc', () => L.equipBest(st), 8e8);
-  const bk = Object.keys(st.book).find(k => st.book[k].lv < L.ALV && st.book[k].n >= L.bookNeed(st.book[k].lv)); if (bk) add('phap', `Lên tầng ${L.ARTBOOK[bk].name}`, `Đủ tàn quyển cho tầng ${st.book[bk].lv + 1}`, () => L.upBook(st, bk), 7e8);
-  if (cuCho()) add('do', 'Cường hóa trang bị', `Có ${num(st.thiet)} Huyền Thiết, những cấp đầu chắc chắn thành công`, cuNhanh, 6.5e8);
-  if (can3()) add('do', 'Ghép trang bị', 'Ba món cùng loại, cùng phẩm thành một món phẩm cao hơn', () => L.mergeAll(st), 6e8);
-  for (const k in L.BAO) if (L.baoOk(st, k)) add('bao', `Luyện ${L.BAO[k].name}`, 'Đủ mảnh để lên một bậc', () => L.luyenBao(st, k), 55e7);
-  if (st.lenh) add('moi', 'Chiêu mộ miễn phí', `Đang có ${st.lenh} Chiêu Hiền Lệnh`, null, 5e8);
-  if (st.egg.some(Boolean) && st.pets.length < L.PETCAP) add('thu', 'Ấp trứng', `Đang có ${st.egg.reduce((x, y) => x + y, 0)} trứng`, null, 4e8);
-  if (pt && pt.lv < L.PLV && st.meat >= L.feedCost(pt)) add('thu', `Cho ${L.petName(pt)} ăn`, `Lên cấp ${pt.lv + 1}, tốn ${num(L.feedCost(pt))} linh nhục`, () => L.feed(st, pt), 3e8);
-  for (const k of ['the', 'than']) { const q = L.artCost(st[k]); if (st[k] < L.artMax(st) && st.stone >= q) { const g = powOf({ [k]: st[k] + 1 }) - p0; add(k, `${L.ARTS[k].name} tầng ${st[k] + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.train(st, k), g / q * 1e3); } }
-  for (const c of st.comp) if (L.saoOk(c)) add('nguoi', `${c.name} lên ${L.sao(c) + 1} sao`, 'Đủ người trùng để nâng sao', () => L.saoUp(c), 65e7);
-  for (const c of T0) { const q = L.compCost(c); if (c.lv < L.CLV && st.stone >= q) { const g = powOf({ comp: st.comp.map(x => x === c ? { ...c, lv: c.lv + 1 } : x) }) - p0; add('nguoi', `${c.name} lên cấp ${c.lv + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.trainComp(st, c), g / q * 1e3); } }
-  const ky = Object.keys(L.KY).filter(k => L.kyOk(st, k)).sort((x, y) => st.ky[x] - st.ky[y])[0]; if (ky) add('ky', `${L.KY[ky].name} bậc ${st.ky[ky] + 1}`, `+${dec(KYN[ky][0])}% ${KYN[ky][1]}`, () => L.kyUp(st, ky), 5.4e8);
+  const p0 = powOf({}), a = [], T0 = L.team(st), pt = L.petOf(st), add = (id, name, note, run, rank, den) => a.push({ id, name, note, run, rank, den }); // den: [các bước mở, nút cần làm sáng]
+  if (L.canBreak(st)) add('canh', `${upV()} ${nextR()}`, st.lv ? 'Đủ vật liệu, lên đỉnh núi đón lôi kiếp' : 'Đã có công pháp và đủ dược lực', null, 1e9, ['up:canh', 'kiep']);
+  else if (st.khi.some(Boolean) && st.lv < L.MAXLV && !L.ripe(st)) add('canh', 'Uống Tụ Linh Đan', `Đang có ${st.khi.reduce((x, y) => x + y, 0)} viên`, () => { while (!L.ripe(st)) { let t = 12; while (t >= 0 && !st.khi[t]) t--; if (t < 0 || !L.takePill(st, t)) break; } }, 9e8, ['up:canh', 'eatbest']);
+  if (st.bag.some(x => L.better(st, x))) add('do', 'Mặc đồ tốt hơn', 'Có món trong túi mạnh hơn món đang mặc', () => L.equipBest(st), 8e8, ['baggo:do', 'best']);
+  const bk = Object.keys(st.book).find(k => st.book[k].lv < L.ALV && st.book[k].n >= L.bookNeed(st.book[k].lv)); if (bk) add('phap', `Lên tầng ${L.ARTBOOK[bk].name}`, `Đủ tàn quyển cho tầng ${st.book[bk].lv + 1}`, () => L.upBook(st, bk), 7e8, ['up:phap', 'sach:' + bk, 'bookup:' + bk]);
+  if (cuCho()) add('do', 'Cường hóa trang bị', `Có ${num(st.thiet)} Huyền Thiết, những cấp đầu chắc chắn thành công`, cuNhanh, 6.5e8, ['cuong:' + st.eq.findIndex((x, i) => x && L.cuOk(st, i) && L.cuGia(st, i).tl === 100), 'cuonggo']);
+  if (can3()) add('do', 'Ghép trang bị', 'Ba món cùng loại, cùng phẩm thành một món phẩm cao hơn', () => L.mergeAll(st), 6e8, ['baggo:do', 'mergeall']);
+  for (const k in L.BAO) if (L.baoOk(st, k)) add('bao', `Luyện ${L.BAO[k].name}`, 'Đủ mảnh để lên một bậc', () => L.luyenBao(st, k), 55e7, ['up:bao', 'luyenbao:' + k]);
+  if (st.lenh) add('moi', 'Chiêu mộ miễn phí', `Đang có ${st.lenh} Chiêu Hiền Lệnh`, null, 5e8, ['mategoto:nguoi', 'trieu']);
+  if (st.egg.some(Boolean) && st.pets.length < L.PETCAP) add('thu', 'Ấp trứng', `Đang có ${st.egg.reduce((x, y) => x + y, 0)} trứng`, null, 4e8, ['mategoto:thu', 'hatch']);
+  if (pt && pt.lv < L.PLV && st.meat >= L.feedCost(pt)) add('thu', `Cho ${L.petName(pt)} ăn`, `Lên cấp ${pt.lv + 1}, tốn ${num(L.feedCost(pt))} linh nhục`, () => L.feed(st, pt), 3e8, ['mategoto:thu', 'pet:' + pt.id, 'feed:' + pt.id]);
+  for (const k of ['the', 'than']) { const q = L.artCost(st[k]); if (st[k] < L.artMax(st) && st.stone >= q) { const g = powOf({ [k]: st[k] + 1 }) - p0; add(k, `${L.ARTS[k].name} tầng ${st[k] + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.train(st, k), g / q * 1e3, ['up:' + k, 'train:' + k]); } }
+  for (const c of st.comp) if (L.saoOk(c)) add('nguoi', `${c.name} lên ${L.sao(c) + 1} sao`, 'Đủ người trùng để nâng sao', () => L.saoUp(c), 65e7, ['mategoto:nguoi', 'comp:' + c.id, 'nsao:' + c.id]);
+  for (const c of T0) { const q = L.compCost(c); if (c.lv < L.CLV && st.stone >= q) { const g = powOf({ comp: st.comp.map(x => x === c ? { ...c, lv: c.lv + 1 } : x) }) - p0; add('nguoi', `${c.name} lên cấp ${c.lv + 1}`, `+${lc(g)} lực chiến, tốn ${num(q)} linh thạch`, () => L.trainComp(st, c), g / q * 1e3, ['mategoto:nguoi', 'comp:' + c.id, 'lvc:' + c.id]); } }
+  const ky = Object.keys(L.KY).filter(k => L.kyOk(st, k)).sort((x, y) => st.ky[x] - st.ky[y])[0]; if (ky) add('ky', `${L.KY[ky].name} bậc ${st.ky[ky] + 1}`, `+${dec(KYN[ky][0])}% ${KYN[ky][1]}`, () => L.kyUp(st, ky), 5.4e8, ['ky', 'kyup:' + ky]);
   return a.sort((x, y) => y.rank - x.rank);
 }
 /* các điểm sáng quanh người: chỗ đứng tính theo tỉ lệ màn hình, dây linh khí vẽ trên nền dùng chung số này */
@@ -896,13 +917,13 @@ function whyNot() { // bấm mà không nâng được gì thì nói rõ thiếu
 const find = id => [...st.bag, ...st.eq].find(x => x && x.id === +id);
 const toast = (h, p) => openSheet(`<h2>${h}</h2><p>${p}</p><button class="big" style="margin-top:14px" data-a="close">Được</button>`);
 const act = {
-  tab(k) { V.loi.stop(); resB = null; if (!$('#veil').hidden) closeSheet(); if (k === 'tu') { tab = 'nv'; draw(); return upSheet('canh'); } if (k === 'pt') { act.cho(); return; } tab = k; draw(); $('#panel').scrollTop = 0; },
+  tab(k) { chuongMo = 0; V.loi.stop(); resB = null; if (!$('#veil').hidden) closeSheet(); if (k === 'tu') { tab = 'nv'; draw(); return upSheet('canh'); } if (k === 'pt') { act.cho(); return; } tab = k; draw(); $('#panel').scrollTop = 0; },
   auto() { st.auto = !st.auto; save(); $('#au').className = st.auto ? 'auto' : ''; $('#au').setAttribute('aria-pressed', st.auto); }, take(k) { B.take(k); closeSheet(); if (k[0] === '*') { drawFight(); chime([523, 784, 1047]); } else drawStats(); }, rs() { ui.rs = ui.rs ? 0 : 1; saveUi(); drawStats(); },
   hide() { st.hide = !st.hide; beep(500, 700, .1); save(); draw(); },
   skin(k) { if (k && !st.skins.includes(k)) { if (tryK === k) return skinSheet(k); tryK = k; V.am.play('nhat'); return draw(); } tryK = ''; st.skin = k || ''; st.hide = false; beep(500, 900, .15); save(); draw(); },
   stat(k) { statSheet(k); }, up(k) { upSheet(k); }, allstat() { upk = ''; allStat(); }, slot(i) { slotSheet(+i); },
   odds() { openSheet(`<h2>Tỉ lệ chiêu mộ</h2><ul class="srcs">${L.QUAL.map((q, i) => `<li>${q}<b>${L.ROLL[i]}%</b></li>`).join('')}</ul><p class="sub">Càng nhiều linh căn càng mạnh. Còn ${L.PITY - st.pity} lượt nữa chắc chắn ra ngũ linh căn. Đã gặp ${st.comp.length}/${L.COMPS} người, mở map mới thì gặp thêm người mới. Gặp lại người cũ thì người đó mạnh thêm 5%.</p><button class="big alt" style="margin-top:12px" data-a="close">Đóng</button>`); },
-  nang() { closeSheet(); act.do1(); }, do1() { const n = todo()[0]; if (!n) return; if (!n.run) return n.id === 'canh' ? upSheet('canh') : act.mategoto(n.id); n.run(); beep(400, 800, .18); save(); doneMsg = n.name; draw(); },
+  nang() { const x = todo()[0]; closeSheet(); if (x) denCho(x); }, chuong() { chuongMo ^= 1; chuongVe(); beep(chuongMo ? 700 : 500, chuongMo ? 900 : 400, .1); }, den(i) { const x = chuongL[i]; if (x) denCho(x); },
   respec() {
     const g = L.spent(st), row = (n, v) => v ? `<li>${n}<b>+${v}</b></li>` : '';
     openSheet(`<h2>Reset chỉ số?</h2><p>Các mục dưới đây về cấp đầu, bạn nhận lại đủ những gì đã tiêu để nâng lại theo ý mình.</p><ul class="srcs">${row('Luyện thể, Thần thức', g.art && num(g.art) + ' linh thạch')}${row('Đồng hành', g.comp && num(g.comp) + ' linh thạch')}${row('Công pháp', g.book && num(g.book) + ' tàn quyển')}${row('Linh thú', g.meat && num(g.meat) + ' linh nhục')}</ul><p class="sub">Cảnh giới, đan đã uống và trang bị giữ nguyên.</p><div class="pair" style="margin-top:14px"><button class="big alt" data-a="close">Thôi</button><button class="big" data-a="respecok">Reset</button></div>`);
