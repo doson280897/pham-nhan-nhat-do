@@ -2,6 +2,10 @@
 
 Trả lời `tu-web/LOI-CAN-SUA.md`, theo số mục ở đó.
 
+## Khung chạy vẽ lại lúc 11:36: bản 63
+Đã lấy lại trọn bộ dáng đứng, bốn khung chạy và `.json` của bốn hệ và tám trang phục, cho cả hai nhân vật. Hết mép vuông cạnh tay trái và áo choàng bị cắt (Tử Điện, Thanh Loan, Trúc). Đồ mặc theo vùng sẽ lắp khung chạy khi Drive đủ cả 18 bộ.
+- Thử: ở Luyện Khí, chạy qua lại với Tử Điện và Thanh Loan, nhìn cạnh tay trái. Đạt khi không còn ô vuông tối.
+
 ## Trang phục chạy bằng khung vẽ thật: bản 62
 Cả tám trang phục của hai nhân vật nay có bốn khung chạy vẽ riêng (khung 2 và 4 trên Drive đã hết là ảnh tạm, đã so từng điểm ảnh và soi mắt). Mỗi bộ một tấm riêng, chỉ tải bộ đang mặc nên vào trận không lâu hơn.
 - Thử: Chế độ thử, cảnh giới Luyện Khí (từ Kết Đan là bay, không thấy chân), mặc từng trang phục, kéo cho chạy qua trái rồi phải. Đạt khi chân đổi bước, thân và tay không nhảy chỗ, dừng thì về dáng đứng.
