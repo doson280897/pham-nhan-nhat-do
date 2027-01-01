@@ -4,8 +4,9 @@
 
 Đợt mới nằm trên cùng. Mỗi dòng: file, dùng vào đâu.
 
-## 2027-01-01, cập nhật 11:23: khung chạy và đồ đang mặc, trên Drive (thư mục pham_nhan)
+## 2027-01-01, cập nhật 11:36: khung chạy và đồ đang mặc, trên Drive (thư mục pham_nhan)
 
+- **Lấy lại mọi khung chạy đã tải trước 11:36**: tất cả `tran-<hl|ncu>-<dáng>-chay-1` tới `-4.png` và `tran-<hl|ncu>-<dáng>.json` vừa làm lại, vì có ảnh bị mép vuông cạnh tay trái hoặc áo choàng bị cắt. Lấy ảnh và `.json` cùng một lần, vì vạch chân đứng ở vài dáng có xê dịch. Tên file và cỡ khung giữ nguyên
 - **Khung chạy, lắp được ngay**: từ 11:19 đủ cả bốn bước vẽ thật, `tran-<hl|ncu>-<dáng>-chay-1` tới `-4.png`, cho cả hai nhân vật:
   - hệ kiếm, quạt, cung
   - tám bộ trang phục: `da`, `truc`, `loan`, `dien`, `lien`, `nguyet`, `long`, `ho`
