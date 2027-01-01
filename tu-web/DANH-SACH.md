@@ -8,7 +8,8 @@
 
 - **Khung chạy của đồ mặc, lắp được ngay**: đủ bốn bước vẽ thật cho cả 18 bộ, kèm điểm tay cầm: `tran-<hl|ncu>-bo-<tn|hs|lt|ml|tm|dt|cn|tc|thuong>-chay-1` tới `-4.png`. Vậy mọi dáng trong trận đều đã có khung chạy vẽ thật
 - **Tranh truyện `tranh-<mã cảnh>.png`**: đang vẽ, còn 73 tấm, xong khoảng 14:15. Có tấm nào thì lắp tấm đó
-- **Chữ trên tranh truyện**: từ `tranh-104c` trở đi, một phần ba dưới tối nhưng vẫn thấy mặt đất, không còn là mảng đen kín. Màn truyện cần tự phủ một dải tối mờ dần sau chữ, cao theo độ dài của chữ, đừng đặt số pixel cố định
+- **Chữ trên tranh truyện**: từ `tranh-107c` trở đi, cảnh phủ kín tới mép dưới, một phần ba dưới chỉ tối nhẹ để đặt chữ trắng, không còn mảng đen. Màn truyện cần tự phủ một dải tối mờ dần sau chữ, cao theo độ dài của chữ, đừng đặt số pixel cố định
+- **27 tranh cũ sẽ được vẽ lại trong hôm nay**, giữ nguyên tên: những tấm đen từ giữa trở xuống như `102c`, `105d`, `203c`, `303c`, `803c`. Game đã có các tấm này, nên so giờ file trên Drive, tấm nào mới hơn thì chép lại
 
 ## 2027-01-01, cập nhật 11:36: khung chạy và đồ đang mặc, trên Drive (thư mục pham_nhan)
 
