@@ -981,13 +981,13 @@
     sow(t, k, f) { this.st[t][k]++; this.sum[t][k] = (this.sum[t][k] || 0) + 1; this.emit(t, { k, f }); }
     box(f, o) { // đồ rớt nằm trong rương, chạy tới mới mở
       const a = rnd() * 6.283, d = f === this.hero ? 60 : 16 + rnd() * 22, c = { x: f.x + Math.cos(a) * d, y: f.y + Math.sin(a) * d, x0: f.x, y0: f.y, t: 0, ...o }; this.world.push(c, 14); this.chests.push(c); this.emit('box', { c });
-      if (this.chests.length > 26) this.unbox(this.chests.reduce((p, q) => q.r < p.r ? q : p), true);
+      if (this.chests.length > 26) this.unbox(this.chests.reduce((p, q) => q.r < p.r ? q : p), 1);
     }
-    unbox(c, quiet) {
+    unbox(c, quiet) { // quiet: 1 = nền đất quá nhiều rương nên tự thu, chỉ báo tên; true = lúc ra khỏi trận, màn kết quả đã kể
       this.chests.splice(this.chests.indexOf(c), 1);
       if (c.k) { this.sum.skin.push(c.k); this.emit('skin', { k: c.k, f: c }); return; }
       this.loot.push(c.it); bump(this.st, 'gear'); const w = addItem(this.st, c.it); if (w) { this.sum.lost++; this.stone += price(w); this.thiet(thietOf(w)); } // túi đầy thì món yếu nhất tự đổi ra linh thạch
-      if (!quiet) this.emit('loot', { it: c.it, f: c });
+      if (quiet !== true) this.emit('loot', { it: c.it, f: c, xa: quiet, doi: w === c.it });
     }
     nl(k, n, f) { n = Math.floor(n) + (rnd() < n % 1 ? 1 : 0); if (!n) return; this.st.nl[k] += n; (this.sum.nl ||= {})[k] = (this.sum.nl[k] || 0) + n; this.emit('nl', { k, n, f }); }
     thiet(n) { this.st.thiet += n; this.sum.thiet = (this.sum.thiet || 0) + n; }
@@ -1397,8 +1397,8 @@
     buy(i) {
       const st = this.st, x = this.meet?.shop?.[i], id = MAPS[this.map].id; if (!x || x.sold || st.stone < x.c || x.k === 'dew' && st.dew >= DEWMAX) return false;
       st.stone -= x.c; x.sold = 1; const f = { x: this.hero.x, y: this.hero.y, f: {} };
-      if (x.k === 'bo') this.drop(rarityAt(this.def.tier), f, undefined, 1); else if (x.k === 'khi') this.pill('khi', 1, 1); else if (x.k === 'lenh') { st.lenh++; this.sum.lenh++; }
-      else if (x.k === 'dew') { st.dew = Math.min(DEWMAX, st.dew + 3); this.sum.dew += 3; } else this.sow('seed', id, f);
+      if (x.k === 'bo') this.drop(rarityAt(this.def.tier), f, undefined, 1); else if (x.k === 'khi') this.pill('khi', 1, 1); else if (x.k === 'lenh') { st.lenh++; this.sum.lenh++; this.emit('dan', { k: 'lenh', n: 1 }); }
+      else if (x.k === 'dew') { st.dew = Math.min(DEWMAX, st.dew + 3); this.sum.dew += 3; this.emit('dan', { k: 'dew', n: 3 }); } else this.sow('seed', id, f);
       return true;
     }
     meetStep(dt) {
@@ -1429,10 +1429,11 @@
       if (k === 'mau') { const a = Math.round(this.s.hp * 0.1); this.hero.max += a; this.hero.hp += a; this.heal(this.hero.max * 0.3); }
     }
     boi() { const g = this.hd.gain; return Math.floor(g) + (rnd() < g % 1 ? 1 : 0); } // phần thưởng nhân theo độ khó
-    pill(k, n = 1, qua = 0) { const t = this.def.tier; if (k === 'khi' && !qua) { const q = nhat(this.st, k, n); if (q < n) this.sum.han = 1; if (!(n = q)) return; } this.st[k][t] += n; const q = k + t; this.sum.pills[q] = (this.sum.pills[q] || 0) + n; }
+    themLenh(n) { this.lenh += n; this.emit('dan', { k: 'lenh', n }); }
+    pill(k, n = 1, qua = 0) { const t = this.def.tier; if (k === 'khi' && !qua) { const q = nhat(this.st, k, n); if (q < n) this.sum.han = 1; if (!(n = q)) return; } this.st[k][t] += n; const q = k + t; this.sum.pills[q] = (this.sum.pills[q] || 0) + n; this.emit('dan', { k, n }); }
     leo() { // qua một tầng tháp: nhận quà lần đầu, hết khu thì ra ngoài
       const st = this.st, F = this.thap + this.z - 1, Q = thapQua(st, F), R = rarityAt(this.def.tier, this.def.boss); st.thap = Math.max(st.thap, F); bump(st, 'zone'); if (this.def.boss) bump(st, 'boss');
-      { const n = Math.round(Q.stone); st.stone += n; this.sum.stone += n; } if (Q.khi) this.pill('khi', 1, 1); if (Q.lenh) this.lenh += Q.lenh; if (Q.ct) { st.ct += Q.ct; this.sum.ct = (this.sum.ct || 0) + Q.ct; }
+      { const n = Math.round(Q.stone); st.stone += n; this.sum.stone += n; } if (Q.khi) this.pill('khi', 1, 1); if (Q.lenh) this.themLenh(Q.lenh); if (Q.ct) { st.ct += Q.ct; this.sum.ct = (this.sum.ct || 0) + Q.ct; this.emit('ct', { f: this.chief, n: Q.ct }); }
       const a = Object.keys(BAO).filter(k => st.bao[k][0] < BAOMAX); if (Q.manh && a.length) { const k = pick(a); st.bao[k][1] += Q.manh; (this.sum.manh ||= {})[k] = (this.sum.manh[k] || 0) + Q.manh; this.emit('manh', { f: this.chief, k, n: Q.manh }); }
       this.drop(R, this.chief, undefined, this.def.boss ? 1 : undefined); this.heal(this.hero.max * 0.35); this.bank(); this.emit('clear', { z: this.z, first: true, thap: F });
       if (F % 5 === 0) { this.over = 'win'; return; }
@@ -1440,7 +1441,7 @@
     }
     xongTuan() { // hạ đại yêu: dấu ấn vào Sổ sưu tập, thưởng mỗi tuần một lần
       const st = this.st, T = this.tuan, id = MAPS[T.map].id; if (!st.dau.includes(id)) { st.dau.push(id); this.sum.dau = id; }
-      if (st.tw < T.w) { st.tw = T.w; const it = makeItem(st, gearCap(st.lv), 2, undefined, null, 1); it.tu = 1; if (it.s === 0 && st.path >= 0) it.w = st.path; this.box(this.chief, { it, r: 3 }); st.ct += 5; this.sum.ct = (this.sum.ct || 0) + 5; this.emit('ct', { f: this.chief }); }
+      if (st.tw < T.w) { st.tw = T.w; const it = makeItem(st, gearCap(st.lv), 2, undefined, null, 1); it.tu = 1; if (it.s === 0 && st.path >= 0) it.w = st.path; this.box(this.chief, { it, r: 3 }); st.ct += 5; this.sum.ct = (this.sum.ct || 0) + 5; this.emit('ct', { f: this.chief, n: 5 }); }
       this.over = 'win'; this.emit('clear', { z: 1, first: true });
     }
     clear() { // hạ thủ lĩnh: nhận rương, qua vùng kế
@@ -1457,8 +1458,8 @@
       { const id = MAPS[this.map].id, a = Object.keys(BAO).filter(k => BAO[k].map === id && st.bao[k][0] < BAOMAX); // mảnh chí bảo: trùm chắc chắn có, thủ lĩnh thì hên xui
         if (a.length && (D.boss || rnd() < 0.25)) { const k = pick(a), n = (D.boss ? 2 : 1) + (rnd() < (this.hd.drop - 1) / 2 ? 1 : 0); st.bao[k][1] += n; (this.sum.manh ||= {})[k] = (this.sum.manh[k] || 0) + n; this.emit('manh', { f: this.chief, k, n }); } }
       if (st.lv >= 8 && st.lv < MAXLV && (D.boss || this.z > 2 && p(25))) { const m = Math.min(...st.kl), i = st.kl.indexOf(m); if (m < KLMAX) { st.kl[i]++; (this.sum.kl ||= [0, 0, 0])[i]++; this.emit('kl', { f: this.chief, i }); } }
-      if (p(O.lenh)) this.lenh++;
-      if (first && this.z <= 12) { this.pill('khi'); if (this.z % 3 === 0) this.lenh++; } // mốc mới của map
+      if (p(O.lenh)) this.themLenh(1);
+      if (first && this.z <= 12) { this.pill('khi'); if (this.z % 3 === 0) this.themLenh(1); } // mốc mới của map
       if (p(D.boss ? 60 : O.book / 3) || (this.z === 2 && !Object.keys(st.book).length)) { const k = Object.keys(st.book).length ? pick(MAPS[this.map].books) : 'moc'; gainBook(st, k); this.sum.book.push(k); this.emit('book', { k }); }
       this.heal(this.hero.max * 0.25);
       this.bank(); this.emit('clear', { z: this.z, first });
