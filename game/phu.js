@@ -26,7 +26,7 @@
     for (let i = S.i; i < Math.min(P.length, S.i + 14); i++) { const e = Math.hypot(x - P[i][0], y - P[i][1]) * s; if (e <= d) { d = e; j = i; } }
     if (d > 62) return lai(); S.i = j; S.lech += d; S.dem++;
     if (S.bui.length < 60) S.bui.push({ x: P[j][0], y: P[j][1], a: Math.random() * 6.28, t: 0 });
-    if (j >= P.length - 2) { S.tay = null; S.net++; S.i = 0; window.navigator.vibrate?.(8); if (S.net >= NET[S.k].length) { S.xong = .001; const dep = S.lech / Math.max(1, S.dem) < 10; S.dep = dep; setTimeout(() => { if (!S) return; const o = S.o; S.net = S.i = S.xong = S.lech = S.dem = 0; o.xong(dep); }, 900); } }
+    if (j >= P.length - 2) { S.tay = null; S.net++; S.i = 0; window.navigator.vibrate?.(8); if (S.net >= NET[S.k].length) { S.xong = .001; const s0 = S, dep = S.lech / Math.max(1, S.dem) < 10; S.dep = dep; setTimeout(() => { s0.net = s0.i = s0.xong = s0.lech = s0.dem = 0; s0.o.xong(dep); }, 900); } }
   }
   function net(c, P, a, b, w, col) { // bút lông: đậm ở giữa nét, thanh ở hai đầu
     c.strokeStyle = c.fillStyle = col; c.lineCap = 'round'; for (let i = a + 1; i <= b; i++) { const u = i / P.length; c.lineWidth = w * (.5 + .6 * Math.sin(Math.min(1, u * 1.15) * 2.9) + .1 * Math.sin(i * .9)); c.beginPath(); c.moveTo(...P[i - 1]); c.lineTo(...P[i]); c.stroke(); }
