@@ -1422,7 +1422,7 @@ function events() {
 }
 // giọng trong trận: gọi tên chiêu, và một người trong đội
 const call9 = (k, big) => V.loi.chieu(st.hero ? 'uyen' : 'han', k, big), pal9 = () => { const a = B.mates.filter(m => m.c); return a.length ? a[Math.random() * a.length | 0].c.look : ''; };
-const showFps = () => { $('#fps')?.remove(); if (ui.fps && B) $('#hud').insertAdjacentHTML('beforeend', '<p id="fps"></p>'); };
+const showFps = () => { $('#fps')?.remove(); if (ui.fps && B) $('#hud').insertAdjacentHTML('beforeend', '<p id="fps">fps</p>'); };
 /* chữ trong trận, mỗi loại một chỗ: chuyện lớn ở giữa phía trên nhân vật, từng cái một; đồ nhặt được ở mép phải; lời thoại sát đáy */
 const wait9 = []; const big = o => { if (!banner) banner = o; else if (!wait9.some(x => x.s === o.s)) { if (wait9.length > 2) wait9.shift(); wait9.push(o); } };
 /* trận pháp: đĩa bát quái chìm trên đất, sáng dần theo thời gian đứng, vành ngoài cạn dần theo giờ còn lại */
@@ -1665,7 +1665,7 @@ function dungDan() {
 function pace(raw) {
   if (raw <= 0 || raw > .4) return;
   fN++; fT += raw; fMax = Math.max(fMax, raw);
-  if (fT >= .5) { const e = $('#fps'); if (e) e.textContent = `${Math.round(fN / fT)}`; fN = fT = fMax = 0; }
+  if (fT >= .5) { const e = $('#fps'); if (e) { const n = Math.round(fN / fT); e.textContent = `fps - ${n}`; e.classList.toggle('cham', n < 50); } fN = fT = fMax = 0; }
   if (net9) { tryN = tryT = 0; return; } if (slow === 9 || raw > .1) return; // khung kẹt lẻ tẻ (đang tải ảnh) thì bỏ qua
   tryT += raw; if (++tryN < 100) return; const tb = tryT / tryN; tryN = tryT = 0;
   if (truoc) { const t = truoc; truoc = 0; if (tb > was * .93) { slow = 9; truoc = t; ui.net = [BAN.n, Math.max(0, ui.net[1] - 1)]; saveUi(); if (B) sharp(t); return; } } // hạ nét mà không nhanh hơn: máy khóa 30 khung, trả lại nét cũ
