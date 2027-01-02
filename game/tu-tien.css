@@ -25,8 +25,8 @@
 .go:disabled,.big:disabled{opacity:1;filter:grayscale(.7) brightness(.62)}
 .btn,#sheet .btn{font:700 18px/1.05 var(--td);min-height:44px;padding:0 20px;border-radius:0!important;box-shadow:none!important;background:var(--nd)!important;color:#e6e0cf!important;text-shadow:0 1px 3px #000;transition:transform .12s,filter .12s}
 .btn.hot,#sheet .btn.hot{background:var(--nn)!important;color:#f7ecd0!important;box-shadow:none!important}
-.big.nguy,.big.alt.nguy,#sheet .big.nguy,#sheet .big.alt.nguy,.roi9.nguy,.xoa.nguy{background:var(--ns)!important;color:#ffd9c8!important;box-shadow:none!important;border:0;border-radius:0;text-shadow:0 1px 3px #200}
-.roi9.nguy,.xoa.nguy{font:700 18px/1.1 var(--td);min-height:46px;padding:4px 26px}
+.big.nguy,.big.alt.nguy,#sheet .big.nguy,#sheet .big.alt.nguy,.roi9.nguy{background:var(--ns)!important;color:#ffd9c8!important;box-shadow:none!important;border:0;border-radius:0;text-shadow:0 1px 3px #200}
+.roi9.nguy{font:700 18px/1.1 var(--td);min-height:46px;padding:4px 26px}
 .go:active,.big:active,.btn:active,.roi9:active,.xoa:active{transform:scale(.965);filter:brightness(1.28)}
 #sheet .pair{gap:10px}.dong9,.rot9{font:700 18px/1.1 var(--td)!important;color:var(--khoi)!important}.vao9 .rot9{text-decoration:none}
 
