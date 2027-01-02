@@ -1058,7 +1058,7 @@ $('#app').addEventListener('click', e => {
 const cast = i => { if (B && $('#veil').hidden) B.cast(i); };
 $('#hud').addEventListener('pointerdown', e => { if (e.target.closest('[data-tran]')) { B?.bay() ? save() : beep(160, 120, .12); return; } const u = e.target.closest('[data-phu]'); if (u) { B?.phu(u.dataset.phu) ? save() : beep(160, 120, .12); return; } const b = e.target.closest('[data-k]'); if (b) cast(+b.dataset.k); });
 $('#hud').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b && e.detail === 0) cast(+b.dataset.k); });
-addEventListener('keydown', e => { if ('1234567'.includes(e.key)) cast(e.key - 1); if (e.key !== 'Escape') return; if (B && !B.hold && ($('#veil').hidden || $('#veil').matches('.pickv'))) act.flee(); else if (!$('#veil').hidden && sheetDo !== 'hold') { if (B) tiep9(); else act.close(); } });
+addEventListener('keydown', e => { if ('1234567'.includes(e.key)) cast(e.key - 1); if (e.key !== 'Escape') return; if (B && ($('#veil').hidden ? !B.hold : $('#veil').matches('.pickv'))) act.flee(); else if (!$('#veil').hidden && sheetDo !== 'hold') { if (B) tiep9(); else act.close(); } });
 
 /* ---------- sân khấu ---------- */
 const cv = $('#cv'), c = cv.getContext('2d', { alpha: false }), fx = [];
