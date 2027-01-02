@@ -1660,7 +1660,7 @@ function pace(raw) {
   if (truoc) { const t = truoc; truoc = 0; if (tb > was * .93) { slow = 9; truoc = t; ui.net = [BAN.n, Math.max(0, ui.net[1] - 1)]; saveUi(); if (B) sharp(t); return; } } // hạ nét mà không nhanh hơn: máy khóa 30 khung, trả lại nét cũ
   heavy = tb > .0186 ? heavy + 1 : 0; if (heavy > 1 && D > 1.4 && slow < 3) { truoc = net(); was = tb; slow++; heavy = 0; ui.net = [BAN.n, slow]; saveUi(); if (B) sharp(net()); }
 }
-let last = 0;
+let last = 0, che9 = 0; /* che9: cảnh truyện hay màn thông tin đã che kín màn hình được bao lâu */
 function frame(now) {
   if (V.kiep.on) { last = now; return requestAnimationFrame(frame); } // đang độ kiếp thì sảnh nghỉ
   requestAnimationFrame(frame);
@@ -1678,6 +1678,8 @@ function frame(now) {
     if (B.over && (endT += dt) > 1.2) finish(); else if (B.choice && !B.over && !V.canh.on) milestone();
     return;
   }
+  che9 = $('#veil').matches('.cine:not([hidden]),.hnv:not([hidden])') ? che9 + raw : 0;
+  if (che9 > .3) { if (burst > 0) burst = Math.max(0, burst - dt / 2.3); return; } /* che kín rồi thì phía sau nghỉ vẽ, máy đỡ nóng */
   B ? arena(0) : home(dt);
 }
 // lỗi ở một phần thì ghi lại và chạy tiếp, không để cả màn đen
