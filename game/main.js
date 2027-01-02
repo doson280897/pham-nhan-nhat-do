@@ -683,7 +683,7 @@ function bocGo() {
 let bocLast = null;
 function setSheet0() {
   const row = (t, r, sub = '', c = '') => `<div class="${c}"><div class="g"><b>${t}</b>${sub && `<span class="sub">${sub}</span>`}</div>${r}</div>`, sw = (a, on, t) => `<button class="cg ${on ? 'on' : ''}" role="switch" aria-checked="${!!on}" aria-label="${t}" data-a="${a}"><i></i></button>`, vol = (k, t) => row(t, `<input class="vl" type="range" min="0" max="100" step="1" value="${ui.vl[k]}" data-v="${k}" aria-label="${t}" style="--p:${ui.vl[k]}%"><u class="vn">${ui.vl[k]}</u>`, '', 'vr');
-  openSheet(`<h2>Cài đặt<button class="ban" data-a="ban">Bản ${BAN.n}, ${BAN.luc}<i></i></button></h2><div class="arts tight set0">${row('Âm thanh', sw('mute', !st.mute, 'Âm thanh'))}<div class="vols ${st.mute ? 'off' : ''}">${vol('m', 'Nhạc')}${vol('s', 'Hiệu ứng')}${vol('v', 'Giọng nói')}</div>${row('Nhân vật chính', '<button class="btn" data-a="choose">Đổi</button>')}${TAI.duoc() ? row('Tải toàn bộ tài nguyên', `<button class="btn" data-a="tai" ${B ? 'disabled' : ''}>Tải</button>`, '<i class="tai8">Đang xem còn thiếu gì</i>') : ''}${row('Chế độ thử', (ui.thu ? '<button class="btn" data-a="thu">Cảnh giới</button>' : '') + sw(ui.thu ? 'thuve' : 'thugo', ui.thu, 'Chế độ thử'), ui.thu ? 'Bản chơi thật giữ nguyên' : 'Max cấp, đủ đồ')}</div><button class="big alt" style="margin-top:12px" data-a="close">Đóng</button>${ui.thu ? '' : '<button class="xoa nguy" data-a="reset">Chơi lại từ đầu</button>'}`); soBan();
+  openSheet(`<h2>Cài đặt<button class="ban" data-a="ban">Bản ${BAN.n}, ${BAN.luc}<i></i></button></h2><div class="arts tight set0">${row('Âm thanh', sw('mute', !st.mute, 'Âm thanh'))}<div class="vols ${st.mute ? 'off' : ''}">${vol('m', 'Nhạc')}${vol('s', 'Hiệu ứng')}${vol('v', 'Giọng nói')}</div>${row('Nhân vật chính', '<button class="btn" data-a="choose">Đổi</button>')}${TAI.duoc() ? row('Tải toàn bộ tài nguyên', `<button class="btn" data-a="tai" ${B ? 'disabled' : ''}>Tải</button>`, '<i class="tai8">Đang xem còn thiếu gì</i>') : ''}${row('Chế độ thử', (ui.thu ? '<button class="btn" data-a="thu">Cảnh giới</button>' : '') + sw(ui.thu ? 'thuve' : 'thugo', ui.thu, 'Chế độ thử'), ui.thu ? 'Bản chơi thật giữ nguyên' : 'Max cấp, đủ đồ')}</div><button class="big alt" style="margin-top:12px" data-a="close">Đóng</button>${ui.thu ? '' : '<button class="xoa goc9" data-a="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 20h18.4zM12 10v5M12 17.600v.1"/></svg>Chơi lại từ đầu</button>'}`); soBan();
   taiDo();
 }
 /* tải hết tài nguyên: màn phủ kín, xong thì nạp lại game */
@@ -946,9 +946,9 @@ function did(a, n) { // những gì đã nâng giữa hai lần chụp
   if (n.lv > a.lv) r.push(['Cảnh giới', L.lvName(n.lv)]); else if (n.xp > a.xp) r.push(['Dược lực', `${Math.floor(a.xp * 100)}% → ${Math.floor(n.xp * 100)}%`]);
   const w = n.eq.filter((x, i) => x && x !== a.eq[i]).length; if (w) r.push(['Trang bị', `mặc ${w} món tốt hơn`]);
   up('Luyện thể', a.the, n.the); up('Thần thức', a.than, n.than);
-  const nhom = (ten, don, L0) => { const g = L0.filter(x => x[2] > x[1]); if (g.length < 3) g.forEach(x => up(...x)); else r.push([ten, `${g.length} ${don[0]}, +${g.reduce((t, x) => t + x[2] - x[1], 0)} ${don[1]}`]); }; // từ ba thứ trở lên thì gộp một dòng
-  nhom('Công pháp', ['quyển', 'tầng'], Object.keys(n.book).map(k => [L.ARTBOOK[k].name, a.book[k] || 0, n.book[k]]));
-  nhom('Đồng hành', ['người', 'cấp'], st.comp.map(c => [c.name, a.comp[c.id] || 0, n.comp[c.id]])); nhom('Linh thú', ['con', 'cấp'], st.pets.map(p => [L.petName(p), a.pets[p.id] || 0, n.pets[p.id]]));
+  const nhom = (ten, don, L0) => { const g = L0.filter(x => x[2] > x[1]); if (g.length < 3) g.forEach(x => up(...x)); else r.push([`${g.length} ${ten}`, `+${g.reduce((t, x) => t + x[2] - x[1], 0)} ${don}`]); }; // từ ba thứ trở lên thì gộp một dòng
+  nhom('công pháp', 'tầng', Object.keys(n.book).map(k => [L.ARTBOOK[k].name, a.book[k] || 0, n.book[k]]));
+  nhom('đồng hành', 'cấp', st.comp.map(c => [c.name, a.comp[c.id] || 0, n.comp[c.id]])); nhom('linh thú', 'cấp', st.pets.map(p => [L.petName(p), a.pets[p.id] || 0, n.pets[p.id]]));
   for (const [k, t, d] of [['sao', 'Đồng hành', 'sao'], ['cu', 'Cường hóa', 'cấp'], ['bao', 'Chí bảo', 'bậc'], ['ky', 'Trận kỳ', 'bậc']]) if (n[k] > a[k]) r.push([t, `+${n[k] - a[k]} ${d}`]);
   return r;
 }
