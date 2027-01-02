@@ -12,14 +12,14 @@ const cot = col => mk('c' + col, 64, 256, g => { const G = g.createLinearGradien
 const pic = n => { const s = im[n]; if (s) return s.ok ? s : null; const i = new Image(), o = im[n] = { i, ok: 0 }; i.onload = () => { o.ok = 1; }; i.onerror = () => { delete im[n]; }; i.src = `${D9(n)}`; return null; };
 /* o: tên ảnh, màu phẩm, màu từng linh căn, số linh căn n, số sao, thú, đứng yên, bung (vừa lên sao) */
 function play(cv, o) {
-  const c = cv.getContext('2d'), D = Math.min(3, devicePixelRatio || 1); let last = 0, t = Math.random() * 9, bung = o.bung ? 1 : 0, hien = 0;
+  const c = cv.getContext('2d'), D = Math.min(3, devicePixelRatio || 1); let last = 0, t = Math.random() * 9, bung = o.bung ? 1 : 0, hien = o.san ? 1 : 0;
   const S = o.sao || 1, n = o.n || 1, col = o.col, C = o.cols?.length ? o.cols : [col], vang = '#e9bd62';
   const loop = now => {
     if (!cv.isConnected) return; requestAnimationFrame(loop);
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; if (!o.calm) t += dt; bung = Math.max(0, bung - dt / 1.5);
     const W = cv.clientWidth, H = cv.clientHeight; if (!W) return; if (cv.width !== Math.round(W * D) || cv.height !== Math.round(H * D)) { cv.width = Math.round(W * D); cv.height = Math.round(H * D); }
     c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); c.imageSmoothingQuality = 'high';
-    const x = W * .34, y = H * (H < 620 ? .69 : .72), h0 = H * (H < 620 ? .5 : .54), p = pic(o.im), z = p ? Math.min(o.thu ? 9 : h0 / p.i.height, W * (o.thu ? .6 : .66) / p.i.width, o.thu ? h0 * .7 / p.i.height : 9) : 1, w = p ? p.i.width * z : 0, h = p ? p.i.height * z : h0, tho = Math.sin(t * 1.7), bay = o.thu ? 5 + Math.sin(t * 1.5) * 4 : 0, giua = y - h * .55; hien = p ? Math.min(o.mo ? .45 : 1, hien + dt * 4) : 0;
+    const x = W * (o.gon ? .5 : .34), y = H * (o.gon ? .93 : H < 620 ? .69 : .72), h0 = H * (o.gon ? .84 : H < 620 ? .5 : .54), p = pic(o.im), z = p ? Math.min(o.thu ? 9 : h0 / p.i.height, W * (o.gon ? .94 : o.thu ? .6 : .66) / p.i.width, o.thu ? h0 * (o.gon ? .9 : .7) / p.i.height : 9) : 1, w = p ? p.i.width * z : 0, h = p ? p.i.height * z : h0, tho = Math.sin(t * 1.7), bay = o.thu ? 5 + Math.sin(t * 1.5) * 4 : 0, giua = y - h * .55; hien = p ? Math.min(o.mo ? .45 : 1, hien + dt * 4) : 0;
     const put = (s, X, Y, a, b, al) => { if (al <= 0) return; c.globalAlpha = Math.min(1, al); c.drawImage(s, X - a / 2, Y - b / 2, a, b); };
     c.globalCompositeOperation = 'lighter';
     // sau lưng: quầng theo phẩm
