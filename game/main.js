@@ -777,7 +777,9 @@ function paged(list, room, key) {
   const bar = document.createElement('div'); bar.className = 'trang9'; list.after(bar); list.style.maxHeight = 'none'; list.style.overflow = 'visible'; list.style.minHeight = Math.min(room, Math.max(...P.map(p => R[a.indexOf(p[p.length - 1])][1] - R[a.indexOf(p[0])][0]))) + 'px'; list.style.alignContent = 'start';
   const go = n => { n = PG[key] = Math.max(0, Math.min(P.length - 1, n)); P.forEach((p, i) => p.forEach(e => { e.style.display = i === n ? '' : 'none'; })); bar.innerHTML = `<button data-l="-1" ${n ? '' : 'disabled'} aria-label="Trang trước">${ic('lui')}</button><span>${n + 1}/${P.length}</span><button class="r" data-l="1" ${n < P.length - 1 ? '' : 'disabled'} aria-label="Trang sau">${ic('lui')}</button>`; };
   go(PG[key] || 0); bar.onclick = e => { const b = e.target.closest('[data-l]'); if (b) { e.stopPropagation(); go((PG[key] || 0) + +b.dataset.l); } };
-  let x0 = null; list.onpointerdown = e => { x0 = e.clientX; }; list.onpointerup = e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) { go((PG[key] || 0) + (e.clientX < x0 ? 1 : -1)); list.addEventListener('click', q => { q.stopPropagation(); q.preventDefault(); }, { capture: true, once: true }); setTimeout(() => list.isConnected && (list.onclick = null), 60); } x0 = null; };
+  /* vuốt ngang để lật: trình duyệt không được giành cử chỉ này, và cú chạm ngay sau vuốt (chuột có, ngón tay không) không tính là bấm vào ô */
+  let x0 = null, luc = 0; list.style.touchAction = 'pan-y pinch-zoom'; list.onpointerdown = e => { x0 = e.isPrimary ? e.clientX : null; }; list.onpointercancel = () => { x0 = null; };
+  list.onpointerup = e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) { luc = e.timeStamp; go((PG[key] || 0) + (e.clientX < x0 ? 1 : -1)); } x0 = null; }; list.addEventListener('click', e => { if (e.detail && luc && e.timeStamp - luc < 60) { e.stopPropagation(); e.preventDefault(); } luc = 0; }, true);
 }
 /* bảng cao quá: trước hết co cho vừa MỘT trang (màn rộng thì trải hai cột), chỉ danh sách thật dài mới phải lật trang */
 const coBang = s => {
