@@ -489,8 +489,8 @@ function vTui() {
 const slots = () => [0, 1, 2, 3, 4, 5].map((_, i) => i < L.seats(st) ? st.comp.find(c => c.id === st.team[i]) || null : undefined);
 const teamHot = () => L.bestTeam(st).some((id, i) => i < L.seats(st) && id !== (st.team[i] || 0));
 function vDh() {
-  const eggs = st.egg.reduce((a, b) => a + b, 0), head = sw2('mate', mate, [['nguoi', 'Đồng hành', st.lenh > 0], ...(eggs || st.pets.length ? [['thu', 'Linh thú', eggs]] : [])]);
-  if (mate === 'thu' && !eggs && !st.pets.length) mate = 'nguoi';
+  const eggs = st.egg.reduce((a, b) => a + b, 0); if (mate === 'thu' && !eggs && !st.pets.length) mate = 'nguoi';
+  const head = sw2('mate', mate, [['nguoi', 'Đồng hành', st.lenh > 0], ...(eggs || st.pets.length ? [['thu', 'Linh thú', eggs]] : [])]);
   if (mate === 'thu') {
     const P = L.petOf(st), ps = st.pets.filter(p => p !== P).sort((a, b) => L.pPow(b) - L.pPow(a));
     return head + (P ? `<button class="spot" style="left:50%;top:${V.san.o.T}px;height:${V.san.thu().y - V.san.o.T}px;width:60%" data-a="pet:${P.id}" aria-label="${L.petName(P)}"></button><p class="nm" style="left:50%;top:${V.san.thu().y + 12}px"><b style="color:${P.mut ? '#ffd35c' : '#fff'}">${L.petName(P)}</b><small>Cấp ${P.lv} · ${L.PETS[P.k].label} +${dec(L.PETS[P.k].v * L.pPow(P))}%</small></p>` : '') + `<div class="low"><div class="strip">${ps.map(p => `<button data-a="pet:${p.id}" style="--c:${p.mut ? '#ffc53d' : '#8fa6b8'}" aria-label="${L.petName(p)}, cấp ${p.lv}"><canvas data-pet="${p.k},${+p.mut}"></canvas><small>${p.lv}</small></button>`).join('') || '<p class="empty">Trùm mỗi map rớt trứng</p>'}</div>
