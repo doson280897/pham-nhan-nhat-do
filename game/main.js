@@ -499,11 +499,11 @@ function vDh() {
     let ben = '<p class="empty">Ấp trứng để có linh thú đầu tiên</p>';
     if (x) {
       const K = L.PETS[x.k], k = L.pPow(x), q = L.feedCost(x), mx9 = x.lv >= L.PLV, n = L.petDong(st, x).length, on = x === P;
-      ben = `<p class="dau9">${on ? 'Đang mang theo' : P ? `<button data-a="chonp:${P.id}">Đang mang: ${L.petName(P)}</button>` : 'Chưa mang con nào'}</p><button class="hv9" data-a="pet:${x.id}" aria-label="Xem lớn ${L.petName(x)}"><canvas class="hnh9"></canvas></button><h3 style="color:${petC(x)}">${L.petName(x)}</h3><p class="phu9"><span>${K.kind}${BACT[L.petBac(x)]}</span> <span>Cấp ${x.lv}</span></p>
-      <ul class="tt9"><li><b>${K.label} +${dec(K.v * k)}%</b></li><li>${K.cd} giây một lần, tự ${K.note}</li><li>Cắn ${Math.round(22 * k * L.thuDon(x))}% công</li></ul>
+      ben = `<p class="dau9">${on ? 'Đang mang theo' : P ? `<button data-a="chonp:${P.id}">Đang mang: ${L.petName(P)}</button>` : 'Chưa mang con nào'}</p><button class="hv9" data-a="pet:${x.id}" aria-label="Xem lớn ${L.petName(x)}"><canvas class="hnh9"></canvas></button><div class="gt9"><h3 style="color:${petC(x)}">${L.petName(x)}</h3><p class="phu9"><span>${K.kind}${BACT[L.petBac(x)]}</span> <span>Cấp ${x.lv}</span></p>
+      <ul class="tt9"><li><b>${K.label} +${dec(K.v * k)}%</b></li><li>${K.cd} giây một lần, tự ${K.note}</li><li>Cắn ${Math.round(22 * k * L.thuDon(x))}% công</li></ul></div>
       <div class="nh9">${on ? nutV('thaop', 'Tháo ra', 'to') : nutV('mangp:' + x.id, 'Mang theo', 'to ngoc')}${nutV(mx9 ? 'petinfo' : 'vfeed:' + x.id, mx9 ? 'Cấp tối đa' : 'Cho ăn', mx9 ? 'mo' : 'doc', mx9 ? '' : can9('meat', q, 1))}${x.mut ? '' : nutV(n >= L.GOP ? 'petgop:' + x.id : 'petinfo', 'Gộp', n >= L.GOP ? 'sang doc' : 'mo doc', `${n}/${L.GOP}`)}${nutV('free:' + x.id, 'Thả', 'do')}</div>`;
     }
-    return head + `<div class="vien9"><section class="kh9 ds9"><p class="dau9">${st.pets.length}/${L.PETCAP} con<button data-a="petinfo" aria-label="Các bậc linh thú">${ic('ngoc')}Bậc</button></p><div class="luoi9">${o}</div><div class="nh9">${nutV('hatch', 'Ấp trứng', eggs && st.pets.length < L.PETCAP ? 'to ngoc' : 'to mo', mx(4) + num(eggs))}</div></section><section class="kh9 tt10">${ben}</section></div>`;
+    return head + `<div class="vien9 thu11"><section class="kh9 tt10">${ben}</section><section class="kh9 ds9"><div class="dau9"><span>${st.pets.length}/${L.PETCAP} con</span><button data-a="petinfo" aria-label="Các bậc linh thú">${ic('ngoc')}Bậc</button>${nutV('hatch', 'Ấp trứng', eggs && st.pets.length < L.PETCAP ? 'ngoc' : 'mo', mx(4) + num(eggs))}</div><div class="luoi9">${o}</div></section></div>`;
   }
   const S6 = slots(), A = compAll(), x = A.find(c => c.id === chonC) || A[0], dat = doiC && st.comp.find(c => c.id === doiC), sc = st.lenh || st.stone >= L.rollCost(st); if (!dat) doiC = 0;
   const cho = S6.map((c, i) => c ? oV('choc:' + i, QC[c.roots.length - 1], `<canvas data-p="${c.look}"></canvas>`, dat ? `Thay ${c.name}` : `Chỗ ${i + 1}: ${c.name}`, { on: c === x && !dat, goc: c.lv }) : `<button class="oo ${c === null ? 'trong' : 'khoa'}" data-a="${c === null ? 'choc:' + i : 'khoa:' + i}" aria-label="${c === null ? 'Chỗ trống' : 'Chỗ khóa, mở khi tới ' + L.SEATAT[i]}"><i>${c === null ? '+' : LOCK}</i></button>`).join('');
@@ -520,7 +520,7 @@ function vDh() {
 let hv9 = ''; // hình đang đứng bên phải, vẽ lại cùng một hình thì không mờ dần từ đầu
 function veVien() {
   const g = $('#panel .vien9'); if (!g) { hv9 = ''; return; } const D9l = g.querySelector('.luoi9'), c = g.querySelector('.hnh9');
-  if (D9l.scrollHeight > D9l.clientHeight + 2) paged(D9l, D9l.clientHeight - 34, 'vien' + mate);
+  if (D9l.scrollHeight > D9l.clientHeight + 2) paged(D9l, D9l.clientHeight - (innerHeight > 660 ? 34 : 28), 'vien' + mate);
   if (!c) return; const p = mate === 'thu' && (st.pets.find(p => p.id === +c.parentNode.dataset.a.slice(4))), m = !p && st.comp.find(p => p.id === +c.parentNode.dataset.a.slice(5)), im = p ? 'c_' + L.PETS[p.k].id + (p.mut ? 1 : 0) : (V.that.has(m.look) ? 'c_' : 'm_') + m.look;
   V.hinh.play(c, p ? { thu: 1, n: 2 + L.petBac(p), sao: Math.min(5, 1 + Math.floor(p.lv * 4 / L.PLV)), im, col: petC(p), calm, gon: 1, san: hv9 === im } : { n: m.roots.length, sao: L.sao(m), cols: m.roots.map(i => RC5[i]), im, col: QC[m.roots.length - 1], calm, gon: 1, san: hv9 === im }); hv9 = im;
 }
