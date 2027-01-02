@@ -391,9 +391,9 @@
     const a = Object.keys(m).map(g => ({ id: g, name: NGUON[g] || SLOTS[+g[2]].name, v: m[g], phan: phan[g] || 0 })).filter(x => Math.abs(x.v) > 0.04).sort((x, y) => (x.id === 'qua') - (y.id === 'qua') || y.v - x.v);
     return { now, a };
   }
-  function gain(st, it) { // chênh lệch sức mạnh nếu mặc món này
+  function gain(st, it, p0 = heroStats(st).power) { // chênh lệch sức mạnh nếu mặc món này; p0: sức mạnh đang có, xem nhiều món một lúc thì tính sẵn một lần
     const eq = st.eq.slice(); eq[it.s] = it;
-    return heroStats(st, eq).power - heroStats(st).power;
+    return heroStats(st, eq).power - p0;
   }
   function equip(st, id) {
     const i = st.bag.findIndex(x => x.id === id);
@@ -405,12 +405,12 @@
   // Mặc nhanh không tự đổi loại vũ khí, vì mỗi loại là một lối đánh.
   // cởi đồ: món cởi ra luôn về túi, kể cả khi túi đầy
   function strip(st, s) { const it = st.eq[s]; if (!it) return 0; st.eq[s] = null; st.bag.push(it); return 1; }
-  const better = (st, it) => fits(st, it) && !(it.s === 0 && st.eq[0] && st.eq[0].w !== it.w) && gain(st, it) > 0;
+  const better = (st, it, p0) => fits(st, it) && !(it.s === 0 && st.eq[0] && st.eq[0].w !== it.w) && gain(st, it, p0) > 0;
   function equipBest(st) {
     let n = 0;
     for (let s = 0; s < 5; s++) {
-      let best = null, g = 0;
-      for (const it of st.bag) if (it.s === s && better(st, it)) { const v = gain(st, it); if (v > g) { g = v; best = it; } }
+      let best = null, g = 0; const p0 = heroStats(st).power;
+      for (const it of st.bag) if (it.s === s && better(st, it, p0)) { const v = gain(st, it, p0); if (v > g) { g = v; best = it; } }
       if (best) { equip(st, best.id); n++; }
     }
     return n;
