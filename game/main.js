@@ -1109,7 +1109,7 @@ const act = {
   },
   lvc(id) { const c = st.comp.find(x => x.id === +id); if (c && c.lv < L.CLV && !L.compOk(st, c)) { return act.tim(thieu9(['dan', L.nlComp(c)], ['stone', L.compCost(c)]).slice(4)); } if (c && L.trainComp(st, c)) { beep(300, 600, .2); save(); draw(); compSheet(c); } },
 
-  hatch() { const p = L.hatch(st); if (!p) return; chonP = p.id; save(); draw(); chime(p.mut || p.tr ? [523, 659, 784, 1047] : [440, 660]); petSheet(p, p.mut ? 'Nở ra dị bản!' : p.tr ? 'Nở ra bậc trung!' : 'Trứng đã nở'); },
+  hatch() { const p = L.hatch(st); if (!p) return L.eggT(st) < 0 ? act.tim('egg_1') : toast(`Đã đủ ${L.PETCAP} con`, 'Gộp hoặc thả bớt rồi ấp tiếp.'); chonP = p.id; save(); draw(); chime(p.mut || p.tr ? [523, 659, 784, 1047] : [440, 660]); petSheet(p, p.mut ? 'Nở ra dị bản!' : p.tr ? 'Nở ra bậc trung!' : 'Trứng đã nở'); },
   chonp(id) { chonP = +id; beep(420, 560, .06); draw(); }, mangp(id) { st.pet = chonP = +id; beep(500, 900, .15); save(); draw(); }, thaop() { const p = L.petOf(st); if (p) chonP = p.id; st.pet = 0; beep(600, 380, .12); save(); draw(); },
   vfeed(id) { const p = st.pets.find(x => x.id === +id), c = p && L.feedCost(p); if (!p) return; if (st.meat < c) return act.tim('meat_' + c); const q = L.feed(st, p); if (q) { chime(q !== 'up' ? [523, 659, 784, 1047] : [500]); save(); draw(); if (q !== 'up') petSheet(p, q === 'mut' ? 'Đã hóa dị bản!' : 'Đã lên bậc trung!'); } },
   chonc(id) { const c = st.comp.find(x => x.id === +id); if (!c) return; chonC = c.id; doiC = 0; draw(); V.loi.mate(c.look, 'cham'); }, nghic(id) { L.setTeam(st, +id); beep(600, 380, .12); save(); draw(); }, boc() { doiC = 0; draw(); },
@@ -1133,7 +1133,7 @@ const act = {
     const s = cuS, ok = L.cuongHoa(st, s); if (ok === null) return; save(); draw(); cuN = ok ? `Thành công, lên +${st.cu[s]}` : 'Hụt rồi, lần sau dễ hơn'; cuongSheet(); const e = $('#sheet .cu7'); e.classList.add(ok ? 'dat' : 'hut'); beep(1500, 700, .12, 'triangle', .2); noise(.12, 3000, 900, .12);
     if (ok) { chime(st.cu[s] % 4 ? [440, 660, 880] : [392, 523, 659, 784, 1047]); if (st.cu[s] % 4 === 0) V.am.play('hiem'); } else noise(.35, 500, 90, .16);
   },
-  cuall() { const n = cuNhanh(); if (!n) return; save(); draw(); cuN = `Lên được ${n} cấp`; cuongSheet(); $('#sheet .cu7').classList.add('dat'); chime([392, 523, 659, 784]); },
+  cuall() { const n = cuNhanh(); if (!n) { const s = [0, 1, 2, 3, 4].filter(i => st.eq[i] && st.cu[i] < L.cuMax(st, i) && L.cuGia(st, i).tl === 100).sort((a, b) => st.cu[a] - st.cu[b])[0]; if (s !== undefined) { const g = L.cuGia(st, s), t = thieu9(['thiet', g.thiet], ['stone', g.stone]); return t && act.tim(t.slice(4)); } cuN = 'Cấp chắc chắn thành công đã lên hết'; return cuongSheet(); } save(); draw(); cuN = `Lên được ${n} cấp`; cuongSheet(); $('#sheet .cu7').classList.add('dat'); chime([392, 523, 659, 784]); },
   dung() {
     const it = st.eq[cuS], x = it && L.moi(st, it)[0]; if (!x) return;     if ((x.b || x.p > it.p) && cuX !== x.id) { cuX = x.id; cuN = `Nuốt ${nm(x)} ${L.PHAM[x.p].name.toLowerCase()}? Chạm Dung luyện lần nữa`; return cuongSheet(); } const s0 = it.sa || 0, v0 = it.lv; L.dungLuyen(st, it, x); save(); draw(); cuN = (it.sa || 0) > s0 ? `${nm(it)} lên ${it.sa} sao` : it.lv > v0 ? `Nhận bậc ${it.lv}` : `Đã nuốt ${nm(x)}`; cuongSheet(); $('#sheet .cu7').classList.add('dat'); chime((it.sa || 0) > s0 ? [392, 523, 659, 784, 1047] : [440, 660]);
   },
