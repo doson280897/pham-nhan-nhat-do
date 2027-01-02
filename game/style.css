@@ -243,4 +243,4 @@ h1{position:absolute;left:0;right:0;top:34px;text-align:center;font:700 min(11.4
 .need{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.need li{display:flex;align-items:center;gap:10px}.need b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#0000;box-shadow:inset 0 0 0 2.5px #8a7f66;color:#fff}.need .on b{background:#2f7a5a;box-shadow:none}.need span{flex:1;font-weight:700;line-height:1.25}.need small{display:block;font-weight:400;font-size:13.5px;color:#5c4f55}.need em{font-style:normal;font-weight:700}
 .tease.say{inset:calc(100% + 6px) auto auto 50%;transform:translate(-50%,0);font-size:16px;z-index:5;animation:say 2.6s forwards}@keyframes say{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0;visibility:hidden}}.crew6{position:relative}
 
-#fps{position:absolute;left:52px;top:36px;margin:0;font-size:13px;color:#c9ffd9;background:#000a;padding:2px 7px;border-radius:6px}
+
