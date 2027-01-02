@@ -37,9 +37,9 @@ S.xep = () => {
   }
 };
 /* động phủ: năm vật rời, ba hàng. Khung gốc (x, y, rộng, cao) theo tranh 390 điểm; tỉ lệ và chỗ đứng tính từ khoảng trống thật, chữ đi liền dưới vật */
-const DP = { ky: [48, 0, 96, 104], soul: [195, 210, 106, 192], 'up:dan': [78, 413, 108, 131], forge: [312, 421, 130, 123], phu: [68, 592, 102, 84], garden: [203, 557, 166, 98] };
+const DP = { ky: [48, 0, 96, 104], soul: [195, 210, 106, 192], 'up:dan': [78, 413, 108, 131], forge: [312, 421, 130, 123], garden: [203, 557, 166, 98] };
 S.dp = (ky = S.ky) => { S.ky = ky; // ky: Trận kỳ đã mở thì cắm giữa lò và đe
-  const { W, H, tren, h } = S.o, f = Math.max(14, Math.min(22, W * .046, h * .036)), cl = Math.round(f * 1.5), R = [['soul'], ky ? ['up:dan', 'ky', 'forge'] : ['up:dan', 'forge'], ['phu', 'garden']], hg = R.map(r => Math.max(...r.map(k => DP[k][3]))), g0 = Math.max(6, h * .014);
+  const { W, H, tren, h } = S.o, f = Math.max(14, Math.min(22, W * .046, h * .036)), cl = Math.round(f * 1.5), R = [['soul'], ky ? ['up:dan', 'ky', 'forge'] : ['up:dan', 'forge'], ['garden']], hg = R.map(r => Math.max(...r.map(k => DP[k][3]))), g0 = Math.max(6, h * .014);
   const s = Math.min((h - cl * 3 - g0 * 3) / hg.reduce((a, b) => a + b), (W - 52) / 268, ky ? (W - 28) / (DP['up:dan'][2] + DP.ky[2] + DP.forge[2]) : 9, 1.75), du = h - cl * 3 - s * hg.reduce((a, b) => a + b), g = du / 3, v = {}; let y = tren + g * .6;
   R.forEach((r, i) => { if (r.length > 2) { const e = (W - r.reduce((a, k) => a + DP[k][2] * s, 0)) / 4; let x = e; for (const k of r) { const [cx, oy, ow, oh] = DP[k], y0 = y + (hg[i] - oh) * s; v[k] = { s, x: x + (ow / 2 - cx) * s, y: y0 - oy * s, r: [x, y0, ow * s, oh * s], chu: y + hg[i] * s }; x += ow * s + e; } y += hg[i] * s + cl + g; return; } const w = r.map(k => DP[k][2] * s), e = r.length > 1 ? (W - w[0] - w[1]) / 3 : 0; let x = r.length > 1 ? e * (i ? .85 : .7) : (W - w[0]) / 2; r.forEach((k, j) => { const [cx, oy, ow, oh] = DP[k], x0 = r.length > 1 ? (j ? W - w[1] - x : x) : x, y0 = y + (hg[i] - oh) * s; v[k] = { s, x: x0 + w[j] / 2 - cx * s, y: y0 - oy * s, r: [x0, y0, w[j], oh * s], chu: y + hg[i] * s }; }); y += hg[i] * s + cl + g; });
   const de = v.soul.r[1] + v.soul.r[3], k = Math.max(W / 390, de / 400), n = { s: k, x: (W - 390 * k) / 2, y: Math.min(0, de - 400 * k) };
