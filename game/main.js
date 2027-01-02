@@ -701,7 +701,7 @@ function hangSheet(i) {
 /* vòng quay: 12 ô, mỗi ô một món thật. Bấm Quay thì tính và lưu xong trước, bánh xe chỉ diễn lại, nên thoát giữa chừng không mất gì.
    quay9: lượt đang quay { i: ô trúng, it, w, o: 12 món lúc bấm, tu, den: góc đầu và cuối, t0, ms }; quayG: góc bánh đang đứng */
 let quay9 = null, quayG = 0, quayA = null;
-const vongO = () => quay9?.o || L.vong(st, dstr())[bocT];
+const vongO = () => { if (quay9) return quay9.o; const c = st.quay, o = L.vong(st, dstr()); if (st.quay !== c) save(); return o[bocT]; }; // bộ mới tạo thì lưu ngay, tải lại trang không đổi được bộ khác
 const vongMau = () => `conic-gradient(from -15deg,${vongO().map((it, i) => { const c = V.RC[it.r], k = [16, 34, 40, 46][it.r] + (i & 1) * 4; return `color-mix(in srgb,${c} ${k}%,#0c1519) ${i * 30}deg ${i * 30 + 30}deg`; }).join()})`;
 function bocGo() {
   if (quay9) return quayXong(); const c = L.bocCost(st, bocT); if (st.stone < c) { act.tim('stone_' + c); return V.loi.tiem('thieu'); }
