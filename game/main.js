@@ -845,10 +845,29 @@ const CEVO = { kiem: 11, set: 12, hoa: 13, bang: 14 }, HE = { kim: ['Kim', '#f0c
 const cpic = (n, s = '') => `<i class="cp ${s}" style="--x:${n % 4};--y:${n >> 2}"></i>`;
 let lop9 = null, sau9 = null; // đang chọn chiêu hay mua đồ mà bấm tạm dừng: nhớ lại để 'Đánh tiếp' mở đúng bảng cũ, ba chiêu không đổi
 const tiep9 = () => { const f = sau9; sau9 = null; closeSheet(); if (B && !B.over) f?.(); };
+/* đè giữ một chiêu lúc đang chọn thì hiện chi tiết phía trên, nhả tay là tắt và không tính là chọn; chạm nhanh vẫn là chọn */
+const phan9 = v => `${Math.round(v * 100)}%`;
+function ctChieu(k) {
+  const o = (n, c, a) => `<b style="color:${c}">${n}</b>${a.filter(Boolean).map(x => `<span>${x}</span>`).join('')}`;
+  if (k[0] === '*') { const x = B.K.skills[+k[1]], cd = x.cd * (1 - Math.min(40, B.s.cdr) / 100) * .88 ** B.b('chieu');
+    return o(x.name, '#7fe8c8', [x.note + '.', [x.mul && `Sát thương ${phan9(x.mul * B.sp)} công`, x.brk && `trúng kẻ đang gồng ${phan9(x.brk * B.sp)}`].filter(Boolean).join(', '), [x.heal && `Hồi ${phan9(x.heal)} máu`, x.stun && `Choáng ${dec(x.stun)} giây`].filter(Boolean).join(', '), `Dùng lại sau ${dec(Math.round(cd * 10) / 10)} giây`]); }
+  const ev = k[0] === '+', id = ev ? k.slice(1) : k, h = HE[CARD[id][1]], n = B.b(id), e = L.EVO[id];
+  if (ev) return o(e.name, '#ffd98a', [e.note + '.', `Hợp từ ${L.BOONS[id].name} và ${L.BOONS[e.with].name}`]);
+  const goc = e ? id : Object.keys(L.EVO).find(x => L.EVO[x].with === id), g = goc && L.EVO[goc];
+  return o(L.BOONS[id].name, h[1], [L.BOONS[id].note + (CARD[id][2] ? ' mỗi cấp.' : '.'), `Hệ ${h[0]}, cấp ${n} lên ${n + 1}, tối đa ${L.BMAX}`, g && !B.evo[goc] && `${L.BOONS[goc].name} cấp 4 (đang ${B.b(goc)}) và ${L.BOONS[g.with].name} cấp 2 (đang ${B.b(g.with)}) hợp thành <em>${g.name}</em>: ${g.note[0].toLowerCase() + g.note.slice(1)}`]);
+}
+let giu9 = 0, giuT = 0;
+{ const S = $('#sheet'), tat = () => { clearTimeout(giuT); const e = S.querySelector('.ct9'); if (e && !e.hidden) { e.hidden = true; S.querySelector('.giu')?.classList.remove('giu'); } };
+  S.addEventListener('pointerdown', e => { tat(); giu9 = 0; const b = e.target.closest('.rut button'); if (!b || e.button) return; const x0 = e.clientX, y0 = e.clientY;
+    giuT = setTimeout(() => { const c = S.querySelector('.ct9'); if (!b.isConnected || !c) return; giu9 = 1; c.innerHTML = ctChieu(b.dataset.a.slice(5)); c.hidden = false; b.classList.add('giu'); }, 320);
+    b.onpointermove = v => { if (!giu9 && Math.hypot(v.clientX - x0, v.clientY - y0) > 14) clearTimeout(giuT); }; });
+  for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, tat);
+  S.addEventListener('click', e => { if (giu9 && e.detail) { giu9 = 0; e.stopPropagation(); e.preventDefault(); } }, true);
+  S.addEventListener('contextmenu', e => { if (e.target.closest('.rut')) e.preventDefault(); }); }
 function pickSheet(gift, lai) {
   if (!lai && Math.random() < .33) say1('len_cap');
   if (!lai) V.am.play('lencap', .5);
-  openSheet(`<h2>${gift ? 'Thủ lĩnh tặng' : 'Lên cấp'}</h2><div class="rut">${B.choice.map(k => {
+  openSheet(`<h2>${gift ? 'Thủ lĩnh tặng' : 'Lên cấp'}</h2><div class="ct9" role="status" hidden></div><div class="rut">${B.choice.map(k => {
     if (k[0] === '*') { const i = +k[1], x = B.K.skills[i]; return `<button class="chi" style="--a:#7fe8c8" data-a="take:${k}" aria-label="Chiêu mới ${x.name}: ${x.note}. Hồi ${dec(x.cd)} giây"><span class="h9"><span class="cs">${cIc(i)}</span></span><b>${x.name}</b><strong>Chiêu mới</strong></button>`; }
     const ev = k[0] === '+', id = ev ? k.slice(1) : k, X = CARD[id], h = HE[X[1]], n = B.b(id), e = L.EVO[id], nm = ev ? e.name : L.BOONS[id].name;
     const w = ev ? '' : e ? e.with : Object.keys(L.EVO).find(x => L.EVO[x].with === id) || '';
