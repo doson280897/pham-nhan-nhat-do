@@ -554,3 +554,14 @@ header button{color:#c4cfd4}
 @media(max-height:760px){.vien9.thu11{grid-template-rows:minmax(0,1fr) minmax(0,1.13fr)}.thu11 .tt10{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:'dau gt' 'hv gt' 'nh nh'}.thu11 .gt9{gap:2px}.thu11 .tt10>.nh9{flex-wrap:nowrap}.thu11 .tt10 .nv9{min-height:36px;flex-basis:auto}.thu11 .luoi9{gap:5px}}
 @media(max-height:660px) and (max-width:599px){.thu11 .tt9 li:last-child{display:none}}
 @media(min-width:600px){.vien9.thu11{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr)}.thu11 .luoi9{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}}
+/* Hàng tab đầu màn: mỗi tab một viên nền tối viền đồng, chữ sáng; tab đang mở viền vàng, nền ngọc */
+.sw{gap:10px}.sw:before{display:none}
+.sw button[data-a]{isolation:isolate;padding:0 16px;color:#efeadb;text-shadow:0 1px 3px #000}.sw button[data-a].on{color:#ffe3a3}
+.sw button:before{content:"";position:absolute;z-index:-1;inset:4px 0;border-radius:12px;border:1px solid #a98d5699;background:#0a1219e6;box-shadow:0 2px 8px #0006}
+.sw .on:before{border-color:#f0cd84;background:linear-gradient(#24483ff2,#122823f2)}.sw .on:after{display:none}
+.sw b{right:4px;top:8px}
+.cats button:not(.on),.cats button:not(.on) *{color:#dcd8ca!important;opacity:1}.cats button{text-shadow:0 1px 3px #000,0 0 8px #000c}.cats button:not(.on) b,.cats button:not(.on) u{color:inherit}
+#sheet .tiers button:not(.on):not(:disabled){color:#dcd8ca}
+/* Sổ sưu tập: hình to hơn ô thì thu vừa ô, không đẩy tên lệch phải */
+#sheet .so9 .acol>div{grid-template-columns:minmax(0,1fr)}#sheet .so9 .acol canvas{max-width:100%;object-fit:contain}#sheet .so9 .acol small{max-width:100%}
+@media(max-height:620px){#sheet .so9.k-thu .acol canvas{width:46px;height:46px}#sheet .so9.k-thu .acol{gap:5px!important}#sheet .so9.k-thu .acol small{line-height:1.15}}
