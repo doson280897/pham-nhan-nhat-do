@@ -1,11 +1,11 @@
 // Lời thoại lồng tiếng: đọc am/loi.json, phát bằng thẻ audio (máy tắt chuông vẫn nghe được), hiện phụ đề khi nói. Mỗi lúc một giọng.
 {
 const V = window.Ve; let D = null, A = null, box = null, last = {}, tm = 0;
-const load = () => fetch('audio/loi.json').then(r => r.json()).then(j => { D = j; }).catch(() => {});
+const load = () => fetch('audio/loi.json').then(r => r.json()).then(j => { D = j; }).catch(() => setTimeout(load, 8000));
 if (document.readyState === 'complete') setTimeout(load, 1200); else addEventListener('load', () => setTimeout(load, 1200));
 const hush = () => { clearTimeout(tm); if (A) { try { A.stop(); } catch {} A = null; } V.am?.nho(0); box?.classList.remove('on'); };
 // các câu ngắn gộp trong một file, cắt ra lúc cần
-const bags = {}, clip = async l => { if (l.u) return l.u; let b; if (l.p) { const [n, a, k] = l.p; b = (await (bags[n] ||= fetch('audio/' + n).then(r => r.arrayBuffer()))).slice(a, a + k); } else b = await fetch('audio/' + l.file).then(r => r.arrayBuffer()); return l.u = await new Promise((y, n) => V.am.C.decodeAudioData(b, y, n)); };
+const bags = {}, clip = async l => { if (l.u) return l.u; let b; if (l.p) { const [n, a, k] = l.p; b = (await (bags[n] ||= fetch('audio/' + n).then(r => r.arrayBuffer()).catch(e => { delete bags[n]; throw e; }))).slice(a, a + k); } else b = await fetch('audio/' + l.file).then(r => r.arrayBuffer()); return l.u = await new Promise((y, n) => V.am.C.decodeAudioData(b, y, n)); };
 let busy = 0, said = -99, no = 0, rank = 0, cast = -99;
 const now = () => performance.now() / 1000;
 /* câu nói theo tình huống: đang có giọng khác thì thôi, hai câu cách nhau ít nhất 12 giây trừ câu quan trọng */
