@@ -942,10 +942,11 @@
       const crit = kind !== 'doc' && rnd() * 100 < this.s.crit;
       const d = Math.max(1, Math.round(this.s.atk * (1 + 0.18 * this.b('cong')) * mul * (this.buff.no > 0 ? 1.5 : 1) * between(0.9, 1.1) * (crit ? 1.8 + this.s.cm / 100 : 1) * (f.f.boss || f.chief ? 1 + this.s.bs / 100 : 1)));
       { const k = this.src || (kind === 'danh' ? 'danh' : kind); this.dmg[k] = (this.dmg[k] || 0) + Math.min(d, Math.max(0, f.hp)); } // sổ sát thương cuối trận, không tính phần đánh thừa
-      if (f.kh > 0) { f.kh -= d; this.emit('hit', { f, d, crit, kind }); if (f.kh <= 0) { f.kh = 0; this.emit('vokh', { f }); } return; } // khiên của đại yêu: đòn phá khiên không vào máu
+      const ai = this.src === 'm6' ? 1 : /^m\d/.test(this.src) ? 2 : 0; // ai đánh: 0 nhân vật, 1 linh thú, 2 đồng hành
+      if (f.kh > 0) { f.kh -= d; this.emit('hit', { f, d, crit, kind, ai }); if (f.kh <= 0) { f.kh = 0; this.emit('vokh', { f }); } return; } // khiên của đại yêu: đòn phá khiên không vào máu
       f.hp -= d;
       if (push && !f.f.boss) { const a = Math.atan2(f.y - this.hero.y, f.x - this.hero.x), q = push / f.big; f.x += Math.cos(a) * q; f.y += Math.sin(a) * q; }
-      this.emit('hit', { f, d, crit, kind });
+      this.emit('hit', { f, d, crit, kind, ai });
       if (this.s.ls) { const M = this.hero.max, Q = Math.min(M * 0.06, (this.lsQ ?? M * 0.06) + (this.time - (this.lsT || 0)) * M * 0.03), n = Math.min(Q, Math.min(d, f.max) * this.s.ls / 100 * 0.28); this.lsT = this.time; this.lsQ = this.hero.hp < M ? Q - n : Q; this.heal(n, true); } // hút máu nhiều nhất 3% máu tối đa mỗi giây
       if (kind === 'danh') { // hiệu ứng gắn vào đòn đánh thường
         const g = this.sch;
