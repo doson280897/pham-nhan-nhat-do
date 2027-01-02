@@ -105,7 +105,7 @@ const statText = (it, c = 0) => {
 const diff = v => v === 0 ? '<span class="sub">ngang nhau</span>' : `<span class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '+' : '-'}${num(Math.abs(v))} lực chiến</span>`;
 
 /* ---------- giao diện ---------- */
-function draw() {
+function draw() { daXem();
   $('#mute').innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path style="stroke-linejoin:round" d="M10.1 5.3L10.1 2.0L13.9 2.0L13.9 5.3L15.5 5.9L17.7 3.6L20.4 6.3L18.1 8.5L18.7 10.1L22.0 10.1L22.0 13.9L18.7 13.9L18.1 15.5L20.4 17.7L17.7 20.4L15.5 18.1L13.9 18.7L13.9 22.0L10.1 22.0L10.1 18.7L8.5 18.1L6.3 20.4L3.6 17.7L5.9 15.5L5.3 13.9L2.0 13.9L2.0 10.1L5.3 10.1L5.9 8.5L3.6 6.3L6.3 3.6L8.5 5.9ZM15.3 12a3.3 3.3 0 1 1-6.6 0a3.3 3.3 0 1 1 6.6 0Z"/></svg>';
   const p = $('#panel'); $('#app').className = B ? 'bat' : 'home t-' + tab; p.className = B ? 'gone' : ''; if (tab !== 'tui' || B) $('#gear').innerHTML = ''; $('#hud').hidden = !B;
   $('#nav').hidden = !!B; $('#nav').style.display = B ? 'none' : '';
@@ -836,6 +836,8 @@ function mapBang(i) {
   <div class="drops"><button ${tip('Trùm ' + L.FOES[G.boss].name + (rc?.b ? `, đã hạ ${rc.b} lần` : ''))}><canvas data-f="${G.boss}"></canvas></button>${[0, 1, 2].map(s => `<button ${tip(`Bộ ${L.SETS[G.id].name}, đang mặc ${L.setCount(st.eq)[G.id] || 0} trên 5`)} style="--c:${L.SETS[G.id].c}">${pcOf(G.id, s)}</button>`).join('')}${G.books.map(k => `<button ${tip(`Công pháp ${L.ARTBOOK[k].name}, ${st.book[k] ? 'tầng ' + st.book[k].lv : 'chưa có'}`)} class="${st.book[k] ? '' : 'new'}">${sachI(k)}</button>`).join('')}${sk.map(k => `<button ${tip(`Trang phục ${L.SKINS[k]}, ${st.skins.includes(k) ? 'đã có' : L.FOES[L.SKINFROM[k].foe].name + ' rớt, rất hiếm'}`)} class="${st.skins.includes(k) ? '' : 'dark'}"><canvas data-s="${k}"></canvas></button>`).join('')}</div>
   <div class="vao9"><button class="go" data-a="enter">Vào map</button><button class="rot9" data-a="rot">Tỉ lệ rớt</button></div>`; pics(e); return e;
 }
+/* bản lưu cũ (ks = 0): cảnh ở những đợt đã qua mà chưa ghi là đã xem thì ghi một lần, chơi lại map không chiếu nữa, vẫn đọc lại được trong Cốt truyện */
+const daXem = () => { if (st.ks) return; st.ks = 1; for (const M of L.MAPS) { const k = st.rec[M.id]?.k || 0; if (k) for (const [z, a] of Object.entries(T.at[M.id] || {})) if (+z <= k + 1) for (const x of a) { const c = T.cua(x, st.hero); if (!st.seen.includes(c)) st.seen.push(c); } } };
 const tales = (m, z) => (T.at[L.MAPS[m].id][z] || []).map(k => T.cua(k, st.hero)).filter(k => !st.seen.includes(k));
 function tell(ks, then) { ks.length ? story(ks[0], () => tell(ks.slice(1), then)) : then(); }
 function start(map = 0) {
